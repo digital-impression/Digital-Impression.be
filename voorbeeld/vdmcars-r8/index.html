@@ -54,6 +54,7 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
 :root[data-type="place"] :is(h1, .t-h1) { font-size: clamp(48px, 6.2vw, 96px); line-height: .9; }
 :root[data-type="place"] :is(h2, .t-h2) { font-size: clamp(40px, 4.4vw, 70px); line-height: .92; }
 :root[data-type="place"] h3 { font-size: 24px; line-height: 1.05; }
+@media (min-width: 1024px) { :root[data-type="place"] .hero--di h1 { font-size: min(clamp(48px, 6.2vw, 96px), calc((50vw - 170px) / 4.60)); } }
 body { font-size: 17px; }
 .nav__logo { font: 800 22px/1 var(--font-display); text-transform: var(--display-case); letter-spacing: .02em; }
 .nav__logo img { height: 38px; width: auto; display: block; }
@@ -126,7 +127,8 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
 
 /* fotokaarten */
 .di-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.di-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.di-cards--3, .di-cards--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.di-cards--6 .di-card2 { height: clamp(240px, 22vw, 320px); }
 .di-card2 { position: relative; display: block; height: clamp(260px, 26vw, 360px); border-radius: var(--r-ph); overflow: hidden; color: #fff; text-decoration: none; background: #111; }
 .di-card2 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.23, 1, .32, 1); }
 .di-card2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / .78)); }
@@ -150,13 +152,15 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
 .di-list__rows em { font-style: normal; font-weight: 700; white-space: nowrap; }
 
 /* stappen */
-.di-steps { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; border-top: 2px solid var(--ink); }
+.di-steps { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 28px; border-top: 2px solid var(--ink); }
 .di-steps li { display: grid; gap: 10px; align-content: start; }
 .di-step__n { font: var(--display-weight) clamp(40px, 4vw, 60px)/1 var(--font-display); }
 .di-steps b { font-size: 19px; }
 .di-steps li > span:last-child { color: color-mix(in oklab, var(--ink) 80%, transparent); font-size: 15px; line-height: 1.5; }
 .di-steps__ph { display: grid; grid-template-columns: 7fr 5fr; gap: 14px; margin-top: 48px; }
 .di-steps__ph .di-ph { height: clamp(240px, 26vw, 380px); }
+.di-steps__ph--1 { grid-template-columns: 1fr; } .di-steps__ph--1 .di-ph { height: clamp(260px, 30vw, 440px); }
+.di-steps__ph--3 { grid-template-columns: 5fr 4fr 3fr; }
 
 /* prijzen */
 .di-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
@@ -254,13 +258,14 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
 .di-card__price, .di-card__date { color: var(--muted); font-size: 15px; }
 
 /* footer */
-.di-foot { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.6fr)); gap: 32px; }
+.di-foot { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 2.2fr) minmax(0, 2.6fr) minmax(0, 3.8fr); gap: 32px; }
+.di-foot .hours dd { white-space: nowrap; }
 .di-foot__brand img { height: 38px; width: auto; }
 .di-foot__brand b { font: var(--display-weight) 26px/1 var(--font-display); text-transform: var(--display-case); }
 .di-foot__brand p { margin-top: 14px; max-width: 34ch; color: color-mix(in oklab, var(--ink) 80%, transparent); line-height: 1.55; }
 .di-foot h3 { font: 600 13px/1.3 var(--font-text) !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--muted); margin-bottom: 14px; }
 .di-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15.5px; }
-.di-foot a { color: inherit; }
+.di-foot a:not(.btn) { color: inherit; }
 .di-foot .hours { font-size: 15px; gap: 6px 16px; }
 .di-word { margin-top: clamp(40px, 5vw, 72px); font: var(--display-weight) clamp(52px, 12.4vw, 190px)/.82 var(--font-display); text-transform: var(--display-case); letter-spacing: var(--display-tracking); color: var(--accent); white-space: nowrap; overflow: hidden; }
 .ground-brand .di-word { color: var(--band-acc); }
@@ -278,6 +283,7 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
   .di-feature__phs { order: 2; } .di-feature__ph2 { right: 12px; bottom: -24px; width: 38%; }
   .di-feature--flip .di-feature__ph2 { left: auto; right: 12px; }
   .di-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .di-cards--3, .di-cards--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .di-prices, .di-prices--2, .di-prices--4 { grid-template-columns: 1fr 1fr; }
   .di-shop, .di-shop--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .di-foot { grid-template-columns: 1fr 1fr; }
@@ -294,7 +300,7 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
   .di-bento > :first-child, .di-gal > :first-child, .di-visit > :first-child { grid-column: 1 / -1 !important; grid-row: span 2 !important; }
   .di-bento > :nth-child(n+6), .di-gal > :nth-child(n+6) { display: none; }
   .di-visit__card { grid-column: 1 / -1 !important; }
-  .di-cards, .di-cards--3, .di-prices, .di-prices--2, .di-prices--4 { grid-template-columns: 1fr; }
+  .di-cards, .di-cards--3, .di-cards--6, .di-prices, .di-prices--2, .di-prices--4 { grid-template-columns: 1fr; }
   .di-card2 { height: 250px; } .di-card2__body { right: 20px; bottom: 64px; } .di-pill { left: 24px; right: auto; bottom: 20px; }
   .di-steps { grid-template-columns: 1fr; }
   .di-steps__ph { grid-template-columns: 1fr; }
@@ -306,6 +312,10 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
   .di-foot { grid-template-columns: 1fr; }
   footer.closing { padding-bottom: calc(var(--di-pad) + 72px) !important; }
 }
+
+/* de navigatie in de kleur van de hero, zoals in de vorige demo's */
+.nav { --bg: var(--hero-bg); --ink: var(--hero-ink); --muted: color-mix(in oklab, var(--hero-ink) 72%, var(--hero-bg)); --line: color-mix(in oklab, var(--hero-ink) 14%, transparent); --action: var(--hero-acc); --action-ink: #0d0d0e; background: var(--hero-bg); color: var(--hero-ink); }
+.nav .btn--primary { background: var(--hero-acc); color: #0d0d0e; }
 
 
 </style>
@@ -363,7 +373,7 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
   </section>
   <section class="section di-sec di-stepsec" id="coating" aria-labelledby="coating-h">
     <div class="wrap">
-      <div class="di-head di-head--split"><div><p class="di-eyebrow">Keramische coating</p><h2 id="coating-h">Een coating van <span class="acc">Gtechniq.</span></h2></div><div class="di-head__side"><p>De lak stoot water en vuil af en is beter beschermd tegen uv en krasjes. Kan ook op velgen, glas en leder. Vanaf € 800.</p></div></div><ol class="di-steps"><li><span class="di-step__n">01</span><b>Polijsten</b><span>Waskrassen en swirls gaan er eerst uit.</span></li><li><span class="di-step__n">02</span><b>Wassen en ontvetten</b><span>Zodat de coating goed hecht.</span></li><li><span class="di-step__n">03</span><b>Coating aanbrengen</b><span>Met nieuwe doeken en pads.</span></li><li><span class="di-step__n">04</span><b>Drogen</b><span>Onder infrarood.</span></li></ol><div class="di-steps__ph"><figure class="di-ph "><img src="img/st1.webp" alt="Een witte wagen wordt gepolijst met een Rupes-machine" loading="lazy"></figure><figure class="di-ph "><img src="img/st2.webp" alt="Mauro aan een blauwe Audi in de wasstraat" loading="lazy"></figure></div>
+      <div class="di-head di-head--split"><div><p class="di-eyebrow">Keramische coating</p><h2 id="coating-h">Een coating van <span class="acc">Gtechniq.</span></h2></div><div class="di-head__side"><p>De lak stoot water en vuil af en is beter beschermd tegen uv en krasjes. Kan ook op velgen, glas en leder. Vanaf € 800.</p></div></div><ol class="di-steps" style="--n: 4"><li><span class="di-step__n">01</span><b>Polijsten</b><span>Waskrassen en swirls gaan er eerst uit.</span></li><li><span class="di-step__n">02</span><b>Wassen en ontvetten</b><span>Zodat de coating goed hecht.</span></li><li><span class="di-step__n">03</span><b>Coating aanbrengen</b><span>Met nieuwe doeken en pads.</span></li><li><span class="di-step__n">04</span><b>Drogen</b><span>Onder infrarood.</span></li></ol><div class="di-steps__ph di-steps__ph--2"><figure class="di-ph "><img src="img/st1.webp" alt="Een witte wagen wordt gepolijst met een Rupes-machine" loading="lazy"></figure><figure class="di-ph "><img src="img/st2.webp" alt="Mauro aan een blauwe Audi in de wasstraat" loading="lazy"></figure></div>
     </div>
   </section>
   <section class="section di-sec ground-inverse di-revsec" id="reviews" aria-labelledby="reviews-h">

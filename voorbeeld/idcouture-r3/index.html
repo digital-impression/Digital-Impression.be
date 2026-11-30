@@ -54,6 +54,7 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
 :root[data-type="place"] :is(h1, .t-h1) { font-size: clamp(48px, 5.8vw, 92px); line-height: .98; }
 :root[data-type="place"] :is(h2, .t-h2) { font-size: clamp(38px, 4vw, 64px); line-height: 1; }
 :root[data-type="place"] h3 { font-size: 24px; line-height: 1.05; }
+@media (min-width: 1024px) { :root[data-type="place"] .hero--di h1 { font-size: min(clamp(48px, 5.8vw, 92px), calc((50vw - 170px) / 9.36)); } }
 body { font-size: 17px; }
 .nav__logo { font: 500 22px/1 var(--font-display); text-transform: var(--display-case); letter-spacing: -0.01em; }
 .nav__logo img { height: 34px; width: auto; display: block; }
@@ -151,13 +152,15 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
 .di-list__rows em { font-style: normal; font-weight: 700; white-space: nowrap; }
 
 /* stappen */
-.di-steps { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; border-top: 2px solid var(--ink); }
+.di-steps { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 28px; border-top: 2px solid var(--ink); }
 .di-steps li { display: grid; gap: 10px; align-content: start; }
 .di-step__n { font: var(--display-weight) clamp(40px, 4vw, 60px)/1 var(--font-display); }
 .di-steps b { font-size: 19px; }
 .di-steps li > span:last-child { color: color-mix(in oklab, var(--ink) 80%, transparent); font-size: 15px; line-height: 1.5; }
 .di-steps__ph { display: grid; grid-template-columns: 7fr 5fr; gap: 14px; margin-top: 48px; }
 .di-steps__ph .di-ph { height: clamp(240px, 26vw, 380px); }
+.di-steps__ph--1 { grid-template-columns: 1fr; } .di-steps__ph--1 .di-ph { height: clamp(260px, 30vw, 440px); }
+.di-steps__ph--3 { grid-template-columns: 5fr 4fr 3fr; }
 
 /* prijzen */
 .di-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
@@ -255,13 +258,14 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
 .di-card__price, .di-card__date { color: var(--muted); font-size: 15px; }
 
 /* footer */
-.di-foot { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.6fr)); gap: 32px; }
+.di-foot { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 2.2fr) minmax(0, 2.6fr) minmax(0, 3.8fr); gap: 32px; }
+.di-foot .hours dd { white-space: nowrap; }
 .di-foot__brand img { height: 34px; width: auto; }
 .di-foot__brand b { font: var(--display-weight) 26px/1 var(--font-display); text-transform: var(--display-case); }
 .di-foot__brand p { margin-top: 14px; max-width: 34ch; color: color-mix(in oklab, var(--ink) 80%, transparent); line-height: 1.55; }
 .di-foot h3 { font: 600 13px/1.3 var(--font-text) !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--muted); margin-bottom: 14px; }
 .di-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15.5px; }
-.di-foot a { color: inherit; }
+.di-foot a:not(.btn) { color: inherit; }
 .di-foot .hours { font-size: 15px; gap: 6px 16px; }
 .di-word { margin-top: clamp(40px, 5vw, 72px); font: var(--display-weight) clamp(52px, 12.4vw, 190px)/.82 var(--font-display); text-transform: var(--display-case); letter-spacing: var(--display-tracking); color: var(--accent); white-space: nowrap; overflow: hidden; }
 .ground-brand .di-word { color: var(--band-acc); }
@@ -308,6 +312,10 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
   .di-foot { grid-template-columns: 1fr; }
   footer.closing { padding-bottom: calc(var(--di-pad) + 72px) !important; }
 }
+
+/* de navigatie in de kleur van de hero, zoals in de vorige demo's */
+.nav { --bg: var(--hero-bg); --ink: var(--hero-ink); --muted: color-mix(in oklab, var(--hero-ink) 72%, var(--hero-bg)); --line: color-mix(in oklab, var(--hero-ink) 14%, transparent); --action: var(--hero-acc); --action-ink: #4a0f22; background: var(--hero-bg); color: var(--hero-ink); }
+.nav .btn--primary { background: var(--hero-acc); color: #4a0f22; }
 
 
 </style>
@@ -360,7 +368,7 @@ main > .hero.hero--di { position: relative; display: flex; flex-direction: colum
   </section>
   <section class="section di-sec ground-brand di-stepsec" id="werkwijze" aria-labelledby="werkwijze-h">
     <div class="wrap">
-      <div class="di-head di-head--split"><div><p class="di-eyebrow">In het atelier</p><h2 id="werkwijze-h">Van babbel tot <span class="acc">laatste steek.</span></h2></div><div class="di-head__side"><p>Weet je al precies wat je wil, of heb je nog geen idee? Allebei goed. Isabelle luistert eerst en denkt dan met je mee.</p></div></div><ol class="di-steps"><li><span class="di-step__n">01</span><b>Een babbel</b><span>Je komt op afspraak naar het atelier en vertelt wat je in gedachten hebt.</span></li><li><span class="di-step__n">02</span><b>Stof en snit</b><span>Je vertrekt van iets wat ze al maakte, of je begint helemaal van nul.</span></li><li><span class="di-step__n">03</span><b>Meten en passen</b><span>Ze neemt je maten en past tussendoor, tot alles zit zoals het moet.</span></li><li><span class="di-step__n">04</span><b>De afwerking</b><span>Naden, zomen en knopen worden netjes afgewerkt.</span></li></ol><div class="di-steps__ph"><figure class="di-ph "><img src="img/st1.webp" alt="Een bruid in een witte jurk naast een bruine Porsche" loading="lazy" style="object-position: 50% 50%"></figure><figure class="di-ph "><img src="img/st2.webp" alt="Een bruid met een boeket onder een boog van takken" loading="lazy" style="object-position: 50% 35%"></figure></div>
+      <div class="di-head di-head--split"><div><p class="di-eyebrow">In het atelier</p><h2 id="werkwijze-h">Van babbel tot <span class="acc">laatste steek.</span></h2></div><div class="di-head__side"><p>Weet je al precies wat je wil, of heb je nog geen idee? Allebei goed. Isabelle luistert eerst en denkt dan met je mee.</p></div></div><ol class="di-steps" style="--n: 4"><li><span class="di-step__n">01</span><b>Een babbel</b><span>Je komt op afspraak naar het atelier en vertelt wat je in gedachten hebt.</span></li><li><span class="di-step__n">02</span><b>Stof en snit</b><span>Je vertrekt van iets wat ze al maakte, of je begint helemaal van nul.</span></li><li><span class="di-step__n">03</span><b>Meten en passen</b><span>Ze neemt je maten en past tussendoor, tot alles zit zoals het moet.</span></li><li><span class="di-step__n">04</span><b>De afwerking</b><span>Naden, zomen en knopen worden netjes afgewerkt.</span></li></ol><div class="di-steps__ph di-steps__ph--2"><figure class="di-ph "><img src="img/st1.webp" alt="Een bruid in een witte jurk naast een bruine Porsche" loading="lazy" style="object-position: 50% 50%"></figure><figure class="di-ph "><img src="img/st2.webp" alt="Een bruid met een boeket onder een boog van takken" loading="lazy" style="object-position: 50% 35%"></figure></div>
     </div>
   </section>
   <section class="section di-sec di-featsec" id="isabelle" aria-labelledby="isabelle-h">
