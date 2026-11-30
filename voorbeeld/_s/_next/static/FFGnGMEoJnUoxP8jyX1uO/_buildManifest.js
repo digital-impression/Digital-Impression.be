@@ -1,7 +1,12 @@
 self.__BUILD_MANIFEST = {
   "__rewrites": {
     "afterFiles": [],
-    "beforeFiles": [],
+    "beforeFiles": [
+      {
+        "source": "/voorbeeld/_s/_next/:path+",
+        "destination": "/voorbeeld/sarahjane-r4/_next/:path+"
+      }
+    ],
     "fallback": []
   },
   "sortedPages": [
