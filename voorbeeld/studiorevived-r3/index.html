@@ -19,6 +19,7 @@
 @font-face{font-family:'Bricolage Grotesque';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/bricolage-grotesque-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Bricolage Grotesque';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/bricolage-grotesque-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Bricolage Grotesque';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/bricolage-grotesque-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+blockquote{margin:0}
 /* ---- kern: mechaniek, geen ontwerp. Kleuren, letters en lay-out komen uit de pagina zelf ---- */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
@@ -61,7 +62,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .chip span{display:block;padding:11px 16px;border-radius:999px;border:1.5px solid var(--chip-line,rgba(127,127,127,.4));font-size:15px;transition:background-color .2s,border-color .2s,color .2s}
 .chip input:checked + span{background:var(--chip-on,var(--btn-bg));border-color:var(--chip-on,var(--btn-bg));color:var(--chip-on-ink,var(--btn-fg));font-weight:600}
 .chip input:focus-visible + span{outline:3px solid var(--focus,currentColor);outline-offset:2px}
-.inp,.field input[type=text],.field input[type=tel],.field input[type=date],.field input[type=email],.field textarea{width:100%;font:inherit;font-size:16px;color:var(--inp-ink,#1a1a1a);background:var(--inp-bg,#fff);border:2px solid transparent;border-radius:var(--r-inp,14px);padding:13px 15px;transition:border-color .2s}
+.inp,.field input[type=text],.field input[type=tel],.field input[type=date],.field input[type=email],.field input[type=number],.field textarea{width:100%;font:inherit;font-size:16px;color:var(--inp-ink,#1a1a1a);background:var(--inp-bg,#fff);border:2px solid transparent;border-radius:var(--r-inp,14px);padding:13px 15px;transition:border-color .2s}
 .field textarea{min-height:96px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--inp-focus,var(--btn-bg))}
 .err{display:none;font-style:normal;font-size:14px;margin-top:6px;color:var(--err,#ffb4a0)}
@@ -415,7 +416,7 @@ addEventListener('DOMContentLoaded',()=>{
   const f=document.getElementById('f'); if(!f) return;
   const msg=()=>{const r=[f.dataset.intro||''];
     f.querySelectorAll('[data-l]').forEach(el=>{let v='';
-      if(el.tagName==='FIELDSET'){const c=el.querySelector('input:checked');v=c?c.value:''}else v=(el.value||'').trim();
+      if(el.tagName==='FIELDSET'){v=[...el.querySelectorAll('input:checked')].map(i=>i.value).join(', ')}else v=(el.value||'').trim();
       if(v) r.push(el.dataset.l+': '+v)});return r.join('\n')};
   const req=f.querySelector('[required]');
   f.addEventListener('submit',e=>{e.preventDefault();
