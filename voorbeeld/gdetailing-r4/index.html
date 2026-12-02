@@ -87,34 +87,40 @@ header.top.is-stuck::before{opacity:1}
 .top .cta-m{display:none}
 
 /* HERO */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(900px,calc(100svh - var(--strip)));display:flex;align-items:center;background:var(--ink);color:var(--paper);padding:calc(var(--nav) + 56px) 0 150px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(900px,calc(100svh - var(--strip)));display:flex;align-items:flex-end;background:var(--ink);color:var(--paper);padding:calc(var(--nav) + 56px) 0 118px}
+.hero > .wrap{display:flex;justify-content:flex-end}
 .hero__photo{position:absolute;inset:0;z-index:-2;margin:0;overflow:hidden}
-.hero__photo img{position:absolute;inset:-6% 0 0;width:100%;height:112%;object-fit:cover;object-position:78% 46%;will-change:transform}
+.hero__photo img{position:absolute;inset:-6% 0 0;width:100%;height:112%;object-fit:cover;object-position:22% 46%;will-change:transform}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,rgba(12,17,16,.95) 0%,rgba(12,17,16,.86) 26%,rgba(12,17,16,.42) 50%,rgba(12,17,16,0) 68%),
+  background:linear-gradient(270deg,rgba(12,17,16,.96) 0%,rgba(12,17,16,.88) 30%,rgba(12,17,16,.45) 52%,rgba(12,17,16,0) 70%),
              linear-gradient(0deg,rgba(12,17,16,.92) 0%,rgba(12,17,16,0) 34%),
              linear-gradient(180deg,rgba(12,17,16,.6) 0%,rgba(12,17,16,0) 24%)}
-.hero__txt{position:relative;max-width:900px}
-.hero h1{font-size:clamp(46px,5.8vw,90px);font-weight:700;margin:26px 0 28px}
+.hero__txt{position:relative;width:min(100%,700px)}
+.hero h1{font-size:clamp(44px,5.25vw,78px);font-weight:700;margin:26px 0 0}
+.hero__rule{display:block;width:120px;height:3px;border-radius:3px;background:var(--mint);margin:30px 0 26px;transform-origin:0 50%}
+.js .hero .hero__rule{transform:scaleX(0);opacity:1}
+.js .hero.in .hero__rule{transform:scaleX(1);transition:transform 1.1s var(--ease) .75s}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;white-space:nowrap}
 .hero h1 .ln > span{display:block}
-.hero h1 .acc{color:var(--mint)}
 .hero__lead{font-size:19px;line-height:1.55;color:rgba(242,244,239,.86);max-width:40ch}
-.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.gpill{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:9px 20px 9px 9px;border-radius:999px;background:rgba(242,244,239,.08);border:1px solid rgba(242,244,239,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--paper);text-decoration:none;transition:transform .35s var(--ease),background-color .25s}
-.gpill:hover{transform:translateY(-2px);background:rgba(242,244,239,.15)}
-.gpill .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.gpill .g svg{width:18px;height:18px}
-.gpill b{font:700 21px/1 var(--font);font-stretch:118%}
-.gpill .st{color:#ffc93c;letter-spacing:1px;font-size:13px;line-height:1}
-.gpill small{display:block;font-size:13px;color:rgba(242,244,239,.75);line-height:1.25}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
+.hero__more{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--font);color:var(--paper);text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.hero__more svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.hero__more:hover svg{transform:translateY(3px)}
+.grow{display:flex;align-items:center;gap:14px;margin-top:38px;padding-top:22px;border-top:1px solid var(--line-d);color:var(--paper);text-decoration:none;max-width:460px;transition:border-color .3s}
+.grow:hover{border-color:rgba(242,244,239,.4)}
+.grow .g{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.grow .g svg{width:16px;height:16px}
+.grow b{font:700 26px/1 var(--font);font-stretch:118%;letter-spacing:-.02em}
+.grow .st{color:#ffc93c;letter-spacing:2px;font-size:14px}
+.grow small{font-size:14.5px;color:rgba(242,244,239,.72);margin-left:auto}
 .hero__foot{position:absolute;left:0;right:0;bottom:64px;z-index:1}
-.hero__foot .wrap{display:flex;justify-content:flex-end}
+.hero__foot .wrap{display:flex;justify-content:flex-start}
 .hero__cap{font:500 12px/1.4 var(--font);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,244,239,.7);display:inline-flex;align-items:center;gap:12px}
 .hero__cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
 
 /* hero-entree */
-.js .hero__photo{clip-path:inset(0 0 0 100%)}
+.js .hero__photo{clip-path:inset(0 100% 0 0)}
 .js .hero__photo img{transform:scale(1.12)}
 .js .hero.in .hero__photo{clip-path:inset(0);transition:clip-path 1.5s var(--ease)}
 .js .hero.in .hero__photo img{transform:translate3d(0,var(--py,0),0) scale(1);transition:transform 2.2s var(--ease)}
@@ -340,8 +346,11 @@ footer.foot{position:relative;background:var(--ink);color:rgba(242,244,239,.74);
 
 @media (max-width:1100px){
   .menu a:not(.cta){display:none}
+  .hero__txt{width:min(100%,500px)}
+  .hero__photo img{object-position:74% 46%}
+  .hero h1{font-size:clamp(44px,5.3vw,56px)}
   .vn__grid,.int__grid,.off__grid{gap:var(--s5)}
-  .hero::before{background:linear-gradient(90deg,rgba(12,17,16,.95) 0%,rgba(12,17,16,.88) 34%,rgba(12,17,16,.5) 60%,rgba(12,17,16,.1) 82%),linear-gradient(0deg,rgba(12,17,16,.92) 0%,rgba(12,17,16,0) 34%),linear-gradient(180deg,rgba(12,17,16,.6) 0%,rgba(12,17,16,0) 24%)}
+  .hero::before{background:linear-gradient(270deg,rgba(12,17,16,.96) 0%,rgba(12,17,16,.9) 38%,rgba(12,17,16,.5) 62%,rgba(12,17,16,.1) 84%),linear-gradient(0deg,rgba(12,17,16,.92) 0%,rgba(12,17,16,0) 34%),linear-gradient(180deg,rgba(12,17,16,.6) 0%,rgba(12,17,16,0) 24%)}
   .t-a,.t-c{grid-column:1/13}
   .t-b{grid-column:1/13;grid-row:auto;min-height:620px}
   .t-b figure img{object-position:50% 22%}
@@ -360,11 +369,15 @@ footer.foot{position:relative;background:var(--ink);color:rgba(242,244,239,.74);
   .hero::before{display:none}
   .hero__photo{position:relative;inset:auto;width:100%;height:min(96vw,520px);margin-top:36px;z-index:0}
   .hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(12,17,16,0) 36%,rgba(12,17,16,0) 70%,rgba(12,17,16,.75) 100%)}
-  .hero__photo img{inset:0;height:100%;object-position:86% 50%}
+  .hero__photo img{inset:0;height:100%;object-position:12% 50%}
+  .hero > .wrap{display:block}
+  .hero__rule{margin:22px 0 20px;width:84px}
+  .grow{margin-top:28px}
   .js .hero__photo{clip-path:inset(0 0 100% 0)}
   .hero__foot{bottom:54px}
   .hero__foot .wrap{justify-content:flex-start}
   .hero h1{font-size:clamp(30px,9.5vw,60px)}
+  .hero__foot .wrap{justify-content:flex-end}
   .hero__lead{font-size:17.5px}
   .eyebrow{font-size:11px;letter-spacing:.15em;gap:10px}
   .eyebrow::before{width:20px}
@@ -425,7 +438,7 @@ footer.foot{position:relative;background:var(--ink);color:rgba(242,244,239,.74);
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .hero [data-in],.js [data-rv],.js .hero h1 .ln > span{opacity:1!important;transform:none!important}
+  .js .hero [data-in],.js [data-rv],.js .hero h1 .ln > span,.js .hero .hero__rule{opacity:1!important;transform:none!important}
   .js .hero__photo,.js [data-rv="clip"]{clip-path:none!important}
   .js .hero__photo img,.js [data-rv="clip"] img{transform:none!important}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -455,15 +468,16 @@ footer.foot{position:relative;background:var(--ink);color:rgba(242,244,239,.74);
   <div class="wrap">
     <div class="hero__txt">
       <span class="eyebrow" data-in style="--d:0">Car detailing op locatie · Merelbeke</span>
-      <h1><span class="ln" style="--d:0"><span>Wij komen naar</span></span><span class="ln" style="--d:1"><span class="acc">je wagen toe.</span></span></h1>
+      <h1><span class="ln" style="--d:0"><span>Wij komen naar</span></span><span class="ln" style="--d:1"><span>je wagen toe.</span></span></h1>
+      <i class="hero__rule" aria-hidden="true"></i>
       <p class="hero__lead" data-in style="--d:5">Gianni polijst, reinigt en coat je wagen bij jou ter plaatse. Het enige wat hij daar nodig heeft, is een werkplek met stroom en water.</p>
       <div class="hero__cta" data-in style="--d:6">
         <a class="btn" href="#offerte">Stuur foto's via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--ghost" href="#prijzen">Bekijk de prijslijst</a>
+        <a class="hero__more" href="#prijzen">Bekijk de prijslijst <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
-      <a class="gpill" data-in style="--d:7" href="https://www.google.com/maps/place/?q=place_id:ChIJk4mM02ILw0cRXd-huSjSaic" target="_blank" rel="noopener">
+       <a class="grow" data-in style="--d:7" href="https://www.google.com/maps/place/?q=place_id:ChIJk4mM02ILw0cRXd-huSjSaic" target="_blank" rel="noopener">
         <span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
-        <b>4,6</b><span><span class="st" aria-hidden="true">★★★★★</span><small>14 reviews op Google</small></span>
+        <b>4,6</b><span class="st" aria-hidden="true">★★★★★</span><small>14 reviews op Google</small>
       </a>
     </div>
   </div>
