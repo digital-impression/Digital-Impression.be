@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloemen Floriade Wilrijk: dagverse boeketten, abonnementen en rouwwerk op de Ringlaan</title>
+<meta name="description" content="Bloemenwinkel Floriade op de Ringlaan in Wilrijk. Dagverse boeketten, planten en potterie. Gratis levering in het Middelheim en Sint-Augustinus vanaf 35 euro.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a1030">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232a1030'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%2346e08f'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/emmers.webp" as="image">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(fonts/Bricolage-latin.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Figtree';src:url(fonts/Figtree-latin.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{
+  --plum:#2a1030;--plum2:#3a1742;--berry:#8f1d5c;--berry-l:#b9367c;--blush:#fbe1e8;--petal:#f6c3d2;
+  --sun:#ffb43a;--sun-l:#ffe2a6;--paper:#fff8f1;--white:#fffdfa;--leaf:#17422f;--neon:#46e08f;
+  --ink:#24121f;--mut:#6d5967;--hair:rgba(36,18,31,.14);--hair-l:rgba(255,248,241,.2);
+  --page:1200px;--side:clamp(20px,5vw,64px);
+  --a:8px;--b:16px;--c:24px;--d:32px;--e:48px;--f:64px;--g:96px;
+  --r:28px;--r2:16px;
+  --glide:cubic-bezier(.22,1,.36,1);
+  --head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;
+  --lift:0 1px 2px rgba(42,16,48,.07),0 10px 22px -10px rgba(42,16,48,.2),0 32px 60px -30px rgba(42,16,48,.38);
+  --strip:34px;--nav:86px;
+  --p-bg:#1c0a21;--p-ink:#fff8f1;--font-text:var(--body);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 17px/1.6 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.frame{width:100%;max-width:calc(var(--page) + 2*var(--side));margin-inline:auto;padding-inline:var(--side)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.jump{position:absolute;left:-999px;top:6px;z-index:99;padding:8px 14px;border-radius:99px;background:var(--white);color:var(--ink)}
+.jump:focus{left:10px}
+
+.di-strip{position:relative;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:0;padding:0 16px;font:500 13px/1 var(--font-text,system-ui);color:var(--p-ink,#eee);background:var(--p-bg,#111);white-space:nowrap;overflow:hidden}
+.di-strip a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:.35em}
+.di-strip ~ header{top:34px}
+.di-strip span{display:none}
+@media(min-width:640px){.di-strip span{display:inline}}
+
+.tagline{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border-radius:999px;background:var(--blush);color:var(--berry);font:700 12.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.tagline::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--berry-l)}
+.night .tagline{background:rgba(255,248,241,.12);color:var(--sun-l)}
+.night .tagline::before{background:var(--sun)}
+.pop{color:var(--berry)}
+.night .pop{color:var(--sun)}
+.pill{--pb:var(--berry);--pt:#fff;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:2px solid var(--pb);background:var(--pb);color:var(--pt);font:700 16px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .25s var(--glide),box-shadow .25s var(--glide),background-color .2s}
+.pill svg{width:18px;height:18px;transition:transform .3s var(--glide)}
+.pill--sun{--pb:var(--sun);--pt:var(--ink)}
+.pill--ghost{background:transparent;--pt:var(--paper);border-color:rgba(255,248,241,.6)}
+@media (hover:hover) and (pointer:fine){
+  .pill:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(42,16,48,.55)}
+  .pill:hover svg{transform:translateX(4px)}
+  .pill--ghost:hover{background:rgba(255,248,241,.14)}
+}
+.pill:active{transform:scale(.97);transition-duration:.08s}
+.und{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--berry-l);transition:color .2s}
+.und:hover{color:var(--berry)}
+.night .und{text-decoration-color:var(--sun)}
+.night .und:hover{color:var(--sun)}
+
+/* header */
+.bar{position:absolute;left:0;right:0;top:0;z-index:40;height:var(--nav);transition:height .45s var(--glide),background-color .35s,box-shadow .35s,top .45s var(--glide)}
+.js .bar{position:fixed}
+.di-strip ~ header.bar.small{top:0}
+.bar .frame{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mark{display:inline-flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;font:700 23px/1 var(--head);letter-spacing:-.03em}
+.mark i{width:11px;height:11px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 4px rgba(70,224,143,.22)}
+.mark small{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-right:2px}
+.menu{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(42,16,48,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,248,241,.16)}
+.menu a{padding:10px 16px;border-radius:999px;color:var(--paper);font:600 15px/1 var(--body);text-decoration:none;transition:background-color .2s,color .2s}
+.menu a:hover{background:rgba(255,248,241,.16)}
+.menu a.call{background:var(--sun);color:var(--ink)}
+.menu a.call:hover{background:var(--paper)}
+.bar .call-m{display:none}
+.bar.small{height:66px;background:rgba(255,248,241,.86);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 rgba(36,18,31,.08),0 14px 30px -22px rgba(42,16,48,.5)}
+.bar.small .mark{color:var(--plum)}
+.bar.small .menu{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.bar.small .menu a{color:var(--ink)}
+.bar.small .menu a:hover{background:var(--blush)}
+.bar.small .menu a.call{background:var(--berry);color:#fff}
+
+/* hero: kleurveld met de foto in een grote boog, kop loopt over de boog, infobalk over de onderrand */
+.hero{position:relative;isolation:isolate;z-index:2;overflow-x:clip;background:radial-gradient(900px 640px at 84% 34%,rgba(185,54,124,.6),rgba(185,54,124,0) 70%),radial-gradient(620px 480px at 0% 100%,rgba(143,29,92,.5),rgba(143,29,92,0) 70%),var(--plum);color:var(--paper);padding:calc(var(--nav) + 30px) 0 0}
+.hero .frame{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:var(--d);align-items:end;min-height:min(800px,calc(100svh - var(--strip) - var(--nav) - 30px))}
+.hero__txt{position:relative;z-index:2;align-self:center;padding:20px 0 150px}
+.hero h1{width:max-content;max-width:none;font-size:clamp(52px,7.5vw,120px);font-weight:800;line-height:.9;letter-spacing:-.05em;margin:24px 0 28px;text-shadow:0 2px 30px rgba(42,16,48,.35)}
+.hero h1 .row{display:block;white-space:nowrap;overflow:hidden;padding:0 .06em .14em 0;margin-bottom:-.14em}
+.hero h1 .row > span{display:block}
+.hero h1 .pop{color:var(--sun)}
+.hero__lead{max-width:34ch;font-size:19px;line-height:1.55;color:rgba(255,248,241,.92)}
+.hero__go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.gbtn{display:inline-flex;align-items:center;gap:13px;margin-top:28px;padding:9px 20px 9px 9px;border-radius:999px;border:1px solid rgba(255,248,241,.26);background:rgba(255,248,241,.13);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--paper);text-decoration:none;transition:transform .25s var(--glide),background-color .2s}
+.gbtn:hover{transform:translateY(-2px);background:rgba(255,248,241,.22)}
+.gbtn i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff}
+.gbtn i svg{width:19px;height:19px}
+.gbtn b{font:800 23px/1 var(--head)}
+.gbtn em{display:block;font-style:normal;color:#ffc93c;letter-spacing:1.5px;font-size:12.5px;line-height:1}
+.gbtn small{display:block;margin-top:3px;font-size:13px;line-height:1.2;color:rgba(255,248,241,.84)}
+.hero__arch{position:relative;align-self:end;margin:0 calc(-1*var(--side)/2) 0 0;height:min(700px,calc(100svh - var(--strip) - var(--nav) - 40px));min-height:480px}
+.hero__arch::before{content:"";position:absolute;right:-7%;top:-5%;width:52%;aspect-ratio:1;border-radius:50%;background:var(--sun);opacity:.9}
+.hero__img{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:999px 999px 0 0;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hero__img img{width:100%;height:112%;max-width:none;object-fit:cover;object-position:46% 40%}
+.hero__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,16,48,.72) 0%,rgba(42,16,48,.3) 30%,rgba(42,16,48,0) 52%),linear-gradient(0deg,rgba(42,16,48,.5) 0%,rgba(42,16,48,0) 30%)}
+.facts{position:absolute;left:var(--side);right:var(--side);bottom:0;z-index:3;transform:translateY(50%);display:grid;grid-template-columns:1fr 1fr 1.25fr auto;align-items:center;gap:0;padding:10px 10px 10px 0;border-radius:999px;background:var(--white);color:var(--ink);box-shadow:var(--lift)}
+.facts div{padding:8px 30px;border-right:1px solid var(--hair)}
+.facts small{display:block;font:700 11.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--berry)}
+.facts b{display:block;margin-top:7px;font:700 18px/1.2 var(--head);letter-spacing:-.02em}
+.facts div:nth-of-type(3){border-right:0}
+.facts .pill{min-height:56px}
+.js .hero [data-up]{opacity:0;transform:translateY(22px)}
+.js .hero.live [data-up]{opacity:1;transform:none;transition:opacity .9s var(--glide),transform 1s var(--glide);transition-delay:calc(var(--n,0)*110ms + 320ms)}
+.js .hero h1 .row > span{transform:translateY(110%)}
+.js .hero.live h1 .row > span{transform:none;transition:transform 1.1s var(--glide);transition-delay:calc(var(--n,0)*140ms + 200ms)}
+.js .hero__img{clip-path:inset(100% 0 0 0 round 999px 999px 0 0)}
+.js .hero.live .hero__img{clip-path:inset(0 0 0 0 round 999px 999px 0 0);transition:clip-path 1.5s var(--glide) .1s}
+.js .hero__arch::before{transform:scale(.4);opacity:0}
+.js .hero.live .hero__arch::before{transform:none;opacity:.9;transition:transform 1.3s var(--glide) .5s,opacity .8s .5s}
+.js .hero__img img{transform:translate3d(0,calc(var(--drift,0px) - 4%),0) scale(1.06);transition:transform 2.2s var(--glide)}
+.js .hero.live .hero__img img{transform:translate3d(0,calc(var(--drift,0px) - 4%),0) scale(1)}
+.js .hero.done .hero__img img{transition:none}
+.js .facts{opacity:0;transform:translateY(calc(50% + 24px))}
+.js .hero.live .facts{opacity:1;transform:translateY(50%);transition:opacity .9s var(--glide) .9s,transform 1s var(--glide) .9s}
+.swell{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(46px,7vw,112px);display:block;pointer-events:none}
+.swell--flip{bottom:auto;top:-1px;transform:scaleY(-1)}
+
+section{position:relative}
+.block{padding:var(--g) 0}
+.night{color:var(--paper)}
+.t2{font-size:clamp(38px,4.7vw,66px);margin-top:18px}
+.lede{margin-top:20px;font-size:18px;color:var(--mut);max-width:44ch}
+.night .lede{color:rgba(255,248,241,.8)}
+.shot{position:relative;overflow:hidden;border-radius:var(--r);background:var(--petal);box-shadow:var(--lift)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--glide)}
+@media (hover:hover){.shot:hover img{transform:scale(1.04)}}
+.chip{position:absolute;left:14px;bottom:14px;padding:9px 15px;border-radius:999px;background:rgba(255,253,250,.94);color:var(--ink);font:700 13px/1.2 var(--body);box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+
+/* 1 winkel */
+.shop{background:radial-gradient(700px 520px at 6% 0%,rgba(246,195,210,.55),rgba(246,195,210,0) 70%),var(--paper);padding-top:calc(var(--g) + 70px)}
+.shop__grid{display:grid;grid-template-columns:6fr 6fr;gap:var(--f);align-items:center}
+.duo{position:relative;padding:0 16% 90px 0}
+.duo::before{content:"";position:absolute;left:-7%;top:9%;width:74%;aspect-ratio:1;border-radius:50%;background:var(--sun-l)}
+.duo .shot--a{aspect-ratio:4/5.1;border-radius:999px 999px var(--r) var(--r)}
+.duo .shot--b{position:absolute;right:0;bottom:0;width:47%;aspect-ratio:4/5;border:8px solid var(--paper);border-radius:var(--r)}
+.hours{position:absolute;left:-18px;bottom:34px;padding:18px 22px;border-radius:var(--r2);background:var(--plum);color:var(--paper);box-shadow:var(--lift)}
+.hours b{display:block;font:800 26px/1 var(--head);letter-spacing:-.03em;color:var(--sun)}
+.hours span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:rgba(255,248,241,.82)}
+.range{margin-top:var(--e);counter-reset:r}
+.range li{display:grid;grid-template-columns:54px 1fr auto;align-items:baseline;gap:12px;padding:17px 0;border-top:1px solid var(--hair);transition:padding-left .35s var(--glide)}
+.range li:last-child{border-bottom:1px solid var(--hair)}
+.range li::before{counter-increment:r;content:counter(r,decimal-leading-zero);font:700 14px/1 var(--head);color:var(--berry-l)}
+.range b{font:700 23px/1.15 var(--head);letter-spacing:-.02em}
+.range span{font-size:15px;color:var(--mut);text-align:right}
+@media (hover:hover){.range li:hover{padding-left:10px}}
+
+/* 2 bezorgen */
+.bring{background:radial-gradient(760px 520px at 100% 10%,rgba(185,54,124,.55),rgba(185,54,124,0) 70%),radial-gradient(600px 460px at 0% 100%,rgba(42,16,48,.7),rgba(42,16,48,0) 70%),var(--berry);padding:calc(var(--g) + 44px) 0 calc(var(--g) + 30px)}
+.bring__grid{display:grid;grid-template-columns:5fr 7fr;gap:var(--f);align-items:start}
+.bring__txt{position:sticky;top:110px}
+.price{display:flex;align-items:flex-end;gap:16px;margin-top:var(--d)}
+.price b{font:800 clamp(84px,9vw,136px)/.82 var(--head);letter-spacing:-.06em;color:var(--sun)}
+.price span{padding-bottom:8px;font-size:15.5px;line-height:1.35;color:rgba(255,248,241,.86);max-width:20ch}
+.stops{position:relative;padding-left:44px}
+.stops::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(180deg,rgba(255,248,241,.5) 0 6px,transparent 6px 14px)}
+.stops li{position:relative;padding:22px 26px;margin-bottom:14px;border-radius:var(--r2);background:rgba(255,248,241,.1);border:1px solid var(--hair-l);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .4s var(--glide),background-color .3s}
+.stops li::before{content:"";position:absolute;left:-39px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(255,180,58,.25)}
+.stops li:last-child::before{background:var(--paper);box-shadow:0 0 0 6px rgba(255,248,241,.2)}
+@media (hover:hover){.stops li:hover{transform:translateX(6px);background:rgba(255,248,241,.16)}}
+.stops b{display:block;font:700 22px/1.2 var(--head);letter-spacing:-.02em}
+.stops span{display:block;margin-top:4px;font-size:15px;color:rgba(255,248,241,.8)}
+.proof{position:relative;margin:var(--e) 0 0 44px;display:grid;grid-template-columns:150px 1fr;gap:var(--c);align-items:center;padding:16px 26px 16px 16px;border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:var(--lift)}
+.proof .shot{aspect-ratio:1;border-radius:20px;box-shadow:none}
+.proof b{display:block;font:700 22px/1.15 var(--head);letter-spacing:-.02em}
+.proof span{display:block;margin-top:6px;font-size:15px;color:var(--mut)}
+
+/* 3 abonnement */
+.plan{background:var(--paper)}
+.plan__top{display:grid;grid-template-columns:1.5fr .9fr;gap:var(--e);align-items:end;margin-bottom:var(--e)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:var(--b)}
+.tile{position:relative;overflow:hidden;border-radius:var(--r);padding:var(--d);box-shadow:var(--lift);transition:transform .5s var(--glide)}
+@media (hover:hover){.tile:hover{transform:translateY(-4px)}}
+.tile--pic{grid-column:span 4;grid-row:span 2;padding:0;min-height:460px}
+.tile--pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile--main{grid-column:span 8;background:var(--sun-l)}
+.tile--main h3{font-size:clamp(26px,2.6vw,36px);max-width:18ch}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--b);margin-top:var(--c)}
+.pick li{padding-top:14px;border-top:2px solid var(--ink)}
+.pick small{display:block;font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--berry)}
+.pick b{display:block;margin-top:8px;font:700 20px/1.2 var(--head);letter-spacing:-.02em}
+.tile--tip{grid-column:span 4;background:var(--berry);color:var(--paper)}
+.tile--tip::after{content:"";position:absolute;right:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,180,58,.28)}
+.tile--tip b{position:relative;display:block;font:700 24px/1.15 var(--head);letter-spacing:-.02em}
+.tile--tip span{position:relative;display:block;margin-top:10px;font-size:15.5px;color:rgba(255,248,241,.86)}
+.tile--card{grid-column:span 4;background:var(--plum);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:var(--b)}
+.tile--card small{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--neon)}
+.tile--card b{display:block;font:800 clamp(56px,5.4vw,78px)/.9 var(--head);letter-spacing:-.05em;color:var(--sun)}
+.tile--card span{display:block;font-size:15.5px;color:rgba(255,248,241,.84)}
+
+/* 4 rouw */
+.grief{isolation:isolate;overflow:hidden;background:var(--leaf);padding:calc(var(--g) + 30px) 0}
+.grief__pic{position:absolute;inset:0;z-index:-2}
+.grief__pic img{width:100%;height:100%;object-fit:cover;object-position:22% 50%}
+.grief::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(20,45,34,.95) 0%,rgba(20,45,34,.88) 40%,rgba(20,45,34,.25) 72%,rgba(20,45,34,.05) 100%)}
+.grief__box{margin-left:auto;max-width:560px}
+.where{margin-top:var(--d);display:grid;grid-template-columns:1fr 1fr;gap:0 var(--d)}
+.where li{display:flex;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--hair-l);font-weight:600}
+.where li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sun);transform:translateY(-2px)}
+.grief__note{margin-top:var(--c);font-size:15.5px;color:rgba(255,248,241,.8);max-width:48ch}
+
+/* 5 tips */
+.care{background:radial-gradient(680px 480px at 100% 100%,rgba(255,226,166,.7),rgba(255,226,166,0) 70%),var(--blush);padding:var(--g) 0 calc(var(--g) - 10px);overflow:hidden}
+.care__top{display:grid;grid-template-columns:auto 1fr;gap:var(--d);align-items:center;margin-bottom:var(--e)}
+.care__top .shot{width:132px;height:132px;border-radius:50%;border:6px solid var(--paper)}
+.care__top p{margin-top:12px;color:var(--mut);max-width:52ch}
+.slide{display:flex;gap:var(--b);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--side) 26px;margin-inline:calc(-1*var(--side));scrollbar-width:thin;scrollbar-color:var(--berry-l) transparent;cursor:grab;-webkit-overflow-scrolling:touch}
+.slide.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.slide li{flex:none;width:min(300px,78vw);scroll-snap-align:start;padding:26px 26px 30px;border-radius:var(--r);background:var(--white);box-shadow:var(--lift);user-select:none}
+.slide li:nth-child(3n+2){background:var(--plum);color:var(--paper)}
+.slide li:nth-child(3n){background:var(--sun-l)}
+.slide i{display:block;font:800 54px/1 var(--head);font-style:normal;letter-spacing:-.05em;color:var(--berry-l)}
+.slide li:nth-child(3n+2) i{color:var(--sun)}
+.slide b{display:block;margin-top:18px;font:700 22px/1.15 var(--head);letter-spacing:-.02em}
+.slide span{display:block;margin-top:8px;font-size:15.5px;opacity:.82}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:4px;font:600 14px/1 var(--body);color:var(--berry)}
+.hint svg{width:22px;height:22px}
+
+/* 6 bezoek */
+.visit{background:radial-gradient(760px 520px at 0% 0%,rgba(143,29,92,.6),rgba(143,29,92,0) 70%),var(--plum);padding:calc(var(--g) + 40px) 0 var(--g)}
+.visit__grid{display:grid;grid-template-columns:5fr 7fr;gap:var(--f);align-items:start}
+.spot{position:relative;margin-top:var(--d);padding-bottom:30px}
+.spot .shot{aspect-ratio:5/4;border-radius:var(--r)}
+.spot .shot img{object-position:50% 22%}
+.addr{position:absolute;right:-14px;bottom:0;padding:16px 20px;border-radius:var(--r2);background:var(--sun);color:var(--ink);box-shadow:var(--lift);font-weight:700;line-height:1.35}
+.addr small{display:block;font:700 11.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px;opacity:.75}
+.times{margin-top:var(--d)}
+.times div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--hair-l)}
+.times dt{font-size:14.5px;color:rgba(255,248,241,.64)}
+.times dd{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.visit__grid > *,.shop__grid > *,.bring__grid > *{min-width:0}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--c)}
+.pay li{padding:8px 13px;border-radius:999px;border:1px solid var(--hair-l);font-size:13.5px;font-weight:600;color:rgba(255,248,241,.86)}
+.order{position:sticky;top:96px;padding:var(--e);border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 30px 70px -30px rgba(0,0,0,.65)}
+.order h3{font-size:30px}
+.order > p{margin-top:8px;font-size:15.5px;color:var(--mut)}
+.fld{margin-top:var(--c)}
+.fld > span,.fld legend{display:block;padding:0;margin-bottom:8px;font-size:14px;font-weight:700}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px}
+.tick{position:relative}
+.tick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tick span{display:block;padding:11px 17px;border-radius:999px;border:1.5px solid rgba(36,18,31,.24);font-size:15px;transition:background-color .2s,border-color .2s,color .2s}
+.tick input:checked + span{background:var(--berry);border-color:var(--berry);color:#fff;font-weight:700}
+.tick input:focus-visible + span{outline:3px solid var(--sun);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--b)}
+.order input[type=text],.order textarea{width:100%;padding:13px 15px;border:1.5px solid rgba(36,18,31,.2);border-radius:var(--r2);background:var(--white);color:var(--ink);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.order textarea{min-height:96px;resize:vertical}
+.order input[type=text]:focus,.order textarea:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 4px rgba(143,29,92,.14)}
+.oops{display:none;margin-top:6px;font-size:14px;font-style:normal;color:#a3261c}
+.fld.bad .oops{display:block}
+.fld.bad input{border-color:#c0392b}
+.sendline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:var(--d)}
+.sendline small{font-size:14px;color:var(--mut)}
+
+/* footer */
+.foot{position:relative;overflow:hidden;background:#1c0a21;color:rgba(255,248,241,.78);padding:var(--f) 0 var(--d);font-size:15.5px}
+.foot::before{content:"";position:absolute;left:50%;bottom:-260px;width:900px;height:420px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(143,29,92,.5),rgba(143,29,92,0))}
+.foot .frame{position:relative}
+.foot__grid{display:grid;grid-template-columns:5fr 3fr 3fr;gap:var(--e)}
+.foot .mark{font-size:30px}
+.foot p{margin-top:var(--b);max-width:38ch}
+.foot h4{margin:10px 0 16px;font:700 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.foot ul{display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot ul a:hover{color:var(--sun)}
+.foot__end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:var(--f);padding-top:var(--c);border-top:1px solid rgba(255,248,241,.14);font-size:13.5px;color:rgba(255,248,241,.56)}
+.tabs{display:none}
+
+.js [data-see]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--glide),transform .9s var(--glide);transition-delay:calc(var(--k,0)*90ms)}
+.js [data-see].in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .menu a:not(.call){display:none}
+  .menu{background:transparent;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero h1{font-size:clamp(52px,7.6vw,84px)}
+  .facts{grid-template-columns:1fr 1fr;border-radius:var(--r);padding:14px;gap:10px 0}
+  .facts div{padding:8px 16px}
+  .facts div:nth-of-type(2){border-right:0}
+  .facts div:nth-of-type(3){grid-column:1}
+  .facts .pill{justify-self:end;margin-right:6px}
+  .shop{padding-top:calc(var(--g) + 110px)}
+  .shop__grid,.bring__grid,.visit__grid{gap:var(--e)}
+  .times div{grid-template-columns:92px 1fr}
+  .times dd{font-size:15.5px}
+  .tile--pic{grid-column:span 5}.tile--main{grid-column:span 7}.tile--tip{grid-column:span 7}.tile--card{grid-column:span 7}
+  .pick{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  :root{--nav:72px}
+  html{scroll-padding-top:76px}
+  .menu{display:none}
+  .bar .call-m{display:inline-flex;min-height:44px;padding:0 16px;font-size:14.5px;white-space:nowrap;--pb:var(--sun);--pt:var(--ink)}
+  .bar.small .call-m{--pb:var(--berry);--pt:#fff}
+  .mark{font-size:21px}
+  .hero{padding:calc(var(--nav) + 40px) 0 0}
+  .hero .frame{display:block;min-height:0}
+  .hero__txt{padding:0 0 40px}
+  .hero h1{font-size:min(10.1vw,60px);margin:20px 0 22px;text-shadow:none}
+  .hero__lead{font-size:17.5px}
+  .hero__arch{margin:0 6px;height:min(100vw,520px);min-height:0}
+  .hero__arch::before{right:auto;left:-8%;top:-4%;width:46%}
+  .hero__img::after{background:linear-gradient(0deg,rgba(42,16,48,.55) 0%,rgba(42,16,48,0) 34%)}
+  .facts{position:relative;left:auto;right:auto;transform:none;margin:-56px var(--side) -70px;grid-template-columns:1fr;border-radius:var(--r);padding:16px 18px 18px;gap:0}
+  .js .facts,.js .hero.live .facts{transform:none}
+  .facts div{padding:11px 4px;border-right:0;border-bottom:1px solid var(--hair)}
+  .facts div:nth-of-type(3){grid-column:auto;border-bottom:0}
+  .facts .pill{justify-self:stretch;justify-content:center;margin:10px 0 0}
+  .shop{padding-top:calc(var(--f) + 86px)}
+  .block{padding:var(--f) 0}
+  .bring,.grief,.visit{padding:calc(var(--f) + 22px) 0 var(--f)}
+  .grief{padding-bottom:calc(var(--f) + 10px)}
+  .care{padding:var(--f) 0}
+  .shop__grid,.bring__grid,.plan__top,.visit__grid,.foot__grid{grid-template-columns:1fr}
+  .plan__top{gap:var(--b);margin-bottom:var(--d)}
+  .duo{padding:0 12% 76px 0;max-width:480px}
+  .hours{left:-8px}
+  .range span{display:none}
+  .range li{grid-template-columns:44px 1fr}
+  .bring__txt{position:static}
+  .stops{padding-left:36px}
+  .stops::before{left:9px}
+  .stops li{padding:18px 20px}
+  .stops li::before{left:-35px;top:24px}
+  .proof{margin-left:0;grid-template-columns:96px 1fr;gap:var(--b);padding:12px 18px 12px 12px}
+  .bento{grid-template-columns:1fr}
+  .tile--pic,.tile--main,.tile--tip,.tile--card{grid-column:auto;grid-row:auto}
+  .tile--pic{min-height:0;aspect-ratio:4/3.4}
+  .tile{padding:var(--c)}
+  .grief::before{background:linear-gradient(0deg,rgba(20,45,34,.97) 0%,rgba(20,45,34,.93) 56%,rgba(20,45,34,.3) 80%,rgba(20,45,34,.1) 100%)}
+  .grief{padding-top:62vw}
+  .grief__pic img{object-position:30% 0;height:auto;aspect-ratio:16/11}
+  .grief__box{margin:0;max-width:none}
+  .where{grid-template-columns:1fr}
+  .care__top{grid-template-columns:1fr;gap:var(--b)}
+  .care__top .shot{width:104px;height:104px}
+  .addr{right:-6px}
+  .times div{grid-template-columns:104px 1fr}
+  .pair{grid-template-columns:1fr}
+  .order{padding:var(--d) var(--c)}
+  .tabs{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:8px;padding:8px;border-radius:999px;background:#1c0a21;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+  .tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;color:var(--paper);text-decoration:none;font:700 15px/1 var(--body)}
+  .tabs a.hot{background:var(--sun);color:var(--ink)}
+  .foot{padding-bottom:112px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .hero [data-up],.js [data-see],.js .hero h1 .row > span{opacity:1!important;transform:none!important;transition:opacity .3s!important}
+  .js .hero__img{clip-path:inset(0 round 999px 999px 0 0)!important}
+  .js .hero__img img,.js .hero__arch::before{transform:none!important}
+  .js .facts{opacity:1!important}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="di-strip">Dit is een voorbeeldsite<span>, gemaakt door Stijn van Digital Impression</span>. <a href="#di">Meer uitleg onderaan</a></div>
+<a class="jump" href="#inhoud">Naar de inhoud</a>
+<header class="bar">
+  <div class="frame">
+    <a class="mark" href="#top" aria-label="Bloemen Floriade, naar boven"><i aria-hidden="true"></i><small>Bloemen</small>Floriade</a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="#winkel">De winkel</a>
+      <a href="#leveren">Leveren</a>
+      <a href="#abonnement">Abonnement</a>
+      <a href="#rouwwerk">Rouwwerk</a>
+      <a href="#tips">Tips</a>
+      <a class="call" href="#bestellen">Bestel een boeket</a>
+    </nav>
+    <a class="pill call-m" href="tel:+3234491694">Bel de winkel</a>
+  </div>
+</header>
+
+<main id="inhoud">
+<section class="hero" id="top">
+  <div class="frame">
+    <div class="hero__txt">
+      <span class="tagline" data-up style="--n:0;background:rgba(255,248,241,.14);color:var(--sun-l)">Bloemenwinkel in Wilrijk</span>
+      <h1><span class="row" style="--n:0"><span>Verse bloemen</span></span><span class="row pop" style="--n:1"><span>van de Ringlaan.</span></span></h1>
+      <p class="hero__lead" data-up style="--n:2">Bij Lena kies je je bloemen uit de emmers of laat je een boeket binden. Laat je leveren, dan krijg je eerst een foto via WhatsApp.</p>
+      <a class="gbtn" data-up style="--n:3" href="https://www.google.com/maps/place/?q=place_id:ChIJ28bUc83ww0cRJrtNzhSBwK8" target="_blank" rel="noopener">
+        <i><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></i>
+        <b>4,9</b><span><em aria-hidden="true">★★★★★</em><small>117 reviews op Google</small></span>
+      </a>
+    </div>
+    <div class="hero__arch"><figure class="hero__img"><img src="img/emmers.webp" alt="Zinken emmers vol snijbloemen in de winkel: rozen, lelies, anjers, distels en agapanthus" width="2000" height="1359" fetchpriority="high"></figure></div>
+  </div>
+  <div class="facts">
+    <div><small>Open</small><b>10 tot 18 u, ook op zondag</b></div>
+    <div><small>Gesloten</small><b>Woensdag en donderdag</b></div>
+    <div><small>Gratis vanaf € 35</small><b>Levering in het Middelheim en Sint-Augustinus</b></div>
+    <a class="pill" href="#bestellen">Bestel een boeket <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="block shop" id="winkel">
+  <div class="frame shop__grid">
+    <div class="duo" data-see>
+      <figure class="shot shot--a"><img src="img/gevel.webp" alt="De etalage van Floriade met de groene neonletters en planten op tafels voor het raam" loading="lazy" width="1200" height="1800" style="object-position:50% 30%"><figcaption class="chip">De etalage op de Ringlaan</figcaption></figure>
+      <figure class="shot shot--b"><img src="img/toonbank.webp" alt="Een boeket met zonnebloemen en rozen ligt klaar op de toonbank" loading="lazy" width="1100" height="1650" style="object-position:40% 78%"></figure>
+      <p class="hours"><b>Sinds 2019</b><span>is Floriade de winkel van Lena.</span></p>
+    </div>
+    <div>
+      <div data-see><span class="tagline">De winkel</span><h2 class="t2">Lena kiest elke bloem <span class="pop">zelf uit.</span></h2>
+      <p class="lede">Lena volgde een opleiding bloemschikken en werkte als bloembindster in een bloemenzaak. Begin 2019 nam ze Floriade over. Sindsdien bepaalt ze zelf wat er in de emmers staat en hoe vers het is.</p></div>
+      <ol class="range" data-see>
+        <li><b>Dagverse boeketten</b><span>Uit de emmers of op bestelling</span></li>
+        <li><b>Kamerplanten</b><span>Nieuwe planten voor in huis</span></li>
+        <li><b>Potterie en keramiek</b><span>Ook voor in de tuin</span></li>
+        <li><b>Rouwstukken en rouwboeketten</b><span>Met kaartje of lint</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bring night" id="leveren">
+  <svg class="swell swell--flip" viewBox="0 0 1440 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c220 48 450 60 700 30s500-56 740-20v56H0z" fill="#fff8f1"/></svg>
+  <div class="frame bring__grid">
+    <div class="bring__txt" data-see>
+      <span class="tagline">Leveren</span>
+      <h2 class="t2">Gratis naar het Middelheim <span class="pop">en Sint-Augustinus.</span></h2>
+      <p class="lede">De winkel ligt vlak bij de twee ziekenhuizen. Een boeket voor een patiënt of een kraamkamer brengen we er voor je naartoe.</p>
+      <p class="price"><b>€ 35</b><span>Vanaf dat bedrag rekenen we geen leveringskosten naar de ziekenhuizen en rusthuizen.</span></p>
+    </div>
+    <div>
+      <ol class="stops" data-see>
+        <li><b>Middelheimziekenhuis</b><span>Gratis vanaf € 35</span></li>
+        <li><b>Sint-Augustinusziekenhuis</b><span>Gratis vanaf € 35</span></li>
+        <li><b>Rusthuizen</b><span>In Wilrijk, Berchem extra muros en Mortsel, gratis vanaf € 35</span></li>
+        <li><b>Aan huis of op kantoor</b><span>In Wilrijk, Mortsel en Berchem. Vraag naar de voorwaarden.</span></li>
+      </ol>
+      <div class="proof" data-see>
+        <figure class="shot"><img src="img/lelies.webp" alt="Roze lelies tussen groen in de winkel" loading="lazy" width="1100" height="1650" style="object-position:60% 22%"></figure>
+        <div><b>Eerst een foto, dan de levering</b><span>Voor je boeket vertrekt, sturen we er een foto van via WhatsApp. Zo zie je wat je geeft.</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="swell" viewBox="0 0 1440 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 66c200-44 420-54 660-26s480 62 780 16v56H0z" fill="#fff8f1"/></svg>
+</section>
+
+<section class="block plan" id="abonnement">
+  <div class="frame">
+    <div class="plan__top">
+      <div data-see><span class="tagline">Abonnement en klantenkaart</span><h2 class="t2">Verse bloemen, zonder <span class="pop">erom te vragen.</span></h2></div>
+      <p class="lede" data-see style="margin-top:0">Voor thuis, voor op kantoor of als cadeau voor iemand anders. Een verjaardagsboeket komt op de juiste dag aan.</p>
+    </div>
+    <div class="bento">
+      <figure class="tile tile--pic" data-see><img src="img/anjers.webp" alt="Een boeket met roze anjers, blauwe distels en agapanthus" loading="lazy" width="1200" height="1800"><figcaption class="chip">Anjers, distels en agapanthus</figcaption></figure>
+      <div class="tile tile--main" data-see style="--k:1">
+        <h3>Je stelt je abonnement samen met Lena.</h3>
+        <ul class="pick">
+          <li><small>Jij kiest</small><b>Hoe vaak we komen</b></li>
+          <li><small>Jij kiest</small><b>De stijl van de boeketten</b></li>
+          <li><small>Jij kiest</small><b>Het budget</b></li>
+        </ul>
+      </div>
+      <div class="tile tile--tip" data-see style="--k:2"><b>Zelf afhalen in de winkel?</b><span>Dan zitten er voor dezelfde prijs een paar bloemen meer in je boeket.</span></div>
+      <div class="tile tile--card" data-see style="--k:3"><small>Klantenkaart</small><b>3 %</b><span>Korting op het totaal van je aankopen, na tien aankopen. Je naam zeggen aan de kassa volstaat.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="grief night" id="rouwwerk">
+  <figure class="grief__pic"><img src="img/rouw.webp" alt="Een wit rouwstuk met lelies, rozen en gipskruid, met een wit lint" loading="lazy" width="1600" height="720"></figure>
+  <div class="frame">
+    <div class="grief__box" data-see>
+      <span class="tagline">Rouwwerk</span>
+      <h2 class="t2">Een rouwstuk dat zegt wat <span class="pop">iemand voor je was.</span></h2>
+      <p class="lede">Had je dierbare een wens voor de bloemen, dan houden we daar rekening mee. Je krijgt vooraf een foto van het stuk. We brengen het waar het moet zijn:</p>
+      <ul class="where">
+        <li>Afhalen in de winkel</li>
+        <li>Aan huis</li>
+        <li>Bij de begrafenisondernemer</li>
+        <li>In het crematorium of de kerk</li>
+      </ul>
+      <p class="grief__note">Met een rouwkaartje of een rouwlint voor een korte, persoonlijke boodschap.</p>
+    </div>
+  </div>
+</section>
+
+<section class="care" id="tips">
+  <div class="frame">
+    <div class="care__top">
+      <figure class="shot" data-see><img src="img/freesia.webp" alt="Oranje freesia's van dichtbij" loading="lazy" width="1000" height="1500" style="object-position:50% 50%"></figure>
+      <div data-see><span class="tagline">Tips van Lena</span><h2 class="t2">Zo blijft je boeket <span class="pop">langer mooi.</span></h2><p>Acht dingen die je thuis zelf kan doen. Sleep door de kaartjes.</p></div>
+    </div>
+    <ol class="slide" id="slide" data-see tabindex="0" aria-label="Acht tips voor je boeket">
+      <li><i>1</i><b>Begin met een propere vaas</b><span>Reinig ze met chloor of detergent en droog ze goed af.</span></li>
+      <li><i>2</i><b>Bladeren boven water</b><span>Bladeren in het water rotten snel. Een derde vullen is meestal genoeg.</span></li>
+      <li><i>3</i><b>Voeding erbij</b><span>Doe het zakje bloemenvoeding dat bij je boeket zit in het water.</span></li>
+      <li><i>4</i><b>Weg van het fruit</b><span>Zet je boeket niet naast appels of bananen.</span></li>
+      <li><i>5</i><b>Geen warmte, geen tocht</b><span>Niet bij een warmtebron of ventilator, en ook niet te dicht bij het raam.</span></li>
+      <li><i>6</i><b>Snij de stelen bij</b><span>Om de 2 à 3 dagen 1 à 2 cm eraf, met een schoon en scherp mes.</span></li>
+      <li><i>7</i><b>Ververs het water</b><span>Om de 3 dagen, of zodra het troebel wordt. Maak dan ook de vaas schoon.</span></li>
+      <li><i>8</i><b>Knip uitgebloeide knoppen weg</b><span>Meteen, dan blijft de rest langer staan.</span></li>
+    </ol>
+    <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Sleep of veeg opzij</span>
+  </div>
+</section>
+
+<section class="visit night" id="bestellen">
+  <svg class="swell swell--flip" viewBox="0 0 1440 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 66c200-44 420-54 660-26s480 62 780 16v56H0z" fill="#fbe1e8"/></svg>
+  <div class="frame visit__grid">
+    <div data-see>
+      <span class="tagline">Bestellen en langskomen</span>
+      <h2 class="t2">Bel, mail of spring <span class="pop">gewoon binnen.</span></h2>
+      <div class="spot">
+        <figure class="shot"><img src="img/neon.webp" alt="De gevel van Bloemen Floriade met de groene neonletters, planten en bloemen op de stoep" loading="lazy" width="1100" height="1467"></figure>
+        <p class="addr"><small>Je vindt ons hier</small>Ringlaan 106<br>2610 Wilrijk</p>
+      </div>
+      <dl class="times">
+        <div><dt>Open</dt><dd>Maandag, dinsdag, vrijdag, zaterdag en zondag van 10 tot 18 u</dd></div>
+        <div><dt>Gesloten</dt><dd>Woensdag en donderdag</dd></div>
+        <div><dt>Telefoon</dt><dd><a class="und" href="tel:+3234491694">03 449 16 94</a></dd></div>
+        <div><dt>In English</dt><dd><a class="und" href="tel:+32477295214">0477 29 52 14</a></dd></div>
+        <div><dt>Mail</dt><dd><a class="und" href="mailto:floriadewilrijk@outlook.be">floriadewilrijk@outlook.be</a></dd></div>
+      </dl>
+      <ul class="pay" aria-label="Betaalmiddelen">
+        <li>Cash</li><li>Bancontact</li><li>Kredietkaart</li><li>Antwerpse UCoins</li><li>Ecocheques</li><li>Betaalverzoek per mail</li>
+      </ul>
+    </div>
+    <form class="order" id="bestel" novalidate data-see>
+      <h3>Bestel je bloemen</h3>
+      <p>Je bestelling staat klaar als mail, jij drukt op verzenden.</p>
+      <fieldset class="fld"><legend>Wat mag het zijn?</legend>
+        <div class="pickrow">
+          <label class="tick"><input type="radio" name="soort" value="Boeket" checked><span>Boeket</span></label>
+          <label class="tick"><input type="radio" name="soort" value="Levering in het ziekenhuis"><span>Levering in het ziekenhuis</span></label>
+          <label class="tick"><input type="radio" name="soort" value="Abonnement"><span>Abonnement</span></label>
+          <label class="tick"><input type="radio" name="soort" value="Rouwwerk"><span>Rouwwerk</span></label>
+          <label class="tick"><input type="radio" name="soort" value="Plant of pot"><span>Plant of pot</span></label>
+        </div>
+      </fieldset>
+      <div class="pair">
+        <label class="fld" id="v-naam"><span>Je naam</span><input type="text" name="naam" autocomplete="name" required><em class="oops">Vul je naam in, dan weet Lena van wie de bestelling komt.</em></label>
+        <label class="fld"><span>Budget</span><input type="text" name="budget" placeholder="bv. rond 40 euro"></label>
+        <label class="fld"><span>Voor wanneer?</span><input type="text" name="wanneer" placeholder="bv. zaterdag in de voormiddag"></label>
+        <label class="fld"><span>Afhalen of leveren?</span><input type="text" name="waar" placeholder="bv. leveren in het Middelheim"></label>
+      </div>
+      <label class="fld"><span>Kleuren, bloemen of een tekst voor het kaartje</span><textarea name="wens"></textarea></label>
+      <div class="sendline">
+        <button class="pill" type="submit">Zet klaar als mail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <small>Sneller geregeld? <a class="und" href="tel:+3234491694">Bel 03 449 16 94</a></small>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="frame">
+    <div class="foot__grid">
+      <div><a class="mark" href="#top" aria-label="Bloemen Floriade, naar boven"><i aria-hidden="true"></i><small>Bloemen</small>Floriade</a><p>Bloemenwinkel op de Ringlaan in Wilrijk, vlak bij het Middelheim en Sint-Augustinus. Boeketten, planten, potterie en rouwwerk.</p></div>
+      <div><h4>Contact</h4><ul><li>Ringlaan 106, 2610 Wilrijk</li><li><a href="tel:+3234491694">03 449 16 94</a></li><li><a href="mailto:floriadewilrijk@outlook.be">floriadewilrijk@outlook.be</a></li><li>BTW BE 0719.536.496</li></ul></div>
+      <div><h4>Volg de winkel</h4><ul><li><a href="https://instagram.com/floriade2/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://facebook.com/floriade.antwerp/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.google.com/maps/place/?q=place_id:ChIJ28bUc83ww0cRJrtNzhSBwK8" target="_blank" rel="noopener">Reviews op Google</a></li></ul></div>
+    </div>
+    <div class="foot__end"><span>© 2026 Bloemen Floriade · Foto's: Milana Starklova en Floriade</span><span>Voorbeeldsite door Digital Impression</span></div>
+  </div>
+</footer>
+
+<nav class="tabs" aria-label="Snel contact"><a href="tel:+3234491694">Bellen</a><a class="hot" href="#bestellen">Bestellen</a></nav>
+
+<script>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',function(){
+  var hero=document.querySelector('.hero'),bar=document.querySelector('.bar'),pic=document.querySelector('.hero__img img');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('live')})});
+  setTimeout(function(){hero.classList.add('done')},2600);
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,busy=false;
+  function roll(){busy=false;var y=window.scrollY;bar.classList.toggle('small',y>60);if(!still&&innerWidth>860&&y<hero.offsetHeight)pic.style.setProperty('--drift',(y*.06).toFixed(1)+'px')}
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(roll)}},{passive:true});roll();
+  var seen=document.querySelectorAll('[data-see]');
+  if('IntersectionObserver' in window){
+    var eye=new IntersectionObserver(function(xs){xs.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');eye.unobserve(x.target)}})},{rootMargin:'0px 0px -7% 0px'});
+    seen.forEach(function(el){eye.observe(el)});
+  } else seen.forEach(function(el){el.classList.add('in')});
+  /* tips: slepen met de muis */
+  var sl=document.getElementById('slide'),down=false,sx=0,sl0=0;
+  sl.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl0=sl.scrollLeft;sl.classList.add('drag')});
+  addEventListener('pointermove',function(e){if(down)sl.scrollLeft=sl0-(e.clientX-sx)});
+  addEventListener('pointerup',function(){if(down){down=false;sl.classList.remove('drag')}});
+  /* bestelling als mail */
+  var f=document.getElementById('bestel'),rij=document.getElementById('v-naam');
+  function body(){
+    var d=new FormData(f),out=['Dag Lena, ik wil graag bloemen bestellen.',''];
+    var lab={soort:'Wat',naam:'Naam',budget:'Budget',wanneer:'Voor wanneer',waar:'Afhalen of leveren',wens:'Wensen'};
+    for(var k in lab){var v=(d.get(k)||'').trim();if(v)out.push(lab[k]+': '+v)}
+    return out.join('\n');
+  }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!f.naam.value.trim()){rij.classList.add('bad');f.naam.focus();return}
+    rij.classList.remove('bad');
+    location.href='mailto:floriadewilrijk@outlook.be?subject='+encodeURIComponent('Bestelling bloemen')+'&body='+encodeURIComponent(body());
+  });
+  f.naam.addEventListener('input',function(){rij.classList.remove('bad')});
+});
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+.di,.di *{box-sizing:border-box;margin:0;padding:0;border:0;background:none;box-shadow:none;text-shadow:none;text-transform:none;letter-spacing:normal;float:none;max-width:none;min-height:0;font:inherit;color:inherit;text-decoration:none;opacity:1;transform:none;filter:none;list-style:none}
+.di :is(h2,h3,h4,p,ul,ol,li,details,summary,b,strong,em,small,span,div)::before,.di :is(h2,h3,h4,p,ul,ol,li,details,summary,b,strong,em,small,span,div)::after{content:none!important}
+.di summary::marker{content:""}
+.di{--navy:#0E1C3A;--deep:#0A1530;--goud:#C9A24A;--goud2:#D8BB6A;--bleek:#E8D9A8;--beige:#F1EBDF;--creme:#FBF8F2;
+  --zacht:rgba(241,235,223,.74);--stil:rgba(241,235,223,.5);--lijn:rgba(241,235,223,.12);--ease:cubic-bezier(.16,1,.3,1);
+  position:relative;overflow:clip;background:var(--navy);color:var(--beige);padding:clamp(88px,11vw,136px) 0 56px;
+  font:400 17px/1.65 'Inter',system-ui,sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
+.di::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 480px at 50% -10%,rgba(201,162,74,.14),transparent 66%)}
+.di::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,74,.7) 30%,rgba(232,217,168,.9) 50%,rgba(201,162,74,.7) 70%,transparent)}
+.di .di-wrap{position:relative;max-width:980px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.di h2,.di h3,.di h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em;text-transform:none;font-style:normal;color:var(--creme)}
+.di a{color:inherit}
+.di svg{flex:none}
+
+/* boodschap */
+.di .di-kern{text-align:center;max-width:760px;margin:0 auto}
+.di .di-afz{display:inline-flex;align-items:center;gap:12px;margin-bottom:28px;color:var(--goud2);font-size:15px;font-weight:500}
+.di .di-afz i{width:32px;height:32px;border-radius:9px;border:1px solid rgba(201,162,74,.45);display:grid;place-items:center;font:600 15px/1 'Cormorant Garamond',serif;font-style:normal;color:var(--goud);letter-spacing:-.5px}
+.di h2{line-height:1}
+.di .di-voor{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:20px;font:italic 500 clamp(24px,2.5vw,31px)/1.2 'Cormorant Garamond',Georgia,serif;color:var(--goud2);letter-spacing:.005em}
+.di .di-kern .di-voor::before,.di .di-kern .di-voor::after{content:""!important;flex:none;width:clamp(28px,5vw,60px);height:1px;background:linear-gradient(90deg,transparent,var(--goud))}
+.di .di-kern .di-voor::after{background:linear-gradient(270deg,transparent,var(--goud))}
+.di .di-samen{display:block;font:500 clamp(46px,6.2vw,80px)/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.015em;text-wrap:balance;
+  color:var(--creme);background:linear-gradient(180deg,#FBF8F2 35%,#E8D9A8 135%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.di .di-lead{text-wrap:pretty;color:var(--zacht);font-size:clamp(17px,1.5vw,19px);margin:24px auto 0;max-width:33em}
+.di .di-knoppen{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
+.di .di-knoppen a{position:relative;overflow:hidden;display:inline-flex;justify-content:center;align-items:center;gap:10px;border-radius:999px;padding:18px 30px;
+  font:600 17px/1.2 'Inter',sans-serif;text-decoration:none;isolation:isolate;white-space:nowrap;transition:color .5s var(--ease),border-color .5s var(--ease)}
+.di .di-knoppen a svg{width:19px;height:19px}
+.di .di-knoppen a::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(101%);transition:transform .55s var(--ease)}
+.di .di-knoppen a:hover::before{transform:translateY(0)}
+.di .di-knoppen .di-cal{background:var(--goud);color:var(--deep);box-shadow:0 18px 44px -18px rgba(201,162,74,.8)}
+.di .di-knoppen .di-cal::before{background:var(--bleek)}
+.di .di-knoppen .di-wa{border:1px solid rgba(241,235,223,.3);color:var(--creme)}
+.di .di-knoppen .di-wa::before{background:var(--creme)}
+.di .di-knoppen .di-wa:hover{color:var(--navy);border-color:var(--creme)}
+.di .di-klein{margin-top:18px;font-size:14.5px;color:var(--stil)}
+
+.di .di-blok{margin-top:clamp(88px,11vw,128px)}
+.di .di-blok>h3{font-size:clamp(30px,3.4vw,40px);line-height:1.05;text-align:center;margin-bottom:44px}
+
+/* prijs */
+.di .di-prijs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--lijn);border-radius:28px;overflow:hidden}
+.di .di-prijs>div{padding:clamp(28px,3.6vw,40px)}
+.di .di-prijs>div+div{border-left:1px solid var(--lijn);background:rgba(241,235,223,.025)}
+.di .di-wat{font-size:15px;font-weight:500;color:var(--goud2)}
+.di .di-getal{font:500 clamp(60px,6.4vw,76px)/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--creme);margin-top:8px;letter-spacing:-.02em}
+.di .di-getal small{font:500 16px/1 'Inter',sans-serif;color:var(--stil);letter-spacing:0;margin-left:8px}
+.di .di-prijs p{color:var(--zacht);font-size:15.5px;margin-top:14px;max-width:24em}
+.di .di-prijs p b{color:var(--creme);font-weight:500}
+.di .di-opties{margin-top:22px;list-style:none}
+.di .di-opties li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:16px 0;border-top:1px solid var(--lijn)}
+.di .di-opties li:last-child{padding-bottom:0}
+.di .di-opties b{font:500 23px/1.2 'Cormorant Garamond',serif;color:var(--creme);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.di .di-opties b em{font:600 12px/1 'Inter',sans-serif;font-style:normal;color:var(--deep);background:var(--goud);border-radius:999px;padding:4px 10px}
+.di .di-opties .di-pp{font:500 24px/1.2 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--creme);text-align:right;white-space:nowrap}
+.di .di-opties .di-pp small{font:500 13.5px/1 'Inter',sans-serif;color:var(--stil);margin-left:4px}
+.di .di-opties .di-ot{grid-column:1/-1;color:var(--zacht);font-size:15px}
+
+/* faq */
+.di .di-faq{max-width:760px;margin:0 auto;border-top:1px solid var(--lijn)}
+.di .di-faq details{border-bottom:1px solid var(--lijn)}
+.di .di-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 2px;
+  font:500 22px/1.25 'Cormorant Garamond',serif;color:var(--creme);transition:color .3s}
+.di .di-faq summary::-webkit-details-marker{display:none}
+.di .di-faq summary:hover{color:var(--goud2)}
+.di .di-faq summary i{flex:none;position:relative;width:30px;height:30px;border-radius:50%;border:1px solid rgba(201,162,74,.5);transition:transform .45s var(--ease),background .3s}
+.di .di-faq summary i::before,.di .di-faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--goud);transform:translate(-50%,-50%)}
+.di .di-faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .45s var(--ease)}
+.di .di-faq details[open] summary i{transform:rotate(180deg);background:rgba(201,162,74,.12)}
+.di .di-faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.di .di-faq .di-antw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.di .di-faq details[open] .di-antw{grid-template-rows:1fr}
+.di .di-faq .di-antw>div{overflow:hidden}
+.di .di-faq .di-antw p{color:var(--zacht);font-size:16px;padding:0 50px 22px 2px;max-width:38em}
+
+.di .di-faq details,.di .di-faq details[open]{background:none;border-radius:0;box-shadow:none;margin:0;padding:0;border:0;border-bottom:1px solid var(--lijn);display:block}
+.di .di-faq details[open] summary,.di .di-faq summary:hover{background:none;box-shadow:none}
+
+/* afsluiter */
+.di .di-slot{margin-top:clamp(72px,9vw,104px);padding-top:36px;border-top:1px solid var(--lijn);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.di .di-wie{display:flex;align-items:center;gap:16px}
+.di .di-foto{flex:none;display:block;width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 40%;background:#0A1530;box-shadow:0 0 0 1px rgba(201,162,74,.6),0 0 0 4px #0E1C3A,0 0 0 5px rgba(201,162,74,.22)}
+.di .di-wie b{display:block;font:italic 500 26px/1.1 'Cormorant Garamond',serif;color:var(--creme)}
+.di .di-wie .di-lijn{font-size:14.5px;color:var(--stil)}
+.di .di-wie .di-lijn a{text-decoration:none}
+.di .di-wie .di-lijn a:hover{color:var(--creme)}
+.di .di-slot .di-knoppen{margin:0}
+.di .di-slot .di-knoppen a{padding:14px 24px;font-size:15.5px}
+.di :focus-visible{outline:2px solid var(--goud);outline-offset:4px;border-radius:12px}
+
+/* één rustige beweging */
+.di.di-js [data-in]{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.di.di-js [data-in].di-zien{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .di .di-prijs{grid-template-columns:1fr}
+  .di .di-prijs>div+div{border-left:0;border-top:1px solid var(--lijn)}
+}
+@media (max-width:720px){
+  .di .di-faq summary{font-size:20px;padding:18px 2px}
+  .di .di-faq .di-antw p{padding-right:10px;font-size:15.5px}
+  .di{font-size:16.5px;padding-bottom:44px}
+  .di .di-voor{font-size:21px;gap:12px;margin-bottom:14px}
+  .di .di-kern .di-voor::before,.di .di-kern .di-voor::after{width:24px}
+  .di .di-samen{font-size:clamp(36px,10vw,46px)}
+  .di .di-lead{font-size:16.5px}
+  .di .di-knoppen{flex-direction:column;margin-top:30px}
+  .di .di-knoppen a{width:100%;padding:17px 18px;font-size:16px}
+  .di .di-blok>h3{margin-bottom:32px}
+  .di .di-prijs{border-radius:24px}
+  .di .di-prijs>div{padding:26px 22px}
+  .di .di-slot{flex-direction:column;align-items:stretch}
+  .di .di-slot .di-knoppen a{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.di.di-js [data-in]{transition:none!important;opacity:1!important;transform:none!important}.di .di-knoppen a,.di .di-knoppen a::before,.di .di-faq summary i,.di .di-faq summary i::after,.di .di-faq .di-antw{transition:none}}
+
+/* kaartje halverwege */
+.di-tip,.di-tip *{box-sizing:border-box;margin:0;padding:0;border:0;background:none;box-shadow:none;text-shadow:none;text-transform:none;letter-spacing:normal;float:none;max-width:none;font:inherit;color:inherit;text-decoration:none;list-style:none}
+.di-tip{--navy:#0E1C3A;--goud:#C9A24A;--goud2:#D8BB6A;--creme:#FBF8F2;--zacht:rgba(241,235,223,.76);--ease:cubic-bezier(.16,1,.3,1);
+  position:fixed;left:20px;bottom:20px;z-index:2147483000;width:340px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  padding:18px 18px 18px 18px;border-radius:20px;background:var(--navy);color:var(--creme);font:400 15px/1.5 'Inter',system-ui,sans-serif;text-align:left;
+  box-shadow:0 0 0 1px rgba(201,162,74,.4),0 24px 60px -18px rgba(0,0,0,.55);opacity:0;transform:translateY(24px) scale(.98);pointer-events:none;
+  transition:opacity .6s var(--ease),transform .6s var(--ease);-webkit-font-smoothing:antialiased}
+.di-tip.di-tip-aan{opacity:1;transform:none;pointer-events:auto}
+.di-tip .di-tip-s{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 40%;background:#0A1530;box-shadow:0 0 0 1px rgba(201,162,74,.6)}
+.di-tip .di-tip-t{font:italic 500 20px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--goud2);padding-right:22px}
+.di-tip .di-tip-p{color:var(--zacht);margin-top:4px;font-size:14.5px}
+.di-tip .di-tip-k{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 18px;border-radius:999px;background:var(--goud);color:#0A1530;font:600 14.5px/1.2 'Inter',sans-serif;cursor:pointer;transition:background .3s}
+.di-tip .di-tip-k:hover{background:#E8D9A8}
+.di-tip .di-tip-k svg{width:16px;height:16px}
+.di-tip .di-tip-x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--zacht);cursor:pointer;transition:background .3s,color .3s}
+.di-tip .di-tip-x:hover{background:rgba(241,235,223,.08);color:var(--creme)}
+.di-tip .di-tip-x svg{width:14px;height:14px}
+.di-tip :focus-visible{outline:2px solid var(--goud);outline-offset:3px}
+.di-tip :is(p,div,span,a,button)::before,.di-tip :is(p,div,span,a,button)::after{content:none!important}
+@media (max-width:560px){.di-tip{left:12px;right:12px;width:auto;bottom:12px;padding:14px 14px 14px 14px;gap:12px}.di-tip .di-tip-s{width:34px;height:34px;font-size:17px}.di-tip .di-tip-t{font-size:18px}.di-tip .di-tip-p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.di-tip{transition:none}}
+</style>
+<section aria-labelledby="di-titel" class="di" id="di">
+<div class="di-wrap">
+
+<div class="di-kern">
+<h2 id="di-titel" data-in style="--d:1"><span class="di-voor">Dit is slechts een voorbeeld.</span><span class="di-samen">Samen maken we er jullie nieuwe site van.</span></h2>
+<p class="di-lead" data-in style="--d:2">Ik maakte deze demo voor jullie om te tonen wat er kan. Na een kort gesprek maak ik er iets veel persoonlijkers van, helemaal naar jullie wens.</p>
+<div class="di-knoppen" data-in style="--d:3">
+<a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20Bloemen%20Floriade" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Plan een gesprek van 30 min</a>
+<a class="di-wa" href="https://wa.me/32496251445?text=Hey%20Stijn%2C%20ik%20zag%20de%20demo%20voor%20Bloemen%20Floriade" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Stuur een WhatsApp</a>
+</div>
+<p class="di-klein" data-in style="--d:4">Vrijblijvend. Ik kom langs of we bellen.</p>
+</div>
+
+
+<div class="di-blok">
+<h3 data-in>Wat kost het?</h3>
+<div class="di-prijs" data-in style="--d:1">
+<div>
+<span class="di-wat">De website</span>
+<div class="di-getal">€ 699<small>eenmalig, excl. btw</small></div>
+<p>Op maat, op jullie eigen domein.<br><b>Geen voorschot.</b> Jullie betalen pas als alles klaar is.</p>
+</div>
+<div>
+<span class="di-wat">Daarna het onderhoud</span>
+<p style="margin-top:8px">Hosting, domeinnaam en kleine wijzigingen, zoals nieuwe openingsuren.</p>
+<ul class="di-opties">
+<li><b>Zorgeloos <em>mijn aanrader</em></b><span class="di-pp">€ 29,99<small>/ maand, excl. btw</small></span><span class="di-ot">Alles inbegrepen. Wijzigen kan met een berichtje.</span></li>
+<li><b>Zelf beheren</b><span class="di-pp">€ 0<small>/ maand</small></span><span class="di-ot">Alles op jullie naam. Wijzigingen per keer.</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="di-blok">
+<h3 data-in>Goed om te weten</h3>
+<div class="di-faq" data-in style="--d:1">
+<details><summary>Waarom deze demo, zonder dat we iets vroegen?<i aria-hidden="true"></i></summary><div class="di-antw"><div><p>Omdat een voorbeeld meer zegt dan een mail. Zo zien jullie meteen wat er kan, en het kost jullie niets.</p></div></div></details>
+<details><summary>Zitten we ergens aan vast?<i aria-hidden="true"></i></summary><div class="di-antw"><div><p>Nee. Het gesprek is vrijblijvend. Vinden jullie het niks, dan is het daarmee gedaan.</p></div></div></details>
+<details><summary>Hoe lang duurt het?<i aria-hidden="true"></i></summary><div class="di-antw"><div><p>Na ons gesprek staat jullie site binnen 10 tot 14 dagen online.</p></div></div></details>
+<details><summary>We hebben al een website. Kan dat ook?<i aria-hidden="true"></i></summary><div class="di-antw"><div><p>Zeker. Jullie domeinnaam kan gewoon blijven, de nieuwe site komt in de plaats van de oude.</p></div></div></details>
+<details><summary>Moeten we zelf teksten schrijven?<i aria-hidden="true"></i></summary><div class="di-antw"><div><p>Nee, dat doe ik op basis van ons gesprek. Eigen foto's zijn mooi meegenomen, maar niet nodig om te starten.</p></div></div></details>
+</div>
+</div>
+
+<div class="di-slot" data-in>
+<div class="di-wie"><img class="di-foto" src="https://digital-impression.be/assets/img/stijn-2.webp" alt="Stijn Vranken" width="60" height="60" loading="lazy" decoding="async"><div><b>Stijn Vranken</b><span class="di-lijn">Digital Impression, <a href="tel:+32496251445">0496 25 14 45</a></span></div></div>
+<div class="di-knoppen"><a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20Bloemen%20Floriade" target="_blank" rel="noopener">Plan een gesprek</a></div>
+</div>
+
+</div>
+</section>
+<script>/*di-v13*/(function(){var d=document.getElementById('di');if(!d||!('IntersectionObserver' in window))return;
+var stil=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!stil){d.classList.add('di-js');var io=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting){e.target.classList.add('di-zien');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+[].forEach.call(d.querySelectorAll('[data-in]'),function(e){io.observe(e)})}
+var vast=[];function zoek(){vast=[].filter.call(document.body.querySelectorAll('*'),function(e){if(d.contains(e)||e.closest('.di-strook,.demo'))return false;var p=getComputedStyle(e).position;return p==='fixed'||p==='sticky'})}
+new IntersectionObserver(function(x){if(!vast.length)zoek();var aan=x[0].isIntersecting;vast.forEach(function(e){e.style.transition='opacity .35s';e.style.opacity=aan?'0':'';e.style.pointerEvents=aan?'none':''})},{threshold:.05}).observe(d)})();</script>
+<aside class="di-tip" aria-label="Over deze voorbeeldsite" hidden>
+<img class="di-tip-s" src="https://digital-impression.be/assets/img/stijn-2.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<p class="di-tip-t">Dit is een voorbeeldsite.</p>
+<p class="di-tip-p">Onderaan lees je hoe we er samen jullie site van maken.</p>
+<a class="di-tip-k" href="#di">Lees meer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div>
+<button class="di-tip-x" type="button" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</aside>
+<script>/*di-tip*/(function(){var t=document.querySelector('.di-tip'),d=document.getElementById('di');if(!t||!d)return;
+var weg=false;try{weg=sessionStorage.getItem('di-tip')==='weg'}catch(e){}if(weg)return;
+t.hidden=false;var aan=false,diZicht=false;
+function onder(){var m=0;[].forEach.call(document.body.querySelectorAll('*'),function(e){if(e===t||t.contains(e)||d.contains(e))return;var c=getComputedStyle(e);if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return;var r=e.getBoundingClientRect();if(r.height>0&&r.height<160&&r.bottom>=innerHeight-48&&r.bottom<=innerHeight+2&&r.top>innerHeight-200&&r.width>innerWidth*.4)m=Math.max(m,innerHeight-r.top)});return m}
+function zet(x){if(x===aan)return;aan=x;if(x){t.style.bottom=((innerWidth<=560?12:20)+onder())+'px'}t.classList.toggle('di-tip-aan',x)}
+function sluit(){try{sessionStorage.setItem('di-tip','weg')}catch(e){}zet(false);setTimeout(function(){t.hidden=true},700);window.removeEventListener('scroll',kijk)}
+function held(){var c=document.querySelectorAll('.hero,[class*="hero"],main>section,body>section,body>header,main>header');for(var i=0;i<c.length;i++){var e=c[i];if(d.contains(e)||t.contains(e)||e.closest('.di-strook,.demo,nav'))continue;var r=e.getBoundingClientRect();if(r.height>innerHeight*.35)return r.bottom+scrollY}return innerHeight*.9}
+var hb=0;window.addEventListener('resize',function(){hb=0});function kijk(){var top=d.getBoundingClientRect().top;
+if(top<innerHeight*1.1){if(aan)sluit();return}if(!hb)hb=held();zet(scrollY>hb-innerHeight*.55)}
+t.querySelector('.di-tip-x').addEventListener('click',sluit);
+t.querySelector('.di-tip-k').addEventListener('click',function(){setTimeout(sluit,300)});
+window.addEventListener('scroll',kijk,{passive:true});kijk()})();</script>
+
+</body>
+</html>
