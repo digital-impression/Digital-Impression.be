@@ -558,7 +558,7 @@ addEventListener('DOMContentLoaded',()=>{
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rv.forEach(el=>io.observe(el))}
   else rv.forEach(el=>el.classList.add('vis'));
   /* aanbod: rij open, beeld schuift mee */
-  const its=$$('.acc__it'),imgs=$$('#vis img'),caps=['Het krachtrek','Airbike, roeier en vrije gewichten','De schijven staan klaar'];let cur=0;
+  const its=$$('.acc__it'),imgs=$$('#vis img'),caps=['Het krachtrek','Airbike en roeier','De halterschijven'];let cur=0;
   const open=i=>{if(i===cur)return;its.forEach((it,k)=>{it.classList.toggle('on',k===i);$('button',it).setAttribute('aria-expanded',k===i)});
     imgs.forEach((im,k)=>{im.classList.toggle('was',k===cur);im.classList.toggle('on',k===i)});$('#visT').textContent=caps[i];$('#visN').textContent='0'+(i+1)+' / 03';cur=i};
   its.forEach((it,i)=>{$('button',it).addEventListener('click',()=>open(i));if(matchMedia('(hover:hover) and (pointer:fine)').matches)it.addEventListener('pointerenter',()=>open(i))});
