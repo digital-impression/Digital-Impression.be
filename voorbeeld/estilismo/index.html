@@ -183,7 +183,9 @@ h1,h2,h3{letter-spacing:-.022em}
 .ln>span{white-space:nowrap}
 
 /* kop */
-.top{color:var(--umber)}
+.top{color:var(--kalk)}
+.top.is-scrolled{color:var(--umber)}
+.top:not(.is-scrolled) .menu .btn{--btn-bg:var(--oker2);--btn-fg:var(--umber);--btn-hover:#e9c993}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
 .brand b{font:500 27px/1 var(--display);letter-spacing:-.02em}
@@ -191,90 +193,90 @@ h1,h2,h3{letter-spacing:-.022em}
 .menu{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px}
 
-/* hero: het bad in kalklook, tekst in het licht links */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--kalk2)}
-.hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.1);transition:transform 2.6s var(--ease)}
-.hero.in .hero__img img,html:not(.js) .hero__img img{transform:none}
-.hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(239,233,223,.97) 0,rgba(239,233,223,.92) 32%,rgba(239,233,223,.55) 52%,rgba(239,233,223,0) 68%),linear-gradient(to bottom,rgba(239,233,223,.7) 0,rgba(239,233,223,0) 150px)}
-.hero__in{position:relative;padding-top:calc(var(--nav,88px) + 40px);padding-bottom:clamp(48px,8vh,96px)}
-.hero h1{font-size:clamp(48px,6.2vw,100px);line-height:.98;margin-top:24px;font-weight:500}
-.hero p{font-size:clamp(17px,1.35vw,19.5px);line-height:1.58;max-width:30em;margin-top:28px;color:var(--ink2)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn--ghost{--fg:var(--umber);border-color:rgba(42,31,25,.32)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:30px;text-decoration:none;font-size:14px}
-.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 12px rgba(42,31,25,.12)}
+/* hero: typografie bovenaan op umber, daaronder een rij met twee echte werven */
+.hero{position:relative;background:var(--umber);color:var(--kalk);display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.hero .lbl{color:var(--oker2)}
+.hero__in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px 64px;align-items:end;padding-top:calc(var(--nav,88px) + clamp(24px,5vh,56px));padding-bottom:clamp(32px,5vh,52px)}
+.hero h1{font-size:clamp(48px,7vw,112px);line-height:.95;margin-top:22px;font-weight:600;letter-spacing:-.03em}
+.hero p{font-size:clamp(16.5px,1.2vw,18.5px);line-height:1.58;color:rgba(239,233,223,.78)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero .btn{--btn-bg:var(--oker2);--btn-fg:var(--umber);--btn-hover:#e9c993}
+.hero .btn--ghost{--bg:transparent;--fg:var(--kalk);border-color:rgba(239,233,223,.35)}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:22px;text-decoration:none;font-size:14px}
+.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:700;font-size:16px}
-.gl .st{color:#b8862a;letter-spacing:.06em;margin-left:4px}
-.gl small{display:block;font-size:13px;color:var(--ink2)}
-.hero__cap{position:absolute;right:var(--pad);bottom:clamp(30px,5vh,52px);font:600 11.5px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.gl .st{color:var(--oker2);letter-spacing:.06em;margin-left:4px}
+.gl small{display:block;font-size:13px;color:rgba(239,233,223,.65)}
+.hero__row{flex:1;display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(8px,1vw,14px);padding:0 var(--pad);min-height:clamp(300px,46vh,560px)}
+.hero__row figure{position:relative;overflow:hidden;border-radius:4px 4px 0 0;--clip-from:100% 0 0 0}
+.hero__row img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__row figure:first-child img{object-position:50% 62%}
+.hero__row figure:last-child img{object-position:40% 50%}
+.hero__row figure:last-child{transition-delay:.15s}
+.hero__row figcaption{position:absolute;left:16px;bottom:14px;font:600 11.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.js .hero__row figure{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease) .5s}
+.js .hero.in .hero__row figure{clip-path:inset(0 0 0 0)}
+.js .hero__row figure:last-child{transition-delay:.68s}
+.js .hero__row img{transform:scale(1.15);transition:transform 2.2s var(--ease) .5s}
+.js .hero.in .hero__row img{transform:none}
 
 /* diensten: lijst links, groot beeld rechts dat meewisselt */
-.dv{background:var(--umber);color:var(--kalk)}
-.dv .lead{color:rgba(239,233,223,.72)}
+.dv{background:var(--kalk)}
 .dv__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start;margin-top:clamp(48px,6vw,80px)}
-.dv__list{border-top:1px solid rgba(239,233,223,.16)}
-.dv__row{display:block;outline-offset:-2px;border-bottom:1px solid rgba(239,233,223,.16);padding:26px 0;cursor:pointer;position:relative}
-.dv__row h3{display:flex;align-items:baseline;gap:22px;font-size:clamp(26px,2.9vw,44px);line-height:1.06;font-weight:400;color:rgba(239,233,223,.5);transition:color .5s var(--ease),transform .6s var(--ease)}
-.dv__row h3 i{font:600 12px/1 var(--text);font-style:normal;letter-spacing:.14em;color:var(--oker2);flex:none;transform:translateY(-6px)}
-.dv__row p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease),opacity .5s;opacity:0;color:rgba(239,233,223,.75);font-size:16.5px;max-width:30em;padding-left:44px}
+.dv__list{border-top:1px solid rgba(42,31,25,.16)}
+.dv__row{display:block;border-bottom:1px solid rgba(42,31,25,.16);padding:26px 0;cursor:pointer;position:relative;outline-offset:-2px}
+.dv__row h3{display:flex;align-items:baseline;gap:22px;font-size:clamp(26px,2.9vw,44px);line-height:1.06;font-weight:600;color:rgba(42,31,25,.38);transition:color .5s var(--ease),transform .6s var(--ease)}
+.dv__row h3 i{font:600 12px/1 var(--text);font-style:normal;letter-spacing:.14em;color:var(--oker);flex:none;transform:translateY(-6px)}
+.dv__row p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease),opacity .5s;opacity:0;color:var(--ink2);font-size:16.5px;max-width:30em;padding-left:44px}
 .dv__row p span{overflow:hidden}
 .dv__row p span>span{display:block;padding-top:12px}
-.dv__row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--oker2);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
-.dv__row.on h3{color:var(--kalk);transform:translateX(8px)}
+.dv__row::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--oker);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.dv__row.on h3{color:var(--umber);transform:translateX(8px)}
 .dv__row.on p{grid-template-rows:1fr;opacity:1}
 .dv__row.on::after{transform:none}
-.dv__pic{position:sticky;top:110px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--umber2)}
-.dv__pic figcaption{position:absolute;left:18px;bottom:16px;z-index:2;font:600 11.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.dv__pic{position:sticky;top:110px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--kalk2)}
 html:not(.js) [data-swap-img]>*:first-child{opacity:1}
 
-/* kleur: de sectie neemt de tint aan van de gekozen staal */
-.kl{--tone:#dbba77;--tone-ink:#2a1f19;background:color-mix(in srgb,var(--tone) 26%,var(--kalk));transition:background-color 1s var(--ease)}
+/* kleur: warme okergrond, stalen groot in beeld */
+.kl{background:#a86f3e;color:#fbf4ea}
+.kl .lbl{color:#fbe3bf}
+.kl .lead{color:rgba(251,244,234,.86)}
+.kl__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,100px);align-items:center}
+.kl__pic{border-radius:4px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 60px 100px -50px rgba(40,18,6,.6)}
+.kl__pic img{width:100%;height:112%;object-fit:cover}
 .kl .h2{font-size:clamp(36px,4.2vw,66px)}
-.kl__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,100px);align-items:center}
-.tones{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.tone{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1.5px solid rgba(42,31,25,.2);font-size:15px;font-weight:500;background:rgba(255,255,255,.35);transition:border-color .35s var(--ease),background-color .35s,transform .25s var(--ease)}
-.tone i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.tone[aria-pressed="true"]{border-color:var(--umber);background:rgba(255,255,255,.75)}
-.tone:active{transform:scale(.96)}
-@media (hover:hover){.tone:hover{border-color:var(--umber)}}
-.kl__stage{position:relative;padding:0 0 70px 0}
-.kl__stage figure{border-radius:4px;overflow:hidden;aspect-ratio:4/3;margin-left:12%}
-.kl__stage figure img{width:100%;height:100%;object-fit:cover}
-.chip-card{position:absolute;left:0;bottom:0;width:min(46%,300px);aspect-ratio:3/4;background:var(--tone);color:var(--tone-ink);border-radius:4px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 80px -40px rgba(42,31,25,.55);transition:background-color .9s var(--ease),color .6s}
-.chip-card.grain{--grain:.22}
-.chip-card small{font:600 11px/1.3 var(--text);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
-.chip-card b{font:400 clamp(28px,2.8vw,40px)/1 var(--display);letter-spacing:-.02em}
-.kl__note{margin-top:28px;font-size:15px;color:var(--ink2);max-width:30em}
+.brands{margin-top:40px;border-top:1px solid rgba(251,244,234,.3)}
+.brands li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid rgba(251,244,234,.3);font:600 clamp(22px,2vw,30px)/1.1 var(--display);letter-spacing:-.015em}
+.brands li small{font:600 11.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#fbe3bf}
+.kl .btn{--btn-bg:var(--umber);--btn-fg:#fbf4ea;margin-top:36px}
 
-/* werkwijze: spaan blijft staan, stappen lopen vol */
-.ww{background:var(--kalk)}
+/* werkwijze: de werf blijft staan, stappen lopen vol */
+.ww{background:var(--kalk2)}
 .ww__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
-.ww__pic{position:sticky;top:100px;height:calc(100vh - 160px);max-height:760px;border-radius:4px;overflow:hidden}
-.ww__pic img{width:100%;height:115%;object-fit:cover}
+.ww__pic{position:sticky;top:100px;height:calc(100vh - 160px);max-height:780px;border-radius:4px;overflow:hidden}
+.ww__pic img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.ww__pic figcaption{position:absolute;left:16px;bottom:14px;font:600 11.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.55)}
 .steps{position:relative;margin-top:56px;padding-left:46px}
 .steps::before,.steps::after{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:rgba(42,31,25,.14)}
 .steps::after{background:var(--oker);transform-origin:top;transform:scaleY(var(--f,0))}
 html:not(.js) .steps::after{transform:none}
 .step{position:relative;padding-bottom:clamp(48px,7vh,80px)}
 .step:last-child{padding-bottom:0}
-.step::before{content:"";position:absolute;left:-46px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--kalk);border:2px solid rgba(42,31,25,.25);transition:border-color .5s,background-color .5s;z-index:1}
+.step::before{content:"";position:absolute;left:-46px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--kalk2);border:2px solid rgba(42,31,25,.25);transition:border-color .5s,background-color .5s;z-index:1}
 .step.lit::before{border-color:var(--oker);background:var(--oker)}
-.step small{font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--oker)}
-.step h3{font-size:clamp(26px,2.4vw,36px);line-height:1.08;margin-top:12px;font-weight:500}
+.step small{font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#8a6232}
+.step h3{font-size:clamp(26px,2.4vw,36px);line-height:1.08;margin-top:12px;font-weight:600}
 .step p{margin-top:12px;color:var(--ink2);max-width:28em}
 .ww__end{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
 .ww__end span{font-size:15px;color:var(--ink2)}
 
-/* over: twee beelden die overlappen */
+/* over */
 .ov{background:var(--umber2);color:var(--kalk);overflow:hidden}
 .ov__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(48px,7vw,120px);align-items:center}
-.ov__pics{position:relative;padding:0 0 18% 0}
-.ov__a{border-radius:4px;overflow:hidden;width:82%;aspect-ratio:4/3}
-.ov__b{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);outline:10px solid var(--umber2)}
-.ov__pics img{width:100%;height:100%;object-fit:cover}
-.ov blockquote{font:400 clamp(32px,3.6vw,56px)/1.06 var(--display);letter-spacing:-.022em;margin-top:24px}
+.ov__pic{border-radius:4px;overflow:hidden;aspect-ratio:4/3.3}
+.ov__pic img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.ov blockquote{font:600 clamp(30px,3.4vw,52px)/1.06 var(--display);letter-spacing:-.025em;margin-top:24px}
 .ov blockquote span{color:var(--oker2)}
 .ov .lead{color:rgba(239,233,223,.74)}
 .facts{margin-top:40px;border-top:1px solid rgba(239,233,223,.16)}
@@ -300,31 +302,26 @@ html:not(.js) .steps::after{transform:none}
 .foot p{margin-top:18px;max-width:26em;font-size:15px}
 .foot h4{font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--oker2);margin-bottom:18px}
 .foot li{margin-bottom:8px;font-size:15px}
-.foot .big{display:block;font:400 clamp(64px,15vw,230px)/.9 var(--display);letter-spacing:-.04em;color:rgba(239,233,223,.08);margin-top:64px;white-space:nowrap}
-.foot__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(239,233,223,.12);font-size:13px;color:rgba(239,233,223,.55)}
+.foot__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;padding-top:22px;border-top:1px solid rgba(239,233,223,.12);font-size:13px;color:rgba(239,233,223,.55)}
 
 @media (max-width:1100px){
   .menu .hide-m{display:none}
-  .hero__veil{background:linear-gradient(90deg,rgba(239,233,223,.97) 0,rgba(239,233,223,.92) 40%,rgba(239,233,223,.55) 62%,rgba(239,233,223,0) 80%),linear-gradient(to bottom,rgba(239,233,223,.7) 0,rgba(239,233,223,0) 150px)}
+  .hero__in{grid-template-columns:1fr;gap:20px}
+  .hero__side{max-width:560px}
 }
 @media (max-width:860px){
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 18px;font-size:14px}
-  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}
-  .hero__in{order:0}.hero__img{order:1}
-  .hero .lbl{letter-spacing:.12em}
-  .hero__img{position:relative;inset:auto;aspect-ratio:4/3}
-  .hero__veil{display:none}
-  .hero__in{padding-top:calc(var(--nav,88px) + 24px);padding-bottom:36px}
+  .hero{min-height:0}
+  .hero__in{padding-top:calc(var(--nav,88px) + 20px)}
   .hero h1{font-size:clamp(30px,10vw,52px)}
-  .hero__cap{bottom:16px}
+  .hero__row{min-height:0;height:62vw;grid-template-columns:1.3fr 1fr}
   .dv__grid{grid-template-columns:1fr}
   .dv__pic{position:relative;top:auto;aspect-ratio:4/3;order:-1}
   .dv__row{padding:20px 0}
   .dv__row p{padding-left:0}
   .kl__grid,.ww__grid,.ov__grid,.of__grid{grid-template-columns:1fr}
-  .ww__pic{position:relative;top:auto;height:auto;aspect-ratio:4/3}
-  .ww__pic img{height:100%}
+  .ww__pic{position:relative;top:auto;height:auto;aspect-ratio:4/4.4}
   .foot__top{grid-template-columns:1fr}
 }
 @media (max-width:420px){
@@ -333,8 +330,7 @@ html:not(.js) .steps::after{transform:none}
   .menu .btn{white-space:nowrap;padding:0 15px;font-size:13.5px}
   .hero .lbl{font-size:10.5px;letter-spacing:.1em}
   .hero .lbl::before{width:18px}
-  .tone{font-size:14px;padding-right:12px}
-  .chip-card{padding:16px}
+  .hero__row figcaption{font-size:10px;left:10px;letter-spacing:.1em}
 }
 </style>
 </head>
@@ -354,21 +350,25 @@ html:not(.js) .steps::after{transform:none}
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <figure class="hero__img"><img src="img/bad.webp" alt="Badkamer met een vrijstaand bad, wanden en vloer in een zachte kalklook en houten wandpanelen" width="1600" height="1066" fetchpriority="high"></figure>
-  <div class="hero__veil" aria-hidden="true"></div>
+<section class="hero grain" id="top">
   <div class="wrap hero__in">
-    <span class="lbl" data-in style="--d:0">Schilder-decorateur in Kortenaken</span>
-    <h1><span class="ln"><span>Elk huis vertelt</span></span><span class="ln"><span>zijn eigen verhaal.</span></span></h1>
-    <div data-in style="--d:3">
-      <p>Schilderwerk binnen en buiten, kleuradvies, oude verftechnieken en muurschilderingen. Ik voer elk project zelf uit, van de eerste staal tot de laatste borstelstreek.</p>
-      <div class="hero__btns"><a class="btn" href="#offerte">Vraag een gratis offerte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#diensten">Bekijk het werk</a></div>
-      <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJW9A5QmtBwUcRGa_D7Fy9ZMk" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>23 reviews op Google</small></span></a>
+    <div>
+      <span class="lbl" data-in style="--d:0">Schilder-decorateur in Kortenaken</span>
+      <h1><span class="ln"><span>Elk huis vertelt</span></span><span class="ln"><span>zijn eigen verhaal.</span></span></h1>
     </div>
+    <div class="hero__side"><div data-in style="--d:3">
+      <p>Schilderwerk binnen en buiten, kleuradvies, oude verftechnieken en muurschilderingen. Ik voer elk project zelf uit, van de eerste staal tot de laatste borstelstreek.</p>
+      <div class="hero__btns"><a class="btn" href="#offerte">Gratis offerte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#diensten">Wat ik doe</a></div>
+      <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJW9A5QmtBwUcRGa_D7Fy9ZMk" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>23 reviews op Google</small></span></a>
+    </div></div>
+  </div>
+  <div class="hero__row">
+    <figure><img src="img/bad.webp" alt="Badkamer met een vrijstaand bad, lichte wanden en vloer en houten wandpanelen" width="1600" height="1066" fetchpriority="high"><figcaption>Binnen</figcaption></figure>
+    <figure><img src="img/gevel.webp" alt="Woning met een lichtgrijs geschilderde gevel en donkerblauw schrijnwerk" width="1800" height="1350"><figcaption>Buiten</figcaption></figure>
   </div>
 </section>
 
-<section class="sec dv grain" id="diensten">
+<section class="sec dv" id="diensten">
   <div class="wrap">
     <span class="lbl" data-rv>Wat ik doe</span>
     <h2 class="h2"><span class="ln"><span>Van kleurstaal</span></span><span class="ln"><span>tot laatste laag.</span></span></h2>
@@ -380,8 +380,8 @@ html:not(.js) .steps::after{transform:none}
         <li class="dv__row" data-key="behang" tabindex="0"><h3><i>04</i>Behang en afwerking</h3><p><span><span>Behang, raamdecoratie, sierlijsten en plinten. De details die een kamer echt af maken.</span></span></p></li>
       </ul>
       <figure class="dv__pic" id="dvpic" data-swap-img data-rv="fade">
-        <div data-key="schilder"><img src="img/gevel.webp" alt="Woning met een lichtgrijs geschilderde gevel en donkerblauw schrijnwerk" loading="lazy" width="1600" height="1200"></div>
-        <div data-key="technieken"><img src="img/stuc.webp" alt="Een wand in een warme, metaalachtige decoratieve afwerking met stalen ernaast" loading="lazy" width="1200" height="1600"></div>
+        <div data-key="schilder"><img src="img/hal.webp" alt="Een lichte hal met hoge ramen, witte wanden en donkerbruine accentmuren met wandplanken" loading="lazy" width="1600" height="1200"></div>
+        <div data-key="technieken"><img src="img/spaan.webp" alt="Een hand met een plakspaan vol stuc tegen een wand in grijze kalklook" loading="lazy" width="1600" height="1200"></div>
         <div data-key="muur"><img src="img/muur.webp" alt="Muurschildering met strakke lijnen en vlakken in donkergroen en oker" loading="lazy" width="1600" height="1200"></div>
         <div data-key="behang"><img src="img/behang.webp" alt="Slaapkamer met een behangen muur in een bloemmotief en stofstalen op het bed" loading="lazy" width="1200" height="2133"></div>
       </figure>
@@ -389,32 +389,26 @@ html:not(.js) .steps::after{transform:none}
   </div>
 </section>
 
-<section class="sec kl" id="kleur">
+<section class="sec kl grain" id="kleur">
   <div class="wrap kl__grid">
+    <figure class="kl__pic" data-clip><img src="img/stalen.webp" alt="Een waaier kleurstalen in grijsblauw, zand, roze en okergeel" loading="lazy" width="1600" height="1200" data-par="0.05"></figure>
     <div>
       <span class="lbl" data-rv>Kleur- en stijladvies</span>
       <h2 class="h2"><span class="ln"><span>Een kleur kies je</span></span><span class="ln"><span>op een echte staal.</span></span></h2>
-      <p class="lead" data-rv>Op een scherm of een kaartje ziet een kleur er altijd anders uit dan op je muur. Daarom werk ik met een eigen collectie handgemaakte kleurstalen, op het materiaal zelf. Kies hieronder een tint en kijk hoe de hele kamer meekleurt.</p>
-      <div class="tones" role="group" aria-label="Kies een tint" data-rv>
-        <button class="tone" style="--c:#dbba77" data-tone="#dbba77" data-ink="#2a1f19" data-name="Oker" aria-pressed="true"><i></i>Oker</button>
-        <button class="tone" style="--c:#c98a6c" data-tone="#c98a6c" data-ink="#2a1f19" data-name="Terracotta" aria-pressed="false"><i></i>Terracotta</button>
-        <button class="tone" style="--c:#959bad" data-tone="#959bad" data-ink="#1e2230" data-name="Grijsblauw" aria-pressed="false"><i></i>Grijsblauw</button>
-        <button class="tone" style="--c:#3f7f8a" data-tone="#3f7f8a" data-ink="#f3efe7" data-name="Petrol" aria-pressed="false"><i></i>Petrol</button>
-        <button class="tone" style="--c:#cfc6b8" data-tone="#cfc6b8" data-ink="#2a1f19" data-name="Kalkgrijs" aria-pressed="false"><i></i>Kalkgrijs</button>
-        <button class="tone" style="--c:#5a4334" data-tone="#5a4334" data-ink="#f3efe7" data-name="Umber" aria-pressed="false"><i></i>Umber</button>
-      </div>
-      <p class="kl__note" data-rv>Ik werk onder meer met Farrow &amp; Ball, Keim en Eijffinger.</p>
-    </div>
-    <div class="kl__stage">
-      <figure data-clip><img src="img/stalen.webp" alt="Een waaier kleurstalen in grijsblauw, zand, roze en okergeel" loading="lazy" width="1600" height="1200"></figure>
-      <div class="chip-card grain" aria-live="polite" data-rv="scale"><small>Staal op het materiaal</small><b id="tname">Oker</b></div>
+      <p class="lead" data-rv>Op een scherm of een kaartje ziet een kleur er anders uit dan op je muur. Daarom werk ik met een eigen collectie handgemaakte kleurstalen en traditionele verftechnieken. Zo zie je vooraf hoe het wordt, en vormt alles samen één geheel dat past bij je stijl en je ruimte.</p>
+      <ul class="brands" data-st>
+        <li>Farrow &amp; Ball<small>Verf en behang</small></li>
+        <li>Keim<small>Verf</small></li>
+        <li>Eijffinger<small>Behang</small></li>
+      </ul>
+      <a class="btn" href="#offerte" data-rv>Vraag kleuradvies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
 <section class="sec ww" id="werkwijze">
   <div class="wrap ww__grid">
-    <figure class="ww__pic" data-clip><img src="img/spaan.webp" alt="Een hand met een plakspaan vol stuc tegen een wand in grijze kalklook" loading="lazy" width="1600" height="1200" data-par="0.06"></figure>
+    <figure class="ww__pic" data-clip><img src="img/werf.webp" alt="De zaakvoerder van Estilismo op een ladder aan het werk aan een plafond, de kasten netjes afgedekt" loading="lazy" width="1200" height="1600"><figcaption>Op de werf</figcaption></figure>
     <div>
       <span class="lbl" data-rv>Werkwijze</span>
       <h2 class="h2"><span class="ln"><span>Elk project begint</span></span><span class="ln"><span>bij een gesprek.</span></span></h2>
@@ -431,10 +425,7 @@ html:not(.js) .steps::after{transform:none}
 
 <section class="sec ov grain" id="over">
   <div class="wrap ov__grid">
-    <div class="ov__pics">
-      <figure class="ov__a" data-clip><img src="img/atelier.webp" alt="De zaakvoerder van Estilismo in een blauwe trui met zijn hond in de tuin" loading="lazy" width="1600" height="1200"></figure>
-      <figure class="ov__b" data-rv="scale"><img src="img/potten.webp" alt="Een stapel verfpotjes met het Estilismo-etiket naast een kaartje van de zaak" loading="lazy" width="1600" height="1200"></figure>
-    </div>
+    <figure class="ov__pic" data-clip><img src="img/atelier.webp" alt="De zaakvoerder van Estilismo in een blauwe trui met zijn hond in de tuin" loading="lazy" width="1600" height="1200" data-par="0.04"></figure>
     <div>
       <span class="lbl" data-rv>Over Estilismo</span>
       <blockquote data-rv>Elk huis vertelt zijn eigen verhaal, <span>wij zorgen dat het jouw verhaal wordt.</span></blockquote>
@@ -490,7 +481,6 @@ html:not(.js) .steps::after{transform:none}
       <div><h4>Contact</h4><ul><li><a class="ul" href="tel:+32478819449">0478 81 94 49</a></li><li><a class="ul" href="mailto:mario@estilismo.be">mario@estilismo.be</a></li><li><a class="ul" href="https://www.instagram.com/estilismo.schilder.decorateur/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       <div><h4>Adres</h4><ul><li>Krawatenstraat 161</li><li>3470 Kortenaken</li><li>BE 0772 148 704</li></ul></div>
     </div>
-    <span class="big" aria-hidden="true">Estilismo</span>
     <div class="foot__bottom"><span>© 2026 Estilismo · Foto's van Estilismo</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
@@ -602,11 +592,6 @@ ready(()=>{
 
 (function(){
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  /* tint kiezen */
-  const kl=document.getElementById('kleur'),nm=document.getElementById('tname');
-  kl.querySelectorAll('.tone').forEach(b=>b.addEventListener('click',()=>{
-    kl.querySelectorAll('.tone').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    kl.style.setProperty('--tone',b.dataset.tone);kl.style.setProperty('--tone-ink',b.dataset.ink);nm.textContent=b.dataset.name}));
   /* werkwijze: lijn loopt vol */
   const st=document.getElementById('steps'),items=[...st.querySelectorAll('.step')];
   const upd=()=>{const vh=innerHeight,r=st.getBoundingClientRect();
