@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vragenlijst nieuwe website</title>
+<meta name="theme-color" content="#0E1C3A">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig, persoonlijk, premium – een studio die zorgvuldig luistert
+   IDEA: het intakedossier dat een goed bureau bij de eerste afspraak meebrengt
+   PICTURE: het formulier zelf, één kalme kolom, met een inhoudstafel die bijhoudt wat klaar is
+   COLOUR and TYPE: navy #0E1C3A, goud #C9A227, crème #F5F1E8; Playfair Display + Hanken Grotesk
+   LAYOUT: navy kop, crème werkvlak met inhoud links, navy verzendblok onderaan */
+:root{color-scheme:light dark;--gold:#C9A227;--cream:#F5F1E8;--bg:light-dark(#F5F1E8,#0A1530);--paper:light-dark(#FDFBF7,#11214A);--ink:light-dark(#0E1C3A,#F1ECE1);--mut:light-dark(#545C70,#A9B0C3);--line:light-dark(rgba(14,28,58,.16),rgba(241,236,225,.16));--gt:light-dark(#7A5F0E,#DDBB52);--band:light-dark(#0E1C3A,#050C1F);--serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:600 15px/1 var(--sans);border:1px solid;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:20;background:transparent}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
+.hero{background:var(--band);color:var(--cream);padding:clamp(22px,3vw,36px) max(5vw,16px) clamp(48px,7vw,96px);border-bottom:1px solid rgba(201,162,39,.5)}
+.hero .in{max-width:1120px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(48px,8vw,112px)}
+.mark{font-family:var(--serif);font-size:22px;letter-spacing:.01em;text-decoration:none}
+.mark em{color:var(--gold)}
+.top a.tel{font-size:15px;color:rgba(245,241,232,.78);text-decoration:none;border-bottom:1px solid rgba(201,162,39,.6);padding-bottom:2px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:15ch}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:rgba(245,241,232,.82);max-width:56ch;margin:28px 0 40px}
+.notes{display:flex;flex-wrap:wrap;gap:0;margin:0 0 40px;padding:0;list-style:none;border-top:1px solid rgba(201,162,39,.45);max-width:860px}
+.notes li{flex:1 1 170px;padding:16px 20px 0 0;margin-right:20px;font-size:15px;color:rgba(245,241,232,.8)}
+.notes b{display:block;font-weight:600;color:var(--cream);font-size:16px;margin-bottom:2px}
+.btn.gold{background:var(--gold);color:#0E1C3A;border-color:var(--gold)}
+.btn.gold:hover{background:#d9b43a}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(245,241,232,.4)}
+.btn.ghost:hover{border-color:var(--gold)}
+.resume{margin-left:16px;font-size:15px;color:rgba(245,241,232,.75)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(40px,6vw,96px);align-items:end}
+.prep{border-left:1px solid rgba(201,162,39,.55);padding:4px 0 4px 32px}
+.prep h2{font-size:26px;margin-bottom:14px;color:var(--cream)}
+.prep ul{list-style:none;margin:0;padding:0}
+.prep li{padding:11px 0;border-bottom:1px solid rgba(245,241,232,.13);font-size:15.5px;color:rgba(245,241,232,.85)}
+.prep li:last-child{border-bottom:0}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.prep{border-left:0;border-top:1px solid rgba(201,162,39,.55);padding:24px 0 0}}
+</style>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<header class="hero">
+  <div class="in">
+    <div class="top">
+      <a class="mark" href="https://digital-impression.be">Digital <em>Impression</em></a>
+      <a class="tel" href="tel:+32496251445">Vragen? Bel Stijn: 0496 25 14 45</a>
+    </div>
+    <div class="grid"><div>
+    <h1>Vragenlijst voor uw nieuwe website</h1>
+    <p class="lead">Met uw antwoorden bouwen we een website die klinkt en eruitziet als uw zaak: uw diensten, uw verhaal, uw foto’s. Schrijf zoals u praat, wij werken de teksten af.</p>
+    <ul class="notes">
+      <li><b>Ongeveer 20 minuten</b>U mag stoppen en later verdergaan.</li>
+      <li><b>Wordt bewaard op dit toestel</b>Gebruik dus dezelfde computer of gsm.</li>
+      <li><b>Niet alles hoeft</b>Wat u nog niet weet, bespreken we samen.</li>
+    </ul>
+    <a class="btn gold" href="#zaak">Beginnen</a><span class="resume" id="resume"></span>
+    </div>
+    <aside class="prep" aria-labelledby="prep-t">
+      <h2 id="prep-t">Handig om klaar te leggen</h2>
+      <ul>
+        <li>Uw logo, als bestand</li>
+        <li>Foto’s van de zaak, het team en uw werk</li>
+        <li>Openingsuren en ondernemingsnummer</li>
+        <li>De link naar uw Google-bedrijfsprofiel</li>
+              </ul>
+    </aside>
+    </div>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1120px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:0 max(5vw,16px)}
+.toc{padding-top:64px}
+.toc ol{list-style:none;margin:0;padding:0;position:sticky;top:28px}
+.toc a{display:flex;justify-content:space-between;gap:12px;padding:9px 0 9px 14px;border-left:1px solid var(--line);text-decoration:none;color:var(--mut);font-size:15px}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left:2px solid var(--gold);padding-left:13px;font-weight:600}
+.toc a span{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.toc a.done span{color:var(--gt)}
+.toc .saved{margin:18px 0 0 14px;font-size:13px;color:var(--mut)}
+main{max-width:680px;padding-bottom:40px}
+section.s{padding:64px 0 28px;border-bottom:1px solid var(--line)}
+section.s:last-child{border-bottom:0}
+.s h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.s .intro{color:var(--mut);margin:0 0 36px;max-width:60ch;font-size:17px}
+@media(max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .toc{padding-top:20px;border-bottom:1px solid var(--line)}
+  .toc ol{position:static;display:flex;overflow-x:auto;gap:4px;padding-bottom:12px;scrollbar-width:thin}
+  .toc li{flex:none}
+  .toc a{border-left:0;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;align-items:center}
+  .toc a.on{border:1px solid var(--gold);padding:8px 14px}
+  .toc .saved{margin:0 0 12px}
+}
+</style>
+<style>
+.f{margin:0 0 30px;border:0;padding:0}
+.l{display:block;font-weight:600;font-size:16px;margin:0 0 6px;padding:0;line-height:1.35}
+.h{margin:0 0 10px;color:var(--mut);font-size:14.5px;max-width:60ch}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.7}
+textarea{min-height:112px;resize:vertical;line-height:1.5;display:block}
+input:hover,textarea:hover{border-color:light-dark(rgba(14,28,58,.32),rgba(241,236,225,.32))}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.col{flex-direction:column;align-items:stretch}
+.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer;font-size:15.5px;line-height:1.35}
+.opt input{accent-color:light-dark(#0E1C3A,#C9A227);width:18px;height:18px;margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--gt);box-shadow:inset 0 0 0 1px var(--gt)}
+.opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+.opt small{display:block;color:var(--mut);font-size:14px}
+.row{border:1px solid var(--line);border-radius:8px;padding:6px 16px 16px;margin-bottom:12px;background:var(--paper)}
+.row input,.row textarea{background:var(--bg)}
+.row textarea{min-height:84px}
+.rowhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.sl{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+.sl input,.sl textarea{margin-top:4px}
+.lnk{background:none;border:0;color:var(--gt);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+.add{background:none;border:1px dashed var(--line);border-radius:6px;color:var(--ink);font:500 15px var(--sans);min-height:46px;padding:0 18px;cursor:pointer;width:100%}
+.add:hover{border-color:var(--gt);color:var(--gt)}
+.day{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.day:first-of-type{border-top:1px solid var(--line)}
+.dn{font-weight:500}
+.cl{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut);min-height:44px;cursor:pointer;white-space:nowrap}
+.cl input{accent-color:light-dark(#0E1C3A,#C9A227);width:18px;height:18px;margin:0}
+.day input[type=text]:disabled{opacity:.4}
+.count{font-size:13px;color:var(--mut);margin-top:8px}
+.skip{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:-12px 0 32px;border:1px dashed var(--gt);border-radius:6px;cursor:pointer;font-weight:600;font-size:15.5px;line-height:1.4}
+.skip input{accent-color:light-dark(#0E1C3A,#C9A227);width:18px;height:18px;margin:1px 0 0;flex:none}
+.skip small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:2px}
+.skip:has(input:checked){border-style:solid;background:var(--paper)}
+.skipwarn{margin:-22px 0 32px;font-size:14.5px;color:var(--gt)}
+@media(max-width:600px){
+  .day{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .day input[type=text]{grid-column:1/-1}
+  .opts:not(.col) .opt{flex:1 1 auto}
+}
+</style>
+<div class="wrap">
+  <nav class="toc" aria-label="Onderdelen"><ol id="toc"></ol><p class="saved" id="saved" aria-live="polite"></p></nav>
+  <main id="form"><p style="padding-top:64px;color:var(--mut)">De vragenlijst wordt geladen…</p></main>
+</div>
+
+<style>
+.send{background:var(--band);color:var(--cream);padding:clamp(56px,8vw,112px) max(5vw,16px);border-top:1px solid rgba(201,162,39,.5)}
+.send .in{max-width:760px;margin:auto}
+.send h2{font-size:clamp(34px,5vw,56px);margin-bottom:18px}
+.send p{color:rgba(245,241,232,.82);max-width:60ch}
+.meter{height:6px;background:rgba(245,241,232,.14);border-radius:3px;margin:28px 0 10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
+.mtxt{font-size:15px;color:rgba(245,241,232,.82);margin:0}
+.open{margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(245,241,232,.16);font-size:15px}
+.open a{color:#E3C766;text-underline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 16px}
+.msg{min-height:24px;font-size:15px;color:#E3C766;margin:0 0 24px}
+.msg a{color:#E3C766}
+.fine{font-size:14px!important;color:rgba(245,241,232,.6)!important;margin:0 0 8px}
+.done{margin:24px 0 0;padding:16px 20px;border:1px solid var(--gold);border-radius:6px;color:var(--cream)!important;font-size:16px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:28px;padding-top:28px;border-top:1px solid rgba(201,162,39,.45)}
+.how div{padding-bottom:20px}
+.how b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:6px;color:var(--cream)}
+.how p{margin:0;font-size:15.5px}
+.how a{color:#E3C766;text-underline-offset:3px;white-space:nowrap}
+.copybox{display:none;margin-top:12px}
+.copybox.show{display:block}
+.copybox textarea{width:100%;min-height:220px;background:rgba(245,241,232,.06);color:var(--cream);border:1px solid rgba(245,241,232,.24);border-radius:6px;padding:12px;font:14px/1.5 var(--sans)}
+.reset{margin-top:48px;font-size:14px;color:rgba(245,241,232,.6)}
+.reset .lnk{color:rgba(245,241,232,.75)}
+.reset .ask{display:none;align-items:center;gap:12px;flex-wrap:wrap}
+.reset.asking .ask{display:flex}.reset.asking .first{display:none}
+footer{background:var(--band);color:rgba(245,241,232,.6);font-size:14px;padding:22px max(5vw,16px) 34px;border-top:1px solid rgba(245,241,232,.1)}
+footer .in{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:rgba(245,241,232,.8);text-decoration:none}
+</style>
+<section class="send" id="versturen" aria-labelledby="sh">
+  <div class="in">
+    <h2 id="sh">Uw antwoorden doorsturen</h2>
+    <p>Klik op verzenden: Stijn ontvangt uw antwoorden meteen en u krijgt een bevestiging in uw mailbox. Later nog iets aanvullen? Uw antwoorden blijven hier staan, u kunt gewoon opnieuw verzenden.</p>
+    <p class="done" id="done" hidden></p>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    <p class="mtxt" id="mtxt"></p>
+    <p class="open" id="open"></p>
+    <div class="acts">
+      <button class="btn gold" type="button" id="go">Verstuur naar Digital Impression</button>
+      <button class="btn ghost" type="button" id="dl">Bewaar als bestand</button>
+      <button class="btn ghost" type="button" id="cp">Kopieer de antwoorden</button>
+    </div>
+    <p class="fine">Na het klikken vraagt onze formulierdienst (FormSubmit) soms om te bevestigen dat u geen robot bent. Daarna komt u hier terug.</p>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="copybox" id="copybox"><label class="h" for="ctext" style="color:rgba(245,241,232,.75)">Selecteer de tekst hieronder en kopieer ze.</label><textarea id="ctext" readonly></textarea></div>
+    <div class="how">
+      <div><b>Foto’s en logo</b><p>Zet de link in de vragenlijst, of stuur ze naar <a id="mail" href="mailto:info@digital-impression.be">info@digital-impression.be</a>. Via WhatsApp liefst als document, dan blijven ze scherp.</p></div>
+      <div><b>Lukt verzenden niet?</b><p>Bewaar de antwoorden als bestand en stuur het per mail of via WhatsApp naar <a id="wa" href="https://wa.me/32496251445">0496 25 14 45</a>.</p></div>
+    </div>
+    <div class="reset" id="reset">
+      <span class="first">Iets helemaal anders in gedachten? <button class="lnk" type="button" id="r1">Alles wissen en opnieuw beginnen</button></span>
+      <span class="ask">Alle antwoorden op dit toestel worden gewist. <button class="lnk" type="button" id="r2">Ja, wis alles</button><button class="lnk" type="button" id="r3">Annuleren</button></span>
+    </div>
+  </div>
+</section>
+<footer><div class="in"><span>Digital Impression · Websites voor ondernemers</span><span><a href="https://digital-impression.be">digital-impression.be</a> · <a href="mailto:info@digital-impression.be">info@digital-impression.be</a> · <a href="tel:+32496251445">0496 25 14 45</a></span><span>Uw antwoorden blijven op dit toestel tot u ze verstuurt.</span></div></footer>
+
+<script>
+{
+const DAYS=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
+const S=[
+{id:'zaak',t:'Uw zaak',intro:'De gegevens zoals ze op de website moeten komen. Klopt iets niet op uw Google-profiel? Zet het hier juist.',f:[
+ {id:'bedrijf',l:'Naam van de zaak',type:'t',ac:'organization',key:1},
+ {id:'site',l:'Heeft u al een website?',type:'u',ph:'https://',h:'Dan kunt u verderop elk onderdeel overslaan dat daar al goed op staat. Wij halen het er dan zelf af.'},
+ {id:'naam',l:'Uw naam',type:'t',ac:'name'},
+ {id:'email',l:'E-mailadres om u te bereiken',type:'e',ac:'email',key:1},
+ {id:'tel',l:'Telefoonnummer voor op de website',type:'p',ac:'tel',key:1},
+ {id:'adres',l:'Adres van de zaak',type:'a',h:'Zoals klanten het moeten vinden. Werkt u enkel bij de klant thuis? Zet dan uw gemeente.',key:1},
+ {id:'btw',l:'Ondernemingsnummer',type:'t',ph:'BE 0123.456.789',h:'Dat moet wettelijk onderaan de website staan.'},
+ {id:'sector',l:'Wat voor zaak heeft u?',type:'t',ph:'bv. kapsalon, schrijnwerkerij, boekhoudkantoor'},
+ {id:'regio',l:'In welke regio werkt u?',type:'t',ph:'bv. Hasselt en 20 km rond'}]},
+{id:'verhaal',skip:1,t:'Uw verhaal',intro:'Vertel het zoals u het aan een nieuwe klant aan de toonbank zou vertellen. Hoe gewoner, hoe beter.',f:[
+ {id:'eenzin',l:'Wat doet u, in één zin?',type:'a',ph:'bv. Wij maken maatwerkkeukens in massief hout, van ontwerp tot plaatsing.',key:1},
+ {id:'ontstaan',l:'Hoe is de zaak ontstaan?',type:'a'},
+ {id:'anders',l:'Waarom kiezen klanten voor u en niet voor een ander?',type:'a',h:'Wat zeggen klanten zelf? Dat is vaak het beste antwoord.',key:1},
+ {id:'klant',l:'Wie is uw typische klant?',type:'a',ph:'bv. jonge gezinnen die verbouwen, kmo’s uit de buurt'},]},
+{id:'diensten',skip:1,t:'Diensten en prijzen',intro:'Alles wat u aanbiedt. Een korte uitleg per dienst volstaat.',f:[
+ {id:'dienstlijst',l:'Uw diensten of producten',type:'rep',one:'Dienst',add:'Nog een dienst toevoegen',sub:[{k:'naam',l:'Naam'},{k:'uitleg',l:'Wat houdt het in?',a:1},{k:'prijs',l:'Prijs of vanaf-prijs',ph:'bv. vanaf € 45'}],key:1},
+ {id:'focus',l:'Welke dienst wilt u het liefst meer verkopen?',type:'t'},
+ {id:'prijzen',l:'Mogen er prijzen op de website?',type:'r',o:['Ja, alle prijzen','Alleen vanaf-prijzen','Nee, prijs op aanvraag']},]},
+{id:'doel',t:'Wat moet de website doen?',intro:'Een website die één ding heel goed doet, werkt beter dan een die alles een beetje doet.',f:[
+ {id:'hoofddoel',l:'Wat is het belangrijkste doel?',type:'r',col:1,o:['Afspraken laten maken','Offerteaanvragen binnenkrijgen','Telefoontjes en berichten krijgen','Online verkopen','Vertrouwen geven aan wie u al kent'],key:1},
+ {id:'boeking',l:'Gebruikt u al een systeem voor afspraken of bestellingen?',type:'r',o:['Nee','Ja']},
+ {id:'boeknaam',l:'Welk systeem, en wat is de link?',type:'t',ph:'bv. Salonized, Calendly, Shopify',when:['boeking','Ja']},
+ {id:'talen',l:'In welke talen moet de website?',type:'c',o:['Nederlands','Frans','Engels','Duits']}]},
+{id:'praktisch',skip:1,t:'Uren en praktisch',intro:'Wat klanten willen weten voor ze langskomen of bellen.',f:[
+ {id:'uren',l:'Openingsuren',type:'hours',h:'Werkt u alleen op afspraak? Zet dat dan bij de eerste dag.',key:1},
+ {id:'uitz',l:'Uitzonderingen',type:'a',ph:'bv. jaarlijks verlof de laatste twee weken van juli, gesloten op feestdagen'},
+ {id:'bereik',l:'Parkeren en bereikbaarheid',type:'a',ph:'bv. gratis parking achter de zaak, bushalte op 100 m'},]},
+{id:'beeld',t:'Foto’s en huisstijl',intro:'Echte foto’s van uw zaak maken meer verschil dan eender welk ontwerp. Stuur liever te veel dan te weinig.',f:[
+ {id:'logo',l:'Heeft u een logo?',type:'r',col:1,o:['Ja, als bestand','Ja, maar het mag vernieuwd worden','Nee, nog geen logo'],key:1},
+ {id:'stijl',l:'Vaste kleuren of lettertypes?',type:'t',ph:'bv. donkergroen en wit, of: geen idee'},
+ {id:'fotos',l:'Welke foto’s heeft u al?',type:'c',col:1,o:['Uzelf of het team aan het werk','De zaak vanbinnen','De gevel of buitenkant','Afgewerkt werk of producten','Nog geen bruikbare foto’s']},
+ {id:'social',l:'Uw Instagram of Facebook',type:'t',ph:'bv. instagram.com/uwzaak',h:'Daar staan vaak al mooie foto’s die we mogen gebruiken.'},
+ {id:'fotolink',l:'Link naar uw foto’s en logo',type:'u',ph:'https://',h:'Via WeTransfer, Google Drive of Dropbox. Stuur de originele bestanden: foto’s via WhatsApp worden kleiner en minder scherp.',key:1},
+ {id:'sfeer',l:'Welk gevoel moet de website geven?',type:'chips',max:3,h:'Kies er maximaal drie.',o:['Warm','Sober','Luxueus','Ambachtelijk','Modern','Klassiek','Persoonlijk','Stoer','Natuurlijk','Zakelijk','Speels','Verfijnd']},
+ {id:'nietzien',l:'Wat wilt u zeker niet zien?',type:'a',ph:'bv. felle kleuren, stockfoto’s van lachende mensen in pak'}]},
+{id:'inspiratie',t:'Inspiratie',intro:'Voorbeelden uit eender welke sector helpen ons sneller dan een lange uitleg.',f:[
+ {id:'siteoordeel',l:'Wat werkt er goed of net niet aan uw huidige website?',type:'a',when:['site','*']},
+ {id:'mooi',l:'Websites die u mooi vindt, en waarom',type:'a',ph:'Plak de links en zet er kort bij wat u aanspreekt.'},]},
+{id:'bewijs',skip:1,t:'Reviews en realisaties',intro:'Wat anderen over u zeggen weegt zwaarder dan wat u zelf zegt. We gebruiken alleen wat echt is.',f:[
+ {id:'google',l:'Link naar uw Google-bedrijfsprofiel',type:'u',ph:'https://'},
+ {id:'revok',l:'Mogen we uw Google-reviews letterlijk overnemen, met de voornaam erbij?',type:'r',o:['Ja','Eerst overleggen','Nee']},
+ {id:'reviews',l:'Andere reacties van klanten',type:'a',h:'Een fijne mail of bericht van een klant? Plak het hier, met naam en gemeente als dat mag.'},
+ {id:'werk',l:'Projecten of realisaties om te tonen',type:'a',ph:'bv. renovatie badkamer in Genk, 2025: foto’s in de map'},
+ {id:'erkend',l:'Diploma’s, erkenningen, labels of merken waarmee u werkt',type:'a'},]},
+{id:'team',skip:1,t:'Het team',intro:'Mensen kiezen voor mensen. Een gezicht bij de naam doet veel.',f:[
+ {id:'tonen',l:'Wilt u het team tonen?',type:'r',o:['Ja, het hele team','Alleen mezelf','Liever niet']},
+ {id:'leden',l:'Wie werkt er?',type:'rep',one:'Persoon',add:'Nog iemand toevoegen',sub:[{k:'naam',l:'Naam'},{k:'rol',l:'Rol of specialiteit'},{k:'over',l:'Iets over deze persoon',a:1}]}]},
+{id:'paginas',skip:1,t:'Pagina’s en vragen',intro:'Wat moet er op de website staan? Twijfelt u, laat het dan open: we stellen het voor.',f:[
+ {id:'pag',l:'Welke onderdelen wilt u?',type:'c',o:['Diensten','Over ons','Prijzen','Realisaties','Team','Reviews','Veelgestelde vragen','Afspraak maken','Contact','Nieuws of blog','Vacatures','Webshop']},
+ {id:'faq',l:'Veelgestelde vragen met uw antwoord',type:'rep',one:'Vraag',add:'Nog een vraag toevoegen',sub:[{k:'v',l:'Vraag'},{k:'a',l:'Uw antwoord',a:1}]},
+ {id:'nog',l:'Nog iets dat we moeten weten?',type:'a',ph:'bv. een pagina of functie die u mist, een datum waartegen het klaar moet zijn'}]},
+];
+const F={};S.forEach(s=>s.f.forEach(f=>{f.sec=s.id;F[f.id]=f}));
+const KEY='di-vragenlijst-v1',$=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+const vis=f=>!f.when||(f.when[1]==='*'?!!String(st[f.when[0]]||'').trim():st[f.when[0]]===f.when[1]);
+const siteUrl=()=>String(st.site||'').trim();
+const skipped=s=>!!(s.skip&&st._skip&&st._skip[s.id]);
+const has=f=>{const v=st[f.id];if(f.type==='rep')return Array.isArray(v)&&v.some(r=>Object.values(r).some(x=>String(x||'').trim()));if(f.type==='hours')return !!v&&Object.values(v).some(d=>d.c||String(d.t||'').trim());if(Array.isArray(v))return v.length>0;return !!String(v||'').trim()};
+const TP={t:'text',e:'email',p:'tel',u:'url',d:'date'};
+
+function field(f){
+ const v=st[f.id],id=f.id,h=f.h?`<p class="h" id="h-${id}">${f.h}</p>`:'',db=f.h?` aria-describedby="h-${id}"`:'';let inner;
+ if(f.type==='r'||f.type==='c'||f.type==='chips'){
+  const multi=f.type!=='r',arr=Array.isArray(v)?v:[],full=f.max&&arr.length>=f.max;
+  inner=`<div class="opts${f.col?' col':''}">${f.o.map(o=>{const on=multi?arr.includes(o):v===o;return `<label class="opt"><input type="${multi?'checkbox':'radio'}" name="${id}" data-f="${id}" value="${esc(o)}"${on?' checked':''}${full&&!on?' disabled':''}><span>${esc(o)}</span></label>`}).join('')}</div>${f.max?`<p class="count" id="c-${id}">${arr.length} van ${f.max} gekozen</p>`:''}`;
+  return `<fieldset class="f" id="f-${id}"${vis(f)?'':' hidden'}${db}><legend class="l">${f.l}</legend>${h}${inner}</fieldset>`}
+ if(f.type==='rep'){
+  const rows=Array.isArray(v)&&v.length?v:[{}];
+  inner=rows.map((r,i)=>`<div class="row"><div class="rowhead"><span>${f.one} ${i+1}</span>${rows.length>1?`<button type="button" class="lnk" data-del="${id}" data-i="${i}">Verwijderen</button>`:'<span style="min-height:44px"></span>'}</div>${f.sub.map(s=>`<label class="sl">${s.l}${s.a?`<textarea rows="3" data-f="${id}" data-i="${i}" data-k="${s.k}">${esc(r[s.k])}</textarea>`:`<input type="text" data-f="${id}" data-i="${i}" data-k="${s.k}" value="${esc(r[s.k])}"${s.ph?` placeholder="${esc(s.ph)}"`:''}>`}</label>`).join('')}</div>`).join('')+`<button type="button" class="add" data-add="${id}">+ ${f.add}</button>`;
+  return `<fieldset class="f" id="f-${id}"${db}><legend class="l">${f.l}</legend>${h}${inner}</fieldset>`}
+ if(f.type==='hours'){
+  const u=v||{};
+  inner=DAYS.map(d=>{const x=u[d]||{};return `<div class="day"><span class="dn" id="d-${d}">${d}</span><input type="text" data-f="uren" data-day="${d}" data-k="t" value="${esc(x.t)}" placeholder="bv. 9:00–12:00 en 13:30–18:00" aria-labelledby="d-${d}"${x.c?' disabled':''}><label class="cl"><input type="checkbox" data-f="uren" data-day="${d}" data-k="c"${x.c?' checked':''}>Gesloten</label></div>`}).join('');
+  return `<fieldset class="f" id="f-${id}"${db}><legend class="l">${f.l}</legend>${h}${inner}</fieldset>`}
+ const ph=f.ph?` placeholder="${esc(f.ph)}"`:'',ac=f.ac?` autocomplete="${f.ac}"`:'';
+ inner=f.type==='a'?`<textarea id="i-${id}" data-f="${id}" rows="4"${ph}${db}>${esc(v)}</textarea>`:`<input id="i-${id}" type="${TP[f.type]}" data-f="${id}" value="${esc(v)}"${ph}${ac}${db}>`;
+ return `<div class="f" id="f-${id}"${vis(f)?'':' hidden'}><label class="l" for="i-${id}">${f.l}</label>${h}${inner}</div>`}
+
+function secHTML(s){const on=skipped(s);return `<section class="s" id="${s.id}" aria-labelledby="t-${s.id}"><h2 id="t-${s.id}">${s.t}</h2><p class="intro">${s.intro}</p>${s.skip?`<label class="skip" id="k-${s.id}"><input type="checkbox" data-skip="${s.id}"${on?' checked':''}><span>Dit staat al goed op mijn huidige website<small>Dan slaan we dit onderdeel over en halen we het van uw site.</small></span></label><p class="skipwarn" id="w-${s.id}"${on&&!siteUrl()?'':' hidden'}>Vul bij <a href="#f-site">Uw zaak</a> nog de link naar uw huidige website in.</p>`:''}<div class="body" id="b-${s.id}"${on?' hidden':''}>${s.f.map(field).join('')}</div></section>`}
+function skipBoxes(){S.forEach(s=>{if(!s.skip)return;$('b-'+s.id).hidden=skipped(s);$('w-'+s.id).hidden=!(skipped(s)&&!siteUrl())})}
+$('form').innerHTML=S.map(secHTML).join('');
+$('toc').innerHTML=S.map(s=>`<li><a href="#${s.id}" data-s="${s.id}">${s.t}<span id="n-${s.id}"></span></a></li>`).join('')+`<li><a href="#versturen" data-s="versturen">Versturen</a></li>`;
+
+let tmr;
+function save(){clearTimeout(tmr);tmr=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st));const d=new Date();$('saved').textContent=`Bewaard om ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}catch(e){$('saved').textContent='Niet bewaard: uw browser laat dat hier niet toe. Laat dit venster open tot u klaar bent.'}},300)}
+
+function prog(){
+ let A=0,T=0;const open=[];
+ S.forEach(s=>{let a=0,t=0;const sk=skipped(s);s.f.forEach(f=>{if(!vis(f))return;t++;if(sk||has(f))a++;else if(f.key)open.push(f)});A+=a;T+=t;const n=$('n-'+s.id);n.textContent=`${a}/${t}`;n.parentElement.classList.toggle('done',a===t)});
+ const p=Math.round(A/T*100);$('bar').style.width=p+'%';$('meter').style.width=p+'%';
+ $('mtxt').textContent=`U heeft ${A} van de ${T} vragen beantwoord.`;
+ $('open').innerHTML=open.length?`Nog open, en belangrijk voor ons: ${open.map(f=>`<a href="#f-${f.id}">${esc(f.l.replace(/\?$/,''))}</a>`).join(', ')}.`:'Alle belangrijke vragen zijn beantwoord. Dank u wel.';
+ $('resume').textContent=A?`U was al begonnen: ${A} van ${T} beantwoord.`:'';
+ const b=String(st.bedrijf||'').trim();
+ $('mail').href='mailto:info@digital-impression.be?subject='+encodeURIComponent('Vragenlijst website'+(b?' – '+b:''))+'&body='+encodeURIComponent('Hallo Stijn,\n\nIn bijlage vindt u de ingevulde vragenlijst'+(b?' voor '+b:'')+'.\n'+(st.fotolink?'\nFoto’s en logo: '+st.fotolink+'\n':'')+'\nMet vriendelijke groeten,\n'+(st.naam||''));
+ $('wa').href='https://wa.me/32496251445?text='+encodeURIComponent('Hallo Stijn, hierbij de ingevulde vragenlijst voor de website'+(b?' van '+b:'')+'.')}
+
+function edit(e){
+ const el=e.target;if(el.dataset&&el.dataset.skip){st._skip=st._skip||{};st._skip[el.dataset.skip]=el.checked;skipBoxes();save();prog();return}
+ const id=el.dataset&&el.dataset.f;if(!id)return;const f=F[id];
+ if(f.type==='rep'){const rows=Array.isArray(st[id])&&st[id].length?st[id]:[{}];st[id]=rows;rows[+el.dataset.i]=rows[+el.dataset.i]||{};rows[+el.dataset.i][el.dataset.k]=el.value}
+ else if(f.type==='hours'){st.uren=st.uren||{};const d=st.uren[el.dataset.day]=st.uren[el.dataset.day]||{t:'',c:false};if(el.dataset.k==='c'){d.c=el.checked;el.closest('.day').querySelector('input[type=text]').disabled=el.checked}else d.t=el.value}
+ else if(f.type==='c'||f.type==='chips'){const box=$('f-'+id);st[id]=[...box.querySelectorAll('input:checked')].map(x=>x.value);if(f.max){const full=st[id].length>=f.max;box.querySelectorAll('input').forEach(x=>{x.disabled=full&&!x.checked});$('c-'+id).textContent=`${st[id].length} van ${f.max} gekozen`}}
+ else if(f.type==='r'){if(el.checked)st[id]=el.value}
+ else st[id]=el.value;
+ S.forEach(s=>s.f.forEach(g=>{if(g.when&&g.when[0]===id)$('f-'+g.id).hidden=!vis(g)}));
+ if(id==='site')skipBoxes();
+ save();prog()}
+$('form').addEventListener('input',edit);$('form').addEventListener('change',edit);
+
+function redraw(id){const f=F[id],old=$('f-'+id),tmp=document.createElement('div');tmp.innerHTML=field(f);old.replaceWith(tmp.firstElementChild)}
+$('form').addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+ if(a){const id=a.dataset.add;st[id]=Array.isArray(st[id])&&st[id].length?st[id]:[{}];st[id].push({});redraw(id);const rows=$('f-'+id).querySelectorAll('.row');rows[rows.length-1].querySelector('input,textarea').focus();save();prog()}
+ if(d){const id=d.dataset.del;st[id].splice(+d.dataset.i,1);redraw(id);save();prog()}});
+
+function line(f){
+ const v=st[f.id];
+ if(f.type==='rep'){const rows=(v||[]).filter(r=>Object.values(r).some(x=>String(x||'').trim()));return rows.length?rows.map((r,i)=>`  ${i+1}. `+f.sub.filter(s=>String(r[s.k]||'').trim()).map(s=>`${s.l}: ${String(r[s.k]).trim()}`).join('\n     ')).join('\n'):'  —'}
+ if(f.type==='hours'){const u=v||{};return DAYS.map(d=>{const x=u[d]||{};return `  ${d}: ${x.c?'gesloten':(String(x.t||'').trim()||'—')}`}).join('\n')}
+ if(Array.isArray(v))return '  '+(v.length?v.join(', '):'—');
+ return '  '+(String(v||'').trim().replace(/\n/g,'\n  ')||'—')}
+function text(){
+ const d=new Date(),out=[`VRAGENLIJST NIEUWE WEBSITE${st.bedrijf?' – '+String(st.bedrijf).trim():''}`,`Ingevuld op ${d.toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'})}`,'Voor Digital Impression · info@digital-impression.be · 0496 25 14 45',''];
+ S.forEach(s=>{out.push('','== '+s.t.toUpperCase()+' ==','',secText(s))});
+ return out.join('\n')}
+function secText(s){if(skipped(s))return 'Overgeslagen: zie huidige website'+(siteUrl()?', '+siteUrl():' (link niet ingevuld)');return s.f.filter(vis).map(f=>f.l+'\n'+line(f)).join('\n\n')}
+
+/* ===== Automatisch verzenden via FormSubmit (werkt op uw eigen website, niet in de Claude-voorvertoning) =====
+   SEND_TO: na de eerste test krijgt u van FormSubmit een geheime code; die mag hier in de plaats van het e-mailadres. */
+const SEND_TO='info@digital-impression.be';
+const AUTORESPONSE='Bedankt! We hebben uw vragenlijst goed ontvangen. Stijn bekijkt uw antwoorden en neemt contact met u op. Nog vragen of foto’s na te sturen? Antwoord gerust op info@digital-impression.be of bel 0496 25 14 45. Met vriendelijke groeten, Digital Impression';
+function send(){
+ const em=String(st.email||'').trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('msg').innerHTML='Vul eerst <a href="#f-email">uw e-mailadres</a> in, dan kunnen we u een bevestiging sturen.';return}
+ if(!String(st.bedrijf||'').trim()){$('msg').innerHTML='Vul eerst <a href="#f-bedrijf">de naam van uw zaak</a> in.';return}
+ if(window.claude&&typeof window.claude.use==='function'){msg('Dit is de voorvertoning: verzenden werkt pas op de versie op uw eigen website. Gebruik hier "Bewaar als bestand".');return}
+ const b=String(st.bedrijf).trim(),fm=document.createElement('form');
+ fm.method='POST';fm.action='https://formsubmit.co/'+encodeURIComponent(SEND_TO);fm.acceptCharset='UTF-8';fm.style.display='none';
+ const add=(n,v)=>{const t=document.createElement('textarea');t.name=n;t.value=v;fm.appendChild(t)};
+ const i=document.createElement('input');i.type='email';i.name='email';i.value=em;fm.appendChild(i);
+ add('_subject','Vragenlijst website – '+b);add('_template','table');add('_autoresponse',AUTORESPONSE);
+ add('_next',location.href.split('#')[0]+'#verzonden');
+ add('Zaak',b);add('Contactpersoon',String(st.naam||'—'));add('Telefoon',String(st.tel||'—'));add('Foto’s en logo',String(st.fotolink||'—'));
+ S.forEach(s=>add(s.t,secText(s)));
+ add('Volledige tekst (om te kopiëren)',text());
+ st._verzonden=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ msg('Bezig met verzenden…');document.body.appendChild(fm);fm.submit()}
+$('go').addEventListener('click',send);
+function sentNote(){const d=st._verzonden?new Date(st._verzonden):null;if(!d||isNaN(d))return;const n=$('done');n.hidden=false;n.textContent=(location.hash==='#verzonden'?'Verzonden, dank u wel! ':'')+`Laatst verzonden op ${d.toLocaleDateString('nl-BE',{day:'numeric',month:'long'})} om ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}. Kijk in uw mailbox (en bij ongewenste mail) voor de bevestiging.`;if(location.hash==='#verzonden')$('versturen').scrollIntoView()}
+sentNote();
+function fname(){const b=String(st.bedrijf||'').normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,60);return `Vragenlijst website${b?' - '+b:''}.txt`}
+const msg=t=>{$('msg').textContent=t};
+const dlp=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(undefined);
+function showCopy(){$('ctext').value=text();$('copybox').classList.add('show');$('ctext').focus();$('ctext').select()}
+$('dl').addEventListener('click',async()=>{
+ const data=text(),name=fname(),dl=await dlp;
+ if(dl){try{await dl.save({filename:name,data});msg('Het bestand is bewaard. Voeg het toe aan uw mail of WhatsApp-bericht.')}catch(err){if(err&&err.code==='declined')msg('Bewaren geannuleerd.');else{msg('Bewaren lukt hier niet. De antwoorden staan hieronder om te kopiëren.');showCopy()}}return}
+ if(dl===null){msg('Bewaren lukt niet in deze weergave. De antwoorden staan hieronder om te kopiëren.');showCopy();return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);msg(`Het bestand „${name}” staat bij uw downloads.`)}catch(err){msg('Bewaren lukt niet. De antwoorden staan hieronder om te kopiëren.');showCopy()}});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());msg('Gekopieerd. Plak de antwoorden in een mail of bericht.')}catch(err){msg('Automatisch kopiëren lukt hier niet. Selecteer de tekst hieronder.');showCopy()}});
+$('r1').addEventListener('click',()=>{$('reset').classList.add('asking');$('r3').focus()});
+$('r3').addEventListener('click',()=>{$('reset').classList.remove('asking');$('r1').focus()});
+$('r2').addEventListener('click',()=>{st={};try{localStorage.removeItem(KEY)}catch(e){}$('form').innerHTML=S.map(secHTML).join('');$('reset').classList.remove('asking');$('copybox').classList.remove('show');$('saved').textContent='';$('done').hidden=true;msg('Alles is gewist.');prog();watch()});
+
+const links=[...document.querySelectorAll('#toc a')];
+let io;
+function watch(){if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.s===x.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section.s, #versturen').forEach(s=>io.observe(s))}
+watch();prog();
+}
+</script>
+</body>
+</html>
