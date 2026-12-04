@@ -90,13 +90,31 @@ a{color:inherit}
 <style>
 .wrap{max-width:1120px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:0 max(5vw,16px)}
 .toc{padding-top:64px}
-.toc ol{list-style:none;margin:0;padding:0;position:sticky;top:28px}
-.toc a{display:flex;justify-content:space-between;gap:12px;padding:9px 0 9px 14px;border-left:1px solid var(--line);text-decoration:none;color:var(--mut);font-size:15px}
-.toc a:hover{color:var(--ink)}
-.toc a.on{color:var(--ink);border-left:2px solid var(--gold);padding-left:13px;font-weight:600}
-.toc a span{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.toc a.done span{color:var(--gt)}
-.toc .saved{margin:18px 0 0 14px;font-size:13px;color:var(--mut)}
+.stick{position:sticky;top:28px}
+.tochead{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mut);margin-bottom:10px}
+.tochead b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tocbar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
+.tocbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:12px;padding:8px 10px;margin:0 -10px;border-radius:6px;text-decoration:none;color:var(--mut);font-size:15px;line-height:1.3}
+.toc a:hover{color:var(--ink);background:light-dark(rgba(14,28,58,.05),rgba(241,236,225,.06))}
+.toc a .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a .st{flex:none;width:16px;height:16px;display:block}
+.toc a .st svg{display:block;width:16px;height:16px}
+.toc a.done{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:600;background:light-dark(rgba(201,162,39,.12),rgba(201,162,39,.14))}
+.toc .saved{margin:16px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .toc{padding-top:20px;border-bottom:1px solid var(--line)}
+  .stick{position:static}
+  .tocbar{margin-bottom:14px}
+  .toc ol{display:flex;overflow-x:auto;gap:6px;padding-bottom:12px;scrollbar-width:thin}
+  .toc li{flex:none}
+  .toc a{margin:0;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 12px;min-height:44px;gap:8px}
+  .toc a.on{border-color:var(--gold)}
+  .toc .saved{margin:0 0 12px}
+}
 main{max-width:680px;padding-bottom:40px}
 section.s{padding:64px 0 28px;border-bottom:1px solid var(--line)}
 section.s:last-child{border-bottom:0}
@@ -155,7 +173,7 @@ input:hover,textarea:hover{border-color:light-dark(rgba(14,28,58,.32),rgba(241,2
 }
 </style>
 <div class="wrap">
-  <nav class="toc" aria-label="Onderdelen"><ol id="toc"></ol><p class="saved" id="saved" aria-live="polite"></p></nav>
+  <nav class="toc" aria-label="Onderdelen"><div class="stick"><div class="tochead"><span>Uw voortgang</span><b id="tocpct">0%</b></div><div class="tocbar" aria-hidden="true"><i id="tocbar"></i></div><ol id="toc"></ol><p class="saved" id="saved" aria-live="polite"></p></div></nav>
   <main id="form"><p style="padding-top:64px;color:var(--mut)">De vragenlijst wordt geladen…</p></main>
 </div>
 
@@ -222,7 +240,7 @@ footer a{color:rgba(245,241,232,.8);text-decoration:none}
 {
 const DAYS=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
 const S=[
-{id:'zaak',t:'Uw zaak',intro:'De gegevens zoals ze op de website moeten komen. Klopt iets niet op uw Google-profiel? Zet het hier juist.',f:[
+{id:'zaak',nav:'Uw zaak',t:'Uw zaak',intro:'De gegevens zoals ze op de website moeten komen. Klopt iets niet op uw Google-profiel? Zet het hier juist.',f:[
  {id:'bedrijf',l:'Naam van de zaak',type:'t',ac:'organization',key:1},
  {id:'site',l:'Heeft u al een website?',type:'u',ph:'https://',h:'Dan kunt u verderop elk onderdeel overslaan dat daar al goed op staat. Wij halen het er dan zelf af.'},
  {id:'naam',l:'Uw naam',type:'t',ac:'name'},
@@ -232,25 +250,25 @@ const S=[
  {id:'btw',l:'Ondernemingsnummer',type:'t',ph:'BE 0123.456.789',h:'Dat moet wettelijk onderaan de website staan.'},
  {id:'sector',l:'Wat voor zaak heeft u?',type:'t',ph:'bv. kapsalon, schrijnwerkerij, boekhoudkantoor'},
  {id:'regio',l:'In welke regio werkt u?',type:'t',ph:'bv. Hasselt en 20 km rond'}]},
-{id:'verhaal',skip:1,t:'Uw verhaal',intro:'Vertel het zoals u het aan een nieuwe klant aan de toonbank zou vertellen. Hoe gewoner, hoe beter.',f:[
+{id:'verhaal',nav:'Uw verhaal',skip:1,t:'Uw verhaal',intro:'Vertel het zoals u het aan een nieuwe klant aan de toonbank zou vertellen. Hoe gewoner, hoe beter.',f:[
  {id:'eenzin',l:'Wat doet u, in één zin?',type:'a',ph:'bv. Wij maken maatwerkkeukens in massief hout, van ontwerp tot plaatsing.',key:1},
  {id:'ontstaan',l:'Hoe is de zaak ontstaan?',type:'a'},
  {id:'anders',l:'Waarom kiezen klanten voor u en niet voor een ander?',type:'a',h:'Wat zeggen klanten zelf? Dat is vaak het beste antwoord.',key:1},
  {id:'klant',l:'Wie is uw typische klant?',type:'a',ph:'bv. jonge gezinnen die verbouwen, kmo’s uit de buurt'},]},
-{id:'diensten',skip:1,t:'Diensten en prijzen',intro:'Alles wat u aanbiedt. Een korte uitleg per dienst volstaat.',f:[
+{id:'diensten',nav:'Diensten',skip:1,t:'Diensten en prijzen',intro:'Alles wat u aanbiedt. Een korte uitleg per dienst volstaat.',f:[
  {id:'dienstlijst',l:'Uw diensten of producten',type:'rep',one:'Dienst',add:'Nog een dienst toevoegen',sub:[{k:'naam',l:'Naam'},{k:'uitleg',l:'Wat houdt het in?',a:1},{k:'prijs',l:'Prijs of vanaf-prijs',ph:'bv. vanaf € 45'}],key:1},
  {id:'focus',l:'Welke dienst wilt u het liefst meer verkopen?',type:'t'},
  {id:'prijzen',l:'Mogen er prijzen op de website?',type:'r',o:['Ja, alle prijzen','Alleen vanaf-prijzen','Nee, prijs op aanvraag']},]},
-{id:'doel',t:'Wat moet de website doen?',intro:'Een website die één ding heel goed doet, werkt beter dan een die alles een beetje doet.',f:[
+{id:'doel',nav:'Doel van de site',t:'Wat moet de website doen?',intro:'Een website die één ding heel goed doet, werkt beter dan een die alles een beetje doet.',f:[
  {id:'hoofddoel',l:'Wat is het belangrijkste doel?',type:'r',col:1,o:['Afspraken laten maken','Offerteaanvragen binnenkrijgen','Telefoontjes en berichten krijgen','Online verkopen','Vertrouwen geven aan wie u al kent'],key:1},
  {id:'boeking',l:'Gebruikt u al een systeem voor afspraken of bestellingen?',type:'r',o:['Nee','Ja']},
  {id:'boeknaam',l:'Welk systeem, en wat is de link?',type:'t',ph:'bv. Salonized, Calendly, Shopify',when:['boeking','Ja']},
  {id:'talen',l:'In welke talen moet de website?',type:'c',o:['Nederlands','Frans','Engels','Duits']}]},
-{id:'praktisch',skip:1,t:'Uren en praktisch',intro:'Wat klanten willen weten voor ze langskomen of bellen.',f:[
+{id:'praktisch',nav:'Uren en praktisch',skip:1,t:'Uren en praktisch',intro:'Wat klanten willen weten voor ze langskomen of bellen.',f:[
  {id:'uren',l:'Openingsuren',type:'hours',h:'Werkt u alleen op afspraak? Zet dat dan bij de eerste dag.',key:1},
  {id:'uitz',l:'Uitzonderingen',type:'a',ph:'bv. jaarlijks verlof de laatste twee weken van juli, gesloten op feestdagen'},
  {id:'bereik',l:'Parkeren en bereikbaarheid',type:'a',ph:'bv. gratis parking achter de zaak, bushalte op 100 m'},]},
-{id:'beeld',t:'Foto’s en huisstijl',intro:'Echte foto’s van uw zaak maken meer verschil dan eender welk ontwerp. Stuur liever te veel dan te weinig.',f:[
+{id:'beeld',nav:'Foto’s en stijl',t:'Foto’s en huisstijl',intro:'Echte foto’s van uw zaak maken meer verschil dan eender welk ontwerp. Stuur liever te veel dan te weinig.',f:[
  {id:'logo',l:'Heeft u een logo?',type:'r',col:1,o:['Ja, als bestand','Ja, maar het mag vernieuwd worden','Nee, nog geen logo'],key:1},
  {id:'stijl',l:'Vaste kleuren of lettertypes?',type:'t',ph:'bv. donkergroen en wit, of: geen idee'},
  {id:'fotos',l:'Welke foto’s heeft u al?',type:'c',col:1,o:['Uzelf of het team aan het werk','De zaak vanbinnen','De gevel of buitenkant','Afgewerkt werk of producten','Nog geen bruikbare foto’s']},
@@ -258,19 +276,19 @@ const S=[
  {id:'fotolink',l:'Link naar uw foto’s en logo',type:'u',ph:'https://',h:'Via WeTransfer, Google Drive of Dropbox. Stuur de originele bestanden: foto’s via WhatsApp worden kleiner en minder scherp.',key:1},
  {id:'sfeer',l:'Welk gevoel moet de website geven?',type:'chips',max:3,h:'Kies er maximaal drie.',o:['Warm','Sober','Luxueus','Ambachtelijk','Modern','Klassiek','Persoonlijk','Stoer','Natuurlijk','Zakelijk','Speels','Verfijnd']},
  {id:'nietzien',l:'Wat wilt u zeker niet zien?',type:'a',ph:'bv. felle kleuren, stockfoto’s van lachende mensen in pak'}]},
-{id:'inspiratie',t:'Inspiratie',intro:'Voorbeelden uit eender welke sector helpen ons sneller dan een lange uitleg.',f:[
+{id:'inspiratie',nav:'Inspiratie',t:'Inspiratie',intro:'Voorbeelden uit eender welke sector helpen ons sneller dan een lange uitleg.',f:[
  {id:'siteoordeel',l:'Wat werkt er goed of net niet aan uw huidige website?',type:'a',when:['site','*']},
  {id:'mooi',l:'Websites die u mooi vindt, en waarom',type:'a',ph:'Plak de links en zet er kort bij wat u aanspreekt.'},]},
-{id:'bewijs',skip:1,t:'Reviews en realisaties',intro:'Wat anderen over u zeggen weegt zwaarder dan wat u zelf zegt. We gebruiken alleen wat echt is.',f:[
+{id:'bewijs',nav:'Reviews',skip:1,t:'Reviews en realisaties',intro:'Wat anderen over u zeggen weegt zwaarder dan wat u zelf zegt. We gebruiken alleen wat echt is.',f:[
  {id:'google',l:'Link naar uw Google-bedrijfsprofiel',type:'u',ph:'https://'},
  {id:'revok',l:'Mogen we uw Google-reviews letterlijk overnemen, met de voornaam erbij?',type:'r',o:['Ja','Eerst overleggen','Nee']},
  {id:'reviews',l:'Andere reacties van klanten',type:'a',h:'Een fijne mail of bericht van een klant? Plak het hier, met naam en gemeente als dat mag.'},
  {id:'werk',l:'Projecten of realisaties om te tonen',type:'a',ph:'bv. renovatie badkamer in Genk, 2025: foto’s in de map'},
  {id:'erkend',l:'Diploma’s, erkenningen, labels of merken waarmee u werkt',type:'a'},]},
-{id:'team',skip:1,t:'Het team',intro:'Mensen kiezen voor mensen. Een gezicht bij de naam doet veel.',f:[
+{id:'team',nav:'Team',skip:1,t:'Het team',intro:'Mensen kiezen voor mensen. Een gezicht bij de naam doet veel.',f:[
  {id:'tonen',l:'Wilt u het team tonen?',type:'r',o:['Ja, het hele team','Alleen mezelf','Liever niet']},
  {id:'leden',l:'Wie werkt er?',type:'rep',one:'Persoon',add:'Nog iemand toevoegen',sub:[{k:'naam',l:'Naam'},{k:'rol',l:'Rol of specialiteit'},{k:'over',l:'Iets over deze persoon',a:1}]}]},
-{id:'paginas',skip:1,t:'Pagina’s en vragen',intro:'Wat moet er op de website staan? Twijfelt u, laat het dan open: we stellen het voor.',f:[
+{id:'paginas',nav:'Pagina’s',skip:1,t:'Pagina’s en vragen',intro:'Wat moet er op de website staan? Twijfelt u, laat het dan open: we stellen het voor.',f:[
  {id:'pag',l:'Welke onderdelen wilt u?',type:'c',o:['Diensten','Over ons','Prijzen','Realisaties','Team','Reviews','Veelgestelde vragen','Afspraak maken','Contact','Nieuws of blog','Vacatures','Webshop']},
  {id:'faq',l:'Veelgestelde vragen met uw antwoord',type:'rep',one:'Vraag',add:'Nog een vraag toevoegen',sub:[{k:'v',l:'Vraag'},{k:'a',l:'Uw antwoord',a:1}]},
  {id:'nog',l:'Nog iets dat we moeten weten?',type:'a',ph:'bv. een pagina of functie die u mist, een datum waartegen het klaar moet zijn'}]},
@@ -306,15 +324,17 @@ function field(f){
 function secHTML(s){const on=skipped(s);return `<section class="s" id="${s.id}" aria-labelledby="t-${s.id}"><h2 id="t-${s.id}">${s.t}</h2><p class="intro">${s.intro}</p>${s.skip?`<label class="skip" id="k-${s.id}"><input type="checkbox" data-skip="${s.id}"${on?' checked':''}><span>Dit staat al goed op mijn huidige website<small>Dan slaan we dit onderdeel over en halen we het van uw site.</small></span></label><p class="skipwarn" id="w-${s.id}"${on&&!siteUrl()?'':' hidden'}>Vul bij <a href="#f-site">Uw zaak</a> nog de link naar uw huidige website in.</p>`:''}<div class="body" id="b-${s.id}"${on?' hidden':''}>${s.f.map(field).join('')}</div></section>`}
 function skipBoxes(){S.forEach(s=>{if(!s.skip)return;$('b-'+s.id).hidden=skipped(s);$('w-'+s.id).hidden=!(skipped(s)&&!siteUrl())})}
 $('form').innerHTML=S.map(secHTML).join('');
-$('toc').innerHTML=S.map(s=>`<li><a href="#${s.id}" data-s="${s.id}">${s.t}<span id="n-${s.id}"></span></a></li>`).join('')+`<li><a href="#versturen" data-s="versturen">Versturen</a></li>`;
+$('toc').innerHTML=S.map(s=>`<li><a href="#${s.id}" data-s="${s.id}"><span class="st" id="n-${s.id}"></span><span class="nm">${s.nav}</span></a></li>`).join('')+`<li><a href="#versturen" data-s="versturen"><span class="st"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">Versturen</span></a></li>`;
+const C=2*Math.PI*6.25;
+function ring(a,t,sk){if(t&&a>=t)return `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--gold)"/><path d="M4.7 8.2l2.1 2.1 4.5-4.6" fill="none" stroke="#0E1C3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;const p=t?a/t:0;return `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>${p>0?`<circle cx="8" cy="8" r="6.25" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="${(p*C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 8 8)" stroke-linecap="round"/>`:''}</svg>`}
 
 let tmr;
 function save(){clearTimeout(tmr);tmr=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st));const d=new Date();$('saved').textContent=`Bewaard om ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}catch(e){$('saved').textContent='Niet bewaard: uw browser laat dat hier niet toe. Laat dit venster open tot u klaar bent.'}},300)}
 
 function prog(){
  let A=0,T=0;const open=[];
- S.forEach(s=>{let a=0,t=0;const sk=skipped(s);s.f.forEach(f=>{if(!vis(f))return;t++;if(sk||has(f))a++;else if(f.key)open.push(f)});A+=a;T+=t;const n=$('n-'+s.id);n.textContent=`${a}/${t}`;n.parentElement.classList.toggle('done',a===t)});
- const p=Math.round(A/T*100);$('bar').style.width=p+'%';$('meter').style.width=p+'%';
+ S.forEach(s=>{let a=0,t=0;const sk=skipped(s);s.f.forEach(f=>{if(!vis(f))return;t++;if(sk||has(f))a++;else if(f.key)open.push(f)});A+=a;T+=t;const n=$('n-'+s.id);n.innerHTML=ring(a,t,sk);n.parentElement.classList.toggle('done',a===t);n.parentElement.setAttribute('aria-label',`${s.t}: ${sk?'overgeslagen':a+' van '+t+' beantwoord'}`)});
+ const p=Math.round(A/T*100);$('bar').style.width=p+'%';$('tocbar').style.width=p+'%';$('tocpct').textContent=p+'%';$('meter').style.width=p+'%';
  $('mtxt').textContent=`U heeft ${A} van de ${T} vragen beantwoord.`;
  $('open').innerHTML=open.length?`Nog open, en belangrijk voor ons: ${open.map(f=>`<a href="#f-${f.id}">${esc(f.l.replace(/\?$/,''))}</a>`).join(', ')}.`:'Alle belangrijke vragen zijn beantwoord. Dank u wel.';
  $('resume').textContent=A?`U was al begonnen: ${A} van ${T} beantwoord.`:'';
