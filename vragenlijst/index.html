@@ -363,7 +363,7 @@ function send(){
  if(!String(st.bedrijf||'').trim()){$('msg').innerHTML='Vul eerst <a href="#f-bedrijf">de naam van uw zaak</a> in.';return}
  if(window.claude&&typeof window.claude.use==='function'){msg('Dit is de voorvertoning: verzenden werkt pas op de versie op uw eigen website. Gebruik hier "Bewaar als bestand".');return}
  const b=String(st.bedrijf).trim(),fm=document.createElement('form');
- fm.method='POST';fm.action='https://formsubmit.co/'+encodeURIComponent(SEND_TO);fm.acceptCharset='UTF-8';fm.style.display='none';
+ fm.method='POST';fm.action='https://formsubmit.co/'+SEND_TO;fm.acceptCharset='UTF-8';fm.style.display='none';
  const add=(n,v)=>{const t=document.createElement('textarea');t.name=n;t.value=v;fm.appendChild(t)};
  const i=document.createElement('input');i.type='email';i.name='email';i.value=em;fm.appendChild(i);
  add('_subject','Vragenlijst website – '+b);add('_template','table');add('_autoresponse',AUTORESPONSE);
