@@ -211,7 +211,7 @@ footer a{color:rgba(245,241,232,.8);text-decoration:none}
 <section class="send" id="versturen" aria-labelledby="sh">
   <div class="in">
     <h2 id="sh">Uw antwoorden doorsturen</h2>
-    <p>Klik op verzenden: Stijn ontvangt uw antwoorden meteen en u krijgt een bevestiging in uw mailbox. Later nog iets aanvullen? Uw antwoorden blijven hier staan, u kunt gewoon opnieuw verzenden.</p>
+    <p>Klik op verzenden: Stijn ontvangt uw antwoorden meteen. Heeft u uw e-mailadres ingevuld, dan krijgt u ook een bevestiging. Later nog iets aanvullen? Uw antwoorden blijven hier staan, u kunt gewoon opnieuw verzenden.</p>
     <p class="done" id="done" hidden></p>
     <div class="meter" aria-hidden="true"><i id="meter"></i></div>
     <p class="mtxt" id="mtxt"></p>
@@ -378,15 +378,13 @@ function secText(s){if(skipped(s))return 'Overgeslagen: zie huidige website'+(si
 const SEND_TO='info@digital-impression.be';
 const AUTORESPONSE='Bedankt! We hebben uw vragenlijst goed ontvangen. Stijn bekijkt uw antwoorden en neemt contact met u op. Nog vragen of foto’s na te sturen? Antwoord gerust op info@digital-impression.be of bel 0496 25 14 45. Met vriendelijke groeten, Digital Impression';
 function send(){
- const em=String(st.email||'').trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('msg').innerHTML='Vul eerst <a href="#f-email">uw e-mailadres</a> in, dan kunnen we u een bevestiging sturen.';return}
- if(!String(st.bedrijf||'').trim()){$('msg').innerHTML='Vul eerst <a href="#f-bedrijf">de naam van uw zaak</a> in.';return}
+ const em=String(st.email||'').trim(),okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
  if(window.claude&&typeof window.claude.use==='function'){msg('Dit is de voorvertoning: verzenden werkt pas op de versie op uw eigen website. Gebruik hier "Bewaar als bestand".');return}
- const b=String(st.bedrijf).trim(),fm=document.createElement('form');
+ const b=String(st.bedrijf||'').trim()||'(naam niet ingevuld)',fm=document.createElement('form');
  fm.method='POST';fm.action='https://formsubmit.co/'+SEND_TO;fm.acceptCharset='UTF-8';fm.style.display='none';
  const add=(n,v)=>{const t=document.createElement('textarea');t.name=n;t.value=v;fm.appendChild(t)};
- const i=document.createElement('input');i.type='email';i.name='email';i.value=em;fm.appendChild(i);
- add('_subject','Vragenlijst website – '+b);add('_template','table');add('_autoresponse',AUTORESPONSE);
+ if(okMail){const i=document.createElement('input');i.type='email';i.name='email';i.value=em;fm.appendChild(i);add('_autoresponse',AUTORESPONSE)}
+ add('_subject','Vragenlijst website – '+b);add('_template','table');
  add('_next',location.href.split('#')[0]+'#verzonden');
  add('Zaak',b);add('Contactpersoon',String(st.naam||'—'));add('Telefoon',String(st.tel||'—'));add('Foto’s en logo',String(st.fotolink||'—'));
  S.forEach(s=>add(s.t,secText(s)));
@@ -394,7 +392,7 @@ function send(){
  st._verzonden=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
  msg('Bezig met verzenden…');document.body.appendChild(fm);fm.submit()}
 $('go').addEventListener('click',send);
-function sentNote(){const d=st._verzonden?new Date(st._verzonden):null;if(!d||isNaN(d))return;const n=$('done');n.hidden=false;n.textContent=(location.hash==='#verzonden'?'Verzonden, dank u wel! ':'')+`Laatst verzonden op ${d.toLocaleDateString('nl-BE',{day:'numeric',month:'long'})} om ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}. Kijk in uw mailbox (en bij ongewenste mail) voor de bevestiging.`;if(location.hash==='#verzonden')$('versturen').scrollIntoView()}
+function sentNote(){const d=st._verzonden?new Date(st._verzonden):null;if(!d||isNaN(d))return;const n=$('done');n.hidden=false;n.textContent=(location.hash==='#verzonden'?'Verzonden, dank u wel! ':'')+`Laatst verzonden op ${d.toLocaleDateString('nl-BE',{day:'numeric',month:'long'})} om ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}. `+(String(st.email||'').includes('@')?' Kijk in uw mailbox (en bij ongewenste mail) voor de bevestiging.':'');if(location.hash==='#verzonden')$('versturen').scrollIntoView()}
 sentNote();
 function fname(){const b=String(st.bedrijf||'').normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,60);return `Vragenlijst website${b?' - '+b:''}.txt`}
 const msg=t=>{$('msg').textContent=t};
