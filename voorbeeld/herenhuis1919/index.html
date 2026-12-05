@@ -10,7 +10,7 @@
 <meta property="og:title" content="Herenhuis1919: B&amp;B in Reninge">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/herenhuis1919/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%2316243a%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23e3ad3e%27%3EH%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/kamer-blauw.webp" as="image">
+<link rel="preload" href="img/hero.webp" as="image">
 <style>
 @font-face{font-family:'Libre Baskerville';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/libre-baskerville-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Onest';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/onest-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -191,13 +191,25 @@ h1,h2,h3{letter-spacing:-.03em}
 .menu{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px;white-space:nowrap}
 
-/* hero */
-.hero{position:relative;background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);min-height:100vh;min-height:100svh;padding:calc(var(--nav,88px) + 20px) max(var(--pad),calc((100vw - var(--wrap))/2)) clamp(28px,5vh,52px)}
-.hero__txt{display:flex;flex-direction:column;justify-content:center}
+/* hero: nachtblauw vlak met de kop, de blauwe kamer schermvullend rechts en het koppel aan het barluik dat de rand overlapt */
+.hero{position:relative;background:var(--navy);color:#fff;min-height:min(94svh,880px);overflow:hidden}
+.hero__img{position:absolute;top:0;right:0;bottom:0;width:56%;overflow:hidden}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.hero__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,36,58,.6) 0,rgba(22,36,58,0) 160px)}
+.js .hero__img{clip-path:inset(0 0 0 100%);transition:clip-path 1.4s var(--ease-io) .15s}
+.js .in .hero__img{clip-path:inset(0 0 0 0)}
+.js .hero__img img{transform:scale(1.1);transition:transform 2.6s var(--ease)}
+.js .in .hero__img img{transform:none}
+.hero__sm{position:absolute;left:calc(44% - 120px);bottom:9%;width:clamp(190px,17vw,260px);aspect-ratio:1/1.04;border-radius:10px;overflow:hidden;border:7px solid var(--cream);box-shadow:0 34px 70px -30px rgba(0,0,0,.7);z-index:2}
+.hero__sm img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.js .hero__sm{opacity:0;transform:translateY(30px)}
+.js .in .hero__sm{opacity:1;transform:none;transition:opacity 1s var(--ease) 1.1s,transform 1.3s var(--ease) 1.1s}
+.hero__in{position:relative;z-index:1;min-height:min(94svh,880px);display:flex;align-items:center;padding-top:var(--nav,88px);padding-bottom:40px}
+.hero__txt{width:min(560px,39vw)}
 .hero .lbl{color:var(--mustard)}
-.hero h1{font-size:clamp(42px,5.8vw,88px);line-height:1.02;margin-top:24px}
+.hero h1{font-size:clamp(34px,3.9vw,60px);line-height:1.08;margin-top:24px}
 .hero h1 .ln:last-child span{color:var(--mustard)}
-.hero p{font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.6;margin-top:26px;color:rgba(255,255,255,.82);max-width:30em}
+.hero p{font-size:clamp(16.5px,1.2vw,18px);line-height:1.62;margin-top:24px;color:rgba(255,255,255,.82);max-width:30em}
 .hero__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .hero .btn--ghost{--fg:#fff;border-color:rgba(255,255,255,.35)}
 .gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;text-decoration:none;font-size:14px}
@@ -206,19 +218,9 @@ h1,h2,h3{letter-spacing:-.03em}
 .gl b{font-weight:700;font-size:16px}
 .gl .st{color:var(--mustard);letter-spacing:.06em;margin-left:4px}
 .gl small{display:block;font-size:13px;color:rgba(255,255,255,.62)}
-.hero__pics{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;min-height:0}
-.hero__pics figure{position:relative;overflow:hidden;border-radius:6px}
-.hero__pics{align-items:end}.hero__pics figure:first-child{height:100%}.hero__pics figure:last-child{aspect-ratio:1/1.04;margin-bottom:8%}
-.hero__pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero__pics figure:last-child img{object-position:40% 50%}
-.js .hero__pics figure{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease-io) .3s}
-.js .hero__pics figure:last-child{transition-delay:.55s}
-.js .hero.in .hero__pics figure{clip-path:inset(0 0 0 0)}
-.js .hero__pics img{transform:scale(1.15);transition:transform 2.2s var(--ease) .3s}
-.js .hero.in .hero__pics img{transform:none}
 
 /* kamers + prijshulp */
-.km__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,100px);align-items:start}
+.km__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start}
 .km__pics{position:relative;margin-top:44px}
 .km__a{width:78%;aspect-ratio:4/4.6;border-radius:6px;overflow:hidden}
 .km__b{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:3/4;border-radius:6px;overflow:hidden;outline:10px solid var(--cream)}
@@ -229,28 +231,6 @@ h1,h2,h3{letter-spacing:-.03em}
 .rooms span{font-size:16px;color:var(--ink2)}
 .incl{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .incl span{padding:8px 13px;border-radius:99px;background:var(--cream2);font-size:14px}
-.calc{position:sticky;top:100px;background:var(--navy);color:#fff;border-radius:12px;padding:clamp(24px,3.4vw,44px);--chip-line:rgba(255,255,255,.28);--chip-on:var(--mustard);--chip-on-ink:var(--navy)}
-.calc h3{font-size:clamp(24px,2.2vw,32px);line-height:1.15}
-.calc>p{margin-top:6px;color:rgba(255,255,255,.7);font-size:15.5px}
-.calc .field{margin-top:22px}
-.calc .field>span,.calc legend{opacity:.85}
-.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.row label{font-size:15.5px}
-.row small{display:block;font-size:13px;color:rgba(255,255,255,.6)}
-.step-n{display:flex;align-items:center;gap:10px}
-.step-n button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);font-size:20px;line-height:1;transition:background-color .3s,color .3s,transform .2s var(--ease)}
-.step-n button:active{transform:scale(.94)}
-.step-n button[disabled]{opacity:.3}
-@media (hover:hover){.step-n button:not([disabled]):hover{background:var(--mustard);color:var(--navy);border-color:var(--mustard)}}
-.step-n output{min-width:26px;text-align:center;font:700 20px/1 var(--display)}
-.tog{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;cursor:pointer}
-.tog input{width:22px;height:22px;accent-color:var(--mustard)}
-.sum{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-top:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
-.sum small{display:block;font-size:13px;color:rgba(255,255,255,.6)}
-.sum b{display:block;font:700 clamp(38px,3.6vw,52px)/1 var(--display);color:var(--mustard);white-space:nowrap}
-.sum ul{font-size:13.5px;color:rgba(255,255,255,.7);text-align:right}
-.calc .btn{width:100%;margin-top:22px}
-.calc__note{font-size:13.5px;color:rgba(255,255,255,.6);margin-top:12px}
 
 /* ontbijt */
 .ob{background:var(--teal);color:#fff}
@@ -295,20 +275,147 @@ h1,h2,h3{letter-spacing:-.03em}
 .pas b{font:700 18px/1.3 var(--display)}
 .pas p{font-size:15px;margin-top:4px;color:rgba(255,255,255,.9)}
 
-/* reserveren */
-.rs__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start}
-.prak{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.prak div{background:#fff;border-radius:8px;padding:16px 18px}
-.prak b{display:block;font:700 17px/1.25 var(--display)}
-.prak span{display:block;font-size:14.5px;color:var(--ink2);margin-top:4px}
+/* reserveren: eigen boekingsmodule */
+.rs{background:var(--cream2)}
+.rs__grid{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:clamp(36px,5vw,84px);align-items:start}
+.rs__side{position:sticky;top:100px}
+.prak{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:30px}
+.prak b{display:block;font:700 17px/1.2 var(--display)}
+.prak span{display:block;margin-top:4px;font-size:14.5px;color:var(--ink2)}
 .rs__c{margin-top:28px}
 .rs__c li{display:flex;gap:16px;padding:12px 0;border-top:1.5px solid rgba(22,36,58,.12);font-size:16px}
 .rs__c li span{width:78px;flex:none;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-top:3px}
-.form{background:#fff;border-radius:12px;padding:clamp(24px,3.4vw,44px)}
-.form h3{font-size:clamp(24px,2.2vw,32px);line-height:1.15}
-.form>p{color:var(--ink2);margin-top:6px;font-size:15.5px}
-.form .send{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:26px}
-.form .btn{--btn-bg:var(--navy);--btn-fg:#fff;--btn-hover:#26385a}
+.app{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 50px 100px -60px rgba(22,36,58,.55)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:24px clamp(18px,3vw,34px) 0}
+.steps button{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding-bottom:14px;font-weight:600;font-size:14.5px;color:var(--ink2);text-align:left}
+.steps button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:rgba(22,36,58,.1)}
+.steps button::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--mustard);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:1}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid rgba(22,36,58,.25);font-size:13.5px;transition:background-color .3s,color .3s,border-color .3s}
+.steps .n svg{width:14px;height:14px}
+.steps button.done,.steps button[aria-current=step]{color:var(--navy)}
+.steps button.done::before,.steps button[aria-current=step]::before{transform:none}
+.steps button[aria-current=step] .n{background:var(--navy);border-color:var(--navy);color:#fff}
+.steps button.done .n{background:var(--mustard);border-color:var(--mustard);color:var(--navy)}
+.steps button:disabled{cursor:default}
+.sum{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2px;margin:18px clamp(18px,3vw,34px) 0;border-radius:12px;overflow:hidden;background:rgba(22,36,58,.08)}
+.sum div{padding:11px 14px;background:var(--cream);min-height:58px}
+.sum small{display:block;font:700 10.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.sum span{display:block;margin-top:6px;font-size:14.5px;font-weight:600;line-height:1.3;color:var(--navy)}
+.sum span.e{color:rgba(22,36,58,.4);font-weight:500}
+.app__body{padding:26px clamp(18px,3vw,34px) 30px;min-height:450px}
+.pane{display:none}
+.pane.on{display:block;animation:pin .3s cubic-bezier(.22,1,.36,1)}
+.pane.on.back{animation-name:pinb}
+@keyframes pin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes pinb{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.pane h3{font-size:clamp(24px,2.1vw,31px);line-height:1.12;color:var(--navy);outline:none}
+.pane .sub{margin-top:8px;font-size:15px;color:var(--ink2)}
+.pane h4{font:700 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:24px 0 12px}
+.cal{max-width:540px}
+.cal__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.cal__top b{font:700 21px/1 var(--display);color:var(--navy);text-transform:capitalize}
+.cal__nav{display:flex;gap:6px}
+.cal__nav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(22,36,58,.2)}
+.cal__nav button svg{width:18px;height:18px}
+.cal__nav button:disabled{opacity:.3;cursor:default}
+.cal__wk,.cal__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal__wk{margin-top:12px}
+.cal__wk span{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink2);padding:6px 0}
+.cal__days{row-gap:4px}
+.cal__days button{position:relative;height:48px;margin:0 2px;border-radius:10px;font-weight:600;font-size:15px;line-height:1.05;background:var(--cream);transition:background-color .2s,color .2s,box-shadow .2s}
+.cal__days button small{display:block;font-size:10px;font-weight:600;color:var(--ink2);margin-top:2px}
+@media (hover:hover){.cal__days button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--navy)}}
+.cal__days button:disabled{background:transparent;color:rgba(22,36,58,.28);font-weight:500;cursor:default}
+.cal__days button:disabled small{display:none}
+.cal__days .in-r{background:#f3e2b5;border-radius:0;margin:0}
+.cal__days .r-a,.cal__days .r-b{background:var(--navy)!important;color:#fff!important}
+.cal__days .r-a small,.cal__days .r-b small{color:var(--mustard)}
+.cal__days .r-a{border-radius:10px 0 0 10px;margin:0 0 0 2px}
+.cal__days .r-b{border-radius:0 10px 10px 0;margin:0 2px 0 0}
+.cal__days .r-a.r-b{border-radius:10px;margin:0 2px}
+.cal__days .today::after{content:"";position:absolute;left:50%;top:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--brick)}
+.cal__days .x{visibility:hidden}
+.note{margin-top:12px;font-size:14px;color:var(--ink2);line-height:1.55}
+.rooms2{display:grid;gap:10px;margin-top:18px}
+.room{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px;border-radius:14px;background:var(--cream);border:1.5px solid transparent;text-align:left;width:100%;transition:border-color .25s,box-shadow .25s,background-color .25s}
+.room .num{width:92px;height:92px;border-radius:10px;display:grid;place-items:center;background:var(--navy);color:var(--mustard);font:700 40px/1 var(--display);transition:background-color .25s}
+.room[aria-pressed=true] .num{background:var(--teal);color:#fff}
+.room b{display:block;font:700 19px/1.15 var(--display);color:var(--navy)}
+.room small{display:block;margin-top:4px;font-size:14px;color:var(--ink2);line-height:1.4}
+.room .pr{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap;padding-right:6px}
+.room .pr small{font-weight:500}
+@media (hover:hover){.room:hover{border-color:rgba(22,36,58,.4)}}
+.room[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#fff}
+.pp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 0 108px;font-size:14.5px;color:var(--ink2)}
+.pp[hidden]{display:none}
+.stp{display:inline-flex;align-items:center;border:1.5px solid rgba(22,36,58,.18);border-radius:999px;background:#fff}
+.stp button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--navy)}
+.stp button:disabled{opacity:.3}
+.stp output{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:12px;background:var(--cream);border:1.5px solid transparent;text-align:left;font-size:15.5px;width:100%;transition:border-color .25s,box-shadow .25s,background-color .25s}
+.opt i{width:22px;height:22px;border-radius:6px;border:2px solid rgba(22,36,58,.3);flex:none;display:grid;place-items:center;background:#fff}
+.opt i svg{width:14px;height:14px;opacity:0;color:#fff}
+.opt[aria-pressed=true]{border-color:var(--navy);background:#fff}
+.opt[aria-pressed=true] i{background:var(--navy);border-color:var(--navy)}
+.opt[aria-pressed=true] i svg{opacity:1}
+.opt span{flex:1}
+.opt small{color:var(--ink2);font-size:14px;white-space:nowrap}
+.bf{display:grid;gap:14px;margin-top:20px}
+.bf2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bf label>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.bf input,.bf textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(22,36,58,.18);background:#fff;font:400 16px/1.4 var(--text);color:var(--ink)}
+.bf textarea{min-height:96px;resize:vertical}
+.bf input:focus,.bf textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(227,173,62,.35)}
+.bf .err{display:none;font-style:normal;font-size:13.5px;color:var(--brick);margin-top:5px}
+.bf .bad input{border-color:var(--brick)}.bf .bad .err{display:block}
+.ov{margin-top:16px;border-top:2px solid var(--navy)}
+.ov div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid rgba(22,36,58,.1);font-size:15.5px}
+.ov dt{color:var(--ink2)}
+.ov dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ov .t dd{font:700 24px/1 var(--display);color:var(--navy)}
+.app__foot{display:flex;align-items:center;gap:14px;padding:16px clamp(18px,3vw,34px);border-top:1px solid rgba(22,36,58,.1);background:var(--cream)}
+.app__foot .tt{display:flex;flex-direction:column;margin-right:auto;line-height:1.2}
+.app__foot .tt small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.app__foot .tt b{font:700 26px/1.1 var(--display);color:var(--navy)}
+.app__foot .hint{font-size:14px;color:var(--ink2);line-height:1.4;max-width:16em;text-align:right}
+.app__foot .btn{--btn-bg:var(--navy);--btn-fg:#fff;--btn-hover:#26385a;--bg:var(--navy);--fg:#fff;min-height:50px}
+.bback{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 10px 0 2px;font-weight:600;color:var(--navy)}
+.bback svg{width:18px;height:18px}
+.bback[hidden]{display:none}
+.btn[aria-disabled=true]{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn[aria-disabled=true]::before{display:none}
+.is-done .app__foot{display:none}
+.ok{text-align:center;padding:14px 0}
+.ok__ic{width:70px;height:70px;margin:0 auto;border-radius:50%;background:var(--navy);color:var(--mustard);display:grid;place-items:center}
+.ok__ic svg{width:32px;height:32px}
+.ok h3{margin-top:20px}
+.ok p{margin:12px auto 0;max-width:32em;color:var(--ink2);font-size:16px;line-height:1.6}
+.ok .ov{text-align:left;max-width:480px;margin:24px auto 0}
+.ok__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.ok__btns .btn{--bg:var(--navy);--fg:#fff;--btn-hover:#26385a}
+.ok__btns .btn--ghost{--bg:transparent;--fg:var(--navy)}
+.ok .demo{margin-top:20px;font-size:13px;color:rgba(22,36,58,.5)}
+@media (max-width:1100px){.rs__grid{grid-template-columns:minmax(0,1fr)}.rs__side{position:relative;top:auto}}
+@media (max-width:640px){
+  .sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sum div:first-child{grid-column:1/-1}
+  .bf2{grid-template-columns:minmax(0,1fr)}
+  .app__body{min-height:0}
+  .app__foot{flex-wrap:wrap}
+  .app__foot .hint{flex-basis:100%;order:-1;text-align:left;max-width:none}
+  .app__foot .btn{flex:1 1 100%}
+  .steps button{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px}
+  .steps button:not([aria-current=step]) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .steps button[aria-current=step] .t{white-space:nowrap}
+  .room{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .room .num{width:64px;height:64px;font-size:30px}
+  .room .pr{grid-column:2;text-align:left;padding:0}
+  .pp{margin-left:0}
+  .ov div{grid-template-columns:96px minmax(0,1fr)}
+  .cal__days button{height:46px;font-size:14px;margin:0 1px}
+}
+@media (prefers-reduced-motion:reduce){.pane.on{animation:none}.js .hero__img,.js .hero__sm{transition:none}}
 
 /* voet */
 .foot{background:#0f1a2b;color:rgba(255,255,255,.76);padding:clamp(72px,9vw,110px) 0 40px}
@@ -321,16 +428,23 @@ h1,h2,h3{letter-spacing:-.03em}
 
 @media (max-width:1100px){
   .menu .hide-m{display:none}
-  .hero h1{font-size:clamp(36px,5.1vw,56px)}
+}
+@media (max-width:1100px) and (min-width:861px){
+  .hero__img{width:46%}
+  .hero__txt{width:48vw}
+  .hero h1{font-size:4.1vw}
+  .hero__sm{left:auto;right:4%;bottom:6%;width:22vw}
 }
 @media (max-width:860px){
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 18px;font-size:14px}
-  .hero{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--nav,88px) + 20px)}
-  .hero h1{font-size:clamp(30px,9vw,50px)}
-  .hero__pics{height:min(120vw,560px)}
+  .hero{min-height:0;display:flex;flex-direction:column;padding-bottom:40px}
+  .hero__in{order:1;min-height:0;padding-top:calc(var(--nav,88px) + 24px);padding-bottom:30px}
+  .hero__txt{width:auto}
+  .hero h1{font-size:clamp(31px,8.9vw,50px)}
+  .hero__img{order:2;position:relative;width:auto;aspect-ratio:4/3.6;margin:0 var(--pad);border-radius:12px}
+  .hero__sm{order:3;position:relative;left:auto;bottom:auto;width:44%;margin:-24% 0 0 calc(var(--pad) + 14px);border-width:5px}
   .km__grid,.ob__grid,.zb__head,.bt__grid,.rs__grid{grid-template-columns:1fr}
-  .calc{position:relative;top:auto}
   .sum ul{text-align:left}
   .foot__top{grid-template-columns:1fr}
 }
@@ -354,25 +468,25 @@ h1,h2,h3{letter-spacing:-.03em}
     <a class="brand" href="#top" aria-label="Herenhuis1919, naar boven"><b>Herenhuis 1919</b><small>B&amp;B · Reninge</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
       <a class="ul" href="#kamers">Kamers</a><a class="ul hide-m" href="#ontbijt">Ontbijt</a><a class="ul" href="#zomerbar">Zomerbar</a><a class="ul hide-m" href="#buurt">In de buurt</a>
-      <a class="btn" href="#reserveren">Reserveren</a>
+      <a class="btn" href="#reserveren">Boek je kamer</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="hero__txt">
-    <span class="lbl" data-in style="--d:0">B&amp;B en zomerbar in de Westhoek</span>
-    <h1><span class="ln"><span>Een herenhuis</span></span><span class="ln"><span>uit 1919.</span></span></h1>
-    <div data-in style="--d:3">
-      <p>Wij zijn Rebecca, Thijs en Mila. Op de markt van Reninge, met zicht op de Sint-Rictrudiskerk, maakten we van ons herenhuis drie volledig vernieuwde kamers. Na een dag fietsen wacht het kampvuur met een drankje.</p>
-      <div class="hero__btns"><a class="btn" href="#kamers">Bereken je verblijf <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#reserveren">Vraag een datum</a></div>
-      <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJNU0cavbH3EcR_itvACaEa_8" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,9</b><span class="st" aria-hidden="true">★★★★★</span><small>38 reviews op Google</small></span></a>
+  <figure class="hero__img"><img src="img/hero.webp" alt="Een kamer met nachtblauwe wanden, een groen bed, gouden hanglampen en een zithoek bij het raam" width="1700" height="1606" fetchpriority="high"></figure>
+  <figure class="hero__sm"><img src="img/bar.webp" alt="Een koppel met hun hond aan het barluik in de bakstenen gevel" width="1300" height="1344"></figure>
+  <div class="wrap hero__in">
+    <div class="hero__txt">
+      <span class="lbl" data-in style="--d:0">Herenhuis uit 1919 · Westhoek</span>
+      <h1><span class="ln"><span>B&amp;B op de markt</span></span><span class="ln"><span>van Reninge.</span></span></h1>
+      <div data-in style="--d:3">
+        <p>Wij zijn Rebecca, Thijs en Mila. In ons herenhuis met zicht op de Sint-Rictrudiskerk maakten we drie vernieuwde kamers. In de zomer wordt de tuin een zomerbar.</p>
+        <div class="hero__btns"><a class="btn" href="#reserveren">Boek je kamer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#kamers">Bekijk de kamers</a></div>
+        <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJNU0cavbH3EcR_itvACaEa_8" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,9</b><span class="st" aria-hidden="true">★★★★★</span><small>38 reviews op Google</small></span></a>
+      </div>
     </div>
-  </div>
-  <div class="hero__pics">
-    <figure><img src="img/kamer-blauw.webp" alt="Een kamer met nachtblauwe wanden, een groen bed, gouden hanglampen en een zithoek bij het raam" width="1100" height="1467" fetchpriority="high"></figure>
-    <figure><img src="img/bar.webp" alt="Een koppel met hun hond aan het barluik in de bakstenen gevel" width="1300" height="1344"></figure>
   </div>
 </section>
 
@@ -382,33 +496,18 @@ h1,h2,h3{letter-spacing:-.03em}
       <span class="lbl" data-rv>Overnachten</span>
       <h2 class="h2"><span class="ln"><span>Drie kamers,</span></span><span class="ln"><span>charme en comfort.</span></span></h2>
       <p class="lead" data-rv>Een weekendje ontspannen of enkele dagen met de fiets door de velden. Elke kamer heeft een eigen badkamer en een knusse zithoek.</p>
+      <a class="btn" href="#reserveren" data-rv style="margin-top:28px">Kies je data <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <ul class="rooms" data-st>
         <li><b>Kamer 1</b><span>15 m², kingsize bed, zicht op de tuin</span></li>
         <li><b>Kamer 2</b><span>15 m², queensize bed, zicht op de oude maalderij</span></li>
         <li><b>Kamer 3</b><span>30 m², queensize bed, zicht op de maalderij en de tuin, extra slaapplaats met een slaapbank</span></li>
       </ul>
       <div class="incl" data-st><span>Tv met Chromecast</span><span>Nespresso Vertuo</span><span>Waterkoker en thee</span><span>Verduistering</span><span>Badlinnen en toiletartikelen</span><span>Wifi</span><span>Honden welkom</span></div>
-      <div class="km__pics">
-        <figure class="km__a" data-clip><img src="img/kamer-geel.webp" alt="Een lichte kamer met een okergeel bed, petrolblauwe gordijnen en een gouden hanglamp" loading="lazy" width="1000" height="1500"></figure>
-      </div>
     </div>
-    <form class="calc" id="calc" data-rv onsubmit="return false">
-      <h3>Wat kost je verblijf?</h3>
-      <p>Prijzen per kamer per nacht, zoals op onze site. Rechtstreeks boeken is altijd de beste prijs.</p>
-      <fieldset class="field"><legend>Welke kamer?</legend><div class="chips">
-        <label class="chip"><input type="radio" name="k" value="1" checked><span>Kamer 1</span></label>
-        <label class="chip"><input type="radio" name="k" value="2"><span>Kamer 2</span></label>
-        <label class="chip"><input type="radio" name="k" value="3"><span>Kamer 3</span></label></div></fieldset>
-      <div class="field">
-        <div class="row"><label>Nachten in de week<small>€ 100, kamer 3 € 130</small></label><div class="step-n"><button type="button" data-s="w" data-d="-1" aria-label="Eén nacht minder">−</button><output id="nw">1</output><button type="button" data-s="w" data-d="1" aria-label="Eén nacht meer">+</button></div></div>
-        <div class="row"><label>Vrijdag, zaterdag of feestdag<small>€ 110, kamer 3 € 140</small></label><div class="step-n"><button type="button" data-s="e" data-d="-1" aria-label="Eén nacht minder">−</button><output id="ne">1</output><button type="button" data-s="e" data-d="1" aria-label="Eén nacht meer">+</button></div></div>
-        <div class="row"><label>Personen<small>kamer 3: extra gast € 30</small></label><div class="step-n"><button type="button" data-s="p" data-d="-1" aria-label="Eén persoon minder">−</button><output id="np">2</output><button type="button" data-s="p" data-d="1" aria-label="Eén persoon meer">+</button></div></div>
-        <label class="tog"><span>Ontbijt in de onderpastorie<small style="display:block;color:rgba(255,255,255,.6);font-size:13px">€ 20 per persoon per ochtend</small></span><input type="checkbox" id="ont" checked></label>
-      </div>
-      <div class="sum"><div><small>Jouw verblijf</small><b id="tot">€ 290</b></div><ul id="lines"></ul></div>
-      <a class="btn" href="#reserveren" id="go">Vraag deze datum aan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="calc__note">Kosteloos annuleren tot 7 dagen voor aankomst.</p>
-    </form>
+    <div class="km__pics" style="margin-top:0">
+      <figure class="km__a" data-clip><img src="img/kamer-geel.webp" alt="Een lichte kamer met een okergeel bed, petrolblauwe gordijnen en een gouden hanglamp" loading="lazy" width="1000" height="1500"></figure>
+      <figure class="km__b" data-rv="scale"><img src="img/bad.webp" alt="Een badkamer met een witte lavabo en een gouden spiegel" loading="lazy" width="900" height="1350"></figure>
+    </div>
   </div>
 </section>
 
@@ -471,10 +570,10 @@ h1,h2,h3{letter-spacing:-.03em}
 
 <section class="sec rs" id="reserveren">
   <div class="wrap rs__grid">
-    <div>
+    <div class="rs__side">
       <span class="lbl" data-rv>Reserveren</span>
-      <h2 class="h2"><span class="ln"><span>Mail ons</span></span><span class="ln"><span>je datum.</span></span></h2>
-      <p class="lead" data-rv>Rechtstreeks boeken is altijd aan de beste prijs. Laat ons weten wanneer je wil komen, je hoort snel van ons. Tot snel!</p>
+      <h2 class="h2"><span class="ln"><span>Boek je kamer,</span></span><span class="ln"><span>rechtstreeks.</span></span></h2>
+      <p class="lead" data-rv>Kies je data, je kamer en of je ontbijt wil. Je ziet meteen wat het kost, met onze prijzen per nacht. Kosteloos annuleren tot 7 dagen voor aankomst.</p>
       <div class="prak" data-st>
         <div><b>Inchecken</b><span>Van 16u tot 19u, later met de sleutelkluis</span></div>
         <div><b>Uitchecken</b><span>Van 8u tot 11u</span></div>
@@ -487,18 +586,78 @@ h1,h2,h3{letter-spacing:-.03em}
         <li><span>Mail</span><a class="ul" href="mailto:info@herenhuis1919.be">info@herenhuis1919.be</a></li>
       </ul>
     </div>
-    <form class="form" id="f" novalidate data-mail="info@herenhuis1919.be" data-subject="Aanvraag verblijf Herenhuis1919" data-intro="Dag Rebecca en Thijs, ik wil graag komen logeren in Herenhuis1919." data-rv>
-      <h3>Vraag je verblijf aan</h3>
-      <p>Je bericht staat klaar in je mail, jij drukt op verzenden.</p>
-      <label class="field"><span>Je naam</span><input type="text" name="naam" data-l="Naam" required autocomplete="name"><em class="err">Vul je naam in.</em></label>
-      <div class="grid2"><label class="field"><span>Aankomst</span><input type="text" name="aank" data-l="Aankomst" placeholder="bv. vrijdag 12 juni"></label><label class="field"><span>Vertrek</span><input type="text" name="vertr" data-l="Vertrek" placeholder="bv. zondag 14 juni"></label></div>
-      <input type="hidden" id="keuze" data-l="Samengesteld" value="">
-      <fieldset class="field" data-l="Extra"><legend>Nog iets?</legend><div class="chips">
-        <label class="chip"><input type="checkbox" value="We komen met de hond"><span>Met de hond</span></label>
-        <label class="chip"><input type="checkbox" value="We komen met de fiets"><span>Met de fiets</span></label>
-        <label class="chip"><input type="checkbox" value="We komen later dan 19u aan"><span>Na 19u</span></label></div></fieldset>
-      <div class="send"><button class="btn" type="submit">Zet klaar in je mail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="ul" href="https://wa.me/32492501954" target="_blank" rel="noopener">Of via WhatsApp</a></div>
-    </form>
+    <div class="app" id="app" data-rv>
+      <ol class="steps" aria-label="Stappen">
+        <li><button type="button" data-go="1" aria-current="step"><span class="n">1</span><span class="t">Data</span></button></li>
+        <li><button type="button" data-go="2" disabled><span class="n">2</span><span class="t">Kamer</span></button></li>
+        <li><button type="button" data-go="3" disabled><span class="n">3</span><span class="t">Extra's</span></button></li>
+        <li><button type="button" data-go="4" disabled><span class="n">4</span><span class="t">Gegevens</span></button></li>
+      </ol>
+      <div class="sum" aria-live="polite">
+        <div><small>Verblijf</small><span class="e" id="sD">Kies je data</span></div>
+        <div><small>Kamer</small><span class="e" id="sK">Nog niet gekozen</span></div>
+        <div><small>Ontbijt</small><span class="e" id="sO">Nee</span></div>
+      </div>
+      <div class="app__body">
+        <noscript><p>Mail ons op info@herenhuis1919.be of bel 0492 50 19 54.</p></noscript>
+        <div class="pane on" data-p="1">
+          <h3 tabindex="-1">Wanneer kom je logeren?</h3>
+          <p class="sub" id="calSub">Tik op je aankomstdag en daarna op je vertrekdag.</p>
+          <div class="cal">
+            <div class="cal__top"><b id="calM" aria-live="polite"></b><div class="cal__nav"><button type="button" id="calP" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="calN" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+            <div class="cal__wk" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+            <div class="cal__days" id="calD"></div>
+          </div>
+          <p class="note">Onder elke dag zie je de prijs van kamer 1 of 2 voor die nacht. Vrijdag, zaterdag en feestdagen zijn iets duurder.</p>
+        </div>
+        <div class="pane" data-p="2">
+          <h3 tabindex="-1">Welke kamer wil je?</h3>
+          <p class="sub">Je mag er ook meer dan één kiezen.</p>
+          <div class="rooms2" id="rooms"></div>
+        </div>
+        <div class="pane" data-p="3">
+          <h3 tabindex="-1">Nog iets voor je verblijf?</h3>
+          <h4>Ontbijt</h4>
+          <div class="opts"><button type="button" class="opt" id="oB" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Ontbijt in de onderpastorie</span><small id="oBp">€ 20 per persoon</small></button></div>
+          <h4>Goed om te weten</h4>
+          <div class="opts">
+            <button type="button" class="opt" data-x="We komen met de hond" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>We komen met de hond</span><small>welkom</small></button>
+            <button type="button" class="opt" data-x="We komen met de fiets" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>We komen met de fiets</span><small>stallen en opladen</small></button>
+            <button type="button" class="opt" data-x="We komen na 19 u aan" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>We komen na 19 u aan</span><small>sleutelkluis</small></button>
+          </div>
+        </div>
+        <div class="pane" data-p="4">
+          <h3 tabindex="-1">Op wiens naam mogen we het zetten?</h3>
+          <div class="bf">
+            <div class="bf2">
+              <label id="fN"><span>Je naam</span><input type="text" id="iN" autocomplete="name"><em class="err">Vul je naam in.</em></label>
+              <label id="fG"><span>Je gsm-nummer</span><input type="tel" id="iG" autocomplete="tel" inputmode="tel" placeholder="04xx xx xx xx"><em class="err">Vul een gsm-nummer in.</em></label>
+            </div>
+            <label id="fM"><span>Je e-mailadres</span><input type="email" id="iM" autocomplete="email" inputmode="email"><em class="err">Vul een geldig e-mailadres in, daar komt je bevestiging naartoe.</em></label>
+            <label><span>Nog iets dat we moeten weten?</span><textarea id="iO" placeholder="Bv. een verjaardag, of een allergie voor het ontbijt"></textarea></label>
+          </div>
+        </div>
+        <div class="pane" data-p="5">
+          <h3 tabindex="-1">Klopt alles?</h3>
+          <p class="sub">Kijk het nog even na. Je kan altijd terug naar een stap.</p>
+          <dl class="ov" id="ov"></dl>
+        </div>
+        <div class="pane ok" data-p="6">
+          <div class="ok__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 tabindex="-1">Gelukt, je kamer staat genoteerd</h3>
+          <p id="okP"></p>
+          <dl class="ov" id="ov2"></dl>
+          <div class="ok__btns"><button type="button" class="btn" id="ics">In mijn agenda zetten</button><button type="button" class="btn btn--ghost" id="again">Nog een verblijf boeken</button></div>
+          <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+        </div>
+      </div>
+      <div class="app__foot">
+        <button type="button" class="bback" id="bBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button>
+        <div class="tt"><small>Totaal</small><b id="tot">€ 0</b></div>
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <button type="button" class="btn" id="bNext" aria-disabled="true">Verder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -620,23 +779,93 @@ ready(()=>{
 })();
 
 (function(){
-  const c=document.getElementById('calc'),tot=document.getElementById('tot'),lines=document.getElementById('lines'),k=document.getElementById('keuze');
-  const s={w:1,e:1,p:2};
-  const upd=()=>{const kam=+c.querySelector('input[name=k]:checked').value,big=kam===3,maxP=big?4:2;
-    if(s.p>maxP)s.p=maxP;if(s.w+s.e<1)s.w=1;
-    const pw=big?130:100,pe=big?140:110,n=s.w+s.e,extra=big?Math.max(0,s.p-2)*30*n:0,ont=document.getElementById('ont').checked?20*s.p*n:0;
-    const t=s.w*pw+s.e*pe+extra+ont;
-    document.getElementById('nw').textContent=s.w;document.getElementById('ne').textContent=s.e;document.getElementById('np').textContent=s.p;
-    c.querySelector('[data-s=w][data-d="-1"]').disabled=s.w<1||n<=1;c.querySelector('[data-s=e][data-d="-1"]').disabled=s.e<1||n<=1;
-    c.querySelector('[data-s=p][data-d="-1"]').disabled=s.p<=1;c.querySelector('[data-s=p][data-d="1"]').disabled=s.p>=maxP;
-    c.querySelectorAll('[data-d="1"]:not([data-s=p])').forEach(b=>b.disabled=n>=14);
-    tot.textContent='€ '+t;
-    const L=[];if(s.w)L.push(s.w+' x week: € '+s.w*pw);if(s.e)L.push(s.e+' x weekend: € '+s.e*pe);if(extra)L.push('Extra gast: € '+extra);if(ont)L.push('Ontbijt: € '+ont);
-    lines.innerHTML=L.map(x=>'<li>'+x+'</li>').join('');
-    k.value='Kamer '+kam+', '+n+' nacht'+(n>1?'en':'')+', '+s.p+' personen'+(ont?', met ontbijt':'')+' (richtprijs € '+t+')'};
-  c.addEventListener('change',upd);
-  c.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.s;s[key]=Math.max(0,s[key]+(+b.dataset.d));if(key==='p'&&s.p<1)s.p=1;upd()}));
-  upd();
+  /* reserveren: eigen boekingsmodule met de prijzen per nacht van hun site */
+  const R=[{n:'Kamer 1',d:'15 m², kingsize bed, zicht op de tuin',w:100,e:110,max:2,img:'img/kamer-geel.webp'},
+           {n:'Kamer 2',d:'15 m², queensize bed, zicht op de oude maalderij',w:100,e:110,max:2,img:'img/salon.webp'},
+           {n:'Kamer 3',d:'30 m², queensize bed en een slaapbank, zicht op de maalderij en de tuin',w:130,e:140,max:4,img:'img/hero.webp'}];
+  const DAG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const app=document.getElementById('app');if(!app)return;const $=id=>document.getElementById(id);
+  /* Belgische feestdagen, Pasen berekend */
+  const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)};
+  const hol=y=>{const E=easter(y),ad=n=>{const x=new Date(E);x.setDate(x.getDate()+n);return x};return[new Date(y,0,1),ad(1),new Date(y,4,1),ad(39),ad(50),new Date(y,6,21),new Date(y,7,15),new Date(y,10,1),new Date(y,10,11),new Date(y,11,25)].map(d=>d.toDateString())};
+  const HC={};const isHol=d=>{const y=d.getFullYear();HC[y]=HC[y]||hol(y);return HC[y].includes(d.toDateString())};
+  const peak=d=>d.getDay()===5||d.getDay()===6||isHol(d);
+  const today=new Date();today.setHours(0,0,0,0);const maxD=new Date(today);maxD.setFullYear(maxD.getFullYear()+1);
+  const S={step:1,a:null,b:null,rooms:{},bf:false,x:[],view:new Date(today.getFullYear(),today.getMonth(),1)};
+  const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+  const nightsArr=()=>{const r=[];if(!S.a||!S.b)return r;for(let d=new Date(S.a);d<S.b;d=add(d,1))r.push(new Date(d));return r};
+  const dT=d=>DAG[d.getDay()]+' '+d.getDate()+' '+MND[d.getMonth()],dS=d=>d.getDate()+' '+MND[d.getMonth()].slice(0,3)+'.';
+  const persons=()=>Object.keys(S.rooms).reduce((t,k)=>t+S.rooms[k],0);
+  const lines=()=>{const N=nightsArr(),L=[];Object.keys(S.rooms).forEach(k=>{const r=R[k];let t=0;N.forEach(d=>t+=peak(d)?r.e:r.w);L.push([r.n+', '+N.length+(N.length>1?' nachten':' nacht'),t]);
+      if(+k===2&&S.rooms[k]>2)L.push(['Extra gast kamer 3, '+(S.rooms[k]-2)+' x '+N.length+(N.length>1?' nachten':' nacht'),(S.rooms[k]-2)*30*N.length])});
+    if(S.bf&&persons())L.push(['Ontbijt, '+persons()+' pers. x '+N.length+(N.length>1?' ochtenden':' ochtend'),persons()*20*N.length]);return L};
+  const total=()=>lines().reduce((a,b)=>a+b[1],0);
+  /* stap 1: kalender met bereik */
+  function drawCal(){const v=S.view,y=v.getFullYear(),m=v.getMonth();$('calM').textContent=MND[m]+' '+y;
+    $('calP').disabled=y===today.getFullYear()&&m===today.getMonth();$('calN').disabled=new Date(y,m+1,1)>maxD;
+    const g=$('calD');g.innerHTML='';const lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+    for(let i=0;i<lead;i++){const s=document.createElement('span');s.className='x';g.appendChild(s)}
+    for(let d=1;d<=n;d++){const dt=new Date(y,m,d),b=document.createElement('button');b.type='button';
+      const pick=!S.a||S.b?'a':'b';const ok=dt>=today&&dt<=maxD&&(pick==='a'||dt>S.a)&&(pick==='b'?(dt-S.a)/864e5<=14:true);
+      b.disabled=!(dt>=today&&dt<=maxD);b.innerHTML=d+'<small>€ '+(peak(dt)?110:100)+'</small>';
+      if(S.a&&dt.getTime()===S.a.getTime())b.classList.add('r-a');if(S.b&&dt.getTime()===S.b.getTime())b.classList.add('r-b');
+      if(S.a&&S.b&&dt>S.a&&dt<S.b)b.classList.add('in-r');if(dt.getTime()===today.getTime())b.classList.add('today');
+      b.setAttribute('aria-label',dT(dt)+(isHol(dt)?', feestdag':'')+(S.a&&dt.getTime()===S.a.getTime()?', aankomst':'')+(S.b&&dt.getTime()===S.b.getTime()?', vertrek':''));
+      b.addEventListener('click',()=>{if(!S.a||S.b||dt<=S.a){S.a=dt;S.b=null}else if((dt-S.a)/864e5>14){S.a=dt;S.b=null}else S.b=dt;drawCal();sync()});
+      g.appendChild(b)}
+    $('calSub').textContent=!S.a?'Tik op je aankomstdag en daarna op je vertrekdag.':!S.b?'Aankomst '+dT(S.a)+'. Tik nu op je vertrekdag.':nightsArr().length+(nightsArr().length>1?' nachten':' nacht')+', van '+dT(S.a)+' tot '+dT(S.b)+'.'}
+  $('calP').addEventListener('click',()=>{S.view=new Date(S.view.getFullYear(),S.view.getMonth()-1,1);drawCal()});
+  $('calN').addEventListener('click',()=>{S.view=new Date(S.view.getFullYear(),S.view.getMonth()+1,1);drawCal()});
+  /* stap 2: kamers */
+  const rb=$('rooms');
+  R.forEach((r,i)=>{const w=document.createElement('div');
+    w.innerHTML='<button type="button" class="room" aria-pressed="false"><span class="num">'+(i+1)+'</span><span><b>'+r.n+'</b><small>'+r.d+'</small></span><span class="pr">€ '+r.w+' <small>of € '+r.e+'</small><small>per nacht</small></span></button>'+
+      '<div class="pp" hidden><span>Personen</span><span class="stp"><button type="button" aria-label="Eén persoon minder">−</button><output>2</output><button type="button" aria-label="Eén persoon meer">+</button></span>'+(i===2?'<span>extra gast € 30</span>':'')+'</div>';
+    const btn=w.querySelector('.room'),pp=w.querySelector('.pp'),bs=pp.querySelectorAll('.stp button'),out=pp.querySelector('output');
+    const upd=()=>{const on=S.rooms[i]!=null;btn.setAttribute('aria-pressed',on);pp.hidden=!on;if(on){out.textContent=S.rooms[i];bs[0].disabled=S.rooms[i]<=1;bs[1].disabled=S.rooms[i]>=r.max}};
+    btn.addEventListener('click',()=>{if(S.rooms[i]!=null)delete S.rooms[i];else S.rooms[i]=2;upd();sync()});
+    bs[0].addEventListener('click',()=>{S.rooms[i]--;upd();sync()});bs[1].addEventListener('click',()=>{S.rooms[i]++;upd();sync()});
+    w._upd=upd;rb.appendChild(w)});
+  /* stap 3 */
+  $('oB').addEventListener('click',()=>{S.bf=!S.bf;$('oB').setAttribute('aria-pressed',S.bf);sync()});
+  document.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.x,i=S.x.indexOf(k);if(i>-1)S.x.splice(i,1);else S.x.push(k);b.setAttribute('aria-pressed',i<0)}));
+  /* stap 4 */
+  const iN=$('iN'),iG=$('iG'),iM=$('iM'),iO=$('iO');const gOk=()=>iG.value.replace(/\D/g,'').length>=9,mOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(iM.value.trim());
+  [iN,iG,iM].forEach(i=>i.addEventListener('input',()=>{i.closest('label').classList.remove('bad');sync()}));
+  const rows=()=>{const r=[['Aankomst',dT(S.a)+', 16 tot 19 u'],['Vertrek',dT(S.b)+', 8 tot 11 u']];
+    Object.keys(S.rooms).forEach(k=>r.push([R[k].n,S.rooms[k]+(S.rooms[k]>1?' personen':' persoon')]));r.push(['Ontbijt',S.bf?'Ja, in de onderpastorie':'Nee']);
+    if(S.x.length)r.push(['Goed om te weten',S.x.join(', ')]);r.push(['Naam',iN.value.trim()],['Gsm',iG.value.trim()],['E-mail',iM.value.trim()]);if(iO.value.trim())r.push(['Opmerking',iO.value.trim()]);
+    lines().forEach(l=>r.push([l[0].split(',')[0],l[0].split(', ').slice(1).join(', ')+': € '+l[1]]));r.push(['Totaal','€ '+total()]);return r};
+  const fill=el=>{el.innerHTML='';rows().forEach(([k,v])=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');if(k==='Totaal')d.className='t';a.textContent=k;b.textContent=v;d.append(a,b);el.appendChild(d)})};
+  const ics=()=>{const p=n=>String(n).padStart(2,'0'),st=(d,h)=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(h)+'0000';
+    const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Herenhuis1919//Verblijf//NL','BEGIN:VEVENT','UID:'+Date.now()+'@herenhuis1919','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+st(S.a,16),'DTEND:'+st(S.b,11),'SUMMARY:Logeren in Herenhuis1919','LOCATION:Zwartestraat 1\\, 8647 Lo-Reninge','DESCRIPTION:Inchecken van 16 tot 19 u. Vragen? 0492 50 19 54.','END:VEVENT','END:VCALENDAR'];
+    const u=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='herenhuis1919.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+  /* stappen */
+  const panes=[...app.querySelectorAll('.pane')],stepB=[...app.querySelectorAll('.steps button')],next=$('bNext'),back=$('bBack'),hint=$('hint');
+  const ready=s=>s===1?!!(S.a&&S.b):s===2?Object.keys(S.rooms).length>0:s===3?true:s===4?(!!iN.value.trim()&&gOk()&&mOk()):true;
+  const why={1:'Kies je aankomst en je vertrek.',2:'Kies minstens één kamer.',4:'Vul je naam, gsm-nummer en e-mailadres in.'};
+  const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function sync(){const has=Object.keys(S.rooms).length>0,reach=[true,!!(S.a&&S.b),!!(S.a&&S.b)&&has,!!(S.a&&S.b)&&has];
+    stepB.forEach((b,i)=>{const n=i+1;b.disabled=!reach[i]||S.step===6;b.classList.toggle('done',n<S.step&&S.step<=6);if(n===S.step&&S.step<5)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.querySelector('.n').innerHTML=n<S.step?CK:n});
+    const N=nightsArr().length;$('sD').textContent=S.a&&S.b?dS(S.a)+' tot '+dS(S.b)+' · '+N+(N>1?' nachten':' nacht'):'Kies je data';$('sD').classList.toggle('e',!(S.a&&S.b));
+    $('sK').textContent=has?Object.keys(S.rooms).map(k=>R[k].n).join(' en '):'Nog niet gekozen';$('sK').classList.toggle('e',!has);
+    $('sO').textContent=S.bf?'Ja, '+persons()+' pers.':'Nee';$('sO').classList.toggle('e',!S.bf);
+    $('oBp').textContent=persons()&&N?'€ 20 x '+persons()+' pers. x '+N+' = € '+20*persons()*N:'€ 20 per persoon';
+    $('tot').textContent='€ '+total();
+    const r=ready(S.step);next.setAttribute('aria-disabled',!r);next.firstChild.textContent=S.step===5?'Bevestig mijn boeking ':'Verder ';
+    hint.textContent=r?'':why[S.step]||'';back.hidden=S.step===1}
+  function go(n,bk){if(n===S.step)return;const pr=S.step;S.step=n;panes.forEach(p=>{const on=+p.dataset.p===n;p.classList.toggle('on',on);p.classList.toggle('back',on&&(bk||n<pr))});
+    if(n===1)drawCal();if(n===5)fill($('ov'));app.classList.toggle('is-done',n===6);sync();
+    const r=app.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4){const y=scrollY+r.top-90;if(window.__lenis)window.__lenis.scrollTo(y);else scrollTo({top:y,behavior:'smooth'})}
+    const h=panes.find(p=>+p.dataset.p===n).querySelector('h3');h&&h.focus({preventScroll:true})}
+  next.addEventListener('click',()=>{if(!ready(S.step)){if(S.step===4){if(!iN.value.trim()){$('fN').classList.add('bad');iN.focus()}else if(!gOk()){$('fG').classList.add('bad');iG.focus()}else if(!mOk()){$('fM').classList.add('bad');iM.focus()}}return}
+    if(S.step===5){fill($('ov2'));$('okP').textContent='Dank je, '+iN.value.trim().split(/\s+/)[0]+'. Je krijgt een bevestiging op '+iM.value.trim()+'. Bij elke reservatie hoort een gratis WO I-pas. Tot '+dT(S.a)+'!';go(6);return}
+    go(S.step+1)});
+  back.addEventListener('click',()=>go(Math.max(1,S.step===6?5:S.step-1),true));
+  stepB.forEach(b=>b.addEventListener('click',()=>{if(!b.disabled)go(+b.dataset.go,true)}));
+  $('ics').addEventListener('click',ics);
+  $('again').addEventListener('click',()=>{S.a=null;S.b=null;S.rooms={};S.bf=false;$('oB').setAttribute('aria-pressed','false');[...rb.children].forEach(w=>w._upd());go(1,true)});
+  drawCal();sync();
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
