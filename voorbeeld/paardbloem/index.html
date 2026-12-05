@@ -191,27 +191,42 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px}
 .top:not(.is-scrolled) .brand,.top:not(.is-scrolled) .menu a.ul{text-shadow:0 1px 14px rgba(0,0,0,.4)}
 
-/* hero: zonsopgang boven de plukweide */
-.hero{position:relative;height:100vh;height:100svh;min-height:680px;max-height:1080px;background:var(--bos-d);color:#fff;overflow:hidden}
-.hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:56% 40%;transform:scale(1.08);transition:transform 2.8s var(--ease)}
-.hero.in .hero__img img{transform:scale(1)}
-.hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(14,26,18,.9) 0,rgba(14,26,18,.7) 28%,rgba(14,26,18,.15) 52%,rgba(14,26,18,0) 64%),linear-gradient(to bottom,rgba(14,26,18,.35) 0,rgba(14,26,18,0) 18%)}
-.hero__in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,6vh,76px)}
-.hero__foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
-.hero .lbl{color:var(--roze)}
-.hero h1{font-size:clamp(52px,6.4vw,112px);margin-top:20px}
+/* hero: kop over de volle breedte op poederroze, de zonsopgang eronder in een schuin gesneden kader */
+.top{color:var(--bos)}
+.top .brand span{color:var(--zin)}
+.top.is-scrolled .brand span{color:var(--roze)}
+.hero{position:relative;background:var(--roze2);color:var(--bos);padding:calc(var(--nav,88px) + 18px) 0 0;overflow:hidden}
+.hero__top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:end}
+.hero .lbl{color:var(--zin-d)}
+.hero h1{font-size:clamp(50px,5.4vw,92px);margin-top:18px;color:var(--bos)}
 .hero h1 .ln>span{white-space:nowrap}
-.hero h1 .r{color:var(--roze)}
-.hero p{font-size:clamp(17px,1.25vw,19px);line-height:1.55;color:rgba(255,255,255,.9)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hero .btn--ghost{--fg:#fff;border-color:rgba(255,255,255,.5)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:inherit;text-decoration:none;font-size:14px}
-.gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.hero h1 .r{color:var(--zin)}
+.hero__side p{font-size:clamp(17px,1.25vw,19px);line-height:1.58;color:var(--ink2);max-width:30em}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .btn--ghost{--fg:var(--bos);border-color:rgba(28,51,36,.3)}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:20px;color:inherit;text-decoration:none;font-size:14px}
+.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px -6px rgba(28,51,36,.35)}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:700;font-size:16px}
 .gl .stars{color:var(--goud);letter-spacing:.06em;margin-left:4px}
-.gl small{display:block;font-size:13px;opacity:.78}
+.gl small{display:block;font-size:13px;color:var(--ink2)}
+.hero__pic{position:relative;margin-top:clamp(30px,4vh,48px);height:clamp(300px,calc(100svh - 500px),620px);min-height:300px}
+.hero__wide{position:absolute;inset:0;overflow:hidden;border-radius:28px 28px 0 0;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.hero__wide img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.08);transition:transform 2.8s var(--ease)}
+.in .hero__wide img{transform:scale(1)}
+.hero__card{position:absolute;right:clamp(20px,5vw,80px);bottom:clamp(24px,4vh,48px);width:clamp(170px,16vw,250px);border-radius:20px;overflow:hidden;border:8px solid var(--roze2);box-shadow:0 30px 60px -26px rgba(0,0,0,.6)}
+.hero__card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.js .hero__card{opacity:0;transform:translateY(30px)}
+.js .in .hero__card{opacity:1;transform:none;transition:opacity 1s var(--ease) .9s,transform 1.3s var(--ease) .9s}
+@media (max-width:1024px){.hero__top{grid-template-columns:1fr;gap:18px}.hero h1{font-size:clamp(46px,8.4vw,86px)}}
+@media (max-width:860px){
+  .hero h1{font-size:clamp(32px,9.9vw,64px)}
+  .hero__pic{height:auto;aspect-ratio:4/3.6;min-height:0}
+  .hero__wide{border-radius:22px 22px 0 0;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}
+  .hero__card{width:34%;right:16px;bottom:16px;border-width:5px;border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){.js .hero__card{opacity:1;transform:none}}
+.top:not(.is-scrolled) .brand,.top:not(.is-scrolled) .menu a.ul{text-shadow:none}
 
 /* seizoenen */
 .sz .lbl{color:var(--zin)}
@@ -250,33 +265,6 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
 .how span{display:block;margin-top:4px;font-size:15.5px;color:rgba(249,233,229,.75)}
 .pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .pay span{padding:9px 14px;border-radius:999px;border:1.5px solid rgba(249,233,229,.35);font-weight:700;font-size:14.5px}
-
-/* abonnementen */
-.ab{background:var(--roze)}
-.ab .lbl{color:var(--zin-d)}
-.ab__head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
-.ab__head .lead{margin-top:0;color:#4a3a37}
-.strip{margin-top:clamp(40px,5vw,64px);border-radius:20px;overflow:hidden;aspect-ratio:2000/600}
-.strip img{width:100%;height:100%;object-fit:cover}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.plan{position:relative;display:block}
-.plan input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%;z-index:2}
-.plan>div{height:100%;border-radius:18px;background:var(--cream);padding:24px 22px 26px;transition:background-color .45s var(--ease),color .45s,transform .3s var(--ease)}
-.plan b{display:block;font:900 clamp(30px,2.8vw,42px)/1 var(--display);letter-spacing:-.05em}
-.plan em{display:block;font-style:normal;margin-top:10px;font-size:15px;line-height:1.45;color:var(--ink2)}
-.plan input:checked+div{background:var(--bos);color:#fff}
-.plan input:checked+div em{color:rgba(255,255,255,.75)}
-.plan input:focus-visible+div{outline:2px solid var(--zin);outline-offset:3px}
-@media (hover:hover){.plan:hover>div{transform:translateY(-3px)}}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:14px;border-radius:18px;background:var(--bos-d);color:#fff;padding:clamp(22px,3vw,36px)}
-.calc .chips .chip span{border-color:rgba(255,255,255,.3);color:#fff}
-.calc .chip input:checked+span{background:var(--roze);border-color:var(--roze);color:var(--bos-d)}
-.calc .chip input:disabled+span{opacity:.35}
-.calc legend{font:700 12.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--roze);margin-bottom:12px;padding:0}
-.out{text-align:right}
-.out b{display:block;font:900 clamp(46px,4.6vw,72px)/1 var(--display);letter-spacing:-.05em;color:var(--roze)}
-.out small{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.7)}
-.out .btn{margin-top:16px}
 
 /* workshops en meer */
 .ws .lbl{color:var(--zin)}
@@ -333,23 +321,9 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
 
 @media (max-width:1100px){.menu a.ul{display:none}}
 @media (max-width:1024px){
-  .hero__foot{grid-template-columns:minmax(0,1fr);gap:20px}
-  .hero__veil{background:linear-gradient(to top,rgba(14,26,18,.94) 0,rgba(14,26,18,.78) 40%,rgba(14,26,18,.2) 62%,rgba(14,26,18,0) 74%)}
   .plans{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:860px){
-  .top{color:var(--ink)}
-  .brand span{color:var(--zin)}
-  .top:not(.is-scrolled) .brand,.top:not(.is-scrolled) .menu a.ul{text-shadow:none}
-  .hero{height:auto;min-height:0;max-height:none;background:var(--cream);color:var(--ink);display:flex;flex-direction:column}
-  .hero__in{order:1;height:auto;display:block;padding-top:calc(var(--nav,88px) + 20px);padding-bottom:30px}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.3;overflow:hidden}
-  .hero__veil{display:none}
-  .hero .lbl{color:var(--zin)}
-  .hero h1{font-size:clamp(30px,9.6vw,64px)}
-  .hero h1 .r{color:var(--zin)}
-  .hero p{color:var(--ink2)}
-  .hero .btn--ghost{--fg:var(--ink);border-color:rgba(26,36,29,.3)}
   .gl .g{box-shadow:0 2px 10px rgba(0,0,0,.1)}
   .sz__head,.season,.pk__grid,.ab__head,.ws__head,.ws__grid,.bz__grid{grid-template-columns:minmax(0,1fr)}
   .months{grid-template-columns:repeat(2,1fr)}
@@ -367,6 +341,180 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
   .pair .b{right:0}
   .foot__top{grid-template-columns:1fr}
 }
+/* winkel */
+.wk{background:var(--roze)}
+.wk .lbl{color:var(--zin-d)}
+.wk__head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.wk__head .lead{margin-top:0}
+.sh-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(38px,4.6vw,60px)}
+.sh-f button{min-height:46px;padding:0 20px;border-radius:99px;border:1.5px solid rgba(28,51,36,.22);font-weight:700;font-size:15px;color:var(--bos);transition:background-color .3s var(--ease),border-color .3s,color .3s,transform .2s var(--ease)}
+.sh-f button[aria-pressed=true]{background:var(--bos);border-color:var(--bos);color:#fff}
+@media (hover:hover){.sh-f button:hover{border-color:var(--bos)}}
+.sh-f button:active{transform:scale(.96)}
+.sh-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:22px;grid-auto-flow:dense}
+.pc{background:var(--cream);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 26px 50px -42px rgba(28,51,36,.5);transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.pc.out{display:none}.pc.fade{opacity:0;transform:translateY(14px)}
+.pc .ph{aspect-ratio:380/440;background-image:url(img/winkel.webp);background-size:1000% auto;background-position:calc(var(--i)*100%/9) 30%;transition:transform 1.2s var(--ease)}
+.pc figure{overflow:hidden}
+@media (hover:hover){.pc:hover .ph,.pc:hover figure img{transform:scale(1.04)}}
+.pc figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pc__in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;min-width:0}
+.pc h3{font-size:clamp(20px,1.6vw,24px);line-height:1.05;letter-spacing:-.03em}
+.pc .d{margin-top:6px;font-size:14.5px;color:var(--ink2);line-height:1.45}
+.pc .pr{font:800 22px/1 var(--display);letter-spacing:-.03em;color:var(--bos)}
+.pc .pr small{display:block;font:500 12.5px/1.35 var(--text);letter-spacing:0;color:var(--ink2);margin-top:5px}
+.buy{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.buy .btn{min-height:46px;padding:0 16px;font-size:14.5px;white-space:nowrap}
+.btn.done{--bg:var(--bos)}
+.k{display:block;font:700 11.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:16px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{min-height:44px;padding:0 13px;border-radius:12px;border:1.5px solid rgba(28,51,36,.18);font-size:14.5px;font-weight:600;color:var(--bos);text-align:left;transition:background-color .25s var(--ease),border-color .25s,color .25s,transform .2s var(--ease)}
+.opt small{font-weight:500;opacity:.75;margin-left:3px}
+.opt[aria-pressed=true]{background:var(--bos);border-color:var(--bos);color:#fff}
+.opt:disabled{opacity:.35;cursor:not-allowed}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--bos)}}
+.opt:active{transform:scale(.96)}
+.stp{display:inline-flex;align-items:center;border:1.5px solid rgba(28,51,36,.18);border-radius:12px;background:#fff}
+.stp button{width:44px;height:44px;display:grid;place-items:center;font-size:21px;color:var(--bos);border-radius:10px;transition:background-color .2s}
+.stp button:disabled{opacity:.3;cursor:not-allowed}
+@media (hover:hover){.stp button:not(:disabled):hover{background:var(--roze2)}}
+.stp output{min-width:64px;padding:0 6px;text-align:center;white-space:nowrap;font:800 16px/1 var(--display)}
+.pc--wide{grid-column:span 2;flex-direction:row}
+.pc--wide figure{width:42%;flex:none}
+.pc--ab{background:var(--bos);color:var(--roze2)}
+.pc--ab .d,.pc--ab .k,.pc--ab .pr small{color:rgba(249,233,229,.72)}
+.pc--ab .pr{color:#fff}
+.pc--ab .opt{border-color:rgba(249,233,229,.28);color:var(--roze2)}
+.pc--ab .opt[aria-pressed=true]{background:var(--roze);border-color:var(--roze);color:var(--bos)}
+.pc--ws{background:#fff}
+.amt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.amt label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(28,51,36,.18);background:#fff;font-weight:700;color:var(--bos)}
+.amt input{width:64px;border:0;font:700 15px/1 var(--text);color:var(--bos);background:none;padding:0}
+.amt input:focus{outline:none}
+.amt label:focus-within{border-color:var(--bos);box-shadow:0 0 0 3px rgba(210,60,107,.18)}
+.cbar{position:sticky;bottom:18px;z-index:20;margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 12px 12px 24px;border-radius:18px;background:var(--bos);color:var(--roze2);box-shadow:0 26px 50px -24px rgba(18,35,26,.7);transition:transform .5s var(--ease),opacity .4s var(--ease)}
+.cbar.empty{opacity:0;transform:translateY(20px);pointer-events:none}
+.cbar p{font-size:15.5px}.cbar b{font-weight:800}
+.cbar .btn{min-height:48px;font-size:15px}
+@media (max-width:420px){.hs{display:none}}
+.bag{display:inline-flex;align-items:center;gap:9px}
+.bag svg{width:19px;height:19px}
+.bag i{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#fff;color:var(--zin-d);display:inline-grid;place-items:center;font:800 12.5px/1 var(--text);transition:transform .35s var(--ease)}
+.bag i.pop{transform:scale(1.25)}
+/* mandje en afrekenen */
+.c-veil{position:fixed;inset:0;z-index:80;background:rgba(12,22,15,.45);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.c-cart{position:fixed;z-index:90;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--cream);color:var(--ink);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .5s var(--ease);box-shadow:-30px 0 80px -40px rgba(0,0,0,.5);visibility:hidden}
+.c-open .c-veil{opacity:1;pointer-events:auto}
+.c-open .c-cart{transform:none;visibility:visible}
+.c-hd,.c-steps,.c-strip,.c-ft{flex:none}
+.c-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 0}
+.c-hd h2{font-size:30px;line-height:1}
+.c-x{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(28,51,36,.16)}
+.c-x svg{width:18px;height:18px}
+@media (hover:hover){.c-x:hover{background:var(--roze2)}}
+.c-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:18px 24px 0}
+.c-steps button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding-top:10px;border-top:3px solid rgba(28,51,36,.12);font-size:13.5px;font-weight:700;color:var(--ink2);text-align:left;min-height:44px;transition:border-color .35s var(--ease),color .35s}
+.c-steps button span{font:800 12px/1 var(--display);opacity:.7}
+.c-steps button.on{border-color:var(--zin);color:var(--ink)}
+.c-steps button.ok{border-color:var(--bos);color:var(--ink)}
+.c-steps button:disabled{cursor:default}
+.c-strip{margin:14px 24px 0;padding:11px 14px;border-radius:12px;background:var(--roze2);font-size:14px;color:var(--ink2);min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.c-strip b{color:var(--ink);font-weight:700}
+.c-bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 24px}
+.c-pane{display:none}
+.c-pane.on{display:block;animation:cin .3s var(--ease)}
+.c-pane.on.back{animation-name:cback}
+@keyframes cin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes cback{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.c-pane h3{font-size:23px;line-height:1.1;margin-top:20px;letter-spacing:-.03em}
+.c-pane h3:focus{outline:none}
+.c-pane p.s{font-size:15px;color:var(--ink2);margin-top:6px}
+.c-line{display:grid;grid-template-columns:56px 1fr auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid rgba(28,51,36,.1);align-items:start}
+.c-line .th{width:56px;height:68px;border-radius:10px;background:var(--roze) url(img/winkel.webp) no-repeat;background-size:1000% auto;background-position:calc(var(--i)*100%/9) 30%}
+.c-line .th.no{background-image:none;display:grid;place-items:center;font:800 20px/1 var(--display);color:var(--bos)}
+.c-line b{font-weight:700;font-size:15.5px;display:block}
+.c-line small{display:block;color:var(--ink2);font-size:13.5px}
+.c-line .pr{font:800 16px/1.2 var(--display);white-space:nowrap}
+.c-line .ctl{grid-column:2/-1;display:flex;align-items:center;gap:12px}
+.rm{font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}
+.c-empty{padding:30px 0 10px;color:var(--ink2)}
+.c-empty b{display:block;font:800 22px/1.2 var(--display);color:var(--ink);margin-bottom:6px}
+.c-note{margin-top:14px;font-size:14px;color:var(--ink2)}
+.c-ch{display:grid;gap:8px;margin-top:12px}
+.c-ch button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:10px 16px;border-radius:14px;border:1.5px solid rgba(28,51,36,.14);background:#fff;text-align:left;transition:border-color .25s,background-color .25s,color .25s}
+.c-ch b{font-weight:700;display:block;font-size:15.5px}
+.c-ch small{font-size:13.5px;color:var(--ink2)}
+.c-ch button[aria-pressed=true]{border-color:var(--bos);background:var(--bos);color:#fff}
+.c-ch button[aria-pressed=true] small{color:rgba(255,255,255,.82)}
+@media (hover:hover){.c-ch button:hover{border-color:var(--bos)}}
+.c-ch--row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c-ch--row button{justify-content:center;text-align:center;min-height:50px}
+.cal{margin-top:12px;background:#fff;border-radius:16px;padding:14px;border:1.5px solid rgba(28,51,36,.12)}
+.cal__hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cal__hd b{font:800 18px/1 var(--display);text-transform:capitalize}
+.cal__hd button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.cal__hd button svg{width:18px;height:18px}
+.cal__hd button:disabled{opacity:.25;cursor:not-allowed}
+@media (hover:hover){.cal__hd button:not(:disabled):hover{background:var(--roze2)}}
+.cal__g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.cal__g .wd{font:700 12px/1 var(--text);color:var(--ink2);text-align:center;padding:6px 0}
+.cal__g button{height:44px;border-radius:10px;font-weight:700;font-size:15px;position:relative;transition:background-color .2s,color .2s}
+.cal__g button:disabled{color:#adb3ae;font-weight:400;cursor:not-allowed}
+.cal__g button:not(:disabled){background:var(--roze2)}
+.cal__g button.td::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--zin)}
+@media (hover:hover){.cal__g button:not(:disabled):hover{background:var(--roze)}}
+.cal__g button[aria-pressed=true]{background:var(--zin);color:#fff}
+.fld{display:block;margin-top:16px}
+.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid rgba(28,51,36,.18);border-radius:12px;padding:13px 15px;transition:border-color .25s,box-shadow .25s}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--bos);box-shadow:0 0 0 4px rgba(210,60,107,.15)}
+.rev{margin-top:14px;border-radius:16px;background:#fff;padding:4px 18px}
+.rev div{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(28,51,36,.08);font-size:15px}
+.rev div:last-child{border-bottom:0}
+.rev dt{color:var(--ink2)}.rev dd{margin:0;font-weight:600}.rev dd span{display:block}
+.c-ft{padding:14px 24px 20px;border-top:1px solid rgba(28,51,36,.1);background:var(--cream)}
+.c-tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.c-tot span{font-size:14.5px;color:var(--ink2)}
+.c-tot b{font:800 30px/1 var(--display);letter-spacing:-.03em;color:var(--bos)}
+.c-go{display:flex;gap:10px;margin-top:12px}
+.c-go .btn{flex:1;min-height:54px}
+.c-go .bk{flex:none;width:54px;min-height:54px;border-radius:14px;border:1.5px solid rgba(28,51,36,.16);display:grid;place-items:center}
+.c-go .bk svg{width:20px;height:20px}
+.c-go .btn[aria-disabled=true]{--bg:#cbc6bd;border-color:#cbc6bd;cursor:not-allowed;box-shadow:none}
+.c-go .btn[aria-disabled=true]::before{display:none}
+.c-why{font-size:13.5px;color:var(--zin-d);margin-top:8px;min-height:18px}
+.c-why:empty{display:none}
+.okc{padding-top:18px}
+.okc .ic{width:62px;height:62px;border-radius:50%;background:var(--bos);color:#fff;display:grid;place-items:center}
+.okc .ic svg{width:28px;height:28px}
+.okc h3{font-size:28px}
+.okc .nr{margin-top:8px;font-size:15px}.okc .nr b{font:800 17px/1 var(--display)}
+.okc>p{margin-top:10px;color:var(--ink2);font-size:15.5px}
+.okc .btn{margin-top:20px}
+.okc .demo{display:block;margin-top:20px;padding-top:14px;border-top:1px solid rgba(28,51,36,.1);font-size:12.5px;color:#8a918b}
+@media (max-width:1180px){.sh-g{grid-template-columns:repeat(3,minmax(0,1fr))}.pc--wide{grid-column:span 3}}
+@media (max-width:860px){
+  .wk__head{grid-template-columns:1fr}
+  .sh-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pc--wide{grid-column:1/-1}
+  .cbar{display:none}
+  .c-cart{top:auto;left:0;width:100%;max-height:92svh;border-radius:22px 22px 0 0;transform:translateY(104%)}
+  .c-hd{position:relative;padding-top:20px}
+  .c-hd::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(28,51,36,.15)}
+  .c-mbar-hide .mbar{transform:translateY(140%)!important}
+}
+@media (max-width:600px){
+  .sh-g{grid-template-columns:1fr}
+  .pc--wide{flex-direction:column}.pc--wide figure{width:100%;height:200px}
+  .pc:not(.pc--wide){flex-direction:row}.pc:not(.pc--wide) .ph{width:38%;flex:none;aspect-ratio:auto;min-height:170px}
+  .pc:not(.pc--wide) .pc__in{padding:14px 14px 16px}
+  .buy{flex-direction:column;align-items:stretch;gap:10px}.buy .btn{width:100%}
+  .c-hd,.c-steps,.c-bd,.c-ft{padding-left:16px;padding-right:16px}.c-strip{margin-left:16px;margin-right:16px}
+  .c-steps button{font-size:12.5px}
+  .rev div{grid-template-columns:1fr;gap:2px}
+  .c-tot b{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){.c-pane.on{animation:none}}
 </style>
 </head>
 <body>
@@ -378,27 +526,31 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="paard en bloem, naar boven">paard<span>&amp;</span>bloem</a>
     <nav class="menu" aria-label="Hoofdmenu">
-      <a class="ul" href="#seizoen">Seizoenen</a><a class="ul" href="#plukken">Plukken</a><a class="ul" href="#abonnement">Abonnement</a><a class="ul" href="#workshops">Workshops</a>
-      <a class="btn" href="https://www.paard-en-bloem.be/winkel/" target="_blank" rel="noopener">Webshop</a>
+      <a class="ul" href="#seizoen">Seizoenen</a><a class="ul" href="#plukken">Plukken</a><a class="ul" href="#winkel">Winkel</a><a class="ul" href="#workshops">Workshops</a>
+      <button class="btn bag" type="button" data-open aria-label="Open je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="hs">Mandje</span><i data-count>0</i></button>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/zonsopgang.webp" alt="Zonsopgang boven de plukweide, met zinnia's en goudsbloemen op de voorgrond" width="2000" height="1201" fetchpriority="high"></figure>
-  <div class="hero__veil"></div>
-  <div class="hero__in wrap">
-    <div class="hero__foot">
+  <div class="wrap">
+    <div class="hero__top">
       <div>
-        <span class="lbl" data-in>Bloemenplukweide in Oppuurs</span>
-        <h1><span class="ln"><span>Pluk je eigen</span></span><span class="ln"><span class="r">boeket bij ons</span></span></h1>
+        <span class="lbl" data-in>Bloemenplukweide van Annelies</span>
+        <h1><span class="ln"><span>Pluk je eigen</span></span><span class="ln"><span>boeket <span class="r">in Oppuurs</span></span></span></h1>
       </div>
-      <div data-in style="--d:3">
-        <p>Annelies kweekt de bloemen, jij mag ze zelf komen plukken. In het seizoen zijn we elke dag open van 8u tot zonsondergang, ook op zondag. In de winter rust de weide, maar droogbloemen, workshops en cadeaubonnen kan je altijd.</p>
-        <div class="hero__btns"><a class="btn" href="https://www.paard-en-bloem.be/winkel/" target="_blank" rel="noopener">Naar de webshop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#plukken">Zo werkt plukken</a></div>
+      <div class="hero__side" data-in style="--d:3">
+        <p>Meer dan 150 soorten bloemen, en jij knipt zelf. In het seizoen elke dag open van 8 uur tot zonsondergang. In de winter kan je bij ons terecht voor droogbloemen, workshops en cadeaubonnen.</p>
+        <div class="hero__btns"><a class="btn" href="#winkel">Naar de winkel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#plukken">Zo werkt plukken</a></div>
         <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJC1rR_Dztw0cRz4CM8DnK__M" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2C1.2 8.5.8 10.2.8 12s.4 3.5 1.2 5l3.7-3z"/><path fill="#EA4335" d="M12 5.3c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2 15 1 12 1 7.6 1 3.8 3.5 2 7l3.7 2.9C6.6 7.3 9.1 5.3 12 5.3z"/></svg></span><span><b>4,8</b><span class="stars">★★★★★</span><small>17 reviews op Google</small></span></a>
       </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero__pic">
+      <figure class="hero__wide" data-in style="--d:1"><img src="img/zonsopgang.webp" alt="Zonsopgang boven de plukweide, met zinnia's en goudsbloemen op de voorgrond" width="2000" height="1201" fetchpriority="high"></figure>
+      <figure class="hero__card"><img src="img/cosmos.webp" alt="Roze cosmos in bloei op de weide" width="1600" height="960"></figure>
     </div>
   </div>
 </section>
@@ -449,31 +601,74 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
   </div>
 </section>
 
-<section class="sec ab" id="abonnement">
+<section class="sec wk" id="winkel">
   <div class="wrap">
-    <div class="ab__head">
-      <div><span class="lbl" data-rv>Plukabonnement 2026</span><h2 class="h2"><span class="ln"><span>Altijd bloemen</span></span><span class="ln"><span>in huis</span></span></h2></div>
-      <p class="lead" data-rv>Vier formules, helemaal in het teken van paard en bloem. Kies je formule en hoe je je boeketten krijgt.</p>
+    <div class="wk__head">
+      <div><span class="lbl" data-rv>Winkel</span><h2 class="h2"><span class="ln"><span>Bloemen in huis,</span></span><span class="ln"><span>ook in de winter</span></span></h2></div>
+      <p class="lead" data-rv>Droogbloemen van eigen kweek, een plukabonnement voor volgend seizoen, een cadeaubon of een workshop met je groep. Haal af op de weide, of we leveren in Klein-Brabant, Malderen en Opdorp.</p>
     </div>
-    <figure class="strip" data-clip><img src="img/goudsbloem.webp" alt="" width="2000" height="836" loading="lazy"></figure>
-    <form id="abo" onsubmit="return false">
-      <div class="plans" data-st>
-        <label class="plan"><input type="radio" name="f" value="stap" checked><div><b>Stap</b><em>7 boeketjes van 10 stelen, verspreid over het seizoen</em></div></label>
-        <label class="plan"><input type="radio" name="f" value="draf"><div><b>Draf</b><em>7 boeketten van 20 stelen, verspreid over het seizoen</em></div></label>
-        <label class="plan"><input type="radio" name="f" value="galop"><div><b>Galop</b><em>10 boeketten, verspreid over het seizoen</em></div></label>
-        <label class="plan"><input type="radio" name="f" value="cav"><div><b>Cavalerie</b><em>600 stelen, gespreid over 30 weken</em></div></label>
-      </div>
-      <div class="calc">
-        <fieldset><legend>Hoe krijg je ze?</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="m" value="0" checked><span>Zelf plukken</span></label>
-            <label class="chip"><input type="radio" name="m" value="1"><span>Afhalen op afspraak</span></label>
-            <label class="chip"><input type="radio" name="m" value="2"><span>Levering op vaste dag</span></label>
+    <div class="sh-f" role="group" aria-label="Toon enkel" data-rv><button type="button" aria-pressed="true" data-f="alles">Alles</button><button type="button" aria-pressed="false" data-f="droog">Droogbloemen</button><button type="button" aria-pressed="false" data-f="maat">Op maat</button><button type="button" aria-pressed="false" data-f="ab">Abonnement</button><button type="button" aria-pressed="false" data-f="bon">Cadeaubon</button><button type="button" aria-pressed="false" data-f="ws">Workshops</button></div>
+    <div class="sh-g" id="shg">
+      <article class="pc pc--wide pc--ab" data-c="ab" aria-labelledby="t-ab">
+        <figure><img src="img/margrieten.webp" alt="Margrieten in het avondlicht op de plukweide" width="1600" height="960" loading="lazy"></figure>
+        <div class="pc__in">
+          <h3 id="t-ab">Plukabonnement 2027</h3>
+          <p class="d">Het hele seizoen bloemen in huis. Kies je formule en hoe je je boeketten wil.</p>
+          <span class="k" id="k-abf">Formule</span>
+          <div class="opts" role="group" aria-labelledby="k-abf" id="abF">
+            <button type="button" class="opt" aria-pressed="true" data-v="Stap" data-d="7 boeketjes van 10 stelen">Stap</button><button type="button" class="opt" aria-pressed="false" data-v="Draf" data-d="7 boeketten van 20 stelen">Draf</button><button type="button" class="opt" aria-pressed="false" data-v="Galop" data-d="10 boeketten van 20 stelen">Galop</button><button type="button" class="opt" aria-pressed="false" data-v="Cavalerie" data-d="600 stelen over 30 weken">Cavalerie</button>
           </div>
-        </fieldset>
-        <div class="out" aria-live="polite"><b id="ap">€ 69</b><small id="as">Stap, zelf plukken</small><a class="btn" href="https://www.paard-en-bloem.be/winkel/" target="_blank" rel="noopener">Bestel in de webshop</a></div>
-      </div>
-    </form>
+          <span class="k" id="k-abw">Hoe krijg je ze?</span>
+          <div class="opts" role="group" aria-labelledby="k-abw" id="abW">
+            <button type="button" class="opt" aria-pressed="true" data-w="0">Zelf plukken</button><button type="button" class="opt" aria-pressed="false" data-w="1">Afhalen op afspraak</button><button type="button" class="opt" aria-pressed="false" data-w="2">Levering op vaste dag</button>
+          </div>
+          <div class="buy"><p class="pr" aria-live="polite"><span id="abP">€ 69</span><small id="abD">Stap: 7 boeketjes van 10 stelen, zelf plukken</small></p><button class="btn" type="button" id="abAdd">In je mandje</button></div>
+        </div>
+      </article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:0" role="img" aria-label="Winter Focus, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Winter Focus</h3><p class="d">Droogboeket in winterkleuren</p><div class="buy"><p class="pr">€ 39,60<small>Levering zonder meerprijs</small></p><button class="btn" type="button" data-add="dwf">In je mandje</button></div></div></article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:1" role="img" aria-label="Droogboeket op maat, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Droogboeket op maat</h3><p class="d">Jij kiest de kleuren, wij maken het boeket</p><div class="buy"><p class="pr">€ 39,60<small>Levering zonder meerprijs</small></p><button class="btn" type="button" data-add="dom">In je mandje</button></div></div></article>
+      <article class="pc" data-c="maat"><div class="ph" style="--i:7" role="img" aria-label="Bloemstuk op maat met droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Bloemstuk op maat</h3><p class="d">Kleurrijk, met droogbloemen van eigen kweek. Zeg welke kleuren je graag hebt.</p><span class="k">Maat</span><div class="opts" role="group" aria-label="Maat bloemstuk op maat" data-sz="bst"><button type="button" class="opt" aria-pressed="true" data-v="Small" data-p="100">Small<small>€ 100</small></button><button type="button" class="opt" aria-pressed="false" data-v="Medium" data-p="165">Medium<small>€ 165</small></button><button type="button" class="opt" aria-pressed="false" data-v="Large" data-p="250">Large<small>€ 250</small></button></div><div class="buy"><p class="pr" id="pr-bst">€ 100</p><button class="btn" type="button" data-add="bst">In je mandje</button></div></div></article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:2" role="img" aria-label="Dreamy Black Balls, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Dreamy Black Balls</h3><p class="d">Droogboeket met donkere bolletjes en gipskruid</p><div class="buy"><p class="pr">€ 44<small>Levering + € 3</small></p><button class="btn" type="button" data-add="dbb">In je mandje</button></div></div></article>
+      <article class="pc pc--wide" data-c="bon" aria-labelledby="t-bon">
+        <figure><img src="img/plukken.webp" alt="Bloemen plukken tussen de rijen op de weide" width="1600" height="961" loading="lazy"></figure>
+        <div class="pc__in">
+          <h3 id="t-bon">Cadeaubon</h3>
+          <p class="d">Een bos bloemen en een fijne ervaring tegelijk. Je krijgt de bon per mail om te printen.</p>
+          <span class="k" id="k-bon">Welke bon?</span>
+          <div class="opts" role="group" aria-labelledby="k-bon" id="bonT">
+            <button type="button" class="opt" aria-pressed="true" data-v="vrij">Bedrag naar keuze</button><button type="button" class="opt" aria-pressed="false" data-v="pg">Plukgeluk voor 2 <small>€ 100</small></button>
+          </div>
+          <div id="bonA"><span class="k" id="k-amt">Bedrag</span><div class="amt" role="group" aria-labelledby="k-amt"><button type="button" class="opt" data-a="25">€ 25</button><button type="button" class="opt" aria-pressed="true" data-a="50">€ 50</button><button type="button" class="opt" data-a="75">€ 75</button><label><span aria-hidden="true">€</span><input type="number" inputmode="numeric" min="5" step="5" id="bonI" aria-label="Ander bedrag in euro" placeholder="ander"></label></div></div>
+          <p class="d" id="bonPg" hidden>Twee uur met Annelies of Pieter op de weide, een fles cava of prosecco aan de witte picknickbank, en elk 30 stelen die je samen tot een boeket maakt.</p>
+          <div class="buy"><p class="pr" id="bonP" aria-live="polite">€ 50</p><button class="btn" type="button" id="bonAdd">In je mandje</button></div>
+        </div>
+      </article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:5" role="img" aria-label="Fall Focus, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Fall Focus</h3><p class="d">Droogboeket in herfsttinten</p><div class="buy"><p class="pr">€ 46,40<small>Levering + € 3</small></p><button class="btn" type="button" data-add="dfa">In je mandje</button></div></div></article>
+      <article class="pc" data-c="maat"><div class="ph" style="--i:8" role="img" aria-label="Bloemenraam met droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Bloemenraam</h3><p class="d">Een raam vol droogbloemen. Reken op één tot vier weken.</p><span class="k">Maat</span><div class="opts" role="group" aria-label="Maat bloemenraam" data-sz="brm"><button type="button" class="opt" aria-pressed="true" data-v="Small 30 x 30" data-p="100">Small 30 x 30<small>€ 100</small></button><button type="button" class="opt" aria-pressed="false" data-v="Medium 60 x 40" data-p="165">Medium 60 x 40<small>€ 165</small></button><button type="button" class="opt" aria-pressed="false" data-v="Large 70 x 50" data-p="200">Large 70 x 50<small>€ 200</small></button></div><div class="buy"><p class="pr" id="pr-brm">€ 100</p><button class="btn" type="button" data-add="brm">In je mandje</button></div></div></article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:3" role="img" aria-label="Pink Skies, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Pink Skies</h3><p class="d">Klein droogboeket in roze en rood</p><div class="buy"><p class="pr">€ 20<small>Levering + € 3</small></p><button class="btn" type="button" data-add="dps">In je mandje</button></div></div></article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:6" role="img" aria-label="Summer Memories, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Summer Memories</h3><p class="d">Droogboeket met de kleuren van de zomer</p><div class="buy"><p class="pr">€ 39,60<small>Levering + € 3</small></p><button class="btn" type="button" data-add="dsm">In je mandje</button></div></div></article>
+      <article class="pc pc--wide pc--ws" data-c="ws" aria-labelledby="t-ws">
+        <figure><img src="img/workshop.webp" alt="Een workshopgroep aan tafel op de weide voor het huis" width="1600" height="960" loading="lazy"></figure>
+        <div class="pc__in">
+          <h3 id="t-ws">Workshop voor je groep</h3>
+          <p class="d">Kies zelf het moment met vrienden of collega's. Alle materiaal is inbegrepen.</p>
+          <span class="k" id="k-ws">Welke workshop?</span>
+          <div class="opts" role="group" aria-labelledby="k-ws" id="wsT">
+            <button type="button" class="opt" aria-pressed="true" data-v="Maak je eigen boeket" data-p="32" data-min="6" data-max="20" data-u="per persoon">Eigen boeket <small>€ 32</small></button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Bollenlasagne" data-p="54" data-min="6" data-max="10" data-u="per persoon">Bollenlasagne <small>€ 54</small></button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Kerstkrans" data-p="59" data-min="6" data-max="8" data-u="per persoon">Kerstkrans <small>€ 59</small></button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Wine tasting op de plukweide" data-p="59.5" data-min="8" data-max="20" data-u="per persoon">Wine tasting <small>€ 59,50</small></button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Flowerhoop met kids" data-p="64" data-min="6" data-max="10" data-u="per koppel">Flowerhoop met kids <small>€ 64</small></button>
+          </div>
+          <span class="k" id="k-wsn">Met hoeveel?</span>
+          <div class="stp" role="group" aria-labelledby="k-wsn"><button type="button" data-wn="-1" aria-label="Eén minder">−</button><output id="wsN">6</output><button type="button" data-wn="1" aria-label="Eén meer">+</button></div>
+          <div class="buy"><p class="pr" aria-live="polite"><span id="wsP">€ 192</span><small id="wsD">6 deelnemers, € 32 per persoon</small></p><button class="btn" type="button" id="wsAdd">In je mandje</button></div>
+        </div>
+      </article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:4" role="img" aria-label="White Eyes, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>White Eyes</h3><p class="d">Droogboeket in wit en blauw</p><div class="buy"><p class="pr">€ 25,30<small>Levering + € 3</small></p><button class="btn" type="button" data-add="dwe">In je mandje</button></div></div></article>
+      <article class="pc" data-c="droog"><div class="ph" style="--i:9" role="img" aria-label="Droogbloemenkrans om zelf te maken, droogbloemen van paard&amp;bloem"></div><div class="pc__in"><h3>Droogbloemenkrans om zelf te maken</h3><p class="d">Alles om samen een krans te maken, met droogbloemen van de weide</p><div class="buy"><p class="pr">€ 39,95<small>Droogbloemen van de weide</small></p><button class="btn" type="button" data-add="dkr">In je mandje</button></div></div></article>
+    </div>
+    <div class="cbar empty" id="cbar"><p><b data-count>0</b> <span id="cbarW">producten</span> in je mandje<span id="cbarT"></span></p><button class="btn" type="button" data-open>Bekijk je mandje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
 </section>
 
@@ -493,7 +688,7 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
           <li><b>Flowerhoop met je kind</b><strong>€ 64</strong><span>Per koppel, met droogbloemen uit de weide</span></li>
           <li><b>Calendulazalf maken</b><span>Annelies is apotheker van opleiding en maakt met jullie zalf van goudsbloemen uit de weide</span></li>
         </ul>
-        <a class="btn" href="https://www.paard-en-bloem.be/workshops/" target="_blank" rel="noopener">Bekijk de workshops <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#winkel" data-ws>Plan je workshop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div>
         <div class="pair">
@@ -516,7 +711,7 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
     <div>
       <span class="lbl" data-rv>Bezoek ons</span>
       <h2 class="h2"><span class="ln"><span>Lippeloseweg 62a,</span></span><span class="ln"><span>Oppuurs</span></span></h2>
-      <p class="lead" data-rv>Een vraag, een bestelling of een workshop voor je groep? Stuur ons een bericht op Instagram of Facebook, daar vind je ook de actuele openingsuren en het aanbod.</p>
+      <p class="lead" data-rv>Een vraag over bloemen, een bestelling of je workshop? Stuur ons een bericht op Instagram of Facebook. Daar vind je ook wat er deze week bloeit.</p>
       <div class="bz__btns" data-rv><a class="btn" href="https://instagram.com/paard.en.bloem" target="_blank" rel="noopener">Bericht op Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="https://facebook.com/paard.en.bloem" target="_blank" rel="noopener">Facebook</a><a class="btn btn--ghost" href="https://www.paard-en-bloem.be/contact/" target="_blank" rel="noopener">Contactformulier</a></div>
       <div class="route" data-rv>
         <div><b>Met de fiets</b>Vanuit Liezele en Puurs steek je vanuit Overheide de Vliet over. Vanuit Oppuurs sla je de Lippeloseweg in aan kinderdagverblijf 't Hofke.</div>
@@ -537,13 +732,50 @@ h1,h2,h3{letter-spacing:-.045em;line-height:.95}
   <div class="wrap">
     <div class="foot__top">
       <div><a class="brand" href="#top">paard<span>&amp;</span>bloem</a><p>Bloemenplukweide in Oppuurs, Klein-Brabant. Zelfpluk, plukabonnementen, workshops, droogbloemen en een kerstbomenpension.</p></div>
-      <div><h4>Weide</h4><ul><li>Lippeloseweg 62a</li><li>2890 Oppuurs</li><li><a class="ul" href="https://www.paard-en-bloem.be/winkel/" target="_blank" rel="noopener">Webshop</a></li></ul></div>
+      <div><h4>Weide</h4><ul><li>Lippeloseweg 62a</li><li>2890 Oppuurs</li><li><a class="ul" href="#winkel">Winkel</a></li></ul></div>
       <div><h4>Volg ons</h4><ul><li><a class="ul" href="https://instagram.com/paard.en.bloem" target="_blank" rel="noopener">Instagram</a></li><li><a class="ul" href="https://facebook.com/paard.en.bloem" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="foot__bottom"><span>© 2026 paard&amp;bloem. Foto's van paard&amp;bloem</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="https://instagram.com/paard.en.bloem" target="_blank" rel="noopener">Instagram</a><a class="go" href="https://www.paard-en-bloem.be/winkel/" target="_blank" rel="noopener">Webshop</a></nav>
+<div class="c-veil" data-close></div>
+<aside class="c-cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cT" data-lenis-prevent>
+  <div class="c-hd"><h2 id="cT">Je bestelling</h2><button class="c-x" type="button" data-close aria-label="Sluit je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="c-steps" id="cS" aria-label="Stappen"><button type="button"><span>1</span>Mandje</button><button type="button"><span>2</span>Ontvangen</button><button type="button"><span>3</span>Gegevens</button><button type="button"><span>4</span>Betalen</button></nav>
+  <p class="c-strip" id="cStrip" aria-live="polite"></p>
+  <div class="c-bd" id="cBd">
+    <div class="c-pane" data-p="0"><h3>Wat er in je mandje zit</h3><div id="cLines"></div></div>
+    <div class="c-pane" data-p="1"><div id="cGet"></div></div>
+    <div class="c-pane" data-p="2">
+      <h3>Je gegevens</h3>
+      <label class="fld"><span>Je naam</span><input type="text" id="fN" autocomplete="name"></label>
+      <label class="fld"><span>Je e-mail</span><input type="email" id="fM" autocomplete="email" inputmode="email" placeholder="Hier komt je bevestiging naartoe"></label>
+      <label class="fld"><span>Je gsm</span><input type="tel" id="fG" autocomplete="tel" inputmode="tel" placeholder="04xx xx xx xx"></label>
+      <label class="fld" id="adrW" hidden><span>Leveradres</span><input type="text" id="fA" autocomplete="street-address" placeholder="Straat, nummer en gemeente"></label>
+      <label class="fld"><span>Nog iets dat we moeten weten?</span><textarea id="fO" placeholder="Kleuren die je graag hebt, voor wie de cadeaubon is, een vraag"></textarea></label>
+    </div>
+    <div class="c-pane" data-p="3">
+      <h3>Hoe wil je betalen?</h3>
+      <div class="c-ch" id="cPay"><button type="button" aria-pressed="true" data-v="Online met Bancontact"><span><b>Online met Bancontact</b><small>Meteen na je bestelling</small></span></button><button type="button" aria-pressed="false" data-v="Met Payconiq"><span><b>Met Payconiq</b><small>Je scant de code na je bestelling</small></span></button><button type="button" aria-pressed="false" data-v="Met een overschrijving"><span><b>Met een overschrijving</b><small>De gegevens staan in je bevestiging</small></span></button></div>
+    </div>
+    <div class="c-pane" data-p="4"><h3>Klopt alles?</h3><p class="s">Kijk het even na. Met de knop onderaan plaats je je bestelling.</p><dl class="rev" id="cRev"></dl></div>
+    <div class="c-pane okc" data-p="5">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h3>Gelukt, je bestelling is geplaatst</h3>
+      <p class="nr">Bestelnummer <b id="cNr"></b></p>
+      <p id="cOk"></p>
+      <dl class="rev" id="cRev2"></dl>
+      <button class="btn" type="button" id="cAgain">Verder kijken in de winkel</button>
+      <small class="demo">Dit is een demonstratie: er werd niets echt besteld of verstuurd.</small>
+    </div>
+  </div>
+  <div class="c-ft" id="cFt">
+    <div class="c-tot"><span>Totaal</span><b id="cTot">€ 0</b></div>
+    <div class="c-go"><button class="bk" type="button" id="cBk" aria-label="Terug naar de vorige stap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn" type="button" id="cNx">Verder</button></div>
+    <p class="c-why" id="cWhy" aria-live="polite"></p>
+  </div>
+</aside>
+<nav class="mbar" aria-label="Snel contact"><a href="https://instagram.com/paard.en.bloem" target="_blank" rel="noopener">Instagram</a><a class="go" href="#winkel">Winkel</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -661,15 +893,148 @@ ready(()=>{
     fr.querySelectorAll('[data-key]').forEach(d=>d.classList.toggle('on',d.dataset.key===k));
     const d=S[+k];si.classList.add('go');setTimeout(()=>{si.innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p><div class="tags">'+d[2].map(x=>'<span>'+x+'</span>').join('')+'</div>';si.classList.remove('go')},still?0:200)};
   tabs.forEach(t=>t.addEventListener('click',()=>set(t.dataset.k)));
+})();
+</script>
+<script>
+/* winkel: mandje en afrekenen in de site */
+(function(){
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const eur=n=>'€ '+(Math.round(n*100)%100?n.toFixed(2).replace('.',','):Math.round(n));
+  const P={"dwf": ["Winter Focus", 0, 39.6, 0], "dom": ["Droogboeket op maat", 1, 39.6, 0], "dbb": ["Dreamy Black Balls", 2, 44.0, 3], "dfa": ["Fall Focus", 5, 46.4, 3], "dps": ["Pink Skies", 3, 20.0, 3], "dsm": ["Summer Memories", 6, 39.6, 3], "dwe": ["White Eyes", 4, 25.3, 3], "dkr": ["Droogbloemenkrans om zelf te maken", 9, 39.95, null]};
+  const cart=new Map();
+  const count=()=>[...cart.values()].reduce((a,l)=>a+l.qty,0);
+  const has=k=>[...cart.values()].some(l=>l.kind===k);
+  const st={how:'af',date:null,part:'',wdate:null,wpart:'',naam:'',mail:'',gsm:'',adr:'',opm:'',pay:'Online met Bancontact'};
+  const levCost=()=>st.how==='lev'?[...cart.values()].reduce((a,l)=>a+(l.lev?l.lev*l.qty:0),0):0;
+  const total=()=>[...cart.values()].reduce((a,l)=>a+l.price*l.qty,0)+levCost();
+  function add(key,line,btn){const c=cart.get(key);if(c)c.qty+=1;else cart.set(key,Object.assign({qty:1},line));refresh(true);
+    if(btn){const o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent='In je mandje gezet';btn.classList.add('done');clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1600)}}
+  const press=(grp,b)=>grp.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  /* filter */
+  $$('.sh-f button').forEach(b=>b.addEventListener('click',()=>{$$('.sh-f button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
+    $$('#shg .pc').forEach(p=>{const show=f==='alles'||p.dataset.c===f;if(show&&p.classList.contains('out')){p.classList.remove('out');p.classList.add('fade');requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('fade')))}else if(!show)p.classList.add('out')})}));
+  /* droogbloemen */
+  $$('[data-add]').forEach(b=>{const id=b.dataset.add;
+    if(P[id])b.addEventListener('click',()=>{const [n,i,p,lv]=P[id];add(id,{name:n,detail:'Droogbloemen',price:p,lev:lv,i,kind:'goods'},b)});
+    else{const g=$('[data-sz="'+id+'"]');const upd=()=>{const s=g.querySelector('[aria-pressed=true]');$('#pr-'+id).textContent=eur(+s.dataset.p)};
+      g.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{press(g,o);upd()}));
+      b.addEventListener('click',()=>{const s=g.querySelector('[aria-pressed=true]'),n=b.closest('.pc').querySelector('h3').textContent;
+        add(id+'|'+s.dataset.v,{name:n,detail:s.dataset.v,price:+s.dataset.p,lev:0,i:+b.closest('.pc').querySelector('.ph').style.getPropertyValue('--i'),kind:'goods',slow:id==='brm'},b)})}});
   /* abonnement */
-  const P={stap:[69,null,null],draf:[137,145,154],galop:[191,210,220],cav:[495,560,595]};
-  const N={stap:'Stap',draf:'Draf',galop:'Galop',cav:'Cavalerie'},M=['zelf plukken','afhalen op afspraak','levering op vaste dag'];
-  const f=document.getElementById('abo'),ap=document.getElementById('ap'),as=document.getElementById('as');
-  const upd=()=>{const k=f.querySelector('input[name=f]:checked').value,ms=[...f.querySelectorAll('input[name=m]')];
-    ms.forEach((i,j)=>i.disabled=P[k][j]===null);
-    let m=+f.querySelector('input[name=m]:checked').value;if(P[k][m]===null){ms[0].checked=true;m=0}
-    ap.textContent='€ '+P[k][m];as.textContent=N[k]+', '+M[m]+(k==='stap'?' (enkel zelfpluk)':'')};
-  f.addEventListener('change',upd);upd();
+  const AB={Stap:[69],Draf:[137,145,154],Galop:[191,210,220],Cavalerie:[495,560,595]},WN=['zelf plukken','afhalen op afspraak','levering op vaste dag'];
+  const abUpd=()=>{const f=$('#abF [aria-pressed=true]');let w=$('#abW [aria-pressed=true]');const pr=AB[f.dataset.v];
+    $$('#abW .opt').forEach((o,k)=>o.disabled=k>=pr.length);if(+w.dataset.w>=pr.length){w=$('#abW [data-w="0"]');press($('#abW'),w)}
+    $('#abP').textContent=eur(pr[+w.dataset.w]);$('#abD').textContent=f.dataset.v+': '+f.dataset.d+', '+WN[+w.dataset.w]};
+  $$('#abF .opt,#abW .opt').forEach(o=>o.addEventListener('click',()=>{press(o.parentElement,o);abUpd()}));abUpd();
+  $('#abAdd').addEventListener('click',e=>{const f=$('#abF [aria-pressed=true]').dataset.v,w=+$('#abW [aria-pressed=true]').dataset.w;
+    add('ab|'+f+'|'+w,{name:'Plukabonnement '+f,detail:$('#abF [aria-pressed=true]').dataset.d+', '+WN[w],price:AB[f][w],kind:'ab',img:'img/margrieten.webp'},e.currentTarget)});
+  /* cadeaubon */
+  let amt=50;
+  const bonUpd=()=>{const pg=$('#bonT [aria-pressed=true]').dataset.v==='pg';$('#bonA').hidden=pg;$('#bonPg').hidden=!pg;$('#bonP').textContent=pg?'€ 100':(amt?eur(amt):'Kies een bedrag');$('#bonAdd').disabled=!pg&&!amt};
+  $$('#bonT .opt').forEach(o=>o.addEventListener('click',()=>{press($('#bonT'),o);bonUpd()}));
+  $$('#bonA [data-a]').forEach(o=>o.addEventListener('click',()=>{$$('#bonA [data-a]').forEach(x=>x.setAttribute('aria-pressed',x===o));$('#bonI').value='';amt=+o.dataset.a;bonUpd()}));
+  $('#bonI').addEventListener('input',()=>{const v=Math.round(+$('#bonI').value);$$('#bonA [data-a]').forEach(x=>x.setAttribute('aria-pressed',false));amt=v>=5?v:0;bonUpd()});
+  $('#bonAdd').addEventListener('click',e=>{const pg=$('#bonT [aria-pressed=true]').dataset.v==='pg';
+    if(pg)add('bon|pg',{name:'Cadeaubon Plukgeluk voor 2',detail:'Per mail, om te printen',price:100,kind:'bon',img:'img/plukken.webp'},e.currentTarget);
+    else add('bon|'+amt,{name:'Cadeaubon van '+eur(amt),detail:'Per mail, om te printen',price:amt,kind:'bon',img:'img/plukken.webp'},e.currentTarget)});
+  /* workshops */
+  let wn=6;
+  const wsUpd=()=>{const w=$('#wsT [aria-pressed=true]'),mn=+w.dataset.min,mx=+w.dataset.max;wn=Math.min(mx,Math.max(mn,wn));
+    $('#wsN').textContent=wn;$('[data-wn="-1"]').disabled=wn<=mn;$('[data-wn="1"]').disabled=wn>=mx;
+    const kop=w.dataset.u==='per koppel';$('#wsP').textContent=eur(wn*+w.dataset.p);$('#wsD').textContent=wn+(kop?' koppels, ':' deelnemers, ')+eur(+w.dataset.p)+' '+w.dataset.u+(kop?'':', vanaf '+mn)};
+  $$('#wsT .opt').forEach(o=>o.addEventListener('click',()=>{press($('#wsT'),o);wsUpd()}));
+  $$('[data-wn]').forEach(b=>b.addEventListener('click',()=>{wn+=+b.dataset.wn;wsUpd()}));wsUpd();
+  $('#wsAdd').addEventListener('click',e=>{const w=$('#wsT [aria-pressed=true]');const kop=w.dataset.u==='per koppel';
+    add('ws|'+w.dataset.v+'|'+wn,{name:'Workshop '+w.dataset.v.charAt(0).toLowerCase()+w.dataset.v.slice(1),detail:wn+(kop?' koppels':' deelnemers'),price:wn*+w.dataset.p,kind:'ws',img:'img/workshop.webp'},e.currentTarget)});
+  $$('[data-ws]').forEach(a=>a.addEventListener('click',()=>{const b=$('.sh-f [data-f="ws"]');b&&b.click()}));
+
+  /* paneel */
+  const body=document.body,panel=$('#cart');let last=null,step=0,maxStep=0;
+  const DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],MN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const fmt=d=>DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];
+  const today=new Date();today.setHours(0,0,0,0);
+  const plus=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+  const minGoods=()=>[...cart.values()].some(l=>l.slow)?plus(7):plus(2);
+  const views={g:new Date(today.getFullYear(),today.getMonth(),1),w:new Date(today.getFullYear(),today.getMonth(),1)};
+  function open(){last=document.activeElement;body.classList.add('c-open');panel.style.visibility='visible';window.__lenis&&window.__lenis.stop();body.style.overflow='hidden';if(step!==5)go(cart.size?Math.min(step,maxStep):0,true);setTimeout(()=>$('#cart .c-x').focus(),60)}
+  function close(){body.classList.remove('c-open');window.__lenis&&window.__lenis.start();body.style.overflow='';setTimeout(()=>{if(!body.classList.contains('c-open'))panel.style.visibility=''},520);last&&last.focus()}
+  $$('[data-open]').forEach(b=>b.addEventListener('click',open));$$('[data-close]').forEach(b=>b.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(!body.classList.contains('c-open'))return;if(e.key==='Escape')close();
+    if(e.key==='Tab'){const f=[...panel.querySelectorAll('button:not([disabled]),input,textarea,a[href]')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+      if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+  const mgo=$('.mbar .go');if(mgo)mgo.addEventListener('click',e=>{if(cart.size){e.preventDefault();open()}});
+
+  function lines(){const L=$('#cLines');
+    if(!cart.size){L.innerHTML='<div class="c-empty"><b>Je mandje is nog leeg.</b>Kies een droogboeket, een abonnement, een cadeaubon of een workshop.</div>';return}
+    L.innerHTML='';cart.forEach((l,k)=>{const r=document.createElement('div');r.className='c-line';
+      r.innerHTML='<span class="th"></span><div><b></b><small></small></div><span class="pr"></span><div class="ctl"><div class="stp" role="group"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div><button type="button" class="rm">Verwijder</button></div>';
+      const th=r.querySelector('.th');if(l.i!=null)th.style.setProperty('--i',l.i);else{th.style.backgroundImage='url('+l.img+')';th.style.backgroundSize='cover';th.style.backgroundPosition='center'}
+      r.querySelector('b').textContent=l.name;r.querySelector('small').textContent=l.detail;r.querySelector('.pr').textContent=eur(l.price*l.qty);r.querySelector('output').textContent=l.qty;
+      r.querySelector('.stp').setAttribute('aria-label','Aantal '+l.name);r.querySelector('[data-d="-1"]').setAttribute('aria-label','Minder '+l.name);r.querySelector('[data-d="1"]').setAttribute('aria-label','Meer '+l.name);
+      r.querySelector('[data-d="-1"]').disabled=l.qty<=1;
+      r.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{l.qty=Math.max(1,l.qty+(+b.dataset.d));refresh();const n=$('#cLines').children[[...cart.keys()].indexOf(k)];n&&n.querySelector('[data-d="'+b.dataset.d+'"]:not(:disabled)')?.focus()}));
+      r.querySelector('.rm').addEventListener('click',()=>{cart.delete(k);refresh();($('#cLines .rm')||$('#cart .c-x')).focus()});L.appendChild(r)})}
+  function calHTML(key,min,sel){const v=views[key];const dim=new Date(v.getFullYear(),v.getMonth()+1,0).getDate(),first=(v.getDay()+6)%7,lim=plus(120);
+    let h='<div class="cal" data-k="'+key+'"><div class="cal__hd"><button type="button" data-cm="-1" aria-label="Vorige maand"'+(+v<=+new Date(today.getFullYear(),today.getMonth(),1)?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b>'+MN[v.getMonth()]+' '+v.getFullYear()+'</b><button type="button" data-cm="1" aria-label="Volgende maand"'+(+v>=+new Date(today.getFullYear(),today.getMonth()+3,1)?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="cal__g">';
+    ['ma','di','wo','do','vr','za','zo'].forEach(w=>h+='<span class="wd" aria-hidden="true">'+w+'</span>');for(let i=0;i<first;i++)h+='<span></span>';
+    for(let d=1;d<=dim;d++){const dt=new Date(v.getFullYear(),v.getMonth(),d),ok=dt>=min&&dt<=lim;h+='<button type="button" data-day="'+(+dt)+'" aria-label="'+fmt(dt)+'"'+(ok?'':' disabled')+(+dt===+today?' class="td"':'')+' aria-pressed="'+(!!(sel&&+sel===+dt))+'">'+d+'</button>'}
+    return h+'</div></div>'}
+  const chips=(key,opts,sel)=>'<div class="c-ch c-ch--row" role="group">'+opts.map(o=>'<button type="button" data-'+key+'="'+o+'" aria-pressed="'+(sel===o)+'"><b>'+o+'</b></button>').join('')+'</div>';
+  function getPane(){const W=$('#cGet');let h='';
+    if(has('goods')){const lc=[...cart.values()].reduce((a,l)=>a+(l.lev?l.lev*l.qty:0),0);
+      h+='<h3 tabindex="-1">Hoe wil je het ontvangen?</h3><div class="c-ch"><button type="button" data-how="af" aria-pressed="'+(st.how==='af')+'"><span><b>Afhalen op de weide</b><small>Lippeloseweg 62a, Oppuurs</small></span><b>gratis</b></button><button type="button" data-how="lev" aria-pressed="'+(st.how==='lev')+'"><span><b>Levering aan huis</b><small>In Klein-Brabant, Malderen en Opdorp</small></span><b>'+(lc?'+ '+eur(lc):'gratis')+'</b></button></div>';
+      h+='<h3>'+(st.how==='af'?'Wanneer kom je het halen?':'Wanneer mogen we leveren?')+'</h3><p class="s">'+([...cart.values()].some(l=>l.slow)?'Een bloemenraam vraagt één tot vier weken, daarom kan je pas vanaf volgende week kiezen.':'We maken je droogbloemen klaar binnen twee dagen.')+'</p>'+calHTML('g',minGoods(),st.date);
+      if(st.date)h+='<h3>Rond wanneer?</h3>'+chips('part',['Voormiddag','Namiddag'],st.part)}
+    if(has('ws')){h+='<h3 tabindex="-1">Wanneer wil je de workshop?</h3><p class="s">Kies een dag die past voor je groep. Annelies en Pieter bevestigen het moment.</p>'+calHTML('w',plus(7),st.wdate);
+      if(st.wdate)h+='<h3>Welk moment van de dag?</h3>'+chips('wpart',['Voormiddag','Namiddag','Avond'],st.wpart)}
+    if(has('bon'))h+='<h3 tabindex="-1">Je cadeaubon</h3><p class="s">Die komt per mail, zodat je hem kan printen of doorsturen.</p>';
+    if(has('ab'))h+='<h3 tabindex="-1">Je plukabonnement</h3><p class="s">Hier hoef je nu niets te kiezen. Je abonnement loopt het hele seizoen 2027.</p>';
+    W.innerHTML=h;
+    W.querySelectorAll('[data-how]').forEach(b=>b.addEventListener('click',()=>{st.how=b.dataset.how;getPane();upd();$('#cGet [data-how="'+st.how+'"]').focus()}));
+    W.querySelectorAll('.cal').forEach((c,ci)=>{const key=c.dataset.k;c.querySelectorAll('[data-cm]').forEach(b=>b.addEventListener('click',()=>{views[key]=new Date(views[key].getFullYear(),views[key].getMonth()+(+b.dataset.cm),1);getPane();$('#cGet .cal[data-k="'+key+'"] [data-cm="'+b.dataset.cm+'"]')?.focus()}));
+      c.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{const d=new Date(+b.dataset.day);if(key==='w')st.wdate=d;else st.date=d;getPane();upd();$('#cGet .cal[data-k="'+key+'"] [aria-pressed=true]')?.focus()}))});
+    W.querySelectorAll('[data-part]').forEach(b=>b.addEventListener('click',()=>{st.part=b.dataset.part;getPane();upd();$('#cGet [data-part="'+st.part+'"]').focus()}));
+    W.querySelectorAll('[data-wpart]').forEach(b=>b.addEventListener('click',()=>{st.wpart=b.dataset.wpart;getPane();upd();$('#cGet [data-wpart="'+st.wpart+'"]').focus()}));
+  }
+  ['fN','fM','fG','fA','fO'].forEach(id=>$('#'+id).addEventListener('input',()=>{st.naam=$('#fN').value.trim();st.mail=$('#fM').value.trim();st.gsm=$('#fG').value.trim();st.adr=$('#fA').value.trim();st.opm=$('#fO').value.trim();upd()}));
+  $$('#cPay button').forEach(b=>b.addEventListener('click',()=>{$$('#cPay button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.pay=b.dataset.v;upd()}));
+  const items=()=>[...cart.values()].map(l=>l.qty+' x '+l.name+(l.detail&&l.kind!=='bon'?' ('+l.detail+')':'')+', '+eur(l.price*l.qty));
+  function review(el){el.innerHTML='';const row=(t,v)=>{const d=document.createElement('div');d.innerHTML='<dt></dt><dd></dd>';d.firstChild.textContent=t;(Array.isArray(v)?v:[v]).forEach(x=>{const s=document.createElement('span');s.textContent=x;d.lastChild.appendChild(s)});el.appendChild(d)};
+    row('Bestelling',items());
+    if(has('goods'))row(st.how==='af'?'Afhalen':'Levering',[st.how==='af'?'Op de weide, Lippeloseweg 62a':st.adr+(levCost()?' (+ '+eur(levCost())+')':''),fmt(st.date)+', '+st.part.toLowerCase()]);
+    if(has('ws'))row('Workshop',fmt(st.wdate)+', '+st.wpart.toLowerCase());
+    row('Naam',st.naam);row('Contact',[st.mail,st.gsm].filter(Boolean));if(st.opm)row('Opmerking',st.opm);row('Betalen',st.pay);row('Totaal',eur(total()))}
+  const okMail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.mail);
+  const ready=s=>s===0?cart.size>0:s===1?((!has('goods')||(st.date&&st.part))&&(!has('ws')||(st.wdate&&st.wpart))):s===2?(st.naam.length>1&&okMail()&&(!has('goods')||st.how!=='lev'||st.adr.length>5)):true;
+  const why=s=>s===0?'Je mandje is nog leeg.':s===1?'Kies nog '+(has('goods')&&!(st.date&&st.part)?'een dag en een moment':'een dag en een moment voor de workshop')+'.':s===2?(st.how==='lev'&&has('goods')?'Vul je naam, e-mail en leveradres in.':'Vul je naam en je e-mail in, daar komt je bevestiging naartoe.'):'';
+  function go(s,quiet){const back=s<step;step=s;if(s<5)maxStep=Math.max(maxStep,Math.min(s,4));
+    $$('#cart .c-pane').forEach(p=>{const on=+p.dataset.p===s;p.classList.toggle('on',on);p.classList.toggle('back',on&&back)});
+    if(s===1){if(st.date&&st.date<minGoods()){st.date=null;st.part=''}getPane()}if(s===2)$('#adrW').hidden=!(has('goods')&&st.how==='lev');if(s===4)review($('#cRev'));
+    upd();$('#cBd').scrollTop=0;if(!quiet){const h=$('#cart .c-pane.on h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+  function upd(){
+    $$('#cS button').forEach((b,i)=>{const cur=i===Math.min(step,3)&&step<4;b.classList.toggle('on',cur);b.classList.toggle('ok',(i<step)&&ready(i));b.disabled=step===5||i>maxStep;if(cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    $('#cS').style.display=$('#cStrip').style.display=$('#cFt').style.display=step===5?'none':'';
+    const n=count(),bits=['<b>'+n+' '+(n===1?'product':'producten')+'</b>',eur(total())];
+    if(has('goods')&&maxStep>=1)bits.push(st.how==='af'?'afhalen':'levering');if(has('goods')&&st.date)bits.push(fmt(st.date));
+    $('#cStrip').innerHTML=bits.join('<span aria-hidden="true">·</span>');$('#cTot').textContent=eur(total());
+    $('#cBk').style.visibility=step>0?'visible':'hidden';
+    const ok=ready(step),nx=$('#cNx');nx.setAttribute('aria-disabled',!ok);nx.textContent=step===4?'Plaats je bestelling':step===3?'Naar het overzicht':'Verder';$('#cWhy').textContent=ok?'':why(step)}
+  $('#cNx').addEventListener('click',()=>{if(!ready(step)){$('#cWhy').textContent=why(step);return}if(step<4)return go(step+1);
+    const d=new Date();$('#cNr').textContent='PB'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+(100+Math.floor(Math.random()*900));
+    let t='Je krijgt een bevestiging per mail op '+st.mail+'.';
+    if(has('goods'))t+=st.how==='af'?' Je bestelling ligt klaar op de weide op '+fmt(st.date)+', in de '+st.part.toLowerCase()+'.':' We leveren op '+fmt(st.date)+', in de '+st.part.toLowerCase()+'.';
+    if(st.pay==='Met Payconiq')t+=' De Payconiq-code staat in je bevestiging.';if(st.pay==='Met een overschrijving')t+=' Het rekeningnummer staat in je bevestiging.';
+    $('#cOk').textContent=t;review($('#cRev2'));go(5)});
+  $('#cBk').addEventListener('click',()=>{if(step>0)go(step-1)});
+  $$('#cS button').forEach((b,i)=>b.addEventListener('click',()=>{if(i<=maxStep)go(i)}));
+  $('#cAgain').addEventListener('click',()=>{cart.clear();Object.assign(st,{date:null,part:'',wdate:null,wpart:''});maxStep=0;refresh();go(0,true);close()});
+  function refresh(pop){const n=count();
+    $$('[data-count]').forEach(c=>{c.textContent=n;if(pop){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),300)}});
+    $('#cbar').classList.toggle('empty',!n);$('#cbarW').textContent=n===1?'product':'producten';$('#cbarT').textContent=n?', samen '+eur(total()):'';
+    if(mgo)mgo.textContent=n?'Mandje ('+n+')':'Winkel';
+    if(!cart.size&&step>0&&step<5){maxStep=0;step=0}
+    if(step===1)getPane();lines();upd()}
+  refresh();go(0,true);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
