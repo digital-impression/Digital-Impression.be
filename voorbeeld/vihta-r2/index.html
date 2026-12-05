@@ -375,7 +375,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em}
 .bk-opt__t b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}
 .bk-opt__t small{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--bk-mute)}
 .bk-opt__m{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:14px;color:var(--bk-mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.bk-opt__m .pr{font-weight:700;font-size:16px;color:var(--bk-ink)}
+.bk-opt__m .bk-pr{font-weight:700;font-size:16px;color:var(--bk-ink)}
 .bk-opt__c{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--bk-line);display:grid;place-items:center;transition:background-color .3s,border-color .3s}
 .bk-opt__c svg{width:15px;height:15px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
 .bk-opt[aria-pressed=true]{border-color:var(--bk-acc);background:var(--bk-sel,var(--bk-soft));box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
@@ -401,7 +401,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em}
 .bk-pick--chips .bk-opt__t b{font-size:15.5px}
 .bk-pick--chips .bk-opt__c{display:none}
 .bk-pick--chips .bk-opt[aria-pressed=true]{background:var(--bk-acc);color:var(--bk-acc-ink)}
-.bk-pick--chips .bk-opt[aria-pressed=true] small,.bk-pick--chips .bk-opt[aria-pressed=true] .bk-opt__m,.bk-pick--chips .bk-opt[aria-pressed=true] .pr{color:inherit}
+.bk-pick--chips .bk-opt[aria-pressed=true] small,.bk-pick--chips .bk-opt[aria-pressed=true] .bk-opt__m,.bk-pick--chips .bk-opt[aria-pressed=true] .bk-pr{color:inherit}
 .bk-pick--chips .bk-opt__m{flex-direction:row}
 /* teller */
 .bk-step{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:var(--bk-soft)}
@@ -424,6 +424,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em}
 .bk-cal__days button:disabled{background:transparent;color:color-mix(in srgb,var(--bk-mute) 55%,transparent);font-weight:400;cursor:default;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bk-mute) 35%,transparent)}
 .bk-cal__days button.is-today::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--bk-hi)}
 .bk-cal__days button[aria-pressed=true]{background:var(--bk-acc);color:var(--bk-acc-ink)}
+.bk-cal__days button.is-in:disabled{text-decoration:none;color:var(--bk-ink);background:color-mix(in srgb,var(--bk-acc) 12%,var(--bk-soft));border-radius:6px}
 .bk-cal__days button.is-in{background:color-mix(in srgb,var(--bk-acc) 18%,var(--bk-soft));border-radius:6px}
 @media (hover:hover){.bk-cal__days button:not(:disabled):not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--bk-acc) 22%,var(--bk-soft))}}
 .bk-cal__days button:not(:disabled):active{transform:scale(.94)}
@@ -792,7 +793,7 @@ function Boek(root,C){
     if(p.t==='date')return S[p.k]?'':(p.need||'Kies eerst een dag');
     if(p.t==='range'){const v=S[p.k]||{};return !v.a?(p.need||'Kies je aankomst'):!v.b?(p.needB||'Kies nu je vertrek'):''}
     if(p.t==='time')return S[p.k]?'':(p.need||'Kies eerst een uur');
-    if(p.t==='form'){for(const f of p.fields){const v=(S[f.k]||'').trim();if(f.req&&!v)return 'Vul je '+f.l.toLowerCase()+' in';if(f.type==='tel'&&v&&v.replace(/\D/g,'').length<9)return 'Dat gsm-nummer lijkt niet volledig';if(f.type==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v))return 'Dat mailadres klopt nog niet'}return''}
+    if(p.t==='form'){for(const f of p.fields){const v=(S[f.k]||'').trim();if(f.req&&!v)return 'Vul je '+f.l.toLowerCase()+' in';if(f.type==='tel'&&v&&v.replace(/\D/g,'').length<9)return 'Dat gsm-nummer lijkt niet volledig';if(f.type==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v))return 'Dat mailadres klopt nog niet';if(f.pc&&v&&!/^\d{4}$/.test(v))return 'Een postcode heeft 4 cijfers'}return''}
     return''};
   const stepNeed=i=>{for(const p of steps[i].parts){const n=need(p);if(n)return n}return''};
   /* samenvatting per deel */
@@ -825,7 +826,7 @@ function Boek(root,C){
   bNext.addEventListener('click',()=>{if(cur===steps.length){send();return}const n=stepNeed(cur);if(n){why.textContent=n;why.classList.add('shake');setTimeout(()=>why.classList.remove('shake'),400);return}go(cur+1)});
   function total(){return C.total?C.total(H):null}
   function renderSum(){
-    const rows=steps.map((s,i)=>s.parts.filter(p=>p.sl).map(p=>{const v=sumOf(p);return '<li class="'+(v?'':'is-empty')+'"><span>'+esc(p.sl)+'</span><b>'+(v?esc(v):'nog te kiezen')+'</b></li>'}).join('')).join('');
+    const rows=steps.map((s,i)=>s.parts.filter(p=>p.sl).map(p=>{const v=sumOf(p);return '<li class="'+(v?'':'is-empty')+'"><span>'+esc(p.sl)+'</span><b>'+(v?esc(v):(p.opt?(p.none||'geen voorkeur'):'nog te kiezen'))+'</b></li>'}).join('')).join('');
     const T=total();
     aside.innerHTML='<p class="bk__sumt">'+esc(C.sumTitle||'Jouw keuze')+'</p><ul>'+rows+'</ul>'+(T?'<div class="bk__tot"><span>'+esc(T.label||'Totaal')+'</span><b>'+eur(T.total)+'</b></div>'+(T.note?'<p class="bk__fine">'+esc(T.note)+'</p>':''):'')+(C.sumNote?'<p class="bk__fine">'+C.sumNote+'</p>':'');
   }
@@ -868,7 +869,7 @@ function Boek(root,C){
     const isOn=v=>p.multi?(S[p.k]||[]).includes(v):S[p.k]===v;
     function list(){const its=p.items.filter(i=>!groups||i.g===g);
       ul.innerHTML=its.map(i=>{const meta=[i.dur?(i.durTxt||(i.dur>=60?(Math.floor(i.dur/60)+' u'+(i.dur%60?' '+i.dur%60:'')):i.dur+' min')):'',i.priceTxt||(i.price!=null?(i.from?'vanaf ':'')+eur(i.price):'')].filter(Boolean);
-        return '<button type="button" class="bk-opt'+(i.img?' has-img':'')+'" data-v="'+esc(i.v)+'" aria-pressed="'+isOn(i.v)+'">'+(i.img?'<span class="bk-opt__img"><img src="'+esc(i.img)+'" alt="" loading="lazy"></span>':'')+'<span class="bk-opt__t"><b>'+esc(i.name)+'</b>'+(i.sub?'<small>'+esc(i.sub)+'</small>':'')+'</span>'+(meta.length?'<span class="bk-opt__m">'+meta.map((m,j)=>'<span'+(j===meta.length-1&&(i.price!=null||i.priceTxt)?' class="pr"':'')+'>'+esc(m)+'</span>').join('')+'</span>':'')+'<span class="bk-opt__c" aria-hidden="true">'+chk+'</span></button>'}).join('')}
+        return '<button type="button" class="bk-opt'+(i.img?' has-img':'')+'" data-v="'+esc(i.v)+'" aria-pressed="'+isOn(i.v)+'">'+(i.img?'<span class="bk-opt__img"><img src="'+esc(i.img)+'" alt="" loading="lazy"></span>':'')+'<span class="bk-opt__t"><b>'+esc(i.name)+'</b>'+(i.sub?'<small>'+esc(i.sub)+'</small>':'')+'</span>'+(meta.length?'<span class="bk-opt__m">'+meta.map((m,j)=>'<span'+(j===meta.length-1&&(i.price!=null||i.priceTxt)?' class="bk-pr"':'')+'>'+esc(m)+'</span>').join('')+'</span>':'')+'<span class="bk-opt__c" aria-hidden="true">'+chk+'</span></button>'}).join('')}
     ul.addEventListener('click',e=>{const b=e.target.closest('.bk-opt');if(!b)return;const v=p.items.find(i=>String(i.v)===b.dataset.v).v;
       if(p.multi){const a=(S[p.k]||[]).slice();const j=a.indexOf(v);if(j>-1)a.splice(j,1);else a.push(v);S[p.k]=a}else S[p.k]=(p.opt&&S[p.k]===v)?null:v;
       ul.querySelectorAll('.bk-opt').forEach(x=>{const xv=p.items.find(i=>String(i.v)===x.dataset.v).v;x.setAttribute('aria-pressed',isOn(xv))});
@@ -895,7 +896,7 @@ function Boek(root,C){
         if(same(x,T))cls.push('is-today');
         let on=false;if(range&&val){if(same(x,val.a)){cls.push('is-a');on=true}if(same(x,val.b)){cls.push('is-b');on=true}if(val.a&&val.b&&x>val.a&&x<val.b)cls.push('is-in')}else if(!range&&same(x,val))on=true;
         const closedTxt=!ok&&x>=T&&x<=max&&p.open?', gesloten':'';
-        h+='<button type="button" class="'+cls.join(' ')+'" data-d="'+d+'" aria-pressed="'+on+'"'+(ok||(range&&val&&val.a&&!val.b&&x>val.a&&x<=max&&(!p.openOut||p.openOut(x,H)))?'':' disabled')+' aria-label="'+lD(x)+closedTxt+(same(x,T)?', vandaag':'')+'">'+d+'</button>'}
+        h+='<button type="button" class="'+cls.join(' ')+'" data-d="'+d+'" aria-pressed="'+on+'"'+(ok||(range&&val&&val.a&&!val.b&&x>val.a&&x<=max&&(p.openOut||p.open||(()=>true))(x,H))?'':' disabled')+' aria-label="'+lD(x)+closedTxt+(same(x,T)?', vandaag':'')+'">'+d+'</button>'}
       days.innerHTML=h;
       const pm=new Date(m);pm.setMonth(pm.getMonth()-1);pv.disabled=new Date(m.getFullYear(),m.getMonth(),0)<min;
       nx.disabled=new Date(m.getFullYear(),m.getMonth()+1,1)>max;
@@ -910,12 +911,12 @@ function Boek(root,C){
   R.date=p=>cal(p,false);R.range=p=>cal(p,true);
   /* uren */
   R.time=p=>{const w=document.createElement('div');w.className='bk__part bk-time';
-    const d=S[p.on];const dur=p.dur?p.dur(H):0;const step=p.step||30;
+    const d=p.date?p.date(H):S[p.on];const dur=p.dur?p.dur(H):0;const step=p.step||30;
     let slots=[];if(d){(p.hours(d,H)||[]).forEach(([a,b])=>{let s=mins(a),e=mins(b)-(p.lastBeforeClose!=null?p.lastBeforeClose:dur);for(let t=s;t<=e;t+=step)slots.push(t)})}
     const now=new Date();if(d&&same(d,t0())){const nm=now.getHours()*60+now.getMinutes()+(p.leadMin||60);slots=slots.filter(t=>t>=nm)}
     if(S[p.k]&&!slots.map(hm).includes(S[p.k]))S[p.k]=null;
     const parts=[['Voormiddag',0,720],['Namiddag',720,1050],['Avond',1050,1440]];
-    let h=(p.label?'<p class="bk__lbl">'+esc(p.label)+'</p>':'');
+    const lab=typeof p.label==='function'?p.label(H):p.label;let h=(lab?'<p class="bk__lbl">'+esc(lab)+'</p>':'');
     if(!d)h+='<p class="bk__empty">Kies eerst een dag.</p>';else if(!slots.length)h+='<p class="bk__empty">Op '+lD(d)+' lukt het niet meer. Kies een andere dag.</p>';
     else parts.forEach(([n,a,b])=>{const ss=slots.filter(t=>t>=a&&t<b);if(!ss.length)return;h+='<div class="bk-time__g"><p>'+n+'</p><div class="bk-slots">'+ss.map(t=>'<button type="button" aria-pressed="'+(S[p.k]===hm(t))+'">'+hm(t)+'</button>').join('')+'</div></div>'});
     if(p.note)h+='<p class="bk__note">'+p.note(H)+'</p>';
@@ -923,7 +924,7 @@ function Boek(root,C){
     w.addEventListener('click',e=>{const b=e.target.closest('.bk-slots button');if(!b)return;S[p.k]=b.textContent;w.querySelectorAll('.bk-slots button').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh()});
     return w};
   R.form=p=>{const w=document.createElement('div');w.className='bk__part bk-form';
-    w.innerHTML=p.fields.map(f=>'<label class="bk-f'+(f.full||f.type==='textarea'?' full':'')+'"><span>'+esc(f.l)+(f.req?'':' <i>(mag)</i>')+'</span>'+(f.type==='textarea'?'<textarea name="'+f.k+'" rows="3" placeholder="'+esc(f.ph||'')+'"></textarea>':'<input name="'+f.k+'" type="'+(f.type||'text')+'" autocomplete="'+(f.ac||'off')+'" '+(f.type==='tel'?'inputmode="tel" ':'')+'placeholder="'+esc(f.ph||'')+'">')+'</label>').join('');
+    w.innerHTML=p.fields.map(f=>'<label class="bk-f'+(f.full||f.type==='textarea'?' full':'')+'"><span>'+esc(f.l)+(f.req?'':' <i>(mag)</i>')+'</span>'+(f.type==='textarea'?'<textarea name="'+f.k+'" rows="3" placeholder="'+esc(f.ph||'')+'"></textarea>':'<input name="'+f.k+'" type="'+(f.type||'text')+'" autocomplete="'+(f.ac||'off')+'" '+(f.type==='tel'?'inputmode="tel" ':'')+(f.pc?'inputmode="numeric" maxlength="4" ':'')+'placeholder="'+esc(f.ph||'')+'">')+'</label>').join('');
     w.querySelectorAll('input,textarea').forEach(i=>{i.value=S[i.name]||'';i.addEventListener('input',()=>{S[i.name]=i.value;renderSum();renderHead();renderFoot()})});
     return w};
   function invalidate(k){steps.forEach(s=>s.parts.forEach(p=>{if(p.t==='time'&&(p.on===k||(p.dep||[]).includes(k)))S[p.k]=null}))}
@@ -965,7 +966,7 @@ function Boek(root,C){
       {tab:'Bezoek',q:'Met hoeveel komen jullie?',sub:'Het hele complex is van jullie: sauna, hammam, zwembad, haard en patio.',parts:[
         {t:'pick',k:'pers',style:'chips',sl:'Gezelschap',def:2,items:[{v:2,name:'Met z\'n twee',short:'2 personen'},{v:3,name:'Met drie',short:'3 personen'},{v:4,name:'Met vier',short:'4 personen'},{v:5,name:'Met meer',short:'Meer dan 4'}]},
         {t:'pick',k:'lin',style:'chips',label:'Badlinnen',sl:'Badlinnen',def:'zelf',items:[{v:'zelf',name:'We brengen het zelf mee',short:'Zelf mee'},{v:'huur',name:'Huren',priceTxt:'€ 10 per persoon',short:'Huren'}]},
-        {t:'pick',k:'fl',opt:true,label:'Iets om te klinken',sl:'Fles',items:fl.map(f=>({v:f[0],name:f[1],sub:f[2],price:f[3],short:f[1].replace('Champagne ','').replace('Schuimwijn ','')}))}
+        {t:'pick',k:'fl',opt:true,label:'Iets om te klinken',sl:'Fles',none:'geen',items:fl.map(f=>({v:f[0],name:f[1],sub:f[2],price:f[3],short:f[1].replace('Champagne ','').replace('Schuimwijn ','')}))}
       ]},
       {tab:'Dag',q:'Wanneer past het jullie?',sub:'Vihta is elke dag open.',parts:[
         {t:'date',k:'dag',sl:'Dag',weeks:14,need:'Kies eerst een dag',note:(d)=>d?([0,5,6].includes(d.getDay())?'<b>'+['Zondag','','','','','Vrijdag','Zaterdag'][d.getDay()]+':</b> in het weekend komt er € 10 bij.':'Weekdag: gewoon de basisprijs.'):'Vrijdag, zaterdag en zondag komt er € 10 bij.'}
