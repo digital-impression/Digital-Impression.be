@@ -193,24 +193,33 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
 .menu{display:flex;align-items:center;gap:30px;font-size:15.5px;font-weight:500}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px;white-space:nowrap}
 
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:680px;overflow:hidden;background:var(--char);color:var(--linen)}
-.hero__img{position:absolute;inset:0;overflow:hidden}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
-.js .hero__img img{transform:scale(1.1);transition:transform 3s var(--ease)}
-.js .in .hero__img img{transform:scale(1.02)}
-.hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,19,17,.88) 0,rgba(20,19,17,.66) 32%,rgba(20,19,17,.12) 60%,rgba(20,19,17,0) 74%),linear-gradient(to top,rgba(20,19,17,.6) 0,rgba(20,19,17,0) 38%),linear-gradient(to bottom,rgba(20,19,17,.5) 0,rgba(20,19,17,0) 150px)}
-.hero__in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(44px,8vh,92px)}
+/* hero: houtskoolvlak met de kop, de living met gebrand hout schermhoog ernaast */
+.hero{position:relative;background:var(--char);color:var(--linen);display:grid;grid-template-columns:minmax(0,5.5fr) minmax(0,6.5fr);min-height:min(92svh,860px);overflow:hidden}
+.hero__txt{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav,88px) + 30px) clamp(28px,4.4vw,72px) clamp(40px,6vh,72px) max(var(--pad),calc((100vw - var(--wrap))/2))}
 .hero .lbl{color:var(--oak)}
-.hero h1{font-size:clamp(56px,7.6vw,128px);line-height:.92;margin-top:24px}
+.hero h1{font-size:clamp(42px,4.3vw,74px);line-height:.98;margin-top:26px}
 .hero h1 .ln>span{white-space:nowrap}
 .hero h1 .ln+.ln>span{color:var(--oak)}
-.hero p.s{margin-top:28px;font-size:clamp(17px,1.3vw,19.5px);line-height:1.6;max-width:29em;color:rgba(241,237,230,.86)}
-.hero__row{display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-top:32px}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn--ghost{color:var(--linen);border-color:rgba(241,237,230,.45)}
+.hero p.s{margin-top:26px;font-size:clamp(17px,1.25vw,19px);line-height:1.62;max-width:25em;color:rgba(241,237,230,.8)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .btn--ghost{color:var(--linen);border-color:rgba(241,237,230,.4)}
+.hero .gl{margin-top:30px;padding-top:24px;border-top:1px solid rgba(241,237,230,.14);align-self:flex-start}
 .gl{display:inline-flex;align-items:center;gap:12px;color:var(--linen);text-decoration:none;font-size:14px}
 .gl .g{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.hero__pic{position:relative;overflow:hidden;margin:0}
+.hero__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:scale(1.08);transition:transform 2.8s var(--ease)}
+.in .hero__pic img{transform:scale(1)}
+.hero__pic::after{content:"";position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(rgba(20,19,17,.62),rgba(20,19,17,0));pointer-events:none}
+.hero__pic::before{content:"";position:absolute;z-index:1;inset:clamp(16px,1.8vw,26px);border:1px solid rgba(241,237,230,.4);pointer-events:none}
+.js .hero__pic::before{opacity:0;transition:opacity 1.4s var(--ease) .9s}
+.js .in .hero__pic::before{opacity:1}
+@media (max-width:1100px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero h1{font-size:clamp(40px,5.2vw,60px)}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero__txt{padding:calc(var(--nav) + 34px) var(--pad) 36px}
+  .hero h1{font-size:clamp(34px,10.6vw,60px)}
+  .hero__pic{aspect-ratio:4/3.3}
+}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:700;font-size:16px}
 .gl .st{color:var(--oak);letter-spacing:.08em;margin-left:5px}
@@ -259,18 +268,97 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
 .quote p{font:600 clamp(21px,1.8vw,27px)/1.35 var(--display);letter-spacing:-.01em}
 .quote cite{display:block;margin-top:16px;font:700 13px/1.4 var(--text);font-style:normal;letter-spacing:.06em;color:var(--ink2)}
 
-/* contact */
+/* offerte: keuzehulp in stappen */
 .ct{background:var(--stone)}
-.ct__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:start}
-.reach{margin-top:34px;border-top:1px solid rgba(28,27,25,.18)}
-.reach li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid rgba(28,27,25,.18);font-size:16.5px}
-.reach b{font:700 12px/1.9 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-.reach a{color:var(--ink)}
-.form{background:#fff;padding:clamp(26px,3.4vw,50px);box-shadow:0 40px 80px -50px rgba(28,27,25,.45)}
-.form h3{font-size:clamp(30px,2.8vw,42px);line-height:1}
-.form>p{margin-top:12px;color:var(--ink2);font-size:16px}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}
-.send small{font-size:14.5px;color:var(--ink2)}
+.ct__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,90px);align-items:end}
+.ct__head .lead{margin-top:0}
+.oq{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--linen);box-shadow:0 50px 100px -60px rgba(28,27,25,.55)}
+.oq__main{padding:clamp(22px,3vw,44px);min-width:0;display:flex;flex-direction:column}
+.oq__side{background:var(--char);color:var(--linen);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column}
+.oq-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.oq-st button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding-top:12px;border-top:2px solid rgba(28,27,25,.14);font:600 14.5px/1.2 var(--text);color:var(--ink2);text-align:left;min-height:44px;transition:border-color .35s var(--ease),color .35s}
+.oq-st button span{font:600 13px/1 var(--display);color:var(--oak2)}
+.oq-st button.on{border-color:var(--oak);color:var(--ink)}
+.oq-st button.ok{border-color:var(--char);color:var(--ink)}
+.oq-st button:disabled{cursor:default}
+.oq-p{display:none;padding-top:28px}
+.oq-p.on{display:block;animation:oqin .3s var(--ease)}
+.oq-p.on.back{animation-name:oqback}
+@keyframes oqin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes oqback{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.oq-p h3{font-size:clamp(26px,2.3vw,36px);line-height:1.05}
+.oq-p h3:focus{outline:none}
+.oq-p h4{font:700 12px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-top:26px}
+.oq-p .s{margin-top:8px;color:var(--ink2);font-size:15.5px}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.pk button{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border:1.5px solid transparent;overflow:hidden;transition:border-color .3s var(--ease),transform .25s var(--ease),box-shadow .3s}
+.pk button img{width:100%;aspect-ratio:4/3.1;object-fit:cover;transition:transform 1s var(--ease)}
+.pk button b{display:block;padding:12px 14px 14px;font:600 18px/1.1 var(--display)}
+@media (hover:hover){.pk button:hover img{transform:scale(1.05)}.pk button:hover{box-shadow:0 20px 40px -26px rgba(28,27,25,.5)}}
+.pk button:active{transform:scale(.98)}
+.pk button[aria-pressed=true]{border-color:var(--char);background:var(--char);color:var(--linen)}
+.pk button[aria-pressed=true]::after{content:"";position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--oak) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1b19' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/15px no-repeat}
+.tc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tc button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:76px;padding:16px 18px;background:#fff;border:1.5px solid rgba(28,27,25,.1);text-align:left;transition:border-color .25s,background-color .25s,color .25s}
+.tc b{font:600 19px/1.15 var(--display)}
+.tc small{font-size:14px;color:var(--ink2)}
+.tc button[aria-pressed=true]{background:var(--char);border-color:var(--char);color:var(--linen)}
+.tc button[aria-pressed=true] small{color:rgba(241,237,230,.7)}
+@media (hover:hover){.tc button:hover{border-color:var(--char)}}
+.tc--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tc--3 button{min-height:56px;justify-content:center}
+.fx{display:grid;grid-template-columns:140px 1fr;gap:0 14px}
+.fx2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fld{display:block;margin-top:16px}
+.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid rgba(28,27,25,.16);padding:13px 15px;transition:border-color .25s,box-shadow .25s}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--char);box-shadow:0 0 0 4px rgba(201,154,104,.25)}
+.oq-ft{margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:10px}
+.oq-ft .btn{min-height:54px;min-width:230px}
+.oq-ft .btn[aria-disabled=true]{--bg:#c9c1b4;border-color:#c9c1b4;cursor:not-allowed;box-shadow:none}
+.oq-ft .btn[aria-disabled=true]::before{display:none}
+.oq-ft .bk{width:54px;height:54px;border:1.5px solid rgba(28,27,25,.2);display:grid;place-items:center;flex:none}
+.oq-ft .bk svg{width:20px;height:20px}
+.oq-why{font-size:14px;color:var(--oak2);margin-top:10px;min-height:20px}
+.oq__side h4{font:600 24px/1.1 var(--display)}
+.oq-sum{margin-top:16px}
+.oq-sum div{padding:12px 0;border-bottom:1px solid rgba(241,237,230,.14)}
+.oq-sum dt{font:700 11.5px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--oak)}
+.oq-sum dd{margin:6px 0 0;font-size:15.5px}
+.oq-sum dd.no{color:rgba(241,237,230,.4)}
+.oq__side .nx{margin-top:auto;padding-top:26px;font-size:14.5px;color:rgba(241,237,230,.7);line-height:1.55}
+.oq__side .nx b{display:block;font:600 19px/1.2 var(--display);color:var(--linen);margin-bottom:6px}
+.rev{margin-top:16px;background:#fff;padding:4px 20px}
+.rev div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(28,27,25,.08);font-size:15px}
+.rev div:last-child{border-bottom:0}
+.rev dt{color:var(--ink2)}.rev dd{margin:0;font-weight:600}.rev dd span{display:block}
+.okc .ic{width:62px;height:62px;border-radius:50%;background:var(--char);color:var(--oak);display:grid;place-items:center}
+.okc .ic svg{width:28px;height:28px}
+.okc h3{margin-top:20px}
+.okc>p{margin-top:10px;color:var(--ink2);max-width:36em}
+.okc .btn{margin-top:22px}
+.okc .demo{display:block;margin-top:22px;font-size:12.5px;color:#8d867c}
+.ct__reach{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:28px;font-size:15.5px;color:var(--ink2)}
+.ct__reach b{font:700 11.5px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--oak2);margin-right:10px}
+.ct__reach a{color:var(--ink)}
+@media (max-width:1100px){.oq{grid-template-columns:1fr}.oq__side{display:none}.pk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.ct__head{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .oq{margin-left:calc(var(--pad)*-.5);margin-right:calc(var(--pad)*-.5)}
+  .oq__main{padding:20px 16px}
+  .oq-st{gap:5px}.oq-st button{font-size:12.5px}
+  .pk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pk button b{font-size:16px;padding:10px 12px 12px}
+  .tc,.tc--3{grid-template-columns:1fr}.tc--3 button{min-height:50px;align-items:flex-start}
+  .fx,.fx2{grid-template-columns:1fr}
+  .rev div{grid-template-columns:1fr;gap:2px}
+  .oq-ft{position:sticky;bottom:0;background:var(--linen);margin:0 -16px -20px;padding:12px 16px 14px;box-shadow:0 -10px 24px -16px rgba(28,27,25,.4)}
+  .oq-ft .btn{min-width:0;flex:1}
+}
+.hm{display:none}
+@media (max-width:420px){.hs{display:none}.hm{display:inline}}
+.in-oq .mbar{transform:translateY(140%)!important}
+@media (prefers-reduced-motion:reduce){.oq-p.on{animation:none}}
 
 /* voet */
 .foot{background:var(--char);color:var(--linen);padding:88px 0 40px}
@@ -287,13 +375,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
   :root{--nav:70px;--nav-s:62px}
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 16px;font-size:14px}
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero__in{order:1;height:auto;padding-top:calc(var(--nav) + 34px);padding-bottom:34px}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.2}
-  .hero__veil{display:none}
-  .hero h1{font-size:clamp(44px,12.4vw,72px)}
   .h2{font-size:clamp(36px,10.4vw,56px)}
-  .re__head,.re__grid,.st__grid,.fa__grid,.ct__grid,.foot__top{grid-template-columns:1fr}
+  .re__head,.re__grid,.st__grid,.fa__grid,.foot__top{grid-template-columns:1fr}
   .re__head .lead{margin-top:20px}
   .re__img{display:none}
   .cats li{flex-direction:column;gap:10px}
@@ -303,9 +386,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
   .cats li.on h3{transform:none}
   .steps>li{grid-template-columns:70px minmax(0,1fr)}
   .steps b{font-size:72px}
-  .reach li{grid-template-columns:84px minmax(0,1fr)}
 }
-@media (max-width:400px){.hero h1{font-size:11.6vw}}
 </style>
 </head>
 <body>
@@ -317,27 +398,26 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Hout Met Inhoud, naar boven">Hout <span>met</span> Inhoud</a>
     <nav class="menu" aria-label="Hoofdmenu">
-      <a class="ul" href="#realisaties">Realisaties</a><a class="ul" href="#werkwijze">Werkwijze</a><a class="ul hide-m" href="#wie">Jens en Machiel</a><a class="ul" href="#contact">Contact</a>
-      <a class="btn btn--oak" href="#contact">Afspraak</a>
+      <a class="ul" href="#realisaties">Realisaties</a><a class="ul" href="#werkwijze">Werkwijze</a><a class="ul hide-m" href="#wie">Jens en Machiel</a><a class="ul" href="#offerte">Offerte</a>
+      <a class="btn btn--oak" href="#offerte"><span class="hs">Vraag een offerte</span><span class="hm">Offerte</span></a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/hero.webp" alt="Een keukeneiland in marmer met een ronde houten tafel en lange lijnverlichting erboven" width="2200" height="1650" fetchpriority="high"></figure>
-  <div class="hero__veil" aria-hidden="true"></div>
-  <div class="wrap hero__in">
-    <span class="lbl" data-in style="--d:0">Meubel- en interieurdesign op maat</span>
-    <h1><span class="ln"><span>Meubels met</span></span><span class="ln"><span>een verhaal.</span></span></h1>
+  <div class="hero__txt">
+    <span class="lbl" data-in style="--d:0">Jens en Machiel Van Daele</span>
+    <h1><span class="ln"><span>Meubels op maat</span></span><span class="ln"><span>uit Waarschoot.</span></span></h1>
     <div data-in style="--d:3">
-      <p class="s">Jens en Machiel Van Daele ontwerpen en maken keukens, livings, kasten en meer, in hun eigen atelier in Waarschoot. Het begint altijd met goed luisteren naar jouw verhaal.</p>
-      <div class="hero__row">
-        <div class="hero__btns"><a class="btn btn--oak" href="#contact">Plan een kennismaking <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#realisaties">Bekijk realisaties</a></div>
-        <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJKRLtdgRlw0cRb2rKhiCbbaI" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>20 reviews op Google</small></span></a>
-      </div>
+      <p class="s">Keukens, livings, kasten en wijnkasten. We tekenen ze bij jou thuis en maken ze in ons eigen atelier.</p>
+      <div class="hero__btns"><a class="btn btn--oak" href="#offerte">Vraag je offerte aan <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#realisaties">Bekijk realisaties</a></div>
+    </div>
+    <div data-in style="--d:4">
+    <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJKRLtdgRlw0cRb2rKhiCbbaI" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>20 reviews op Google</small></span></a>
     </div>
   </div>
+  <figure class="hero__pic" data-in style="--d:1"><img src="img/living.webp" alt="Een living met een wand in zwart gebrand hout rond de haard en de tv, een lichte zetel en een eiken vloer" width="1732" height="1154" fetchpriority="high"></figure>
 </section>
 
 <section class="sec" id="realisaties">
@@ -405,44 +485,99 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
   </div>
 </section>
 
-<section class="sec ct grain" id="contact">
-  <div class="wrap ct__grid">
-    <div>
-      <span class="lbl" data-rv>Contact</span>
-      <h2 class="h2"><span class="ln"><span>Vertel ons</span></span><span class="ln"><span>jouw verhaal.</span></span></h2>
-      <p class="lead" data-rv>Laat weten wat je in gedachten hebt. Dan plannen we een kennismaking bij jou thuis.</p>
-      <ul class="reach" data-st>
-        <li><b>Telefoon</b><a class="ul" href="tel:+3293782173">09 378 21 73</a></li>
-        <li><b>Mail</b><a class="ul" href="mailto:info@houtmetinhoud.be">info@houtmetinhoud.be</a></li>
-        <li><b>Atelier</b><span>Kapellestraat 35, 9950 Lievegem (Waarschoot)</span></li>
-      </ul>
+<section class="sec ct grain" id="offerte">
+  <div class="wrap">
+    <div class="ct__head">
+      <div><span class="lbl" data-rv>Offerte</span>
+      <h2 class="h2"><span class="ln"><span>Vertel ons wat</span></span><span class="ln"><span>je wil laten maken.</span></span></h2></div>
+      <p class="lead" data-rv>Vier korte stappen. Daarna komen we langs voor een kennismaking bij jou thuis en maken we je offerte met een plan en een 3D-ontwerp.</p>
     </div>
-    <form class="form" id="f" novalidate data-mail="info@houtmetinhoud.be" data-subject="Aanvraag via de website" data-intro="Dag Jens en Machiel, ik heb een project in gedachten." data-rv>
-      <h3>Jouw project</h3>
-      <p>Je mail staat meteen klaar met alles ingevuld.</p>
-      <fieldset class="field" data-l="Interesse"><legend>Waarvoor</legend><div class="chips">
-        <label class="chip"><input type="checkbox" value="keuken" checked><span>Keuken</span></label>
-        <label class="chip"><input type="checkbox" value="living"><span>Living</span></label>
-        <label class="chip"><input type="checkbox" value="kasten of dressing"><span>Kasten of dressing</span></label>
-        <label class="chip"><input type="checkbox" value="badkamer"><span>Badkamer</span></label>
-        <label class="chip"><input type="checkbox" value="wijnkast"><span>Wijnkast</span></label>
-        <label class="chip"><input type="checkbox" value="bedrijfsinterieur"><span>Bedrijfsinterieur</span></label>
-        <label class="chip"><input type="checkbox" value="iets anders"><span>Iets anders</span></label></div></fieldset>
-      <div class="grid2">
-        <label class="field"><span>Je naam</span><input type="text" name="naam" data-l="Naam" autocomplete="name" required><em class="err">Schrijf je naam.</em></label>
-        <label class="field"><span>Woonplaats</span><input type="text" name="woonplaats" data-l="Woonplaats" placeholder="Bv. Eeklo"></label>
+    <div class="oq" id="oq" data-rv>
+      <div class="oq__main">
+        <nav class="oq-st" id="oqS" aria-label="Stappen"><button type="button"><span>01</span>Project</button><button type="button"><span>02</span>Omvang</button><button type="button"><span>03</span>Timing</button><button type="button"><span>04</span>Gegevens</button></nav>
+        <div class="oq-p" data-p="0">
+          <h3 tabindex="-1">Wat wil je laten maken?</h3>
+          <p class="s">Kies wat het best past. Meer dan één kan ook.</p>
+          <div class="pk" id="oqK">
+            <button type="button" aria-pressed="false" data-v="Keuken"><img src="img/keuken.webp" alt="" loading="lazy" width="1600" height="1067"><b>Keuken</b></button>
+            <button type="button" aria-pressed="false" data-v="Living"><img src="img/living.webp" alt="" loading="lazy" width="1732" height="1154"><b>Living</b></button>
+            <button type="button" aria-pressed="false" data-v="Kasten en bergruimte"><img src="img/kast.webp" alt="" loading="lazy" width="1400" height="1050"><b>Kasten</b></button>
+            <button type="button" aria-pressed="false" data-v="Dressing"><img src="img/dressing.webp" alt="" loading="lazy" width="1024" height="768"><b>Dressing</b></button>
+            <button type="button" aria-pressed="false" data-v="Badkamer"><img src="img/badkamer.webp" alt="" loading="lazy" width="1050" height="1400" style="object-position:50% 70%"><b>Badkamer</b></button>
+            <button type="button" aria-pressed="false" data-v="Wijnkast"><img src="img/wijnkast.webp" alt="" loading="lazy" width="1050" height="1400"><b>Wijnkast</b></button>
+            <button type="button" aria-pressed="false" data-v="Bedrijfsinterieur"><img src="img/toog.webp" alt="" loading="lazy" width="1600" height="1200"><b>Voor je zaak</b></button>
+            <button type="button" aria-pressed="false" data-v="Tafel of iets anders"><img src="img/hero.webp" alt="" loading="lazy" width="2200" height="1650" style="object-position:80% 70%"><b>Tafel of iets anders</b></button>
+          </div>
+        </div>
+        <div class="oq-p" data-p="1">
+          <h3 tabindex="-1">Hoe groot is je project?</h3>
+          <p class="s">Een ruwe schatting is genoeg. We bekijken het samen bij jou thuis.</p>
+          <div class="tc" id="oqO" role="group" aria-label="Omvang">
+            <button type="button" aria-pressed="false" data-v="Eén meubel"><b>Eén meubel</b><small>Bijvoorbeeld een tafel of een badmeubel</small></button>
+            <button type="button" aria-pressed="false" data-v="Eén ruimte"><b>Eén ruimte</b><small>Een keuken, een dressing of een living</small></button>
+            <button type="button" aria-pressed="false" data-v="Meerdere ruimtes"><b>Meerdere ruimtes</b><small>Bijvoorbeeld keuken, living en hal</small></button>
+            <button type="button" aria-pressed="false" data-v="Een hele woning of zaak"><b>Een hele woning of zaak</b><small>Nieuwbouw, verbouwing of een winkel</small></button>
+          </div>
+          <h4 id="oqPl">Heb je al plannen?</h4>
+          <div class="tc tc--3" id="oqP" role="group" aria-labelledby="oqPl">
+            <button type="button" aria-pressed="false" data-v="Nog enkel een idee"><b>Een idee</b></button>
+            <button type="button" aria-pressed="false" data-v="Schets of foto's"><b>Schets of foto's</b></button>
+            <button type="button" aria-pressed="false" data-v="Plannen van de architect"><b>Plannen</b></button>
+          </div>
+        </div>
+        <div class="oq-p" data-p="2">
+          <h3 tabindex="-1">Wanneer moet het klaar zijn?</h3>
+          <div class="tc" id="oqT" role="group" aria-label="Timing">
+            <button type="button" aria-pressed="false" data-v="Zo snel mogelijk"><b>Zo snel mogelijk</b><small>Liefst binnen enkele maanden</small></button>
+            <button type="button" aria-pressed="false" data-v="Binnen het halfjaar"><b>Binnen het halfjaar</b><small>Er is nog wat tijd</small></button>
+            <button type="button" aria-pressed="false" data-v="Later, mee met een verbouwing"><b>Later</b><small>Mee met een bouw of verbouwing</small></button>
+            <button type="button" aria-pressed="false" data-v="Nog niet zeker"><b>Nog niet zeker</b><small>Ik wil eerst een idee van de mogelijkheden</small></button>
+          </div>
+          <h4 id="oqWl">Waar komt het?</h4>
+          <div class="fx">
+            <label class="fld"><span>Postcode</span><input type="text" id="oqPc" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="9950"></label>
+            <label class="fld"><span>Gemeente</span><input type="text" id="oqGm" autocomplete="address-level2" placeholder="Waarschoot"></label>
+          </div>
+        </div>
+        <div class="oq-p" data-p="3">
+          <h3 tabindex="-1">Hoe bereiken we je?</h3>
+          <div class="fx2">
+            <label class="fld"><span>Je naam</span><input type="text" id="oqN" autocomplete="name"></label>
+            <label class="fld"><span>Je telefoon</span><input type="tel" id="oqG" autocomplete="tel" inputmode="tel"></label>
+          </div>
+          <label class="fld"><span>Je e-mail</span><input type="email" id="oqM" autocomplete="email" inputmode="email"></label>
+          <label class="fld"><span>Vertel kort over je idee</span><textarea id="oqI" placeholder="Bijvoorbeeld: een kastenwand rond de haard, in donker hout, met plaats voor de tv"></textarea></label>
+          <h4 id="oqBl">Wanneer bellen we je best?</h4>
+          <div class="tc tc--3" id="oqB" role="group" aria-labelledby="oqBl">
+            <button type="button" aria-pressed="false" data-v="voormiddag"><b>Voormiddag</b></button><button type="button" aria-pressed="false" data-v="namiddag"><b>Namiddag</b></button><button type="button" aria-pressed="true" data-v="maakt niet uit"><b>Maakt niet uit</b></button>
+          </div>
+        </div>
+        <div class="oq-p" data-p="4">
+          <h3 tabindex="-1">Klopt alles?</h3>
+          <p class="s">Kijk het even na. Met de knop onderaan stuur je je aanvraag door.</p>
+          <dl class="rev" id="oqR"></dl>
+        </div>
+        <div class="oq-p okc" data-p="5">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 tabindex="-1">Je aanvraag is binnen</h3>
+          <p id="oqOk"></p>
+          <dl class="rev" id="oqR2"></dl>
+          <button class="btn" type="button" id="oqA">Nog een project doorgeven</button>
+          <small class="demo">Dit is een demonstratie: er werd niets echt verstuurd.</small>
+        </div>
+        <div class="oq-ft" id="oqF"><button class="bk" type="button" id="oqBk" aria-label="Terug naar de vorige stap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn" type="button" id="oqNx">Verder</button></div>
+        <p class="oq-why" id="oqW" aria-live="polite"></p>
       </div>
-      <fieldset class="field" data-l="Contact liefst"><legend>Wanneer mogen we je contacteren</legend><div class="chips">
-        <label class="chip"><input type="radio" name="wanneer" value="voormiddag"><span>Voormiddag</span></label>
-        <label class="chip"><input type="radio" name="wanneer" value="namiddag"><span>Namiddag</span></label>
-        <label class="chip"><input type="radio" name="wanneer" value="avond"><span>Avond</span></label>
-        <label class="chip"><input type="radio" name="wanneer" value="weekend"><span>Weekend</span></label>
-        <label class="chip"><input type="radio" name="wanneer" value="eender wanneer" checked><span>Eender wanneer</span></label></div></fieldset>
-      <label class="field"><span>Je idee</span><textarea name="idee" data-l="Idee" placeholder="Bv. een kastenwand rond de haard in de living"></textarea></label>
-      <div class="send"><button class="btn" type="submit">Zet klaar in je mail</button><small>Of bel gerust naar 09 378 21 73.</small></div>
-    </form>
+      <aside class="oq__side" aria-label="Je aanvraag">
+        <h4>Je aanvraag</h4>
+        <dl class="oq-sum" id="oqSum"></dl>
+        <p class="nx"><b>Wat er daarna gebeurt</b>We komen langs voor een kennismaking bij jou thuis. Daar bekijken we de ruimte, je wensen en je budget. Daarna krijg je een offerte met een plan en een 3D-ontwerp.</p>
+      </aside>
+    </div>
+    <div class="ct__reach" data-rv><span><b>Telefoon</b><a class="ul" href="tel:+3293782173">09 378 21 73</a></span><span><b>Mail</b><a class="ul" href="mailto:info@houtmetinhoud.be">info@houtmetinhoud.be</a></span><span><b>Atelier</b>Kapellestraat 35, 9950 Lievegem (Waarschoot)</span></div>
   </div>
 </section>
+
 </main>
 
 <footer class="foot">
@@ -455,7 +590,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
     <div class="foot__bottom"><span>© 2026 Jens Van Daele BV · BE 0678 423 839 · Foto's van Hout Met Inhoud</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+3293782173">Bellen</a><a class="go" href="#contact">Afspraak</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+3293782173">Bellen</a><a class="go" href="#offerte">Offerte</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -561,6 +696,41 @@ ready(()=>{
 });
 })();
 
+</script>
+<script>
+/* offerte: keuzehulp die in de site eindigt */
+(function(){
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const st={k:[],o:'',p:'',t:'',pc:'',gm:'',n:'',g:'',m:'',i:'',b:'maakt niet uit'};
+  let step=0,maxStep=0;
+  $$('#oqK button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v,i=st.k.indexOf(v);if(i<0)st.k.push(v);else st.k.splice(i,1);b.setAttribute('aria-pressed',i<0);upd()}));
+  [['#oqO','o'],['#oqP','p'],['#oqT','t'],['#oqB','b']].forEach(([g,k])=>$$(g+' button').forEach(b=>b.addEventListener('click',()=>{$$(g+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[k]=b.dataset.v;upd()})));
+  [['oqPc','pc'],['oqGm','gm'],['oqN','n'],['oqG','g'],['oqM','m'],['oqI','i']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{st[k]=e.target.value.trim();upd()}));
+  const okMail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.m);
+  const ready=s=>s===0?st.k.length>0:s===1?!!(st.o&&st.p):s===2?!!(st.t&&/^\d{4}$/.test(st.pc)):s===3?(st.n.length>1&&okMail()&&st.g.replace(/\D/g,'').length>=9):true;
+  const WHY=['Kies minstens één soort project.','Kies de omvang en of je al plannen hebt.','Kies wanneer het klaar moet zijn en vul je postcode in.','Vul je naam, telefoon en e-mail in.',''];
+  function review(el){el.innerHTML='';const row=(t,v)=>{if(!v||!v.length)return;const d=document.createElement('div');d.innerHTML='<dt></dt><dd></dd>';d.firstChild.textContent=t;(Array.isArray(v)?v:[v]).forEach(x=>{const s=document.createElement('span');s.textContent=x;d.lastChild.appendChild(s)});el.appendChild(d)};
+    row('Project',st.k.join(', '));row('Omvang',st.o);row('Plannen',st.p);row('Timing',st.t);row('Waar',st.pc+(st.gm?' '+st.gm:''));row('Naam',st.n);row('Contact',[st.g,st.m]);row('Bellen',st.b);row('Je idee',st.i)}
+  function go(s,focus=true){const back=s<step;step=s;if(s<5)maxStep=Math.max(maxStep,Math.min(s,4));
+    $$('.oq-p').forEach(p=>{const on=+p.dataset.p===s;p.classList.toggle('on',on);p.classList.toggle('back',on&&back)});
+    if(s===4)review($('#oqR'));upd();
+    if(focus){const h=$('.oq-p.on h3');h&&h.focus({preventScroll:true});const r=$('#oq').getBoundingClientRect();if(r.top<0)(window.__lenis?window.__lenis.scrollTo($('#oq'),{offset:-90}):$('#oq').scrollIntoView({behavior:'smooth'}))}}
+  function upd(){
+    $$('#oqS button').forEach((b,i)=>{const cur=i===step;b.classList.toggle('on',cur);b.classList.toggle('ok',(i<step||step>=4)&&ready(i));b.disabled=step===5||i>maxStep;if(cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    $('#oqS').style.visibility=step===5?'hidden':'';$('#oqF').style.display=$('#oqW').style.display=step===5?'none':'';
+    $('#oqBk').style.visibility=step>0?'visible':'hidden';
+    const ok=ready(step),n=$('#oqNx');n.setAttribute('aria-disabled',!ok);n.textContent=step===4?'Verstuur je aanvraag':step===3?'Naar het overzicht':'Verder';$('#oqW').textContent=ok?'':WHY[step];
+    const S=$('#oqSum');S.innerHTML='';
+    [['Project',st.k.join(', ')],['Omvang',st.o],['Timing',st.t],['Waar',st.pc?st.pc+(st.gm?' '+st.gm:''):'']].forEach(([k,v])=>{const d=document.createElement('div');d.innerHTML='<dt></dt><dd></dd>';d.firstChild.textContent=k;d.lastChild.textContent=v||'nog te kiezen';if(!v)d.lastChild.className='no';S.appendChild(d)})}
+  $('#oqNx').addEventListener('click',()=>{if(!ready(step)){$('#oqW').textContent=WHY[step];return}if(step<4)return go(step+1);
+    $('#oqOk').textContent='Bedankt, '+st.n.split(' ')[0]+'. Je krijgt een bevestiging per mail op '+st.m+'. Jens of Machiel belt je'+(st.b==='maakt niet uit'?'':' in de '+st.b)+' om een kennismaking bij jou thuis af te spreken.';
+    review($('#oqR2'));go(5)});
+  $('#oqBk').addEventListener('click',()=>{if(step>0)go(step-1)});
+  $$('#oqS button').forEach((b,i)=>b.addEventListener('click',()=>{if(i<=maxStep)go(i)}));
+  $('#oqA').addEventListener('click',()=>{Object.assign(st,{k:[],o:'',p:'',t:'',i:''});$$('#oqK button,#oqO button,#oqP button,#oqT button').forEach(b=>b.setAttribute('aria-pressed',false));$('#oqI').value='';maxStep=0;go(0)});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('in-oq',e.isIntersecting)),{rootMargin:'0px 0px -20% 0px'}).observe($('#oq'));
+  go(0,false);
+})();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
 <style>
