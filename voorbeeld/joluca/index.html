@@ -10,7 +10,7 @@
 <meta property="og:title" content="Paardenhouderij Joluca in Heusden-Zolder">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/joluca/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%237c2230%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f3ece0%27%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/hero.webp" as="image">
+<link rel="preload" href="img/training.webp" as="image">
 <style>
 @font-face{font-family:'Fraunces';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/fraunces-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Schibsted Grotesk';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/schibsted-grotesk-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -193,24 +193,34 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
 .top.is-scrolled .menu .btn{--bg:var(--bord)}
 
 /* hero: grondwerk in het avondlicht */
-.hero{position:relative;height:100vh;height:100svh;min-height:680px;max-height:1100px;background:var(--bay);color:#fff;overflow:hidden}
-.hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.08);transition:transform 2.4s var(--ease)}
-.in .hero__img img{transform:scale(1)}
-.hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(33,22,15,.55) 0,rgba(33,22,15,0) 22%),linear-gradient(to top,rgba(26,16,9,.92) 0,rgba(26,16,9,.62) 34%,rgba(26,16,9,0) 62%),linear-gradient(to right,rgba(26,16,9,.55) 0,rgba(26,16,9,0) 55%)}
-.hero__in{position:relative;height:100%;display:flex;align-items:flex-end;padding-bottom:clamp(44px,7vh,80px)}
-.hero__txt{max-width:780px}
-.hero .lbl{color:var(--gold)}
-.hero h1{font-size:clamp(50px,6vw,98px);line-height:.98;margin-top:22px;font-weight:500}
+.top{color:var(--ink)}
+.hero{position:relative;background:var(--paper);padding:calc(var(--nav,88px) + 20px) 0 clamp(36px,5vh,64px);min-height:min(100svh,960px);display:flex;align-items:center;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,5vw,90px);align-items:center;width:100%}
+.hero .lbl{color:var(--bord)}
+.hero h1{font-size:min(4.6vw,74px);line-height:1;margin-top:22px;letter-spacing:-.03em;font-weight:500}
 .hero h1 .ln>span{white-space:nowrap}
-.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.55;margin-top:24px;max-width:31em;color:rgba(255,255,255,.88)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .btn--ghost{--fg:#fff;border-color:rgba(255,255,255,.5)}
+.hero h1 .b{color:var(--bord)}
+.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.6;margin-top:24px;max-width:27em;color:var(--ink2)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .btn--ghost{--fg:var(--ink);border-color:rgba(33,22,15,.28)}
+.arches{position:relative;display:flex;align-items:flex-end;gap:clamp(14px,1.6vw,24px);height:clamp(460px,calc(100svh - 200px),740px)}
+.arch{position:relative;overflow:hidden;border-radius:999px 999px 10px 10px;background:var(--sand)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch--a{flex:0 0 58%;height:100%}
+.arch--a img{object-position:42% 40%}
+.arch--b{flex:1;height:64%}
+.arch--b img{object-position:47% 50%}
+.arches::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-1px;height:1.5px;background:rgba(33,22,15,.18)}
+.js .arch{clip-path:inset(100% 0 0 0 round 999px 999px 10px 10px);transition:clip-path 1.5s var(--ease)}
+.js .arch--a{transition-delay:.2s}.js .arch--b{transition-delay:.45s}
+.js .hero.in .arch{clip-path:inset(0 0 0 0 round 999px 999px 10px 10px)}
+.js .arch img{transform:scale(1.15);transition:transform 2.4s var(--ease) .2s}
+.js .hero.in .arch img{transform:none}
 .gl{display:inline-flex;align-items:center;gap:12px;margin-top:26px;color:inherit;text-decoration:none;font-size:14px}
 .gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:700;font-size:16px}
-.gl .st{color:var(--gold);letter-spacing:.06em;margin-left:4px}
+.gl .st{color:#c88a2c;letter-spacing:.06em;margin-left:4px}
 .gl small{display:block;font-size:13px;opacity:.75}
 
 /* verhaal: twee foto's over elkaar */
@@ -288,25 +298,114 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
 .wide__txt q{quotes:none;font:500 clamp(24px,2.6vw,40px)/1.15 var(--display);letter-spacing:-.02em;max-width:22em}
 .wide__txt span{font:600 12px/1.4 var(--text);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
 
-/* contact */
-.ct{background:var(--bord);color:var(--paper)}
-.ct .lbl{color:var(--gold)}
-.ct__grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,100px);align-items:start}
-.ct .h2{color:#fff}
-.ct .lead{color:rgba(243,236,224,.8)}
-.uren{margin-top:40px;border-top:1px solid rgba(243,236,224,.2);max-width:440px}
-.uren li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(243,236,224,.2);font-size:16px}
-.uren li span:last-child{font-variant-numeric:tabular-nums}
+/* plannen: les boeken of stalplaats aanvragen */
+.pl{background:var(--bord);color:var(--paper)}
+.pl .lbl{color:var(--gold)}
+.pl .h2{color:#fff}
+.pl__head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px 60px;align-items:end}
+.pl .lead{color:rgba(243,236,224,.8);margin-top:0}
+.pk{margin-top:clamp(40px,5vw,64px);background:var(--paper);color:var(--ink);border-radius:8px;box-shadow:0 60px 100px -60px rgba(0,0,0,.6);overflow:hidden}
+.pk__steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid rgba(33,22,15,.12)}
+.pk__steps button{position:relative;display:flex;align-items:center;gap:12px;min-height:72px;padding:0 clamp(14px,2vw,28px);text-align:left;color:var(--ink2);transition:color .3s,background-color .3s}
+.pk__steps button+button{border-left:1px solid rgba(33,22,15,.08)}
+.pk__steps button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--bord);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.pk__steps button[aria-current=step]{color:var(--ink);background:#fff}
+.pk__steps button[aria-current=step]::after,.pk__steps button.done::after{transform:none}
+.pk__steps button.done::after{background:var(--gold)}
+.pk__steps i{font:500 26px/1 var(--display);font-style:normal;color:var(--bord);opacity:.45}
+.pk__steps button[aria-current=step] i,.pk__steps button.done i{opacity:1}
+.pk__steps b{font-weight:600;font-size:15.5px}
+.pk__steps button:disabled{cursor:default}
+@media (hover:hover){.pk__steps button.done:not(:disabled):hover{background:rgba(255,255,255,.6)}}
+.pk__body{padding:clamp(24px,3.4vw,52px)}
+.pq[hidden]{display:none}
+.js .pq.enter{animation:pIn .3s var(--ease) both}
+@keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pq h3{font-size:clamp(28px,2.8vw,42px);line-height:1.05;letter-spacing:-.02em}
+.pq .sub{margin-top:8px;color:var(--ink2);font-size:16px}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.pc{position:relative;display:block;cursor:pointer}
+.pc input{position:absolute;opacity:0;width:1px;height:1px}
+.pc .in{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:8px;overflow:hidden;border:2px solid transparent;box-shadow:0 1px 0 rgba(33,22,15,.08);transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .4s var(--ease)}
+.pc .ph{aspect-ratio:4/3;overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pc .tx{padding:14px 16px 18px}
+.pc small{display:block;font:600 11.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--bord);margin-bottom:8px}
+.pc b{display:block;font:500 22px/1.1 var(--display);letter-spacing:-.015em}
+.pc em{display:block;margin-top:6px;font-style:normal;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.pc .ck{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--bord);color:#fff;display:grid;place-items:center;transform:scale(.4);opacity:0;transition:transform .35s var(--ease),opacity .25s}
+.pc .ck svg{width:16px;height:16px}
+@media (hover:hover){.pc:hover .in{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(33,22,15,.5)}.pc:hover .ph img{transform:scale(1.05)}}
+.pc input:checked~.in{border-color:var(--bord)}
+.pc input:checked~.ck{transform:none;opacity:1}
+.pc input:focus-visible~.in{outline:2px solid var(--bord);outline-offset:3px}
+.pc:active .in{transform:scale(.985)}
+.pg{margin-top:26px}
+.pg[hidden]{display:none}
+.pg .gl2{display:block;font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.po{display:flex;flex-wrap:wrap;gap:8px}
+.pt{position:relative}
+.pt input{position:absolute;opacity:0;width:1px;height:1px}
+.pt span{display:flex;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(33,22,15,.2);background:#fff;font-size:15.5px;cursor:pointer;transition:background-color .3s var(--ease),border-color .3s,color .3s,transform .2s var(--ease)}
+@media (hover:hover){.pt:hover span{border-color:var(--bord)}}
+.pt input:checked+span{background:var(--bord);border-color:var(--bord);color:#fff;font-weight:600}
+.pt input:focus-visible+span{outline:2px solid var(--bord);outline-offset:2px}
+.pt:active span{transform:scale(.97)}
+.pcal{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:24px;align-items:start}
+.pcal__h{display:flex;align-items:center;justify-content:space-between}
+.pcal__h b{font:500 24px/1 var(--display);text-transform:capitalize}
+.pcal__h div{display:flex;gap:6px}
+.pcal__h button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(33,22,15,.2)}
+.pcal__h button svg{width:18px;height:18px}
+.pcal__h button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.pcal__h button:not(:disabled):hover{border-color:var(--bord);background:#fff}}
+.pw,.pd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.pw{margin-top:16px;font:600 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pd{margin-top:10px}
+.pd button{position:relative;aspect-ratio:1;min-height:44px;border-radius:6px;background:#fff;font-weight:600;font-size:16px;border:1.5px solid transparent;transition:background-color .25s,border-color .25s,color .25s}
+@media (hover:hover){.pd button:not(:disabled):hover{border-color:var(--bord)}}
+.pd button:disabled{background:transparent;color:#b9ada0;font-weight:400;cursor:default}
+.pd button.today::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.pd button[aria-pressed=true]{background:var(--bord);color:#fff}
+.pnote{font-size:14.5px;line-height:1.6;color:var(--ink2);padding:20px 22px;border-radius:8px;background:var(--sand)}
+.pnote b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.pslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:4px}
+.pslots button{min-height:52px;border-radius:6px;background:#fff;border:1.5px solid rgba(33,22,15,.14);font:500 19px/1 var(--display);transition:background-color .25s,border-color .25s,color .25s}
+@media (hover:hover){.pslots button:hover{border-color:var(--bord)}}
+.pslots button[aria-pressed=true]{background:var(--bord);border-color:var(--bord);color:#fff}
+.pl .field>span{font-size:12px;letter-spacing:.16em;color:var(--ink2);opacity:1}
+.pk__foot{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:18px clamp(24px,3.4vw,52px);background:var(--sand);border-top:1px solid rgba(33,22,15,.1)}
+.pk__foot[hidden]{display:none}
+.psum{flex:1;min-width:0;font-size:15px;color:var(--ink2)}
+.psum b{color:var(--ink);font-weight:600}
+.pnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.pnav .back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 8px;font-weight:600;color:var(--ink2)}
+.pnav .back svg{width:18px;height:18px}
+.pnav .back[hidden]{display:none}
+.pnav .why{font-size:14px;color:var(--ink2)}
+.pnav .btn[aria-disabled=true]{--bg:#d8cbb6;--fg:#7d6e60;border-color:#d8cbb6;cursor:not-allowed;box-shadow:none}
+.pnav .btn[aria-disabled=true]::before{display:none}
+.prec{margin:22px 0 0;background:#fff;border-radius:8px;padding:4px 20px}
+.prec div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid rgba(33,22,15,.08);font-size:15.5px}
+.prec div:last-child{border:0}
+.prec dt{color:var(--ink2)}.prec dd{margin:0;font-weight:600}
+.pok[hidden]{display:none}
+.pok .tick{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.pok .tick svg{width:30px;height:30px}
+.js .pok.enter .tick{animation:pPop .5s var(--ease) both}
+@keyframes pPop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.pok h3{margin-top:22px;font-size:clamp(28px,2.8vw,42px);line-height:1.05;letter-spacing:-.02em}
+.pok>p{margin-top:12px;color:var(--ink2);max-width:36em}
+.pok .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pok .btn[hidden]{display:none}
+.pok .btn--ghost{--fg:var(--ink);border-color:rgba(33,22,15,.28)}
+.pok .demo{margin-top:20px;font-size:13px;color:#8d7f72}
+.pinfo{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px 50px;margin-top:clamp(56px,6vw,90px);padding-top:36px;border-top:1px solid rgba(243,236,224,.2);font-size:15.5px;line-height:1.7;color:rgba(243,236,224,.85)}
+.pinfo h4{font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.pinfo a{text-decoration:none}
+.uren li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid rgba(243,236,224,.14);font-size:15px}
 .uren li.today{color:var(--gold);font-weight:600}
 .uren li.dicht{opacity:.55}
-.adr{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;font-size:15.5px;line-height:1.6;max-width:480px}
-.adr b{display:block;font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.adr a{text-decoration:none}
-.card{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(26px,3.4vw,48px);box-shadow:0 50px 90px -50px rgba(0,0,0,.6)}
-.card h3{font-size:clamp(28px,2.6vw,38px);line-height:1.05}
-.card>p{color:var(--ink2);margin-top:10px;font-size:16px}
-.card .btn{width:100%;margin-top:28px}
-.card small{display:block;margin-top:14px;font-size:13.5px;color:var(--ink2);text-align:center}
 
 /* voet */
 .foot{background:var(--bay);color:rgba(243,236,224,.78);padding:clamp(72px,8vw,110px) 0 32px;overflow:hidden}
@@ -321,6 +420,7 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
 @media (max-width:1100px){
   .menu a.ul{display:none}
 }
+@media (max-width:1100px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1024px){
   .ab__grid{grid-template-columns:1fr 1fr}
   .vh{grid-template-columns:1fr 1fr}
@@ -328,20 +428,23 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
 @media (max-width:860px){
   .top{color:var(--ink)}
   .brand small{display:none}
-  .hero{height:auto;min-height:0;max-height:none;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
-  .hero__in{order:1;height:auto;padding-top:calc(var(--nav,88px) + 20px);padding-bottom:34px}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.4;overflow:hidden}
-  .hero__veil{display:none}
-  .hero .lbl{color:var(--bord)}
-  .hero h1{font-size:clamp(30px,11.2vw,60px)}
+  .hero{display:block;min-height:0;padding-bottom:40px}
+  .hero__grid{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:clamp(30px,9.6vw,60px)}
+  .arches{height:auto;aspect-ratio:1/1.02}
+  .arch--b{height:66%}
   .hero .lbl{font-size:11.5px;letter-spacing:.13em;white-space:nowrap}
   .hero .lbl::before{display:none}
   .plan text{font-size:20px}
   .plan text.big{font-size:42px}
-  .hero p{color:var(--ink2)}
-  .hero .btn--ghost{--fg:var(--ink);border-color:rgba(33,22,15,.3)}
   .gl .g{box-shadow:0 2px 10px rgba(0,0,0,.1)}
-  .vh,.ab__grid,.st__grid,.ct__grid,.vl__head{grid-template-columns:1fr}
+  .vh,.ab__grid,.st__grid,.vl__head,.pl__head,.pcal{grid-template-columns:1fr}
+  .pcards{grid-template-columns:1fr 1fr}
+  .pinfo{grid-template-columns:1fr 1fr}
+  .pinfo>div:first-child{grid-column:1/-1;max-width:420px}
+  .pk__steps button:not([aria-current]) b{display:none}
+  .pk__steps{grid-template-columns:repeat(4,auto)}
+  .pk__steps button[aria-current]{min-width:0}
   .stack{margin-top:10px}
   .frame{display:none}
   .row h3{color:var(--paper)}
@@ -360,7 +463,25 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
   .row i{line-height:1.4;margin-bottom:6px}
   .row .rx{grid-column:1}
   .duo div{grid-template-columns:1fr;gap:6px}
-  .adr{grid-template-columns:1fr}
+  .pinfo{grid-template-columns:1fr}
+  .pcards{grid-template-columns:1fr;gap:10px}
+  .pc .in{flex-direction:row}
+  .pc .ph{aspect-ratio:auto;width:104px;flex:none}
+  .pc .tx{padding:12px 14px}
+  .pc b{font-size:19px}
+  .pc .ck{top:auto;bottom:8px;left:68px;right:auto;width:28px;height:28px}
+  .pk__steps button{padding:0 12px;min-height:60px}
+  .prec div{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14.5px}
+  .prec{padding:4px 16px}
+  .pk__foot{flex-direction:column;align-items:stretch}
+  .pnav{flex-direction:column-reverse;align-items:stretch}
+  .pnav .btn{width:100%}
+  .pnav .why{text-align:center}
+  .pnav .back{align-self:flex-start}
+  .pslots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pt{flex:1 1 100%}
+  .pd{gap:3px}
+  .pcal__h b{font-size:20px}
   .stack__note{position:static;width:auto;margin-top:22px}
   .stack{padding-bottom:0}
   .stack__a{margin-left:0}
@@ -379,23 +500,25 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Paardenhouderij Joluca, naar boven"><b>Joluca</b><small>paardenhouderij</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
-      <a class="ul" href="#verhaal">Ons verhaal</a><a class="ul" href="#aanbod">Aanbod</a><a class="ul" href="#stal">Stal en pistes</a><a class="ul" href="#veulens">Veulens</a>
-      <a class="btn" href="#contact">Contact</a>
+      <a class="ul" href="#verhaal">Ons verhaal</a><a class="ul" href="#aanbod">Aanbod</a><a class="ul" href="#stal">Stal en pistes</a><a class="ul" href="#veulens">Veulens</a><a class="ul" href="#contact">Contact</a>
+      <a class="btn" href="#plan">Plan een les</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/hero.webp" alt="Grondwerk met een donker paard in de buitenpiste, bij ondergaande zon" width="2200" height="1467" fetchpriority="high"></figure>
-  <div class="hero__veil"></div>
-  <div class="hero__in wrap">
+  <div class="wrap hero__grid">
     <div class="hero__txt">
-      <span class="lbl" data-in>Paardenhouderij in Heusden-Zolder</span>
-      <h1><span class="ln"><span>Rust in de stal,</span></span><span class="ln"><span>groei in de piste</span></span></h1>
-      <p data-in style="--d:3">Drieka en Sven stallen, trainen en fokken paarden, en geven les aan ruiters van elk niveau. Op de grens van Heusden-Zolder en Lummen.</p>
-      <div class="hero__btns" data-in style="--d:4"><a class="btn" href="#contact">Vraag een plaats of les aan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#aanbod">Wat we doen</a></div>
+      <span class="lbl" data-in>Paardenhouderij Joluca</span>
+      <h1><span class="ln"><span>Stal, les en training</span></span><span class="ln"><span class="b">in Heusden-Zolder</span></span></h1>
+      <p data-in style="--d:3">Drieka en Sven zorgen voor je paard, trainen het en geven les aan ruiters van elk niveau, op de grens met Lummen.</p>
+      <div class="hero__btns" data-in style="--d:4"><a class="btn" href="#plan">Plan een les <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#aanbod">Wat we doen</a></div>
       <a class="gl" data-in style="--d:5" href="https://www.google.com/maps/place/?q=place_id:ChIJLzJcTys7wUcRsL8eaoeIrgM" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2C1.2 8.5.8 10.2.8 12s.4 3.5 1.2 5l3.7-3z"/><path fill="#EA4335" d="M12 5.3c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2 15 1 12 1 7.6 1 3.8 3.5 2 7l3.7 2.9C6.6 7.3 9.1 5.3 12 5.3z"/></svg></span><span><b>4,7</b><span class="st">★★★★★</span><small>29 reviews op Google</small></span></a>
+    </div>
+    <div class="arches">
+      <figure class="arch arch--a"><img src="img/training.webp" alt="Een amazone rijdt een bruin paard in draf op de buitenpiste" width="1400" height="1980" fetchpriority="high"></figure>
+      <figure class="arch arch--b"><img src="img/veulen.webp" alt="Een donker veulen draaft langs de omheining" width="1600" height="1045"></figure>
     </div>
   </div>
 </section>
@@ -428,14 +551,14 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
     <div class="ab__grid" data-swap="#frame">
       <div class="rows">
         <div class="row" data-key="pension" tabindex="0"><i>01</i><h3>Pension</h3><div class="rx"><div><p>Luchtige, goed verlichte stallen met elke dag vers stro. Je paard gaat dagelijks de wei in en krijgt twee keer per dag krachtvoer en hooi. De pistes, weides en wasplaats gebruik je vrij.</p></div></div><figure class="rimg"><img src="img/stal.webp" alt="" width="1600" height="1067" loading="lazy"></figure></div>
-        <div class="row" data-key="training" tabindex="0"><i>02</i><h3>Africhten en training</h3><div class="rx"><div><p>Jonge paarden een basisopleiding geven, een combinatie vooruit helpen, je paard uitbrengen op wedstrijden. Ook tijdelijk, tijdens je vakantie of zwangerschap, of voor één oefening die je samen wil leren.</p></div></div><figure class="rimg"><img src="img/training.webp" alt="" width="1100" height="1556" loading="lazy"></figure></div>
+        <div class="row" data-key="training" tabindex="0"><i>02</i><h3>Africhten en training</h3><div class="rx"><div><p>Jonge paarden een basisopleiding geven, een combinatie vooruit helpen, je paard uitbrengen op wedstrijden. Ook tijdelijk, tijdens je vakantie of zwangerschap, of voor één oefening die je samen wil leren.</p></div></div><figure class="rimg"><img src="img/hero.webp" alt="" width="2200" height="1467" loading="lazy"></figure></div>
         <div class="row" data-key="les" tabindex="0"><i>03</i><h3>Rijlessen</h3><div class="rx"><div><p>Van je allereerste les tot wedstrijdruiter. Privé of in een groepje van hoogstens vier. Nog geen eigen paard of pony? Dan rijd je op een van onze brave, geschoolde leermeesters.</p></div></div><figure class="rimg"><img src="img/rijles.webp" alt="" width="1600" height="1067" loading="lazy"></figure></div>
         <div class="row" data-key="grond" tabindex="0"><i>04</i><h3>Grondwerk en vrijheid</h3><div class="rx"><div><p>Duidelijke signalen vanaf de grond: de basis voor een goede band met je paard. Uit te breiden met vrijheidsdressuur en stretchoefeningen, ook om na een blessure spieren op te bouwen, in overleg met je dierenarts.</p></div></div><figure class="rimg"><img src="img/grondwerk.webp" alt="" width="1100" height="1650" loading="lazy"></figure></div>
         <div class="row" data-key="fok" tabindex="0"><i>05</i><h3>Fokkerij en KI-centrum</h3><div class="rx"><div><p>Elk jaar proberen we enkele veulens te fokken, met hengsten die we zorgvuldig kiezen op hun braaf karakter en hun sportprestaties. Voor de sport en voor wie gewoon graag rijdt.</p></div></div><figure class="rimg"><img src="img/galop.webp" alt="" width="1600" height="1064" loading="lazy"></figure></div>
       </div>
       <figure class="frame" id="frame" data-swap-img>
         <div data-key="pension"><img src="img/stal.webp" alt="De stalgang met paarden die over de boxdeur kijken" width="1600" height="1067" loading="lazy"></div>
-        <div data-key="training"><img src="img/training.webp" alt="Amazone te paard op de buitenpiste" width="1100" height="1556" loading="lazy"></div>
+        <div data-key="training"><img src="img/hero.webp" alt="Een paard aan de lijn in de buitenpiste, bij ondergaande zon" width="2200" height="1467" loading="lazy"></div>
         <div data-key="les"><img src="img/rijles.webp" alt="Les in de binnenpiste, met het Joluca-bord aan de muur" width="1600" height="1067" loading="lazy" style="object-position:62% 50%"></div>
         <div data-key="grond"><img src="img/grondwerk.webp" alt="Grondwerk met een donker paard in het avondlicht" width="1100" height="1650" loading="lazy"></div>
         <div data-key="fok"><img src="img/galop.webp" alt="Merrie en veulen in galop door de wei" width="1600" height="1064" loading="lazy" style="object-position:40% 50%"></div>
@@ -489,48 +612,96 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
   </figure>
 </section>
 
-<section class="sec ct grain" id="contact">
-  <div class="wrap ct__grid">
-    <div>
-      <span class="lbl" data-rv>Contact</span>
-      <h2 class="h2"><span class="ln"><span>Kom eens kijken</span></span><span class="ln"><span>op het erf</span></span></h2>
-      <p class="lead" data-rv>Een plaats voor je paard, een proefles of een vraag over training: stuur Drieka een bericht of bel even. Langskomen kan op deze uren.</p>
-      <ul class="uren" data-st>
-        <li data-day="1" class="dicht"><span>Maandag</span><span>gesloten</span></li>
-        <li data-day="2" class="dicht"><span>Dinsdag</span><span>gesloten</span></li>
-        <li data-day="3"><span>Woensdag</span><span>18.00 tot 22.00</span></li>
-        <li data-day="4"><span>Donderdag</span><span>18.00 tot 22.00</span></li>
-        <li data-day="5"><span>Vrijdag</span><span>18.00 tot 22.00</span></li>
-        <li data-day="6"><span>Zaterdag</span><span>15.00 tot 20.00</span></li>
-        <li data-day="7" class="dicht"><span>Zondag</span><span>gesloten</span></li>
-      </ul>
-      <div class="adr" data-rv>
-        <div><b>Adres</b>Havenstraat 53<br>3550 Heusden-Zolder<br><a class="ul" href="https://www.google.com/maps/place/?q=place_id:ChIJLzJcTys7wUcRsL8eaoeIrgM" target="_blank" rel="noopener">Route</a></div>
-        <div><b>Bellen</b>Drieka, training en les<br><a class="ul" href="tel:+32479734491">0479 73 44 91</a><br>Sven<br><a class="ul" href="tel:+32474740468">0474 74 04 68</a><br><a class="ul" href="mailto:info@joluca.be">info@joluca.be</a></div>
+<section class="sec pl grain" id="plan">
+  <div class="wrap">
+    <div class="pl__head">
+      <div><span class="lbl" data-rv>Plannen</span><h2 class="h2"><span class="ln"><span>Plan een les</span></span><span class="ln"><span>of vraag een stalplaats</span></span></h2></div>
+      <p class="lead" data-rv>Kies wat je zoekt, dan een dag en een uur. Voor pension en training laat je je gegevens achter, dan spreken we een bezoek af.</p>
+    </div>
+    <div class="pk" id="pk" data-rv>
+      <nav class="pk__steps" aria-label="Stappen">
+        <button type="button" data-go="0" aria-current="step"><i>1</i><b data-l="0">Wat</b></button>
+        <button type="button" data-go="1" disabled><i>2</i><b data-l="1">Dag</b></button>
+        <button type="button" data-go="2" disabled><i>3</i><b data-l="2">Uur</b></button>
+        <button type="button" data-go="3" disabled><i>4</i><b data-l="3">Gegevens</b></button>
+      </nav>
+      <div class="pk__body">
+        <fieldset class="pq" data-p="0">
+          <legend class="sr">Stap 1: wat zoek je</legend>
+          <h3>Wat zoek je?</h3>
+          <p class="sub">Een les plan je meteen in. Voor pension en training sturen we eerst een aanvraag.</p>
+          <div class="pcards"><label class="pc"><input type="radio" name="wat" value="rijles"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="in"><span class="ph"><img src="img/rijles.webp" alt="" width="1600" height="1067" loading="lazy"></span><span class="tx"><small>Les</small><b>Rijles of dressuurles</b><em>Van je eerste les tot wedstrijdruiter, privé of in een groepje van hoogstens vier</em></span></span></label><label class="pc"><input type="radio" name="wat" value="grond"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="in"><span class="ph"><img src="img/grondwerk.webp" alt="" width="1100" height="1650" loading="lazy"></span><span class="tx"><small>Les</small><b>Grondwerkles</b><em>Duidelijke signalen vanaf de grond, ook vrijheidsdressuur</em></span></span></label><label class="pc"><input type="radio" name="wat" value="pension"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="in"><span class="ph"><img src="img/stal.webp" alt="" width="1600" height="1067" loading="lazy"></span><span class="tx"><small>Aanvraag</small><b>Plaats in de pensionstal</b><em>Een box met dagelijks vers stro, weidegang en vrij gebruik van de pistes</em></span></span></label><label class="pc"><input type="radio" name="wat" value="training"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="in"><span class="ph"><img src="img/hero.webp" alt="" width="2200" height="1467" loading="lazy"></span><span class="tx"><small>Aanvraag</small><b>Africhten of training</b><em>Een basisopleiding, wedstrijdtraining of tijdelijk, tijdens je vakantie</em></span></span></label></div>
+        </fieldset>
+
+        <div class="pq" data-p="1" data-m="les" hidden>
+          <h3>Welke dag past jou?</h3>
+          <div class="pcal">
+            <div>
+              <div class="pcal__h"><b id="pm" aria-live="polite"></b><div><button type="button" id="pp" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="pn" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+              <div class="pw" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+              <div class="pd" id="pdg"></div>
+            </div>
+            <p class="pnote"><b>Op het erf</b>Woensdag, donderdag en vrijdag van 18.00 tot 22.00, zaterdag van 15.00 tot 20.00. Op de andere dagen is het rustig op stal.</p>
+          </div>
+        </div>
+        <fieldset class="pq" data-p="1" data-m="aan" hidden>
+          <legend class="sr">Stap 2: je paard</legend>
+          <h3>Vertel over je paard</h3>
+          <div class="pg"><span class="gl2">Paard of pony?</span><div class="po"><label class="pt"><input type="radio" name="soort" value="Paard"><span>Paard</span></label><label class="pt"><input type="radio" name="soort" value="Pony"><span>Pony</span></label></div></div>
+          <div class="pg" id="pdoel" hidden><span class="gl2">Wat wil je bereiken?</span><div class="po"><label class="pt"><input type="radio" name="doel" value="Een basisopleiding"><span>Een basisopleiding</span></label><label class="pt"><input type="radio" name="doel" value="Verder in de dressuur"><span>Verder in de dressuur</span></label><label class="pt"><input type="radio" name="doel" value="Uitbrengen op wedstrijd"><span>Uitbrengen op wedstrijd</span></label><label class="pt"><input type="radio" name="doel" value="Tijdelijk, tijdens vakantie of zwangerschap"><span>Tijdelijk, tijdens vakantie of zwangerschap</span></label></div></div>
+          <label class="field"><span>Leeftijd en ras, als je dat wil</span><input type="text" id="pleeft" placeholder="Bijvoorbeeld een merrie van 6 jaar"></label>
+        </fieldset>
+
+        <fieldset class="pq" data-p="2" data-m="les" hidden>
+          <legend class="sr">Stap 3: uur</legend>
+          <h3 id="puh">Hoe laat?</h3>
+          <div class="pg"><span class="gl2">Kies je beginuur</span><div class="pslots" id="psl"></div></div>
+          <div class="pg" id="pvorm"><span class="gl2">Privé of in een groepje?</span><div class="po"><label class="pt"><input type="radio" name="vorm" value="Privé"><span>Privé</span></label><label class="pt"><input type="radio" name="vorm" value="In een groepje van hoogstens vier"><span>In een groepje van hoogstens vier</span></label></div></div>
+          <div class="pg" id="ppaard"><span class="gl2">Op welk paard?</span><div class="po"><label class="pt"><input type="radio" name="paard" value="Mijn eigen paard of pony"><span>Mijn eigen paard of pony</span></label><label class="pt"><input type="radio" name="paard" value="Een van jullie leermeesters"><span>Een van jullie leermeesters</span></label></div></div>
+        </fieldset>
+        <fieldset class="pq" data-p="2" data-m="aan" hidden>
+          <legend class="sr">Stap 3: wanneer</legend>
+          <h3>Wanneer zou je paard komen?</h3>
+          <div class="pg"><span class="gl2">Start</span><div class="po"><label class="pt"><input type="radio" name="start" value="Zo snel mogelijk"><span>Zo snel mogelijk</span></label><label class="pt"><input type="radio" name="start" value="Binnen de maand"><span>Binnen de maand</span></label><label class="pt"><input type="radio" name="start" value="Later dit jaar"><span>Later dit jaar</span></label></div></div>
+          <div class="pg"><span class="gl2">Eerst eens komen kijken?</span><div class="po"><label class="pt"><input type="radio" name="kijk" value="Ja, graag"><span>Ja, graag</span></label><label class="pt"><input type="radio" name="kijk" value="Niet nodig"><span>Niet nodig</span></label></div></div>
+        </fieldset>
+
+        <fieldset class="pq" data-p="3" hidden>
+          <legend class="sr">Stap 4: gegevens</legend>
+          <h3>Nog even je gegevens</h3>
+          <div class="grid2">
+            <label class="field"><span>Je naam</span><input type="text" id="pnaam" autocomplete="name" required></label>
+            <label class="field"><span>Je gsm</span><input type="tel" id="pgsm" autocomplete="tel" inputmode="tel" required></label>
+          </div>
+          <label class="field"><span>Je e-mail</span><input type="email" id="pmail" autocomplete="email" inputmode="email" required></label>
+          <div class="pg" id="pniv"><span class="gl2">Hoe ver sta je?</span><div class="po"><label class="pt"><input type="radio" name="niveau" value="Ik begin pas"><span>Ik begin pas</span></label><label class="pt"><input type="radio" name="niveau" value="Ik rijd al even"><span>Ik rijd al even</span></label><label class="pt"><input type="radio" name="niveau" value="Ik rij wedstrijden"><span>Ik rij wedstrijden</span></label></div></div>
+          <label class="field"><span>Nog iets dat we moeten weten?</span><textarea id="popm" placeholder="Bijvoorbeeld de naam van je paard of waar je aan wil werken"></textarea></label>
+          <dl class="prec" id="prec"></dl>
+        </fieldset>
+
+        <div class="pok" id="pok" hidden tabindex="-1">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 id="pokh">Gelukt, je les staat genoteerd</h3>
+          <dl class="prec" id="pokr"></dl>
+          <p id="pokp">Je krijgt een bevestiging per mail.</p>
+          <div class="acts"><button type="button" class="btn" id="pics">In mijn agenda zetten</button><button type="button" class="btn btn--ghost" id="pagain">Nog iets plannen</button></div>
+          <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+        </div>
+      </div>
+      <div class="pk__foot" id="pfoot">
+        <p class="psum" id="psum" aria-live="polite">Nog niets gekozen</p>
+        <div class="pnav"><button type="button" class="back" id="pback" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button><span class="why" id="pwhy"></span><button type="button" class="btn" id="pnext" aria-disabled="true" aria-describedby="pwhy">Volgende <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
     </div>
-    <div class="card" data-rv>
-      <h3>Stuur Drieka een bericht</h3>
-      <p>Je bericht staat meteen klaar in WhatsApp.</p>
-      <form class="form" id="f" novalidate data-wa="32479734491" data-intro="Hallo Drieka, ik heb een vraag via de website." data-mail="info@joluca.be" data-subject="Vraag via de website">
-        <fieldset class="field" data-l="Waarover">
-          <legend>Waarover gaat het?</legend>
-          <div class="chips">
-            <label class="chip"><input type="checkbox" value="Pension"><span>Pension</span></label>
-            <label class="chip"><input type="checkbox" value="Training"><span>Training</span></label>
-            <label class="chip"><input type="checkbox" value="Rijles"><span>Rijles</span></label>
-            <label class="chip"><input type="checkbox" value="Grondwerk"><span>Grondwerk</span></label>
-            <label class="chip"><input type="checkbox" value="Fokkerij"><span>Fokkerij</span></label>
-          </div>
-        </fieldset>
-        <div class="grid2">
-          <label class="field"><span>Je naam</span><input type="text" name="naam" data-l="Naam" required autocomplete="name"><em class="err">Vul je naam even in.</em></label>
-          <label class="field"><span>Telefoon</span><input type="tel" name="tel" data-l="Telefoon" autocomplete="tel"></label>
-        </div>
-        <label class="field"><span>Je vraag</span><textarea name="vraag" data-l="Vraag" placeholder="Over je paard, je niveau of wanneer je wil langskomen"></textarea></label>
-        <button class="btn" type="submit">Verstuur via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <small>Liever mailen? <a class="ul" id="mailme" href="mailto:info@joluca.be">Stuur het als mail</a></small>
-      </form>
+    <div class="pinfo" id="contact">
+      <div><h4>Op het erf</h4><ul class="uren">
+        <li data-day="1" class="dicht"><span>Maandag en dinsdag</span><span>gesloten</span></li>
+        <li data-day="3"><span>Woensdag tot vrijdag</span><span>18.00 tot 22.00</span></li>
+        <li data-day="6"><span>Zaterdag</span><span>15.00 tot 20.00</span></li>
+        <li data-day="7" class="dicht"><span>Zondag</span><span>gesloten</span></li>
+      </ul></div>
+      <div><h4>Adres</h4>Havenstraat 53<br>3550 Heusden-Zolder<br><a class="ul" href="https://www.google.com/maps/place/?q=place_id:ChIJLzJcTys7wUcRsL8eaoeIrgM" target="_blank" rel="noopener">Route</a></div>
+      <div><h4>Bellen</h4>Drieka, training en les<br><a class="ul" href="tel:+32479734491">0479 73 44 91</a><br>Sven <a class="ul" href="tel:+32474740468">0474 74 04 68</a><br><a class="ul" href="mailto:info@joluca.be">info@joluca.be</a></div>
     </div>
   </div>
 </section>
@@ -546,7 +717,7 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 144}
     <div class="foot__bottom"><span>© 2026 Paardenhouderij Joluca. Foto's van Joluca, de foto's in het avondlicht zijn van Melibre Fotografie</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32479734491">Bel Drieka</a><a class="go" href="#contact">Stuur een bericht</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32479734491">Bel Drieka</a><a class="go" href="#plan">Plan een les</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -669,6 +840,86 @@ ready(()=>{
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);if(window.__lenis)window.__lenis.on('scroll',upd);upd();
   /* rijen ook met het toetsenbord */
   document.querySelectorAll('.row').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}}));
+})();
+
+(function(){
+  const $=id=>document.getElementById(id);
+  const pk=$('pk');if(!pk)return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const M=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const D=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  /* uren op het erf (0=zo): beginuren per uur */
+  const H={3:[18,19,20,21],4:[18,19,20,21],5:[18,19,20,21],6:[15,16,17,18,19]};
+  const N={rijles:'Rijles of dressuurles',grond:'Grondwerkles',pension:'Plaats in de pensionstal',training:'Africhten of training'};
+  const LB={les:['Wat','Dag','Uur','Gegevens'],aan:['Wat','Je paard','Wanneer','Gegevens']};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const val=n=>{const i=pk.querySelector('input[name="'+n+'"]:checked');return i?i.value:''};
+  const today=new Date();today.setHours(0,0,0,0);const last=new Date(today);last.setDate(last.getDate()+56);
+  const sb=[...pk.querySelectorAll('.pk__steps button')],next=$('pnext'),back=$('pback'),why=$('pwhy'),ok=$('pok'),foot=$('pfoot');
+  let cur=0,day=null,uur=null,view=new Date(today.getFullYear(),today.getMonth(),1);
+  const mode=()=>{const w=val('wat');return w==='pension'||w==='training'?'aan':'les'};
+  const slots=d=>{const h=H[d.getDay()]||[];if(d.getTime()!==today.getTime())return h;const now=new Date();return h.filter(x=>x*60>now.getHours()*60+now.getMinutes()+120)};
+  const dayTxt=d=>D[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()];
+  const panes=i=>[...pk.querySelectorAll('.pq[data-p="'+i+'"]')].filter(p=>!p.dataset.m||p.dataset.m===mode());
+  const need=i=>{const w=val('wat'),m=mode();
+    if(i===0)return w?'':'Kies eerst wat je zoekt';
+    if(i===1)return m==='les'?(day?'':'Kies een dag'):(val('soort')?(w==='training'&&!val('doel')?'Kies wat je wil bereiken':''):'Kies paard of pony');
+    if(i===2){if(m==='aan')return val('start')?'':'Kies wanneer';if(uur==null)return'Kies een uur';if(w==='rijles'&&!val('vorm'))return'Kies privé of groepje';if(w==='rijles'&&!val('paard'))return'Kies op welk paard';return''}
+    if(i===3){if(!$('pnaam').value.trim())return'Vul je naam in';if(!$('pgsm').value.trim())return'Vul je gsm in';if(!/.+@.+\..+/.test($('pmail').value.trim()))return'Vul je e-mail in';return''}
+    return''};
+  const rows=()=>{const w=val('wat'),r=[];if(!w)return r;r.push(['Wat',N[w]]);
+    if(mode()==='les'){if(day)r.push(['Dag',dayTxt(day)]);if(uur!=null)r.push(['Uur',uur+'.00']);if(val('vorm'))r.push(['Les',val('vorm')]);if(val('paard'))r.push(['Paard',val('paard')]);if(val('niveau'))r.push(['Niveau',val('niveau')])}
+    else{if(val('soort'))r.push(['Je paard',val('soort')+($('pleeft').value.trim()?', '+$('pleeft').value.trim():'')]);if(val('doel'))r.push(['Doel',val('doel')]);if(val('start'))r.push(['Start',val('start')]);if(val('kijk'))r.push(['Eerst kijken',val('kijk')])}
+    return r};
+  const dl=r=>r.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
+  const upd=()=>{const m=mode(),w=val('wat');
+    pk.querySelectorAll('[data-l]').forEach(b=>b.textContent=LB[m][+b.dataset.l]);
+    $('pdoel').hidden=w!=='training';$('pvorm').hidden=w!=='rijles';$('ppaard').hidden=w!=='rijles';$('pniv').hidden=m!=='les';
+    const r=rows().filter(x=>x[0]!=='Niveau');
+    $('psum').innerHTML=r.length?r.map(x=>'<b>'+esc(x[1])+'</b>').join(' · '):'Nog niets gekozen';
+    const n=need(cur);why.textContent=n;next.setAttribute('aria-disabled',n?'true':'false');
+    next.firstChild.textContent=cur===3?(m==='les'?'Bevestig je les ':'Verstuur je aanvraag '):'Volgende ';
+    sb.forEach((b,i)=>{b.disabled=i>cur&&[...Array(i).keys()].some(j=>need(j));b.classList.toggle('done',i<cur)});
+    if(cur===3)$('prec').innerHTML=dl(rows())};
+  const enter=el=>{el.classList.remove('enter');void el.offsetWidth;if(!still)el.classList.add('enter')};
+  const go=(i,f)=>{cur=i;pk.querySelectorAll('.pq').forEach(p=>p.hidden=true);const P=panes(i);P.forEach(p=>{p.hidden=false;enter(p)});
+    sb.forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    back.hidden=i===0;if(i===1&&mode()==='les')cal();if(i===2&&mode()==='les')sl();upd();
+    if(f){const h=P[0].querySelector('h3');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});
+      const r=pk.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)(window.__lenis?window.__lenis.scrollTo(pk,{offset:-90}):pk.scrollIntoView({behavior:still?'auto':'smooth'}))}};
+  const cal=()=>{const y=view.getFullYear(),m=view.getMonth();$('pm').textContent=M[m]+' '+y;
+    $('pp').disabled=y===today.getFullYear()&&m===today.getMonth();$('pn').disabled=new Date(y,m+1,1)>last;
+    const f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let h='';for(let i=0;i<f;i++)h+='<span></span>';
+    for(let d=1;d<=n;d++){const dt=new Date(y,m,d),off=dt<today||dt>last||!slots(dt).length,on=day&&dt.getTime()===day.getTime();
+      h+='<button type="button" data-d="'+d+'"'+(off?' disabled':'')+' aria-pressed="'+!!on+'"'+(dt.getTime()===today.getTime()?' class="today"':'')+' aria-label="'+dayTxt(dt)+(off?', niet mogelijk':'')+'">'+d+'</button>'}
+    $('pdg').innerHTML=h};
+  const sl=()=>{if(!day)return;$('puh').textContent='Hoe laat op '+dayTxt(day)+'?';
+    $('psl').innerHTML=slots(day).map(x=>'<button type="button" data-u="'+x+'" aria-pressed="'+(uur===x)+'">'+x+'.00</button>').join('')};
+  $('pdg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);uur=null;cal();upd();setTimeout(()=>{if(cur===1)go(2,true)},280)});
+  $('pp').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()});
+  $('pn').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()});
+  $('psl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uur=+b.dataset.u;sl();upd()});
+  pk.addEventListener('change',e=>{if(e.target.name==='wat'){day=null;uur=null;upd();setTimeout(()=>{if(cur===0&&!need(0))go(1,true)},260)}else upd()});
+  pk.addEventListener('input',upd);
+  sb.forEach((b,i)=>b.addEventListener('click',()=>{if(!b.disabled&&i!==cur)go(i,true)}));
+  back.addEventListener('click',()=>{if(cur>0)go(cur-1,true)});
+  next.addEventListener('click',()=>{const n=need(cur);
+    if(n){why.textContent=n;if(!still&&why.animate)why.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:260});
+      if(cur===3){const f=['pnaam','pgsm','pmail'].map($).find(x=>!x.value.trim());if(f)f.focus()}return}
+    if(cur<3){go(cur+1,true);return}
+    const les=mode()==='les';
+    $('pokh').textContent=les?'Gelukt, je les staat genoteerd':'Je aanvraag is binnen';
+    $('pokp').textContent=les?'Je krijgt een bevestiging per mail. Kan je toch niet komen? Laat het Drieka dan even weten.':'Drieka of Sven belt je om een bezoek op het erf af te spreken. Je krijgt ook een bevestiging per mail.';
+    $('pics').hidden=!les;
+    $('pokr').innerHTML=dl([['Naam',$('pnaam').value.trim()]].concat(rows()));
+    pk.querySelectorAll('.pq').forEach(p=>p.hidden=true);foot.hidden=true;
+    sb.forEach(b=>{b.classList.add('done');b.removeAttribute('aria-current');b.disabled=true});
+    ok.hidden=false;enter(ok);ok.focus({preventScroll:true})});
+  $('pics').addEventListener('click',()=>{const p=x=>String(x).padStart(2,'0'),ds=day.getFullYear()+p(day.getMonth()+1)+p(day.getDate());
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Joluca//NL','BEGIN:VEVENT','UID:'+Date.now()+'@joluca','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;TZID=Europe/Brussels:'+ds+'T'+p(uur)+'0000','DTEND;TZID=Europe/Brussels:'+ds+'T'+p(uur+1)+'0000','SUMMARY:'+N[val('wat')]+' bij Joluca','LOCATION:Havenstraat 53\\, 3550 Heusden-Zolder','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='les-joluca.ics';document.body.appendChild(a);a.click();a.remove()});
+  $('pagain').addEventListener('click',()=>{pk.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);day=null;uur=null;ok.hidden=true;foot.hidden=false;go(0,true)});
+  go(0,false);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
