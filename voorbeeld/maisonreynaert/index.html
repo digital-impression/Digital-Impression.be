@@ -10,7 +10,7 @@
 <meta property="og:title" content="Maison Reynaert: zondags ontbijt met de familie">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/maisonreynaert/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%2324201b%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23e2c49c%27%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/zaal.webp" as="image">
+<link rel="preload" href="img/bord.webp" as="image">
 <style>
 @font-face{font-family:'Literata';font-weight:400 800;font-style:normal;font-display:swap;src:url(fonts/literata-400-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Work Sans';font-weight:400 600;font-style:normal;font-display:swap;src:url(fonts/work-sans-400-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -171,7 +171,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 :root{--esp:#24201b;--esp2:#302a24;--crm:#f5f0e7;--rat:#eadfcd;--rat2:#c79a6b;--ber:#7c1f2d;--ber2:#93283a;--ink:#24201b;--ink2:#5f554b;
   --bg:var(--crm);--display:'Literata',Georgia,serif;--text:'Work Sans',system-ui,sans-serif;--dw:700;
   --btn-bg:var(--ber);--btn-fg:#fff;--btn-hover:#932b3b;--focus:var(--ber);--r-btn:999px;
-  --hdr-bg:rgba(36,32,27,.86);--hdr-ink:var(--crm);--hdr-line:rgba(245,240,231,.08);--mbar-bg:var(--esp);--mbar-go:var(--ber);--mbar-go-ink:#fff;
+  --hdr-bg:rgba(245,240,231,.92);--hdr-ink:var(--ink);--hdr-line:rgba(36,32,27,.08);--mbar-bg:var(--esp);--mbar-go:var(--ber);--mbar-go-ink:#fff;
   --inp-bg:#fff;--inp-line:rgba(36,32,27,.16);--chip-on:var(--esp);--chip-on-ink:var(--crm);--wrap:1280px;--nav:88px;--nav-s:66px}
 body{font:400 17px/1.64 var(--text);color:var(--ink)}
 img{height:auto}
@@ -185,7 +185,7 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
 .ar{width:18px;height:18px}
 
 /* kop */
-.top{color:var(--crm)}
+.top{color:var(--ink)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;flex-direction:column;text-decoration:none;color:inherit;line-height:1}
 .brand b{font:700 24px/1 var(--display);letter-spacing:-.02em}
@@ -193,28 +193,31 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
 .menu{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
 .menu .btn{min-height:46px;padding:0 20px;font-size:15px}
 
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:640px;background:var(--esp);color:var(--crm);overflow:hidden}
-.hero__img{position:absolute;inset:0;overflow:hidden}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.js .hero__img img{transform:scale(1.1);transition:transform 2.6s var(--ease)}
-.js .in .hero__img img{transform:none}
-.hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,24,20,.9) 0,rgba(28,24,20,.72) 34%,rgba(28,24,20,.15) 64%,rgba(28,24,20,0) 80%),linear-gradient(0deg,rgba(28,24,20,.6) 0,rgba(28,24,20,0) 40%),linear-gradient(180deg,rgba(28,24,20,.55) 0,rgba(28,24,20,0) 22%)}
-.hero__in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:var(--nav);padding-bottom:clamp(56px,9vh,110px)}
-.hero__txt{max-width:760px}
-.hero .lbl{color:#e2c49c}
-.hero h1{font-size:clamp(46px,5.4vw,90px);line-height:.98;margin-top:22px}
+/* hero: licht, met hun eigen ontbijtbord in een cirkel op een bessenrode schijf en de zaal ervoor */
+.hero{position:relative;background:var(--crm);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;right:0;top:0;bottom:0;width:30%;background:var(--rat)}
+.hero__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:center;min-height:min(calc(100svh - 30px),880px);padding-top:calc(var(--nav) + 16px);padding-bottom:clamp(40px,6vh,72px)}
+.hero .lbl{color:var(--ber)}
+.hero h1{font-size:clamp(46px,4.9vw,78px);line-height:.98;margin-top:24px}
 .hero h1 .ln>span{white-space:nowrap}
-.hero h1 .ln:last-child>span{color:#e2c49c}
-.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.6;margin-top:24px;color:rgba(245,240,231,.86);max-width:31em}
+.hero h1 em{font-style:normal;color:var(--ber)}
+.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.6;margin-top:24px;color:var(--ink2);max-width:30em}
 .hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .btn--ghost{--fg:var(--crm);border-color:rgba(245,240,231,.4)}
+.hero .btn--ghost{--fg:var(--ink);border-color:rgba(36,32,27,.25)}
 .gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;text-decoration:none;font-size:14px;color:inherit}
-.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 10px -4px rgba(0,0,0,.25)}
 .gl svg{width:19px;height:19px}
 .gl b{font-weight:600;font-size:16px}
-.gl .st{color:#e2c49c;letter-spacing:.06em;margin-left:4px}
-.gl small{display:block;font-size:13px;opacity:.72}
+.gl .st{color:#d29a3d;letter-spacing:.06em;margin-left:4px}
+.gl small{display:block;font-size:13px;color:var(--ink2)}
+.plate{position:relative;justify-self:end;width:min(100%,600px);aspect-ratio:1/1;margin-right:clamp(0px,2vw,30px)}
+.plate::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ber);transform:translate(7%,-5%)}
+.plate__o{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -40px rgba(36,32,27,.55)}
+.plate__o img{width:100%;height:100%;object-fit:cover}
+.js .plate__o img{transform:scale(1.12) rotate(-6deg);transition:transform 2.6s var(--ease)}
+.js .in .plate__o img{transform:none}
+.room{position:absolute;left:-8%;bottom:-2%;width:44%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:7px solid var(--crm);box-shadow:0 30px 60px -30px rgba(36,32,27,.6)}
+.room img{width:100%;height:100%;object-fit:cover}
 
 /* naam */
 .nm{background:var(--crm)}
@@ -241,18 +244,16 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
 .card{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:1.25fr .75fr;background:var(--crm);color:var(--ink);border-radius:6px;overflow:hidden}
 .card>*{min-width:0}
 .menu-t{padding:clamp(26px,3.6vw,56px)}
-.mt-head,.mt-row{display:grid;grid-template-columns:1fr 120px 120px;align-items:center;gap:10px}
-.mt-head{padding-bottom:22px;border-bottom:2px solid var(--esp)}
-.mt-head div{text-align:center}
-.mt-head b{display:block;font:700 clamp(19px,1.6vw,24px)/1.1 var(--display);letter-spacing:-.02em}
-.mt-head span{display:block;margin-top:8px;font:700 clamp(26px,2.4vw,36px)/1 var(--display);color:var(--ber)}
-.mt-head .k{text-align:left;font:600 12.5px/1.4 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-.mt-row{padding:15px 0;border-bottom:1px solid rgba(36,32,27,.12);font-size:16px}
-.mt-row small{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
-.mt-row i{justify-self:center;width:12px;height:12px;border-radius:50%;background:var(--esp)}
-.mt-row i.no{background:none;border:1.5px solid rgba(36,32,27,.25)}
-.mt-row.xtra{background:linear-gradient(90deg,rgba(124,31,45,.07),rgba(124,31,45,0));margin:0 -14px;padding-left:14px;padding-right:14px}
-.mt-row.xtra i:not(.no){background:var(--ber)}
+.mt-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt-prices div{padding:18px 20px;border-radius:14px;background:#fff;border:1px solid rgba(36,32,27,.1)}
+.mt-prices small{display:block;font:600 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.mt-prices b{display:block;margin-top:6px;font:700 clamp(26px,2.4vw,36px)/1 var(--display);letter-spacing:-.02em}
+.mt-prices span{display:block;margin-top:8px;font:700 clamp(22px,2vw,28px)/1 var(--display);color:var(--ber)}
+.mt-k{margin-top:30px;padding-bottom:14px;border-bottom:2px solid var(--esp);font:600 12.5px/1.4 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.mt-list li{display:flex;flex-direction:column;padding:14px 0 14px 26px;border-bottom:1px solid rgba(36,32,27,.12);font-size:16px;position:relative}
+.mt-list li::before{content:"";position:absolute;left:2px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--esp)}
+.mt-list li.xtra::before{background:var(--ber)}
+.mt-list small{font-size:13.5px;color:var(--ink2);margin-top:2px}
 .mt-note{margin-top:20px;font-size:14.5px;color:var(--ink2)}
 .kids{background:var(--rat);display:flex;flex-direction:column}
 .kids figure{overflow:hidden}
@@ -286,25 +287,98 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
 .prak li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid rgba(245,240,231,.18);font-size:15.5px}
 .prak b{font:600 12px/1.9 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#f0cfa8}
 .prak a{color:var(--crm)}
-.form{background:var(--crm);color:var(--ink);border-radius:6px;padding:clamp(24px,3.2vw,46px);box-shadow:0 50px 90px -50px rgba(0,0,0,.5)}
-.form h3{font-size:clamp(28px,2.4vw,38px);line-height:1}
-.step{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(36,32,27,.12)}
-.step:first-of-type{margin-top:18px;border-top:1px solid rgba(36,32,27,.12)}
-.step b{display:block;font:700 19px/1.2 var(--display)}
-.step small{font-size:14px;color:var(--ink2)}
-.cnt{display:flex;align-items:center;gap:4px}
-.cnt button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(36,32,27,.22);font-size:20px;line-height:1;display:grid;place-items:center;transition:background-color .25s,transform .15s var(--ease)}
-.cnt button:active{transform:scale(.92)}
-@media (hover:hover){.cnt button:hover{background:var(--esp);color:var(--crm);border-color:var(--esp)}}
-.cnt input{width:44px;text-align:center;font:700 19px/1 var(--display);border:0;background:none;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
-.cnt input::-webkit-outer-spin-button,.cnt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px;padding:16px 18px;background:var(--esp);color:var(--crm);border-radius:4px}
+.app{background:var(--crm);color:var(--ink);border-radius:20px;box-shadow:0 50px 90px -50px rgba(0,0,0,.55);overflow:hidden}
+.app__steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(36,32,27,.12)}
+.app__steps button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 8px;font-size:14.5px;font-weight:600;color:rgba(36,32,27,.4);position:relative;transition:color .3s var(--ease)}
+.app__steps button::after{content:"";position:absolute;left:16%;right:16%;bottom:-1px;height:3px;border-radius:3px;background:var(--ber);transform:scaleX(0);transition:transform .45s var(--ease)}
+.app__steps button i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--text);font-style:normal;border:1.5px solid currentColor;transition:background-color .3s,color .3s,border-color .3s}
+.app__steps button[aria-current="step"]{color:var(--ink)}
+.app__steps button[aria-current="step"]::after{transform:none}
+.app__steps button.done{color:var(--ber)}
+.app__steps button.done i{background:var(--ber);border-color:var(--ber);color:#fff}
+.app__steps button:disabled{cursor:default}
+.app[data-step="5"] .app__steps{display:none}
+.app__sum{display:flex;flex-wrap:wrap;gap:8px;padding:12px 26px;background:var(--rat)}
+.app__sum[hidden]{display:none}
+.app__sum button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;font-size:14px;font-weight:600;color:var(--ber);border:1px solid rgba(124,31,45,.16);transition:border-color .3s}
+.app__sum button svg{width:13px;height:13px;opacity:.6}
+@media (hover:hover){.app__sum button:hover{border-color:var(--ber)}}
+.app__body{padding:clamp(24px,3vw,40px)}
+.pane{animation:pin .3s var(--ease) both}
+.pane[hidden]{display:none}
+.app[data-dir="back"] .pane{animation-name:pback}
+@keyframes pin{from{opacity:0;transform:translateX(16px)}}
+@keyframes pback{from{opacity:0;transform:translateX(-16px)}}
+.pane h3{font-size:clamp(28px,2.4vw,36px);line-height:1.05}
+.pane h3:focus{outline:none}
+.pane>p.sub{margin-top:8px;color:var(--ink2);font-size:15.5px}
+.q{margin-top:24px}
+.ctr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(36,32,27,.12)}
+.ctr:first-child{border-top:1px solid rgba(36,32,27,.12)}
+.ctr b{display:block;font:700 20px/1.2 var(--display)}
+.ctr small{font-size:14px;color:var(--ink2)}
+.ctr__b{display:flex;align-items:center;gap:6px}
+.ctr__b button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(36,32,27,.2);transition:background-color .25s,color .25s,border-color .25s,transform .15s var(--ease)}
+.ctr__b button svg{width:18px;height:18px}
+.ctr__b button:active{transform:scale(.92)}
+.ctr__b button:disabled{opacity:.3;cursor:not-allowed}
+@media (hover:hover){.ctr__b button:not(:disabled):hover{background:var(--esp);color:var(--crm);border-color:var(--esp)}}
+.ctr__b output{min-width:30px;text-align:center;font:700 22px/1 var(--display)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px;padding:16px 20px;background:var(--esp);color:var(--crm);border-radius:14px}
 .tot span{font-size:14px;opacity:.8}
 .tot b{font:700 clamp(28px,2.6vw,38px)/1 var(--display)}
-.tot b.pop{animation:pop .5s var(--ease)}
-@keyframes pop{from{opacity:.3;transform:translateY(8px)}}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}
-.send small{font-size:14px;color:var(--ink2)}
+.cal{border-radius:16px;background:#fff;border:1px solid rgba(36,32,27,.1);padding:18px}
+.cal__hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cal__hd b{font:700 22px/1 var(--display)}
+.cal__hd button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(36,32,27,.16);transition:background-color .25s}
+.cal__hd button svg{width:18px;height:18px}
+.cal__hd button:disabled{opacity:.3;cursor:not-allowed}
+@media (hover:hover){.cal__hd button:not(:disabled):hover{background:var(--rat)}}
+.cal__wd,.cal__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal__wd span{text-align:center;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:6px 0}
+.cal__days button{min-height:48px;border-radius:12px;font-size:16px;font-weight:600;color:var(--ink);background:var(--rat);transition:background-color .2s,color .2s,box-shadow .2s}
+@media (hover:hover){.cal__days button:not(:disabled):not([aria-pressed="true"]):hover{background:#dfcfb4}}
+.cal__days button:disabled{background:none;color:rgba(36,32,27,.26);cursor:not-allowed;font-weight:400}
+.cal__days button.today{box-shadow:inset 0 0 0 1.5px rgba(36,32,27,.4)}
+.cal__days button[aria-pressed="true"]{background:var(--ber);color:#fff}
+.cal__leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px;color:var(--ink2)}
+.cal__leg span{display:inline-flex;align-items:center;gap:8px}
+.cal__leg i{width:14px;height:14px;border-radius:4px;background:var(--rat)}
+.cal__none{margin-top:12px;font-size:14.5px;color:var(--ber);font-weight:600}
+.hrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hr{min-height:84px;border-radius:16px;background:#fff;border:1.5px solid rgba(36,32,27,.12);font:700 28px/1 var(--display);transition:border-color .25s var(--ease),background-color .25s,color .25s,transform .15s var(--ease)}
+.hr:active{transform:scale(.97)}
+@media (hover:hover){.hr:hover{border-color:var(--ber)}}
+.hr[aria-pressed="true"]{background:var(--ber);border-color:var(--ber);color:#fff}
+.note{margin-top:14px;font-size:14.5px;color:var(--ink2)}
+.app .field{margin-top:16px}
+.app .field>span{font-size:12.5px;color:var(--ink2);opacity:1}
+.ov{margin-top:22px;border-radius:16px;background:#fff;border:1px solid rgba(36,32,27,.1);padding:4px 20px}
+.ov>div{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(36,32,27,.08)}
+.ov>div:last-child{border-bottom:0}
+.ov dt{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.ov dd{margin:0;font-size:16.5px;overflow-wrap:anywhere}
+.ov button{font-size:14px;font-weight:600;color:var(--ber);min-height:32px}
+.ov .tt dd{font:700 26px/1.1 var(--display);color:var(--ber)}
+.ov .tt dd small{display:block;margin-top:4px;font:500 13.5px/1.4 var(--text);color:var(--ink2)}
+.go{margin-top:22px}
+.go .btn{min-height:58px;padding:0 30px;font-size:16.5px}
+.app__foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px clamp(24px,3vw,40px);border-top:1px solid rgba(36,32,27,.12);background:#efe7da}
+.app__foot[hidden]{display:none}
+.app__hint{font-size:14px;color:var(--ink2);min-height:1.4em}
+.app__nav{display:flex;gap:10px;margin-left:auto}
+.app__nav .btn{min-height:50px;padding:0 24px;font-size:15.5px}
+.app__nav .btn--ghost{--fg:var(--ink);border-color:rgba(36,32,27,.25)}
+.app__nav .btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.app__nav .btn:disabled::before{display:none}
+.app__nav .btn[hidden]{display:none}
+.ok__ic{width:60px;height:60px;border-radius:50%;background:var(--ber);color:#fff;display:grid;place-items:center}
+.ok__ic svg{width:28px;height:28px}
+.ok h3{margin-top:22px}
+.ok__more{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ok__more .btn{min-height:52px}
+.ok__more .btn--ghost{--fg:var(--ink);border-color:rgba(36,32,27,.25)}
+.demo{margin-top:20px;font-size:13px;color:rgba(36,32,27,.5)}
 
 /* voet */
 .foot{background:var(--esp);color:var(--crm);padding:90px 0 40px}
@@ -328,32 +402,43 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
   .menu .btn{min-height:42px;padding:0 16px;font-size:14px}
   .brand b{font-size:20px}
   .brand small{display:none}
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero__in{order:1;height:auto;padding-top:calc(var(--nav) + 24px);padding-bottom:36px}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.4}
-  .hero__veil{display:none}
-  .hero h1{font-size:clamp(33px,9.4vw,60px)}
+  .hero::before{top:auto;width:100%;height:34%}
+  .hero__in{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--nav) + 30px);padding-bottom:56px;gap:44px}
+  .hero h1{font-size:min(10.6vw,60px)}
+  .plate{justify-self:center;width:min(86%,420px);margin-right:4%}
+  .room{left:-10%;width:46%;border-width:5px;border-radius:14px}
   .h2{font-size:clamp(31px,8.8vw,54px)}
   .nm__grid,.mk__head,.rs__grid{grid-template-columns:1fr}
   .stack{order:-1}
   .stack__b{right:0}
-  .mt-head,.mt-row{grid-template-columns:1fr 74px 74px;gap:6px}
-  .mt-head b{font-size:17px}
-  .mt-head .t{display:block;font:600 11px/1.3 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
   .wij{grid-template-columns:1fr;gap:8px}
-  .mt-head span{font-size:22px}
-  .mt-head .k{font-size:11px;letter-spacing:.1em}
-  .mt-row{font-size:15px}
   .kids{grid-template-columns:1fr}
   .kids img{height:auto}
   .mos{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,clamp(160px,44vw,280px))}
   .mos figure:nth-child(1){grid-row:auto;grid-column:1/-1}
   .mos figure:nth-child(4){grid-column:1/-1}
   .prak li{grid-template-columns:1fr;gap:2px}
+  .app{border-radius:18px;margin:0 calc(var(--pad)*-.5)}
+  .app__steps button{flex-direction:column;gap:6px;min-height:70px;font-size:12.5px}
+  .app__sum{padding:12px 16px}
+  .app__body{padding:24px 16px}
+  .app__foot{padding:16px}
+  .app__hint{order:2;width:100%}
+  .app__nav{width:100%}
+  .app__nav .btn{flex:1}
+  .app__nav .btn--ghost{flex:0 0 auto}
+  .cal{padding:12px 8px}
+  .cal__days button{min-height:44px;font-size:15px}
+  .hr{min-height:70px;font-size:24px}
+  .ov{padding:2px 14px}
+  .ov>div{grid-template-columns:1fr auto;gap:4px 12px}
+  .ov dt{grid-column:1/-1}
+  .go .btn,.ok__more .btn{width:100%}
+  .mbar.off{transform:translateY(140%)!important}
   .foot__top{grid-template-columns:1fr}
 }
-@media (max-width:400px){.mt-head,.mt-row{grid-template-columns:1fr 62px 62px}.names{font-size:30px}}
-@media (prefers-reduced-motion:reduce){.js .hero__img img{transform:none}.tot b.pop{animation:none}}
+@media (max-width:400px){.names{font-size:30px}}
+
 </style>
 </head>
 <body>
@@ -373,17 +458,19 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/zaal.webp" alt="De ontbijtzaal met lange houten tafels, grijze stoelen en zwarte lusters" width="2048" height="1536" fetchpriority="high"></figure>
-  <div class="hero__veil" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__txt">
       <span class="lbl" data-in style="--d:0">Op zon- en feestdagen</span>
-      <h1><span class="ln"><span>Zondags ontbijt</span></span><span class="ln"><span>met de familie.</span></span></h1>
+      <h1><span class="ln"><span>Zondags ontbijt</span></span><span class="ln"><span><em>in Anzegem.</em></span></span></h1>
       <div data-in style="--d:4">
         <p>Philippe en Ilse ontvangen je voor een uitgebreid ontbijt of brunch in het huis van Paul en Jeanne Reynaert. Enkel op reservatie.</p>
         <div class="hero__btns"><a class="btn" href="#reserveren">Reserveer een tafel <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#ontbijten">Bekijk de ontbijten</a></div>
         <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJq1YDFBA9w0cRiMseRfD8yVg" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,9</b><span class="st" aria-hidden="true">★★★★★</span><small>11 reviews op Google</small></span></a>
       </div>
+    </div>
+    <div class="plate">
+      <div data-in style="--d:1"><figure class="plate__o"><img src="img/bord.webp" alt="Yoghurt met rode vruchten in een glaasje op een grijs bord, met bestek gebonden met touw en gedroogde bloemen" width="1400" height="1400" fetchpriority="high"></figure></div>
+      <figure class="room" data-in style="--d:5"><img src="img/zaal.webp" alt="De ontbijtzaal met houten tafels, grijze stoelen en zwarte lusters" width="2048" height="1536"></figure>
     </div>
   </div>
 </section>
@@ -408,20 +495,23 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
   <div class="wrap">
     <div class="mk__head">
       <div><span class="lbl" data-rv>Onze ontbijten</span>
-      <h2 class="h2"><span class="ln"><span>Twee ontbijten,</span></span><span class="ln"><span>één verschil.</span></span></h2></div>
-      <p class="lead" data-rv>Alles vers, enkel op reservatie. Wie voor Madame Jeanne kiest, sluit af met een glas cava of een streekbiertje en drie hapjes.</p>
+      <h2 class="h2"><span class="ln"><span>Twee ontbijten,</span></span><span class="ln"><span>met hun naam.</span></span></h2></div>
+      <p class="lead" data-rv>Alles vers en enkel op reservatie. Bij Madame Jeanne sluit je af met een glas cava of een streekbiertje en drie hapjes.</p>
     </div>
     <div class="card" data-rv>
       <div class="menu-t">
-        <div class="mt-head"><span class="k">Op tafel</span><div><b><small class="t">Monsieur </small>Paul</b><span>€ 30</span></div><div><b><small class="t">Madame </small>Jeanne</b><span>€ 35</span></div></div>
-        <div class="mt-row"><span>Verse broodjes en koffiekoeken</span><i></i><i></i></div>
-        <div class="mt-row"><span>Uitgebreid assortiment fijn beleg</span><i></i><i></i></div>
-        <div class="mt-row"><span>Yoghurt en vers fruit</span><i></i><i></i></div>
-        <div class="mt-row"><span>Zoete lekkernijen<small>Pannenkoeken of wentelteefjes</small></span><i></i><i></i></div>
-        <div class="mt-row"><span>Omelet of spiegelei met spek</span><i></i><i></i></div>
-        <div class="mt-row"><span>Koffie, thee en vers vruchtensap</span><i></i><i></i></div>
-        <div class="mt-row xtra"><span>Na het ontbijt<small>Cava of een streekbiertje met 3 hapjes</small></span><i class="no" aria-label="niet inbegrepen"></i><i aria-label="inbegrepen"></i></div>
-        <p class="mt-note">Prijzen per persoon. Allergieën? Laat het weten bij je reservatie.</p>
+        <div class="mt-prices"><div><small>Madame</small><b>Jeanne</b><span>€ 35</span></div><div><small>Monsieur</small><b>Paul</b><span>€ 30</span></div></div>
+        <p class="mt-k">Op tafel bij Madame Jeanne</p>
+        <ul class="mt-list">
+          <li>Verse broodjes en koffiekoeken</li>
+          <li>Uitgebreid assortiment fijn beleg</li>
+          <li>Yoghurt en vers fruit</li>
+          <li>Zoete lekkernijen<small>Pannenkoeken of wentelteefjes</small></li>
+          <li>Omelet of spiegelei met spek</li>
+          <li>Koffie, thee en vers vruchtensap</li>
+          <li class="xtra">Na het ontbijt<small>Cava of een streekbiertje met 3 hapjes</small></li>
+        </ul>
+        <p class="mt-note">Prijzen per persoon. Betalen kan cash of met de bankapp.</p>
       </div>
       <aside class="kids">
         <figure><img src="img/koffertje.webp" alt="Kinderkoffertje met een pistolet, een donut, een chocoladekoek, een brikje en een geschenkje" loading="lazy" width="1300" height="975"></figure>
@@ -452,37 +542,75 @@ h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 72}
   <div class="wrap rs__grid">
     <div>
       <span class="lbl" data-rv>Reserveren</span>
-      <h2 class="h2"><span class="ln"><span>Stel je tafel</span></span><span class="ln"><span>samen.</span></span></h2>
-      <p class="lead" data-rv>Kies hoeveel ontbijten je wil, je datum en je uur. We antwoorden zo snel mogelijk ter bevestiging: je reservatie is pas geldig als wij ze bevestigd hebben.</p>
+      <h2 class="h2"><span class="ln"><span>Reserveer</span></span><span class="ln"><span>je tafel.</span></span></h2>
+      <p class="lead" data-rv>Kies je ontbijten, de zondag en het uur. In een paar stappen is je tafel genoteerd.</p>
       <ul class="prak" data-rv>
-        <li><b>Open</b><span>Op zon- en feestdagen, enkel op reservatie</span></li>
+        <li><b>Open</b><span>Op bepaalde zon- en feestdagen, enkel op reservatie</span></li>
         <li><b>Tijdstip</b><span>8u30, 9u00 of 9u30</span></li>
         <li><b>Betalen</b><span>Enkel cash of met de bankapp</span></li>
         <li><b>Adres</b><span>Beukenhofstraat 89, 8570 Anzegem</span></li>
         <li><b>Bellen</b><span><a class="ul" href="tel:+32475586804">0475 58 68 04</a></span></li>
       </ul>
     </div>
-    <form class="form" id="f" novalidate data-wa="32475586804" data-mail="" data-intro="Dag Philippe en Ilse, ik wil graag reserveren bij Maison Reynaert." data-rv>
-      <h3>Jouw reservatie</h3>
-      <div class="step"><div><b>Monsieur Paul</b><small>€ 30 per persoon</small></div><div class="cnt"><button type="button" data-d="-1" aria-label="Eén Monsieur Paul minder">−</button><input type="number" min="0" max="40" value="2" inputmode="numeric" data-p="30" data-l="Monsieur Paul" aria-label="Aantal Monsieur Paul"><button type="button" data-d="1" aria-label="Eén Monsieur Paul meer">+</button></div></div>
-      <div class="step"><div><b>Madame Jeanne</b><small>€ 35 per persoon</small></div><div class="cnt"><button type="button" data-d="-1" aria-label="Eén Madame Jeanne minder">−</button><input type="number" min="0" max="40" value="0" inputmode="numeric" data-p="35" data-l="Madame Jeanne" aria-label="Aantal Madame Jeanne"><button type="button" data-d="1" aria-label="Eén Madame Jeanne meer">+</button></div></div>
-      <div class="step"><div><b>Kinderkoffertje</b><small>€ 18 per kind</small></div><div class="cnt"><button type="button" data-d="-1" aria-label="Eén kinderkoffertje minder">−</button><input type="number" min="0" max="40" value="0" inputmode="numeric" data-p="18" data-l="Kinderkoffertjes" aria-label="Aantal kinderkoffertjes"><button type="button" data-d="1" aria-label="Eén kinderkoffertje meer">+</button></div></div>
-      <div class="tot" aria-live="polite"><span>Samen, te betalen ter plaatse</span><b id="tot">€ 60</b></div>
-      <input type="hidden" id="totv" data-l="Totaal" value="€ 60">
-      <div class="grid2">
-        <label class="field"><span>Datum</span><input type="text" data-l="Datum" placeholder="Bv. zondag 14 februari"></label>
-        <fieldset class="field" data-l="Uur"><legend>Uur</legend><div class="chips">
-          <label class="chip"><input type="radio" name="uur" value="8u30"><span>8u30</span></label>
-          <label class="chip"><input type="radio" name="uur" value="9u00" checked><span>9u00</span></label>
-          <label class="chip"><input type="radio" name="uur" value="9u30"><span>9u30</span></label></div></fieldset>
+    <div data-rv><div class="app" id="app" aria-label="Reserveren">
+      <nav class="app__steps" aria-label="Stappen">
+        <button type="button" data-go="0"><i>1</i><span>Ontbijt</span></button>
+        <button type="button" data-go="1"><i>2</i><span>Dag</span></button>
+        <button type="button" data-go="2"><i>3</i><span>Uur</span></button>
+        <button type="button" data-go="3"><i>4</i><span>Gegevens</span></button>
+      </nav>
+      <div class="app__sum" id="sum" hidden></div>
+      <div class="app__body" aria-live="polite">
+        <div class="pane" data-p="0">
+          <h3>Wat mag het zijn?</h3>
+          <p class="sub">Kies per persoon een ontbijt. Voor de kleinsten is er een kinderkoffertje.</p>
+          <div class="q" id="ctrs"></div>
+          <div class="tot"><span>Samen, te betalen ter plaatse</span><b id="tot">€ 0</b></div>
+        </div>
+        <div class="pane" data-p="1" hidden>
+          <h3>Welke dag past je?</h3>
+          <p class="sub">We zijn open op de zondagen in het beige. Kies er gewoon een.</p>
+          <div class="q"><div class="cal" id="cal"></div></div>
+        </div>
+        <div class="pane" data-p="2" hidden>
+          <h3>Hoe laat schuif je aan?</h3>
+          <p class="sub" id="hsub"></p>
+          <div class="q hrs" role="group" aria-label="Uur">
+            <button type="button" class="hr" data-h="8u30" aria-pressed="false">8u30</button>
+            <button type="button" class="hr" data-h="9u00" aria-pressed="false">9u00</button>
+            <button type="button" class="hr" data-h="9u30" aria-pressed="false">9u30</button>
+          </div>
+        </div>
+        <div class="pane" data-p="3" hidden>
+          <h3>Op welke naam mag het?</h3>
+          <p class="sub">Je bevestiging sturen we naar je e-mailadres.</p>
+          <div class="grid2">
+            <label class="field"><span>Je naam</span><input type="text" id="nm" autocomplete="name"></label>
+            <label class="field"><span>Je gsm</span><input type="tel" id="gsm" autocomplete="tel" inputmode="tel" placeholder="04xx xx xx xx"></label>
+          </div>
+          <label class="field"><span>Je e-mail</span><input type="email" id="ml" autocomplete="email" inputmode="email"></label>
+          <label class="field"><span>Allergieën of nog iets dat we moeten weten?</span><textarea id="opm" placeholder="Bv. iemand eet glutenvrij, een kinderstoel, of het is een verjaardag"></textarea></label>
+        </div>
+        <div class="pane" data-p="4" hidden>
+          <h3>Klopt alles?</h3>
+          <p class="sub">Kijk alles nog even na. Iets aanpassen kan met Wijzig.</p>
+          <dl class="ov" id="ov"></dl>
+          <div class="go"><button type="button" class="btn" id="send">Bevestig mijn reservatie <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="pane ok" data-p="5" hidden>
+          <div class="ok__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Gelukt, je tafel staat genoteerd.</h3>
+          <p class="sub" id="okx"></p>
+          <dl class="ov" id="ov2"></dl>
+          <div class="ok__more"><button type="button" class="btn" id="ics"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>In mijn agenda zetten</button><button type="button" class="btn btn--ghost" id="again">Nog een reservatie maken</button></div>
+          <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+        </div>
       </div>
-      <div class="grid2">
-        <label class="field"><span>Je naam</span><input type="text" name="naam" data-l="Naam" autocomplete="name" required><em class="err">Vul even je naam in.</em></label>
-        <label class="field"><span>Gsm</span><input type="tel" name="gsm" data-l="Gsm" autocomplete="tel"></label>
+      <div class="app__foot" id="foot">
+        <p class="app__hint" id="hint"></p>
+        <div class="app__nav"><button type="button" class="btn btn--ghost" id="back">Terug</button><button type="button" class="btn" id="next">Verder</button></div>
       </div>
-      <label class="field"><span>Opmerkingen of allergieën</span><textarea name="opm" data-l="Opmerkingen"></textarea></label>
-      <div class="send"><button class="btn" type="submit">Zet klaar in WhatsApp <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><small>Of bel 0475 58 68 04</small></div>
-    </form>
+    </div></div>
   </div>
 </section>
 </main>
@@ -604,11 +732,76 @@ ready(()=>{
 })();
 
 (function(){
-  const ins=[...document.querySelectorAll('.cnt input')],tot=document.getElementById('tot'),totv=document.getElementById('totv');
-  const upd=()=>{let t=0;ins.forEach(i=>{let v=Math.max(0,Math.min(40,parseInt(i.value)||0));i.value=v;t+=v*+i.dataset.p});
-    tot.textContent='€ '+t;totv.value='€ '+t;tot.classList.remove('pop');void tot.offsetWidth;tot.classList.add('pop')};
-  document.querySelectorAll('.cnt button').forEach(b=>b.addEventListener('click',()=>{const i=b.parentElement.querySelector('input');i.value=(parseInt(i.value)||0)+ +b.dataset.d;upd()}));
-  ins.forEach(i=>i.addEventListener('input',upd));
+  const app=document.getElementById('app');if(!app)return;
+  const $=id=>document.getElementById(id);
+  const ITEMS=[['paul','Monsieur Paul','ontbijt',30],['jeanne','Madame Jeanne','ontbijt met cava of streekbiertje achteraf',35],['kind','Kinderkoffertje','voor de kleinsten',18]];
+  const OPEN=['2027-03-14','2027-04-11','2027-04-18','2027-05-09','2027-05-23','2027-05-30','2027-06-13','2027-06-27','2027-07-04','2027-07-11'];
+  const DAG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],DG=['zo','ma','di','wo','do','vr','za'];
+  const MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const longD=d=>DAG[d.getDay()]+' '+d.getDate()+' '+MND[d.getMonth()];
+  const shortD=d=>DG[d.getDay()]+' '+d.getDate()+' '+MND[d.getMonth()].slice(0,3);
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const today=new Date();today.setHours(0,0,0,0);
+  const open=OPEN.map(x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)}).filter(d=>d>today);
+  const S={paul:2,jeanne:0,kind:0,date:null,h:'',nm:'',gsm:'',ml:'',opm:''};
+  let step=0,reach=0;
+  const total=()=>ITEMS.reduce((t,[k,,,p])=>t+S[k]*p,0);
+  const adults=()=>S.paul+S.jeanne;
+  const gsmOk=()=>S.gsm.replace(/\D/g,'').length>=9,mlOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.ml.trim());
+  const FL=[{ok:()=>adults()>0,why:'Kies minstens één ontbijt voor een volwassene.'},{ok:()=>!!S.date,why:'Kies een dag in de kalender.'},{ok:()=>!!S.h,why:'Kies 8u30, 9u00 of 9u30.'},{ok:()=>S.nm.trim().length>1&&gsmOk()&&mlOk(),why:'Vul je naam, gsm en e-mail in.'}];
+  const panes=[...app.querySelectorAll('.pane')],tabs=[...app.querySelectorAll('.app__steps [data-go]')];
+  /* tellers */
+  const ctrs=()=>{$('ctrs').innerHTML=ITEMS.map(([k,n,s,p])=>'<div class="ctr"><div><b>'+n+'</b><small>€ '+p+' per '+(k==='kind'?'kind':'persoon')+'</small></div><div class="ctr__b"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Eén '+n+' minder"'+(S[k]<=0?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><output aria-label="Aantal '+n+'">'+S[k]+'</output><button type="button" data-k="'+k+'" data-d="1" aria-label="Eén '+n+' meer"'+(S[k]>=30?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button></div></div>').join('');
+    $('tot').textContent='€ '+total()};
+  $('ctrs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;S[k]=Math.max(0,Math.min(30,S[k]+ +b.dataset.d));ctrs();ui();
+    const nb=$('ctrs').querySelector('[data-k="'+k+'"][data-d="'+b.dataset.d+'"]');nb&&!nb.disabled&&nb.focus()});
+  /* kalender met enkel de open dagen */
+  const first=open[0]||today;let view=new Date(first.getFullYear(),first.getMonth(),1);
+  const minV=new Date(today.getFullYear(),today.getMonth(),1),last=open[open.length-1]||today,maxV=new Date(last.getFullYear(),last.getMonth(),1);
+  const cal=()=>{const el=$('cal');
+    el.innerHTML='<div class="cal__hd"><button type="button" data-m="-1" aria-label="Vorige maand"'+(view<=minV?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b aria-live="polite">'+MND[view.getMonth()]+' '+view.getFullYear()+'</b><button type="button" data-m="1" aria-label="Volgende maand"'+(view>=maxV?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="cal__wd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div><div class="cal__days"></div><div class="cal__leg"><span><i></i>Open voor ontbijt, van 8u30</span></div>';
+    const days=el.querySelector('.cal__days'),f=(view.getDay()+6)%7,len=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();let n=0;
+    for(let i=0;i<f;i++)days.appendChild(document.createElement('span'));
+    for(let d=1;d<=len;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),b=document.createElement('button');b.type='button';b.textContent=d;
+      const isOpen=open.some(o=>+o===+dt);if(!isOpen)b.disabled=true;else n++;
+      if(+dt===+today)b.classList.add('today');const on=S.date&&+S.date===+dt;b.setAttribute('aria-pressed',on?'true':'false');
+      b.setAttribute('aria-label',longD(dt)+(isOpen?', open':', gesloten'));
+      if(isOpen)b.addEventListener('click',()=>{S.date=dt;cal();ui();const x=$('cal').querySelector('[aria-pressed="true"]');x&&x.focus()});
+      days.appendChild(b)}
+    if(!n){const p=document.createElement('p');p.className='cal__none';const nx=open.find(o=>o>new Date(view.getFullYear(),view.getMonth()+1,0));p.textContent=nx?'Deze maand zijn we niet open. De eerste volgende dag is '+longD(nx)+'.':'Deze maand zijn we niet open.';el.appendChild(p)}
+    el.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+ +b.dataset.m,1);cal()}))};
+  /* uur */
+  app.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{S.h=b.dataset.h;app.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));ui();
+    setTimeout(()=>{if(step===2){reach=Math.max(reach,3);go(3,'fwd')}},320)}));
+  ['nm','gsm','ml','opm'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=e.target.value;ui()}));
+  /* overzicht */
+  const what=()=>ITEMS.filter(([k])=>S[k]).map(([k,n])=>S[k]+' × '+n).join(', ');
+  const rows=()=>{const r=[['Ontbijt',what(),0],['Dag',longD(S.date)+' '+S.date.getFullYear(),1],['Uur',S.h,2],['Naam',S.nm.trim(),3],['Gsm',S.gsm.trim(),3],['E-mail',S.ml.trim(),3]];if(S.opm.trim())r.push(['Opmerking',S.opm.trim(),3]);return r};
+  const ov=(el,edit)=>{el.innerHTML=rows().map(([a,b,i])=>'<div><dt>'+a+'</dt><dd>'+esc(b)+'</dd>'+(edit?'<button type="button" data-go="'+i+'">Wijzig</button>':'<span></span>')+'</div>').join('')+'<div class="tt"><dt>Samen</dt><dd>€ '+total()+'<small>Te betalen ter plaatse, cash of met de bankapp.</small></dd><span></span></div>';
+    el.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)))};
+  const pen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>';
+  const sum=()=>{const s=$('sum'),p=[];if(step>0&&step<4){p.push([adults()+(adults()===1?' volwassene':' volwassenen')+(S.kind?', '+S.kind+(S.kind===1?' kind':' kinderen'):''),0]);if(step>1&&S.date)p.push([shortD(S.date),1]);if(step>2&&S.h)p.push([S.h,2])}
+    s.hidden=!p.length;s.innerHTML=p.map(([t,i])=>'<button type="button" data-go="'+i+'" aria-label="'+esc(t)+', wijzigen">'+esc(t)+pen+'</button>').join('');
+    s.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)))};
+  const ui=()=>{tabs.forEach((t,i)=>{t.classList.toggle('done',(i<step&&FL[i].ok())||step>=4);if(i===step)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current');t.disabled=step>=5||i>reach});
+    if(step<4){const ok=FL[step].ok();$('next').disabled=!ok;$('hint').textContent=ok?(step===3?'Daarna zie je alles nog eens op een rij.':''):FL[step].why}
+    $('next').textContent=step===3?'Naar het overzicht':'Verder';$('back').hidden=step===0;$('foot').hidden=step>=4;sum()};
+  const go=(i,dir,quiet)=>{if(i>reach)return;app.dataset.dir=dir||(i<step?'back':'fwd');step=i;app.dataset.step=i;
+    panes.forEach(p=>p.hidden=+p.dataset.p!==i);if(i===1)cal();if(i===2)$('hsub').textContent='Op '+longD(S.date)+' kan je aanschuiven om 8u30, 9u00 of 9u30.';if(i===4)ov($('ov'),true);
+    ui();if(quiet)return;const h=panes[i].querySelector('h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+    const r=app.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5){const y=scrollY+r.top-90;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})}};
+  tabs.forEach(t=>t.addEventListener('click',()=>go(+t.dataset.go)));
+  $('next').addEventListener('click',()=>{if(!FL[step].ok())return;reach=Math.max(reach,step+1);go(step+1,'fwd')});
+  $('back').addEventListener('click',()=>{if(step>0)go(step-1,'back')});
+  $('send').addEventListener('click',()=>{$('okx').textContent='Je krijgt zo een bevestiging op '+S.ml.trim()+'. Philippe en Ilse verwachten je op '+longD(S.date)+' om '+S.h+'.';ov($('ov2'),false);reach=5;go(5,'fwd')});
+  $('ics').addEventListener('click',()=>{const p=x=>String(x).padStart(2,'0'),d=S.date,hm=S.h.replace('u','').padStart(4,'0');
+    const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maison Reynaert//Reservatie//NL','BEGIN:VEVENT','UID:'+Date.now()+'@maisonreynaert','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+hm+'00','SUMMARY:Ontbijt bij Maison Reynaert','DESCRIPTION:'+what(),'LOCATION:Beukenhofstraat 89\\, 8570 Anzegem','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='maison-reynaert.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+  $('again').addEventListener('click',()=>{Object.assign(S,{paul:2,jeanne:0,kind:0,date:null,h:'',opm:''});$('opm').value='';app.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed','false'));ctrs();reach=0;go(0,'back')});
+  ctrs();go(0,'fwd',true);
+  const mb=document.querySelector('.mbar');
+  if(mb&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>mb.classList.toggle('off',e.isIntersecting)),{threshold:.08}).observe(app);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
