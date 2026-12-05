@@ -10,7 +10,7 @@
 <meta property="og:title" content="De Kasteelhoeve in Outrijve">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/kasteelhoeve/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%2323271a%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23c9bdf0%27%3EK%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/drone.webp" as="image">
+<link rel="preload" href="img/schuur.webp" as="image">
 <style>
 @font-face{font-family:'Cinzel';font-weight:400 800;font-style:normal;font-display:swap;src:url(fonts/cinzel-400-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Jost';font-weight:400 600;font-style:normal;font-display:swap;src:url(fonts/jost-400-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -185,59 +185,158 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
 .dk .lead{color:rgba(255,255,255,.74)}
 
 /* kop */
-.top{color:#fff}
+.top{color:var(--ink)}
+.top.is-scrolled{color:#fff}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
 .brand b{font:700 22px/1 var(--display);letter-spacing:.04em;white-space:nowrap}
 .brand small{font:500 10.5px/1 var(--text);letter-spacing:.28em;text-transform:uppercase;margin-top:7px;opacity:.75}
 .menu{display:flex;align-items:center;gap:28px;font-size:15.5px;font-weight:500}
-.menu .btn{min-height:46px;padding:0 22px;font-size:15px;--bg:var(--lav);--fg:var(--night);--btn-hover:#ddd4fa}
+.menu .btn{min-height:46px;padding:0 22px;font-size:15px}
+.top.is-scrolled .menu .btn{--bg:var(--lav);--fg:var(--night);--btn-hover:#ddd4fa}
 
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--night);color:#fff}
-.hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:60% 62%}
-.js .hero__img img{transform:scale(1.12);transition:transform 3.2s var(--ease)}
-.js .hero.in .hero__img img{transform:none}
-.hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,16,10,.55) 0,rgba(14,16,10,0) 170px),linear-gradient(90deg,rgba(14,16,10,.88) 0,rgba(14,16,10,.66) 30%,rgba(14,16,10,.12) 56%,rgba(14,16,10,0) 70%),linear-gradient(0deg,rgba(14,16,10,.6) 0,rgba(14,16,10,0) 45%)}
-.hero__in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(44px,8vh,90px)}
-.hero .lbl{color:var(--lav)}
-.hero h1{font-size:clamp(28px,5.6vw,92px);line-height:1.02;margin-top:22px}
+/* hero: licht vlak met de kop, de schuur in een boog, de binnenkoer die erin overlapt */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 0% 100%,rgba(201,189,240,.42),rgba(201,189,240,0) 70%),radial-gradient(50% 60% at 100% 0%,rgba(86,95,55,.10),rgba(86,95,55,0) 70%),var(--wash);padding:calc(var(--nav,88px) + clamp(8px,2vh,28px)) 0 clamp(36px,5vh,64px)}
+.hero__grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(40px,5vw,90px);align-items:center}
+.hero__grid>div{min-width:0}
+.hero .lbl{color:var(--lavd)}
+.hero h1{font-size:clamp(30px,4.75vw,74px);line-height:1.04;margin-top:26px;color:var(--night);font-weight:600;letter-spacing:.005em}
 .hero h1 .ln>span{white-space:nowrap}
-.hero p{font-size:clamp(17px,1.3vw,19.5px);line-height:1.6;max-width:30em;margin-top:24px;color:rgba(255,255,255,.88)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .btn{--bg:var(--lav);--fg:var(--night);--btn-hover:#ddd4fa}
-.hero .btn--ghost{--bg:transparent;--fg:#fff;border-color:rgba(255,255,255,.45)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:26px;text-decoration:none;font-size:14px}
-.gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.hero h1 .ln:last-child>span{color:var(--olive)}
+.hero p{font-size:clamp(17px,1.3vw,19.5px);line-height:1.62;max-width:27em;margin-top:24px;color:var(--muted)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .btn--ghost{--fg:var(--night);border-color:rgba(35,39,26,.28)}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:30px;text-decoration:none;font-size:14px;color:var(--ink)}
+.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:600;font-size:16px}
-.gl .st{color:#f3c04f;letter-spacing:.06em;margin-left:4px}
-.gl small{display:block;font-size:13px;opacity:.8}
+.gl .st{color:#d9a326;letter-spacing:.06em;margin-left:4px}
+.gl small{display:block;font-size:13px;color:var(--muted)}
+.hero__vis{position:relative;justify-self:end;width:100%;max-width:560px}
+.arch{position:relative;height:min(calc(100svh - 190px),720px);min-height:480px;border-radius:999px 999px 16px 16px;overflow:hidden;background:var(--olive);box-shadow:0 50px 90px -50px rgba(35,39,26,.6)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:63% 50%}
+.js .arch img{transform:scale(1.14);transition:transform 2.6s var(--ease)}
+.js .hero.in .arch img{transform:none}
+.hero__vis::before{content:"";position:absolute;inset:-16px -16px 26px 26px;border:1px solid rgba(86,95,55,.38);border-radius:999px 999px 18px 18px;pointer-events:none}
+.hero__small{position:absolute;left:-17%;bottom:7%;width:44%;aspect-ratio:1/1.12;border-radius:14px;overflow:hidden;border:7px solid var(--wash);box-shadow:0 30px 60px -30px rgba(35,39,26,.55)}
+.hero__small img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.js .hero__small{clip-path:inset(100% 0 0 0 round 14px);transition:clip-path 1.4s var(--ease) .9s}
+.js .hero.in .hero__small{clip-path:inset(0 0 0 0 round 14px)}
 
-/* welke zaal: keuzehulp */
-.zk__grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(40px,6vw,100px);align-items:center}
-.zk__grid>div{min-width:0}
-.count{margin-top:40px}
-.count__n{display:flex;align-items:baseline;gap:14px;font:700 clamp(64px,7vw,110px)/.9 var(--display);color:var(--olive)}
-.count__n small{font:500 18px var(--text);color:var(--muted)}
-.range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;margin-top:26px;background:linear-gradient(90deg,var(--olive) var(--p,30%),rgba(32,34,26,.12) var(--p,30%));outline-offset:6px}
+/* je feest plannen */
+.pl{background:var(--lav2)}
+.pl__head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.pl__head .lead{margin-top:0}
+.bk{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);margin-top:clamp(40px,5vw,72px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 60px 100px -70px rgba(35,39,26,.55)}
+.bk__side{background:var(--night);color:#fff;display:flex;flex-direction:column}
+.bk__pic{position:relative;aspect-ratio:4/3.1;overflow:hidden;background:var(--olive)}
+.bk__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s var(--ease),transform 1.1s var(--ease)}
+.bk__pic img.on{opacity:1;transform:none}
+.bk__pic::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(0deg,rgba(20,22,14,.7),rgba(20,22,14,0));pointer-events:none}
+.bk__pic figcaption{z-index:1;position:absolute;left:16px;bottom:14px;right:16px;font-size:13.5px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.bk__sum{padding:clamp(22px,2.4vw,34px);flex:1}
+.bk__sum h3{font:500 12px/1 var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--lav)}
+.bk__sum dl{margin:16px 0 0}
+.bk__sum dl>div{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15.5px}
+.bk__sum dt{font-size:13px;color:rgba(255,255,255,.55);padding-top:2px}
+.bk__sum dd{margin:0;color:#fff;font-weight:500}
+.bk__sum dd.no{color:rgba(255,255,255,.42);font-weight:400}
+.bk__main{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;min-width:0;color:var(--ink)}
+.steps{display:flex;gap:6px;counter-reset:s}
+.steps li{flex:1;min-width:0}
+.steps button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 0 12px;font-size:13.5px;font-weight:500;color:var(--muted);border-bottom:2px solid rgba(32,34,26,.12);transition:color .3s,border-color .3s;text-align:left;min-height:44px}
+.steps button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;border:1.5px solid rgba(32,34,26,.25);transition:background-color .3s,color .3s,border-color .3s}
+.steps button[aria-current=step]{color:var(--ink);border-color:var(--olive)}
+.steps button[aria-current=step] i{background:var(--olive);border-color:var(--olive);color:#fff}
+.steps button.done i{background:var(--lav2);border-color:var(--lav2);color:var(--lavd)}
+.steps button.done{border-color:color-mix(in srgb,var(--olive) 45%,transparent)}
+.steps button:disabled{opacity:.5;cursor:default}
+@media (hover:hover){.steps button:not(:disabled):hover{color:var(--ink)}}
+.pane{padding-top:clamp(26px,3vw,38px);flex:1}
+.pane[hidden]{display:none}
+.pane.enter{animation:paneIn .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pane h3{font-size:clamp(24px,2.2vw,32px);line-height:1.1;font-weight:600;color:var(--night)}
+.pane .sub{margin-top:8px;color:var(--muted);font-size:15.5px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:12px 16px;border-radius:12px;border:1.5px solid rgba(32,34,26,.14);background:var(--wash);text-align:left;font-size:15.5px;font-weight:500;line-height:1.25;transition:border-color .25s,background-color .25s,transform .2s var(--ease),box-shadow .25s}
+.opt::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(32,34,26,.3);transition:border .25s,background-color .25s}
+@media (hover:hover){.opt:hover{border-color:var(--olive);background:#fff}}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{border-color:var(--olive);background:#fff;box-shadow:inset 0 0 0 1px var(--olive)}
+.opt[aria-pressed=true]::after{border:5px solid var(--olive);background:#fff}
+.gst{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,40px);align-items:center;margin-top:22px}
+.gst__n{display:flex;align-items:center;gap:10px}
+.gst__n output{font:600 clamp(48px,5vw,72px)/1 var(--display);color:var(--olive);min-width:2.6ch;text-align:center}
+.pm{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(32,34,26,.22);display:grid;place-items:center;transition:background-color .25s,border-color .25s}
+.pm svg{width:18px;height:18px}
+@media (hover:hover){.pm:hover{background:var(--wash);border-color:var(--olive)}}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--olive) var(--p,30%),rgba(32,34,26,.12) var(--p,30%));outline-offset:8px}
 .range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--olive);box-shadow:0 6px 16px -6px rgba(0,0,0,.4);cursor:grab}
 .range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--olive);cursor:grab}
-.scale{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
-.zk .field{margin-top:28px}
-.res{position:relative;border-radius:6px;background:var(--lav2);padding:clamp(28px,3.4vw,48px);overflow:hidden;transition:background-color .6s var(--ease)}
-.res__k{font:500 12.5px/1 var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--lavd)}
-.res h3{font-size:clamp(30px,3vw,46px);line-height:1.05;margin-top:16px}
-.res__cap{display:flex;gap:26px;margin-top:22px;padding:18px 0;border-top:1px solid rgba(32,34,26,.14);border-bottom:1px solid rgba(32,34,26,.14)}
-.res__cap b{display:block;font:700 34px/1 var(--display);color:var(--olive)}
-.res__cap span{font-size:13.5px;color:var(--muted)}
-.res p{margin-top:18px;color:var(--muted);font-size:16px}
-.res ul{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.res li{padding:7px 13px;border-radius:99px;background:#fff;font-size:14px}
-.res .btn{margin-top:26px}
-.res__in{transition:opacity .35s,transform .5s var(--ease)}
-.res__in.flip{opacity:0;transform:translateY(10px)}
+.scale{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--wash);margin-top:20px}
+.seg button{min-height:44px;padding:0 18px;border-radius:9px;font-size:15px;font-weight:500;color:var(--muted);transition:background-color .25s,color .25s,box-shadow .25s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 4px 14px -8px rgba(0,0,0,.35)}
+.lbl2{display:block;margin-top:26px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.zl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.zl .opt{flex-direction:row;min-height:72px}
+.zl .opt span{display:flex;flex-direction:column;gap:4px}
+.zl .opt small{font-size:13.5px;font-weight:400;color:var(--muted)}
+.zl .opt em{font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--lavd)}
+.note{margin-top:14px;font-size:14.5px;color:var(--muted);min-height:1.5em}
+.cal{margin-top:20px;max-width:440px}
+.cal__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cal__head b{font:600 17px/1 var(--text);text-transform:capitalize}
+.cal__head button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(32,34,26,.18);transition:background-color .25s,border-color .25s}
+.cal__head button svg{width:18px;height:18px}
+.cal__head button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.cal__head button:not(:disabled):hover{border-color:var(--olive);background:var(--wash)}}
+.cal__wd,.cal__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal__wd{margin-top:14px;font-size:12.5px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:.04em}
+.cal__days{margin-top:6px}
+.cal__days button{position:relative;height:46px;border-radius:10px;font-size:15px;font-weight:500;transition:background-color .2s,color .2s,box-shadow .2s}
+.cal__days button:disabled{color:rgba(32,34,26,.3);cursor:default}
+@media (hover:hover){.cal__days button:not(:disabled):hover{background:var(--wash);box-shadow:inset 0 0 0 1.5px var(--olive)}}
+.cal__days button.today::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--lavd)}
+.cal__days button[aria-pressed=true]{background:var(--olive);color:#fff}
+.cal__days button[aria-pressed=true]::after{background:#fff}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips2 button{min-height:44px;padding:0 17px;border-radius:999px;border:1.5px solid rgba(32,34,26,.18);font-size:15px;transition:background-color .25s,border-color .25s,color .25s}
+@media (hover:hover){.chips2 button:hover{border-color:var(--olive)}}
+.chips2 button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff;font-weight:600}
+.dagwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.bk .field{margin-top:18px}
+.bk .field>span{font-size:12.5px;color:var(--muted);opacity:1}
+.bk .field input,.bk .field textarea{background:var(--wash)!important;border-color:rgba(32,34,26,.12)!important}
+.bk .field input:focus,.bk .field textarea:focus{background:#fff!important;border-color:var(--olive)!important}
+.bk .field small{font-weight:400;text-transform:none;letter-spacing:0}
+.ov{margin-top:20px;border-top:1px solid rgba(32,34,26,.12)}
+.ov>div{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(32,34,26,.12);font-size:15.5px}
+.ov dt{font-size:13px;color:var(--muted)}
+.ov dd{margin:0;font-weight:500}
+.ov button{font-size:14px;color:var(--lavd);font-weight:600;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px}
+.send small{font-size:14px;color:var(--muted)}
+.send small a{color:var(--ink)}
+.bk__foot{display:flex;align-items:center;gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(32,34,26,.1)}
+.bk__foot .hint{flex:1;font-size:14px;color:var(--muted);text-align:right}
+.bk__foot .btn{min-height:50px}
+.bk__foot .btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.bk__foot .btn:disabled::before{display:none}
+.back{min-height:44px;padding:0 6px;font-size:15px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.back svg{width:16px;height:16px}
+.back[hidden]{display:none}
+.ok{text-align:left}
+.bk__foot .btn[hidden]{display:none}
+.ok .ov{margin-top:22px}
+.ok .ov>div{grid-template-columns:110px 1fr}
+.demo{margin-top:22px;font-size:13px;color:var(--muted);opacity:.8}
+.ok__ic{width:58px;height:58px;border-radius:50%;background:var(--lav2);color:var(--olive);display:grid;place-items:center}
+.ok__ic svg{width:28px;height:28px}
+.ok h3{margin-top:20px}
+.ok p{margin-top:12px;color:var(--muted);font-size:16px;max-width:34em}
+.ok .send{margin-top:22px}
 
 /* feestschuur */
 .fs__head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
@@ -286,20 +385,18 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
 .cat span{display:block;margin-top:8px;font-size:15.5px;color:var(--muted)}
 
 /* contact */
-.ct__grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px)}
+.ct__grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px);align-items:center}
+.ct__btns{margin-top:34px}
+.dk .ct__btns .btn{--bg:var(--lav);--fg:var(--night);--btn-hover:#ddd4fa}
 .ct__grid>div{min-width:0}
 .cr{margin-top:36px}
 .cr>div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px}
 .cr dt{font:500 12px/2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .cr dd{margin:0}
-.ct__pic{margin-top:34px;aspect-ratio:3/2;overflow:hidden;border-radius:4px;position:relative}
+.ct__pic{aspect-ratio:4/4.4;overflow:hidden;border-radius:4px;position:relative}
 .ct__pic img{width:100%;height:100%;object-fit:cover}
-.ct__pic figcaption{position:absolute;left:12px;bottom:12px;padding:6px 11px;border-radius:4px;background:rgba(14,16,10,.66);font-size:13px}
-.form{background:var(--wash);color:var(--ink);border-radius:6px;padding:clamp(26px,3.4vw,50px)}
-.form h3{font-size:clamp(26px,2.4vw,36px);line-height:1.05}
-.form>p{margin-top:12px;color:var(--muted);font-size:16px}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
-.send small{font-size:14px;color:var(--muted)}
+.ct__pic{border-radius:999px 999px 16px 16px!important}
+.ct__pic figcaption{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;padding:7px 13px;border-radius:99px;background:rgba(14,16,10,.66);font-size:13px;white-space:nowrap}
 
 /* voet */
 .foot{background:#15180f;color:rgba(255,255,255,.66);padding:clamp(64px,7vw,100px) 0 36px}
@@ -310,21 +407,29 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
 .foot li{padding:3px 0;font-size:15.5px}
 .foot__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px}
 
-@media (min-width:861px) and (max-width:1200px){
-  .hero__veil{background:linear-gradient(180deg,rgba(14,16,10,.55) 0,rgba(14,16,10,0) 170px),linear-gradient(90deg,rgba(14,16,10,.9) 0,rgba(14,16,10,.76) 40%,rgba(14,16,10,.25) 66%,rgba(14,16,10,0) 85%),linear-gradient(0deg,rgba(14,16,10,.6) 0,rgba(14,16,10,0) 45%)}
-}
 @media (min-width:861px){#buiten .h2{font-size:clamp(30px,3.6vw,56px)}#buiten .h2 .ln>span{white-space:nowrap}}
-@media (max-width:1100px){.spec{grid-template-columns:1fr 1fr}}
+@media (max-width:1180px){.opts{grid-template-columns:1fr 1fr}.dagwrap{grid-template-columns:1fr}.zl{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.spec{grid-template-columns:1fr 1fr}.bk{grid-template-columns:1fr}.bk__side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.bk__pic{aspect-ratio:auto;min-height:100%}}
 @media (max-width:860px){
   .menu a:not(.btn){display:none}
   .top .menu .btn{white-space:nowrap;min-height:42px;padding:0 14px;font-size:14px}
-  .top:not(.is-scrolled){background:var(--night)}
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero__in{order:1;height:auto;padding-top:calc(var(--nav,88px) + 16px);padding-bottom:36px}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.2;overflow:hidden}
-  .hero__veil{display:none}
-  .hero h1{font-size:clamp(24px,7.4vw,56px)}
-  .zk__grid,.fs__head,.bu__grid,.fe__grid,.ct__grid{grid-template-columns:1fr}
+  .top:not(.is-scrolled){background:transparent}
+  .hero{padding-top:calc(var(--nav,88px) + 18px)}
+  .hero__grid{grid-template-columns:1fr;gap:44px}
+  .hero h1{font-size:clamp(26px,9vw,56px)}
+  .hero__vis{justify-self:stretch;max-width:none;padding-left:13%}
+  .hero__vis::before{inset:-10px -10px 22px calc(13% + 18px)}
+  .arch{height:auto;min-height:0;aspect-ratio:1/1.12}
+  .hero__small{left:0;bottom:6%;width:40%}
+  .pl__head,.zk__grid,.fs__head,.bu__grid,.fe__grid,.ct__grid{grid-template-columns:1fr}
+  .bk__side{grid-template-columns:1fr}
+  .bk__pic{display:none}
+  .bk__sum{padding:18px 20px}
+  .bk__sum dl{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:10px}
+  .bk__sum dl>div{grid-template-columns:1fr;gap:2px;padding:9px 0;font-size:14.5px}
+  .bk__sum dt{font-size:12px}
+  .steps button span{display:none}
+  .steps button{align-items:center}
   .cat{grid-template-columns:1fr}
   .foot__top{grid-template-columns:1fr 1fr}
   .foot__top>div:first-child{grid-column:1/-1}
@@ -332,13 +437,30 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
 @media (max-width:560px){
   .out li,.cr>div{grid-template-columns:1fr;gap:4px}
   .spec{grid-template-columns:1fr 1fr;gap:0 18px}
-  .res__cap{gap:18px}
   .foot__top{grid-template-columns:1fr}
   .brand small{display:none}
   .brand b{font-size:17px}
   .top .menu .btn{padding:0 12px;font-size:13.5px}
+  .opts,.zl{grid-template-columns:1fr 1fr;gap:8px}
+  .hero__btns{flex-direction:column;align-items:stretch;max-width:330px}
+  .opt{padding:10px 12px;font-size:14.5px;min-height:56px}
+  .opt::after{display:none}
+  .zl .opt{min-height:64px}
+  .gst{grid-template-columns:1fr;gap:14px}
+  .gst__n{justify-content:space-between}
+  .bk__main{padding:20px 16px 22px}
+  .cal{max-width:none}
+  .cal__days{gap:2px}
+  .cal__days button{height:44px;font-size:14.5px}
+  .ov>div{grid-template-columns:1fr auto;gap:2px 10px}
+  .ok .ov>div{grid-template-columns:1fr}
+  .ov dt{grid-column:1/-1}
+  .bk__foot{flex-wrap:wrap}
+  .bk__foot .hint{order:3;flex-basis:100%;text-align:left}
+  .bk__foot .btn{margin-left:auto}
 }
-@media (prefers-reduced-motion:reduce){.hero__img img{transform:none!important}}
+@media (max-width:380px){.opts,.zl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.arch img{transform:none!important}.hero__small{clip-path:none!important}.pane.enter{animation:none}.bk__pic img{transition:none}}
 </style>
 </head>
 <body>
@@ -350,56 +472,178 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="De Kasteelhoeve, naar boven"><b>De Kasteelhoeve</b><small>Feesthoeve · Outrijve</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
-      <a class="ul" href="#zalen">Welke zaal</a><a class="ul" href="#schuur">Feestschuur</a><a class="ul" href="#buiten">Binnenkoer en tuin</a><a class="ul" href="#feesten">Feesten</a>
-      <a class="btn" href="#contact">Plan een bezoek</a>
+      <a class="ul" href="#plan">Je feest plannen</a><a class="ul" href="#schuur">Feestschuur</a><a class="ul" href="#buiten">Binnenkoer en tuin</a><a class="ul" href="#feesten">Feesten</a>
+      <a class="btn" href="#plan">Vraag je datum aan</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/drone.webp" alt="Luchtbeeld bij zonsondergang van de vierkanthoeve, met een verlichte binnenkoer vol feestvolk rond het zwembad" width="1920" height="1279" fetchpriority="high"></figure>
-  <div class="hero__veil" aria-hidden="true"></div>
-  <div class="wrap hero__in">
+  <div class="wrap hero__grid">
     <div>
-      <span class="lbl" data-in style="--d:0">Feesthoeve in Outrijve, Avelgem</span>
-      <h1><span class="ln"><span>Een vierkanthoeve</span></span><span class="ln"><span>voor je feest.</span></span></h1>
+      <span class="lbl" data-in style="--d:0">Feesthoeve in Outrijve</span>
+      <h1><span class="ln"><span>Je feest in een</span></span><span class="ln"><span>vierkanthoeve</span></span></h1>
       <div data-in style="--d:3">
-        <p>Een authentieke 18de-eeuwse hoeve in de Scheldevallei. Met een feestschuur voor 270 gasten aan tafel, twee feestzalen, een binnenkoer met zwembad en een grote tuin.</p>
-        <div class="hero__btns"><a class="btn" href="#contact">Plan een bezoek <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#zalen">Welke zaal past?</a></div>
+        <p>Een 18de-eeuwse hoeve in de Scheldevallei, met een feestschuur voor 270 gasten aan tafel, twee feestzalen en een binnenkoer met tuin.</p>
+        <div class="hero__btns"><a class="btn" href="#plan">Vraag je datum aan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#schuur">Bekijk de feestschuur</a></div>
         <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJ6YHAcV4Yw0cRgIc16m5BQas" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,6</b><span class="st" aria-hidden="true">★★★★★</span><small>46 reviews op Google</small></span></a>
       </div>
+    </div>
+    <div class="hero__vis">
+      <figure class="arch"><img src="img/schuur.webp" alt="De feestschuur met lange gedekte tafels, kandelaars en witte stoelen onder de houten spanten" width="1800" height="1196" fetchpriority="high"></figure>
+      <figure class="hero__small"><img src="img/lavendel.webp" alt="De binnenkoer van de hoeve met lavendel, kasseien en de witte schuur" width="1600" height="1062"></figure>
     </div>
   </div>
 </section>
 
-<section class="sec zk" id="zalen">
-  <div class="wrap zk__grid">
-    <div>
-      <span class="lbl" data-rv>Welke zaal past?</span>
-      <h2 class="h2"><span class="ln"><span>Drie zalen,</span></span><span class="ln"><span>één hoeve.</span></span></h2>
-      <p class="lead" data-rv>Schuif naar het aantal gasten en zie meteen welke zaal past. De zalen huur je apart of samen, en je kan ook de hele hoeve huren voor één of meer dagen.</p>
-      <div class="count" data-rv>
-        <div class="count__n"><span id="n">60</span><small>gasten</small></div>
-        <input class="range" id="r" type="range" min="10" max="400" step="10" value="60" aria-label="Aantal gasten">
-        <div class="scale"><span>10</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
+<section class="sec pl" id="plan">
+  <div class="wrap">
+    <div class="pl__head">
+      <div>
+        <span class="lbl" data-rv>Je feest plannen</span>
+        <h2 class="h2"><span class="ln"><span>Wanneer wil</span></span><span class="ln"><span>je feesten?</span></span></h2>
       </div>
-      <fieldset class="field" data-rv><legend>Hoe vieren jullie?</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="s" value="t" checked><span>Aan tafel</span></label>
-          <label class="chip"><input type="radio" name="s" value="r"><span>Staande receptie</span></label>
-        </div>
-      </fieldset>
+      <p class="lead" data-rv>Kies wat je viert, met hoeveel jullie zijn en op welke dag. Wij laten je weten of de zaal vrij is en spreken af om de hoeve samen te bekijken.</p>
     </div>
-    <div class="res" id="res" data-rv="scale" aria-live="polite">
-      <div class="res__in" id="resin">
-        <span class="res__k">Voor jullie feest</span>
-        <h3 id="rt">Feestzaal voor 80</h3>
-        <div class="res__cap"><div><b id="rc">80</b><span>zitplaatsen</span></div><div><b>WiFi</b><span>en een eigen bar</span></div></div>
-        <p id="rp">Een rustieke, grote feestzaal voor middelgrote feesten, bijeenkomsten en recepties.</p>
-        <ul id="rl"><li>Rustiek</li><li>Middelgrote feesten</li><li>Recepties</li></ul>
+    <div class="bk" id="bk" data-rv="fade">
+      <aside class="bk__side" aria-label="Je keuzes tot nu toe">
+        <figure class="bk__pic" id="bkpic">
+          <img data-z="schuur" class="on" src="img/rood.webp" alt="De feestschuur met lange tafels en kandelaars" width="1600" height="1063" loading="lazy">
+          <img data-z="z80" src="img/zaal.webp" alt="De feestzaal voor 80 personen met een lange gedekte tafel" width="1600" height="1063" loading="lazy">
+          <img data-z="z40" src="img/tuin.webp" alt="De tuin van de hoeve met statafels voor een receptie" width="1600" height="1063" loading="lazy">
+          <img data-z="hoeve" src="img/drone.webp" alt="Luchtbeeld van de hele vierkanthoeve bij valavond" width="1920" height="1279" loading="lazy">
+          <figcaption id="bkcap">De feestschuur</figcaption>
+        </figure>
+        <div class="bk__sum">
+          <h3>Jouw aanvraag</h3>
+          <dl>
+            <div><dt>Feest</dt><dd id="s-f" class="no">Nog te kiezen</dd></div>
+            <div><dt>Gasten</dt><dd id="s-g" class="no">Nog te kiezen</dd></div>
+            <div><dt>Ruimte</dt><dd id="s-z" class="no">Nog te kiezen</dd></div>
+            <div><dt>Datum</dt><dd id="s-d" class="no">Nog te kiezen</dd></div>
+          </dl>
+        </div>
+      </aside>
+      <div class="bk__main">
+        <ol class="steps" aria-label="Stappen">
+          <li><button type="button" data-go="0"><i>1</i><span>Feest</span></button></li>
+          <li><button type="button" data-go="1"><i>2</i><span>Gasten</span></button></li>
+          <li><button type="button" data-go="2"><i>3</i><span>Datum</span></button></li>
+          <li><button type="button" data-go="3"><i>4</i><span>Gegevens</span></button></li>
+          <li><button type="button" data-go="4"><i>5</i><span>Overzicht</span></button></li>
+        </ol>
+
+        <div class="pane" data-p="0">
+          <h3 tabindex="-1">Wat valt er te vieren?</h3>
+          <p class="sub">Kies wat het dichtst in de buurt komt.</p>
+          <div class="opts" role="group" aria-label="Soort feest" id="o-f">
+            <button type="button" class="opt" aria-pressed="false" data-v="Trouwfeest">Trouwfeest</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Communie of lentefeest">Communie of lentefeest</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Verjaardag">Verjaardag</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Babyborrel">Babyborrel</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Brunch">Brunch</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Ceremonie">Ceremonie</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Bedrijfsfeest of seminarie">Bedrijfsfeest of seminarie</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Receptie">Receptie</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Rouwmaaltijd">Rouwmaaltijd</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Iets anders">Iets anders</button>
+          </div>
+        </div>
+
+        <div class="pane" data-p="1" hidden>
+          <h3 tabindex="-1">Met hoeveel zijn jullie?</h3>
+          <p class="sub">Een schatting is goed. Wij zoeken de ruimte die past.</p>
+          <div class="gst">
+            <div class="gst__n">
+              <button type="button" class="pm" id="g-min" aria-label="10 gasten minder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+              <output id="g-out" for="g-r" aria-live="polite">80</output>
+              <button type="button" class="pm" id="g-plus" aria-label="10 gasten meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+            </div>
+            <div>
+              <label class="sr" for="g-r">Aantal gasten</label>
+              <input class="range" id="g-r" type="range" min="10" max="400" step="10" value="80">
+              <div class="scale" aria-hidden="true"><span>10</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
+            </div>
+          </div>
+          <div class="seg" role="group" aria-label="Aan tafel of receptie" id="o-s">
+            <button type="button" aria-pressed="true" data-v="t">Aan tafel</button>
+            <button type="button" aria-pressed="false" data-v="r">Staande receptie</button>
+          </div>
+          <span class="lbl2" id="zl-l">Welke ruimte?</span>
+          <div class="zl" role="group" aria-labelledby="zl-l" id="o-z">
+            <button type="button" class="opt" aria-pressed="false" data-v="z40"><span>Kleine feestzaal<small>tot 40 aan tafel</small><em hidden>Past bij jullie</em></span></button>
+            <button type="button" class="opt" aria-pressed="false" data-v="z80"><span>Feestzaal<small>ongeveer 80 aan tafel</small><em hidden>Past bij jullie</em></span></button>
+            <button type="button" class="opt" aria-pressed="false" data-v="schuur"><span>Feestschuur<small>270 aan tafel, 400 op receptie</small><em hidden>Past bij jullie</em></span></button>
+            <button type="button" class="opt" aria-pressed="false" data-v="hoeve"><span>De hele hoeve<small>alle zalen, één of meer dagen</small><em hidden>Past bij jullie</em></span></button>
+          </div>
+          <p class="note" id="z-note" aria-live="polite"></p>
+        </div>
+
+        <div class="pane" data-p="2" hidden>
+          <h3 tabindex="-1">Welke dag past jou?</h3>
+          <p class="sub">Kies de dag van je feest. Wij kijken na of hij nog vrij is.</p>
+          <div class="dagwrap">
+            <div class="cal" id="cal">
+              <div class="cal__head">
+                <button type="button" id="c-prev" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+                <b id="c-m" aria-live="polite"></b>
+                <button type="button" id="c-next" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+              <div class="cal__wd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+              <div class="cal__days" id="c-d"></div>
+            </div>
+            <div>
+              <span class="lbl2" id="dd-l" style="margin-top:20px">Wanneer op de dag?</span>
+              <div class="chips2" role="group" aria-labelledby="dd-l" id="o-dd">
+                <button type="button" aria-pressed="false" data-v="'s middags">Middag</button>
+                <button type="button" aria-pressed="false" data-v="'s avonds">Avond</button>
+                <button type="button" aria-pressed="false" data-v="de hele dag">Hele dag</button>
+                <button type="button" aria-pressed="false" data-v="meer dan één dag">Meer dagen</button>
+              </div>
+              <p class="note">Nog geen vaste datum? Kies er één die in de buurt komt en zet het bij je opmerking.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" data-p="3" hidden>
+          <h3 tabindex="-1">Hoe kunnen we je bereiken?</h3>
+          <p class="sub">Op je mail krijg je de bevestiging van je aanvraag.</p>
+          <div class="grid2">
+            <label class="field"><span>Je naam</span><input type="text" id="i-n" autocomplete="name"></label>
+            <label class="field"><span>Je gsm</span><input type="tel" id="i-t" autocomplete="tel" inputmode="tel"></label>
+          </div>
+          <label class="field"><span>Je mail</span><input type="email" id="i-m" autocomplete="email"></label>
+          <label class="field"><span>Nog iets dat we moeten weten?</span><textarea id="i-o" rows="3" placeholder="Bv. eigen traiteur, een tent op de binnenkoer, een springkasteel voor de kinderen"></textarea></label>
+        </div>
+
+        <div class="pane" data-p="4" hidden>
+          <h3 tabindex="-1">Klopt dit zo?</h3>
+          <p class="sub">Kijk alles nog even na. Wil je iets aanpassen, klik dan op wijzig.</p>
+          <dl class="ov" id="ov"></dl>
+          <div class="send">
+            <button type="button" class="btn" id="b-send">Vraag deze datum aan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+
+        <div class="pane ok" data-p="5" hidden>
+          <div class="ok__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 tabindex="-1">Gelukt, je aanvraag staat genoteerd</h3>
+          <p id="ok-t"></p>
+          <dl class="ov" id="ok-ov"></dl>
+          <div class="send">
+            <button type="button" class="btn" id="b-ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg> In mijn agenda zetten</button>
+            <button type="button" class="back" id="b-new">Nog een aanvraag maken</button>
+          </div>
+          <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+        </div>
+
+        <div class="bk__foot" id="bkfoot">
+          <button type="button" class="back" id="b-back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button>
+          <p class="hint" id="hint" aria-live="polite"></p>
+          <button type="button" class="btn" id="b-next">Verder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <a class="btn" href="#contact">Vraag of jullie datum vrij is</a>
     </div>
   </div>
 </section>
@@ -447,7 +691,7 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
     </div>
     <div class="mosaic" data-st>
       <figure><img src="img/ceremonie.webp" alt="Een ceremonie-opstelling in de tuin met witte stoelen en een witte loper" width="1600" height="1063" loading="lazy" style="object-position:50% 50%"><figcaption>Ceremonie in de tuin</figcaption></figure>
-      <figure><img src="img/lavendel.webp" alt="De binnenkoer met lavendel, kasseien en de witte hoeve" width="1600" height="1062" loading="lazy"></figure>
+      <figure><img src="img/tuin.webp" alt="De tuin van de hoeve met statafels voor een receptie" width="1600" height="1063" loading="lazy"><figcaption>Receptie in de tuin</figcaption></figure>
       <figure><img src="img/tent.webp" alt="Een witte tent bij het zwembad op de binnenkoer" width="1600" height="1062" loading="lazy"><figcaption>Tent bij het zwembad</figcaption></figure>
     </div>
   </div>
@@ -477,35 +721,16 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
     <div>
       <span class="lbl" data-rv>Contact</span>
       <h2 class="h2"><span class="ln"><span>Kom de hoeve</span></span><span class="ln"><span>eens bekijken.</span></span></h2>
-      <p class="lead" data-rv>Je bent altijd welkom om de praktische organisatie samen te bespreken. Laat weten wat je plant, dan zoeken we samen een moment.</p>
+      <p class="lead" data-rv>Je bent altijd welkom om de praktische organisatie samen te bespreken. Bel even, of plan je feest hierboven en we spreken een moment af.</p>
       <dl class="cr" data-rv>
         <div><dt>Gsm</dt><dd><a class="ul" href="tel:+32475836206">0475 83 62 06</a></dd></div>
         <div><dt>Telefoon</dt><dd><a class="ul" href="tel:+3256648080">056 64 80 80</a></dd></div>
         <div><dt>Mail</dt><dd><a class="ul" href="mailto:info@kasteelhoeve.be">info@kasteelhoeve.be</a></dd></div>
         <div><dt>Adres</dt><dd>Doorniksesteenweg 314, 8582 Outrijve (Avelgem)<br><a class="ul" href="https://www.google.com/maps/place/?q=place_id:ChIJ6YHAcV4Yw0cRgIc16m5BQas" target="_blank" rel="noopener">Route op Google Maps</a></dd></div>
       </dl>
-      <figure class="ct__pic" data-clip><img src="img/zaal.webp" alt="De feestzaal voor 80 personen met een lange gedekte tafel onder een balkenplafond" width="1600" height="1063" loading="lazy"><figcaption>Feestzaal voor 80</figcaption></figure>
+      <div class="ct__btns" data-rv><a class="btn" href="#plan">Vraag je datum aan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-    <form class="form" id="f" novalidate data-wa="32475836206" data-mail="info@kasteelhoeve.be" data-subject="Aanvraag feest De Kasteelhoeve" data-intro="Dag, ik plan een feest en heb interesse in De Kasteelhoeve." data-rv>
-      <h3>Vertel over je feest</h3>
-      <p>Je aanvraag staat meteen klaar in WhatsApp.</p>
-      <fieldset class="field" data-l="Soort feest"><legend>Wat vier je?</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="t" value="Trouwfeest"><span>Trouwfeest</span></label>
-          <label class="chip"><input type="radio" name="t" value="Communie of lentefeest"><span>Communie of lentefeest</span></label>
-          <label class="chip"><input type="radio" name="t" value="Verjaardag"><span>Verjaardag</span></label>
-          <label class="chip"><input type="radio" name="t" value="Bedrijfsfeest of seminarie"><span>Bedrijf</span></label>
-          <label class="chip"><input type="radio" name="t" value="Iets anders"><span>Iets anders</span></label>
-        </div>
-      </fieldset>
-      <div class="grid2">
-        <label class="field"><span>Datum</span><input type="date" name="datum" data-l="Datum"></label>
-        <label class="field"><span>Aantal gasten</span><input type="number" name="gasten" id="gasten" min="1" inputmode="numeric" data-l="Gasten"></label>
-      </div>
-      <label class="field"><span>Je naam</span><input type="text" name="naam" autocomplete="name" required data-l="Naam"><em class="err">Vul je naam even in.</em></label>
-      <label class="field"><span>Je vraag</span><textarea name="vraag" data-l="Vraag"></textarea></label>
-      <div class="send"><button class="btn" type="submit">Zet klaar in WhatsApp</button><small>Liever mailen? <a class="ul" id="mailme" href="mailto:info@kasteelhoeve.be">Stuur een mail</a></small></div>
-    </form>
+    <figure class="ct__pic" data-clip><img src="img/drone.webp" alt="Luchtbeeld bij valavond van de vierkanthoeve met een verlichte binnenkoer vol feestvolk" width="1920" height="1279" loading="lazy"><figcaption>De hoeve bij valavond</figcaption></figure>
   </div>
 </section>
 </main>
@@ -520,7 +745,7 @@ h1,h2,h3{font-weight:700;letter-spacing:.01em}
     <div class="foot__bottom"><span>© 2026 De Kasteelhoeve · Foto's van De Kasteelhoeve</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32475836206">Bellen</a><a class="go" href="#contact">Plan een bezoek</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32475836206">Bellen</a><a class="go" href="#plan">Vraag je datum aan</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -627,28 +852,110 @@ ready(()=>{
 })();
 
 (function(){
-  const r=document.getElementById('r'),n=document.getElementById('n'),inn=document.getElementById('resin');
-  const Z={
-    k:{t:'Kleine feestzaal',c:40,p:'Ideaal voor een familiefeest, een receptie, een rouwmaaltijd of een klein bedrijfsfeest. Sfeervol verlicht, naast de professionele keuken, met rechtstreeks toegang tot de grote tuin.',l:['Eigen toog','Toegang tot de tuin','Naast de keuken'],u:'zitplaatsen'},
-    m:{t:'Feestzaal voor 80',c:80,p:'Een rustieke, grote feestzaal voor middelgrote feesten, bijeenkomsten en recepties.',l:['Rustiek','Middelgrote feesten','Recepties'],u:'zitplaatsen'},
-    s:{t:'De feestschuur',c:270,p:'De grote, rustieke schuur met de houten dakstructuur. Met dansvloer, bar, keuken met koelruimte en WiFi.',l:['Dansvloer','Bar','Koelruimte','Mooie akoestiek'],u:'gasten aan tafel'},
-    sr:{t:'De feestschuur',c:400,p:'Voor een receptie is er in de schuur plaats voor 400 mensen, met de binnenkoer er vlak naast.',l:['Dansvloer','Bar','Binnenkoer ernaast'],u:'gasten op receptie'},
-    x:{t:'De hele hoeve',c:'270+',p:'Meer gasten dan de schuur aan tafel aankan? Huur de zalen samen of de hele hoeve, eventueel met een tent op de binnenkoer. We bekijken het graag samen.',l:['Zalen samen','Tent mogelijk','Eén of meer dagen'],u:'aan tafel in de schuur'}
-  };
-  const pick=(v,s)=>v<=40?'k':v<=80?'m':s==='r'?(v<=400?'sr':'x'):(v<=270?'s':'x');
-  let cur='';
-  const upd=()=>{const v=+r.value,s=document.querySelector('[name=s]:checked').value;n.textContent=v;
-    r.style.setProperty('--p',((v-10)/390*100)+'%');
-    const g=document.getElementById('gasten');if(g&&!g.dataset.touched)g.value=v;
-    const k=pick(v,s);if(k===cur)return;cur=k;const z=Z[k];
-    inn.classList.add('flip');setTimeout(()=>{
-      document.getElementById('rt').textContent=z.t;document.getElementById('rc').textContent=z.c;
-      document.querySelector('.res__cap div span').textContent=z.u;
-      document.getElementById('rp').textContent=z.p;document.getElementById('rl').innerHTML=z.l.map(x=>'<li>'+x+'</li>').join('');
-      inn.classList.remove('flip')},220)};
-  r.addEventListener('input',upd);document.querySelectorAll('[name=s]').forEach(i=>i.addEventListener('change',upd));
-  const g=document.getElementById('gasten');if(g){g.addEventListener('input',()=>g.dataset.touched='1')}
-  upd();
+  const bk=document.getElementById('bk');if(!bk)return;
+  const $=id=>document.getElementById(id);
+    const Z={z40:{n:'Kleine feestzaal',c:'De tuin, vlak naast de kleine feestzaal'},z80:{n:'Feestzaal voor 80',c:'De feestzaal voor ongeveer 80'},schuur:{n:'De feestschuur',c:'De feestschuur onder de spanten'},hoeve:{n:'De hele hoeve',c:'De hele hoeve, alle zalen samen'}};
+  const S={f:'',g:80,s:'t',z:'',zHand:false,d:null,dd:'',n:'',t:'',m:'',o:''};
+  let step=0,max=0;
+  const panes=[...bk.querySelectorAll('.pane')],tabs=[...bk.querySelectorAll('.steps button')];
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt=d=>d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const press=(grp,v)=>grp.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
+  const fit=()=>S.g<=40?'z40':S.g<=80?'z80':(S.s==='r'?(S.g<=400?'schuur':'hoeve'):(S.g<=270?'schuur':'hoeve'));
+  const cap={z40:40,z80:80,schuur:270,hoeve:9999};
+  const gTxt=()=>'ongeveer '+S.g+(S.s==='t'?', aan tafel':', op receptie');
+  function valid(i){
+    if(i===0)return !!S.f;
+    if(i===1)return !!S.z;
+    if(i===2)return !!S.d;
+    if(i===3)return S.n.trim().length>1&&S.t.replace(/\D/g,'').length>=9&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.m.trim());
+    return true}
+  const hints=['Kies eerst wat je viert.','Kies een ruimte.','Kies een dag in de kalender.','Vul je naam, gsm en mail in.'];
+  function sum(){
+    const set=(id,v)=>{const e=$(id);e.textContent=v||'Nog te kiezen';e.classList.toggle('no',!v)};
+    set('s-f',S.f);set('s-g',max>=1?gTxt():'');set('s-z',max>=1&&S.z?Z[S.z].n:'');
+    set('s-d',S.d?fmt(S.d)+(S.dd?', '+S.dd:''):'');
+    const k=max>=1&&S.z?S.z:'schuur';bk.querySelectorAll('#bkpic img').forEach(i=>i.classList.toggle('on',i.dataset.z===k));$('bkcap').textContent=Z[k].c}
+  function ui(){
+    tabs.forEach((t,i)=>{t.disabled=i>max||step===5;t.classList.toggle('done',i<step||(i<=max&&i!==step&&valid(i)));
+      if(i===step)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+    const ok=valid(step);
+    $('b-back').hidden=step===0||step>=4&&step!==4;
+    if(step===4)$('b-back').hidden=false;
+    $('b-next').hidden=step>=4;
+    $('bkfoot').style.display=step===5?'none':'';
+    $('b-next').disabled=!ok;
+    $('hint').textContent=step<4&&!ok?hints[step]:'';
+    sum()}
+  function go(i,focus){
+    if(i===step)return;
+    const from=panes[step],to=panes[i];from.hidden=true;to.hidden=false;
+    if(!rm){to.classList.remove('enter');void to.offsetWidth;to.classList.add('enter')}
+    step=i;if(i<=4)max=Math.max(max,i);
+    if(i===4)overview();
+    ui();
+    if(focus!==false){const h=to.querySelector('h3');h&&h.focus({preventScroll:true});
+      const r=bk.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.scrollY+r.top-90,behavior:rm?'auto':'smooth'})}}
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{if(!t.disabled)go(i)}));
+  $('b-next').addEventListener('click',()=>{if(valid(step))go(step+1)});
+  $('b-back').addEventListener('click',()=>go(step-1));
+  /* stap 1 */
+  $('o-f').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.f=b.dataset.v;press($('o-f'),S.f);ui()});
+  /* stap 2 */
+  const r=$('g-r');
+  function zone(){
+    const f=fit();if(!S.zHand)S.z=f;
+    $('o-z').querySelectorAll('[data-v]').forEach(b=>{b.querySelector('em').hidden=b.dataset.v!==f});
+    press($('o-z'),S.z);
+    const lim=S.z==='schuur'&&S.s==='r'?400:cap[S.z];
+    $('z-note').textContent=S.g>lim?'Voor '+S.g+' gasten is dit wat krap. Je kan zalen ook samen huren, of de hele hoeve.':S.z==='hoeve'?'De zalen huur je dan samen, eventueel met een tent op de binnenkoer.':''}
+  function gset(v){S.g=Math.max(10,Math.min(400,v));r.value=S.g;$('g-out').textContent=S.g;r.style.setProperty('--p',((S.g-10)/390*100)+'%');zone();ui()}
+  r.addEventListener('input',()=>gset(+r.value));
+  $('g-min').addEventListener('click',()=>gset(S.g-10));$('g-plus').addEventListener('click',()=>gset(S.g+10));
+  $('o-s').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.s=b.dataset.v;press($('o-s'),S.s);zone();ui()});
+  $('o-z').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.z=b.dataset.v;S.zHand=S.z!==fit();zone();ui()});
+  /* stap 3: kalender */
+  const today=new Date();today.setHours(0,0,0,0);
+  const first=new Date(today.getFullYear(),today.getMonth(),1),last=new Date(today.getFullYear(),today.getMonth()+24,1);
+  let view=new Date(first);
+  function cal(){
+    $('c-m').textContent=view.toLocaleDateString('nl-BE',{month:'long',year:'numeric'});
+    $('c-prev').disabled=view<=first;$('c-next').disabled=view>=last;
+    const d=$('c-d');d.innerHTML='';
+    const off=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    for(let i=0;i<off;i++)d.appendChild(document.createElement('span'));
+    for(let k=1;k<=n;k++){const dt=new Date(view.getFullYear(),view.getMonth(),k),b=document.createElement('button');
+      b.type='button';b.textContent=k;b.setAttribute('aria-label',fmt(dt));
+      if(dt<today)b.disabled=true;
+      if(+dt===+today)b.classList.add('today');
+      b.setAttribute('aria-pressed',S.d&&+dt===+S.d?'true':'false');
+      b.addEventListener('click',()=>{S.d=dt;d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');ui()});
+      d.appendChild(b)}}
+  $('c-prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()});
+  $('c-next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()});
+  $('o-dd').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.dd=S.dd===b.dataset.v?'':b.dataset.v;press($('o-dd'),S.dd);ui()});
+  cal();
+  /* stap 4 */
+  [['i-n','n'],['i-t','t'],['i-m','m'],['i-o','o']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S[k]=e.target.value;ui()}));
+  /* overzicht en bericht */
+  function rows(){return [['Feest',S.f,0],['Gasten',gTxt(),1],['Ruimte',Z[S.z].n,1],['Datum',fmt(S.d)+(S.dd?', '+S.dd:''),2],['Naam',S.n.trim(),3],['Gsm',S.t.trim(),3],['Mail',S.m.trim(),3]].concat(S.o.trim()?[['Opmerking',S.o.trim(),3]]:[])}
+  function fill(ov,edit){ov.innerHTML='';rows().forEach(([k,v,i])=>{const w=document.createElement('div');
+    const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;w.append(dt,dd);
+    if(edit){const b=document.createElement('button');b.type='button';b.textContent='Wijzig';b.setAttribute('aria-label','Wijzig '+k.toLowerCase());b.addEventListener('click',()=>go(i));w.append(b)}
+    ov.appendChild(w)})}
+  function overview(){fill($('ov'),true)}
+  $('b-send').addEventListener('click',()=>{
+    fill($('ok-ov'),false);
+    $('ok-t').textContent='De Kasteelhoeve kijkt na of '+fmt(S.d)+' nog vrij is en neemt contact met je op om een bezoek aan de hoeve af te spreken. Je krijgt een bevestiging op '+S.m.trim()+'.';
+    go(5)});
+  $('b-ics').addEventListener('click',()=>{
+    const d=S.d,n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0');
+    const esc=s=>s.replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+    const desc=rows().filter(r=>['Feest','Gasten','Ruimte'].includes(r[0])).map(r=>r[0]+': '+r[1]).join('\n')+'\nAangevraagd, nog te bevestigen door De Kasteelhoeve.';
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//De Kasteelhoeve//Aanvraag//NL','BEGIN:VEVENT','UID:'+Date.now()+'@kasteelhoeve.be','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+f(d),'DTEND;VALUE=DATE:'+f(n),'SUMMARY:'+esc(S.f+' op De Kasteelhoeve (aangevraagd)'),'LOCATION:'+esc('De Kasteelhoeve, Doorniksesteenweg 314, 8582 Outrijve'),'DESCRIPTION:'+esc(desc),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='feest-de-kasteelhoeve.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+  $('b-new').addEventListener('click',()=>{Object.assign(S,{f:'',d:null,dd:'',o:'',zHand:false});press($('o-f'),'');press($('o-dd'),'');$('i-o').value='';cal();max=0;go(0)});
+  gset(80);ui();
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
