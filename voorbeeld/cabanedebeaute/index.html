@@ -10,7 +10,7 @@
 <meta property="og:title" content="Cabane de Beauté in Bierbeek">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/cabanedebeaute/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%233a2f28%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f3eee6%27%3EC%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/hero.webp" as="image">
+<link rel="preload" href="img/atelier.webp" as="image">
 <style>
 @font-face{font-family:'Figtree';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/figtree-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Fraunces';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/fraunces-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -168,7 +168,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 
-:root{--cream:#f3eee6;--sand:#e9dfd1;--blush:#efe1d6;--wood:#a08a76;--bark:#2e2520;--bark2:#5d4f46;--olive:#3c4530;--clay:#97583f;--clay2:#b9785c;
+:root{--cream:#f3eee6;--sand:#e9dfd1;--blush:#efe1d6;--wood:#a08a76;--bark:#2e2520;--bark2:#5d4f46;--olive:#3c4530;--clay:#97583f;--clay2:#b9785c;--sand2:#e7d8c6;
   --bg:var(--cream);--ink:var(--bark);
   --display:'Fraunces',Georgia,serif;--text:'Figtree',system-ui,sans-serif;--dw:500;
   --btn-bg:var(--bark);--btn-fg:var(--cream);--btn-hover:#4a3c33;--focus:var(--clay);
@@ -183,36 +183,44 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
 .gl svg{width:18px;height:18px}
 
 /* kop */
-.top{color:#fff}
+.top{color:var(--bark)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
 .brand b{font:400 25px/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
 .brand small{font:600 10px/1 var(--text);letter-spacing:.24em;text-transform:uppercase;margin-top:7px;opacity:.8}
 .menu{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
-.menu .btn{min-height:46px;padding:0 22px;font-size:15px;--bg:var(--cream);--fg:var(--bark);--btn-hover:#fff}
-.top.is-scrolled .menu .btn{--bg:var(--bark);--fg:var(--cream);--btn-hover:#4a3c33}
+.menu .btn{min-height:46px;padding:0 22px;font-size:15px;gap:0;--bg:var(--bark);--fg:var(--cream);--btn-hover:#4a3c33}
+.menu .sm{display:none}
+@media (max-width:420px){.menu .xl{display:none}.menu .sm{display:inline}}
 
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--bark);color:#fff}
-.hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-.js .hero__img img{transform:scale(1.1);transition:transform 2.6s var(--ease)}
-.js .hero.in .hero__img img{transform:none}
-.hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,21,17,.5) 0,rgba(28,21,17,0) 170px),radial-gradient(120% 95% at 0% 100%,rgba(30,23,19,.9) 0,rgba(30,23,19,.72) 32%,rgba(30,23,19,.25) 55%,rgba(30,23,19,0) 70%)}
-.hero__in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,80px)}
-.hero__txt{max-width:760px}
-.hero .lbl{color:#f1d9c9}
-.hero h1{font-size:clamp(30px,6.2vw,96px);line-height:.98;margin-top:22px}
+/* hero: tekst op een effen vlak, beeld in een boog op een zandkleurige zone, de cabane er klein in */
+.hero{position:relative;min-height:640px;height:100vh;height:100svh;max-height:980px;background:var(--cream);overflow:hidden}
+.hero__band{position:absolute;top:21%;bottom:0;right:0;width:39%;background:var(--sand2)}
+.hero__band::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--olive);opacity:.95}
+.hero__in{position:relative;height:100%;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(32px,4vw,72px);align-items:center;padding-top:calc(var(--nav,88px) - 4px);padding-bottom:clamp(28px,4vh,48px)}
+.hero__txt{min-width:0}
+.hero h1{font-size:clamp(30px,4.35vw,68px);line-height:1.02;margin-top:24px;letter-spacing:-.03em}
 .hero h1 .ln>span{white-space:nowrap}
-.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.6;max-width:30em;margin-top:24px;color:rgba(255,255,255,.88)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .btn{--bg:var(--cream);--fg:var(--bark);--btn-hover:#fff}
-.hero .btn--ghost{--bg:transparent;--fg:#fff;border-color:rgba(255,255,255,.45)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:26px;text-decoration:none;font-size:14px}
-.gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.hero h1 .ln:last-child>span{color:var(--clay)}
+.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.6;max-width:27em;margin-top:24px;color:var(--bark2)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .btn--ghost{--fg:var(--bark);border-color:rgba(46,37,32,.28)}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:30px;text-decoration:none;font-size:14px;color:var(--bark)}
+.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 18px -8px rgba(46,37,32,.35)}
 .gl b{font-weight:700;font-size:16px}
-.gl .st{color:#e7b453;letter-spacing:.06em;margin-left:4px}
-.gl small{display:block;font-size:13px;opacity:.8}
+.gl .st{color:#c98a2e;letter-spacing:.06em;margin-left:4px}
+.gl small{display:block;font-size:13px;color:var(--bark2)}
+.gl svg{width:18px;height:18px}
+.hero__art{position:relative;min-width:0;height:100%;max-height:calc(100svh - var(--nav,88px) - 40px);min-height:0;display:flex;align-items:center;justify-content:flex-end}
+.arch{position:relative;height:min(92%,700px);aspect-ratio:.78;max-width:100%;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--sand);box-shadow:0 50px 90px -60px rgba(46,37,32,.7)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.js .arch{clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px);transition:clip-path 1.5s var(--ease) .2s}
+.js .arch img{transform:scale(1.16);transition:transform 2.4s var(--ease) .2s}
+.js .hero.in .arch{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}
+.js .hero.in .arch img{transform:none}
+.inset{position:absolute;left:-4%;bottom:6%;width:clamp(170px,15vw,250px);aspect-ratio:1/1.06;border-radius:16px;overflow:hidden;border:8px solid var(--cream);box-shadow:0 30px 60px -30px rgba(46,37,32,.55);z-index:2}
+.inset img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.inset figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;font:600 10.5px/1.2 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(0deg,rgba(30,23,19,.6),transparent)}
 
 /* de cabane */
 .cab{background:var(--cream)}
@@ -321,25 +329,121 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
 .chart li b{color:var(--bark);font-weight:600;white-space:nowrap}
 .chart .km{margin-top:18px;font-size:14px;color:var(--bark2)}
 
-/* afspraak */
+/* afspraak: ingebouwde agenda */
 .af{background:var(--olive);color:var(--cream)}
 .af .lbl{color:#e6c3ab}
-.af__grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px)}
-.af__grid>div{min-width:0}
-.af .lead{color:rgba(243,238,230,.78)}
-.rows{margin-top:40px;border-top:1px solid rgba(243,238,230,.18)}
-.rows>div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid rgba(243,238,230,.18);font-size:16px}
-.rows dt{font:600 11.5px/2 var(--text);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.6)}
-.rows dd{margin:0}
-.uren li{display:flex;justify-content:space-between;gap:12px;max-width:260px}
+.af__head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.af__head .lead{margin-top:0;color:rgba(243,238,230,.78)}
+.bk{--line:rgba(46,37,32,.12);margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--cream);color:var(--bark);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -60px rgba(0,0,0,.55)}
+.bk__main{min-width:0;display:flex;flex-direction:column;padding:clamp(22px,3vw,44px)}
+.bk__steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:s}
+.bk__steps button{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 0 14px;text-align:left;font:600 14px/1.2 var(--text);color:rgba(46,37,32,.45);cursor:default}
+.bk__steps button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--line)}
+.bk__steps button::before{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;border-radius:2px;background:var(--clay);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);z-index:1}
+.bk__steps i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--text);font-style:normal;border:1.5px solid currentColor;transition:background-color .3s,color .3s,border-color .3s}
+.bk__steps i svg{width:14px;height:14px;display:none}
+.bk__steps .is-now{color:var(--bark)}
+.bk__steps .is-now::before{transform:scaleX(.5)}
+.bk__steps .is-done{color:var(--bark);cursor:pointer}
+.bk__steps .is-done::before{transform:none}
+.bk__steps .is-done i{background:var(--clay);border-color:var(--clay);color:#fff}
+.bk__steps .is-done i b{display:none}.bk__steps .is-done i svg{display:block}
+@media (hover:hover){.bk__steps .is-done:hover span{text-decoration:underline;text-underline-offset:3px}}
+.bk__panes{position:relative;flex:1;padding:clamp(26px,3vw,40px) 0 clamp(20px,2vw,28px)}
+.pn[hidden]{display:none}
+.pn.enter{animation:pnIn .3s var(--ease) both}
+@keyframes pnIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pn h3{font-size:clamp(26px,2.3vw,34px);line-height:1.08;outline:none}
+.pn .sub{margin-top:8px;color:var(--bark2);font-size:15.5px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cats button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(46,37,32,.18);font:600 14.5px/1 var(--text);transition:background-color .25s,color .25s,border-color .25s}
+.cats button[aria-pressed="true"]{background:var(--bark);border-color:var(--bark);color:var(--cream)}
+@media (hover:hover){.cats button:not([aria-pressed="true"]):hover{border-color:var(--bark)}}
+.cats b{font-weight:600;display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:8px;border-radius:99px;background:var(--clay);color:#fff;font-size:11.5px}
+.cats b:empty{display:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.opt{position:relative;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:14px;background:#fbf8f3;border:1.5px solid var(--line);text-align:left;transition:border-color .25s,background-color .25s,transform .2s var(--ease)}
+.opt .bx{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(46,37,32,.3);display:grid;place-items:center;transition:background-color .25s,border-color .25s}
+.opt .bx svg{width:13px;height:13px;color:#fff;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease)}
+.opt span{min-width:0}
+.opt strong{display:block;font:500 18px/1.2 var(--display);letter-spacing:-.01em}
+.opt small{display:block;margin-top:3px;font-size:13px;color:var(--bark2)}
+.opt em{font:600 15px/1 var(--text);font-style:normal;color:var(--clay);white-space:nowrap}
+@media (hover:hover){.opt:hover{border-color:rgba(46,37,32,.4)}}
+.opt:active{transform:scale(.99)}
+.opt[aria-pressed="true"]{border-color:var(--bark);background:#fff}
+.opt[aria-pressed="true"] .bx{background:var(--clay);border-color:var(--clay)}
+.opt[aria-pressed="true"] .bx svg{opacity:1;transform:none}
+.cal{margin-top:22px;max-width:520px}
+.cal__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cal__top strong{font:500 21px/1 var(--display);text-transform:capitalize}
+.cal__top div{display:flex;gap:8px}
+.cal__nav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(46,37,32,.2);transition:background-color .25s,border-color .25s}
+.cal__nav svg{width:18px;height:18px}
+.cal__nav:disabled{opacity:.3;cursor:not-allowed}
+@media (hover:hover){.cal__nav:not(:disabled):hover{border-color:var(--bark);background:#fff}}
+.cal__wd,.cal__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal__wd{margin-top:18px;font:600 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--bark2);text-align:center}
+.cal__grid{margin-top:10px}
+.cal__grid button{position:relative;aspect-ratio:1;min-height:44px;border-radius:12px;font:600 15.5px/1 var(--text);background:#fbf8f3;border:1.5px solid transparent;transition:background-color .2s,border-color .2s,color .2s}
+.cal__grid button:disabled{background:transparent;color:rgba(46,37,32,.3);cursor:not-allowed;text-decoration:line-through;text-decoration-color:rgba(46,37,32,.18)}
+.cal__grid button.today::after{content:"";position:absolute;left:50%;bottom:7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--clay)}
+@media (hover:hover){.cal__grid button:not(:disabled):hover{border-color:var(--bark)}}
+.cal__grid button[aria-pressed="true"]{background:var(--bark);color:var(--cream)}
+.cal__grid button[aria-pressed="true"].today::after{background:#f1d9c9}
+.cal__note{margin-top:16px;font-size:14px;color:var(--bark2)}
+.slots{margin-top:22px;display:grid;gap:22px}
+.slots h4{font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
+.slots div{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-height:46px;min-width:84px;padding:0 16px;border-radius:12px;background:#fbf8f3;border:1.5px solid var(--line);font:600 15.5px/1 var(--text);transition:background-color .2s,border-color .2s,color .2s}
+@media (hover:hover){.slots button:hover{border-color:var(--bark)}}
+.slots button[aria-pressed="true"]{background:var(--bark);border-color:var(--bark);color:var(--cream)}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:10px;max-width:640px}
+.flds .wide{grid-column:1/-1}
+.bk .field input,.bk .field textarea{background:#fbf8f3}
+.rev{margin-top:22px;border-top:1px solid var(--line);max-width:620px}
+.rev div{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.rev dt{font:600 11.5px/1.6 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--bark2)}
+.rev dd{margin:0;font-size:16.5px}
+.rev button{font:600 14px/1 var(--text);color:var(--clay);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.ok{max-width:600px}
+.ok__ic{width:64px;height:64px;border-radius:50%;background:var(--olive);display:grid;place-items:center;margin-bottom:24px}
+.ok__ic svg{width:30px;height:30px;color:#f1d9c9}
+.ok__ic path{stroke-dasharray:30;stroke-dashoffset:30}
+.pn.enter .ok__ic path,.ok.drawn .ok__ic path{animation:draw .6s var(--ease) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok .rev div{grid-template-columns:120px 1fr}
+.ok p.next{margin-top:20px;color:var(--bark2)}
+.ok__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.ok__btns .btn--ghost{--fg:var(--bark);border-color:rgba(46,37,32,.25)}
+.demo{margin-top:22px;font-size:13px;color:rgba(46,37,32,.55)}
+.bk__foot{display:flex;align-items:center;gap:16px;padding-top:20px;border-top:1px solid var(--line)}
+.bk__foot[hidden]{display:none}
+.bk__back{min-height:48px;padding:0 18px 0 12px;border-radius:99px;display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--text);color:var(--bark2);transition:background-color .25s}
+.bk__back svg{width:18px;height:18px}
+.bk__back[hidden]{display:none}
+@media (hover:hover){.bk__back:hover{background:rgba(46,37,32,.06)}}
+.bk__hint{flex:1;font-size:14px;color:var(--bark2);text-align:right}
+.bk .btn[disabled]{opacity:.38;cursor:not-allowed;box-shadow:none}
+.bk .btn[disabled]::before{display:none}
+.bk__sum{background:var(--sand2);padding:clamp(24px,3vw,40px) clamp(22px,2.4vw,34px);display:flex;flex-direction:column}
+.bk__sum h3{font-size:24px;line-height:1.1}
+.bk__sum dl{margin-top:20px}
+.bk__sum dl>div{padding:14px 0;border-bottom:1px solid rgba(46,37,32,.14)}
+.bk__sum dt{font:600 11px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--bark2)}
+.bk__sum dd{margin:8px 0 0;font:500 18px/1.3 var(--display);letter-spacing:-.01em}
+.bk__sum dd.empty{font:400 15px/1.4 var(--text);color:rgba(46,37,32,.5)}
+.bk__sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font:600 15px/1 var(--text)}
+.bk__sum .tot b{font:500 30px/1 var(--display);color:var(--clay)}
+.bk__sum .tot[hidden]{display:none}
+.bk__sum .where{margin-top:auto;padding-top:28px;font-size:14.5px;line-height:1.5;color:var(--bark2)}
+.info{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:clamp(24px,4vw,64px);margin-top:clamp(44px,5vw,64px);padding-top:30px;border-top:1px solid rgba(243,238,230,.2);font-size:16px}
+.info h4{font:600 11.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#e6c3ab;margin-bottom:14px}
+.info p{color:rgba(243,238,230,.85)}
+.uren{display:grid;grid-template-columns:1fr 1fr;gap:2px 28px}
+.uren li{display:flex;justify-content:space-between;gap:12px;color:rgba(243,238,230,.85);font-size:15px}
 .uren li.today{color:#f1d9c9;font-weight:600}
-.af .btn{--bg:var(--cream);--fg:var(--bark);--btn-hover:#fff;margin-top:32px}
-.form{background:var(--cream);color:var(--bark);border-radius:6px;padding:clamp(26px,3.4vw,50px)}
-.form h3{font-size:clamp(28px,2.6vw,40px);line-height:1.05}
-.form>p{margin-top:12px;color:var(--bark2);font-size:16px}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
-.send small{font-size:14px;color:var(--bark2)}
-.form .btn{--bg:var(--bark);--fg:var(--cream);--btn-hover:#4a3c33;margin-top:0}
+.mbar.off{transform:translateY(140%)!important}
 
 /* voet */
 .foot{background:var(--bark);color:rgba(243,238,230,.78);padding:clamp(70px,8vw,110px) 0 36px;overflow:hidden}
@@ -352,7 +456,10 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
 .foot__bottom{margin-top:56px!important;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(243,238,230,.12);font-size:13.5px}
 
 @media (max-width:1200px) and (min-width:861px){
-  .hero__veil{background:linear-gradient(180deg,rgba(28,21,17,.5) 0,rgba(28,21,17,0) 170px),radial-gradient(130% 100% at 0% 100%,rgba(30,23,19,.92) 0,rgba(30,23,19,.78) 38%,rgba(30,23,19,.3) 62%,rgba(30,23,19,0) 78%)}
+  .hero__in{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:clamp(30px,4.05vw,60px)}
+  .arch{height:auto;width:100%;max-height:72svh}
+  .hero__band{width:44%}
 }
 @media (max-width:1100px){
   .who dl{grid-template-columns:1fr 1fr}
@@ -361,19 +468,36 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
 }
 @media (max-width:860px){
   .menu a:not(.btn){display:none}
-  .top{color:var(--bark)}
-  .top .menu .btn{--bg:var(--bark);--fg:var(--cream);--btn-hover:#4a3c33;min-height:42px;padding:0 18px;font-size:14px}
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column;background:var(--cream);color:var(--bark)}
-  .hero__in{order:1;height:auto;padding-top:calc(var(--nav,88px) + 14px);padding-bottom:34px}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.4;overflow:hidden}
-  .hero__img img{object-position:62% 40%}
-  .hero__veil{display:none}
-  .hero .lbl{color:var(--clay)}
-  .hero h1{font-size:clamp(30px,9.4vw,60px);line-height:1}
-  .hero p{color:var(--bark2)}
-  .hero .btn{--bg:var(--bark);--fg:var(--cream);--btn-hover:#4a3c33}
-  .hero .btn--ghost{--bg:transparent;--fg:var(--bark);border-color:rgba(46,37,32,.3)}
-  .cab__grid,.huid__head,.menu2,.pr__grid,.af__grid,.kap__head{grid-template-columns:1fr}
+  .top .menu .btn{min-height:42px;padding:0 18px;font-size:14px}
+  .hero{height:auto;min-height:0;max-height:none}
+  .hero__band{top:auto;height:46%;width:100%}
+  .hero__band::before{height:42%}
+  .hero__in{grid-template-columns:1fr;gap:34px;padding-top:calc(var(--nav,88px) + 18px);padding-bottom:44px}
+  .hero h1{font-size:clamp(29px,8.2vw,58px)}
+  .hero__art{height:auto;max-height:none;justify-content:center}
+  .arch{height:auto;width:min(100%,460px);aspect-ratio:.8}
+  .inset{left:0;bottom:-4%;width:clamp(130px,36vw,200px);border-width:6px}
+  .cab__grid,.huid__head,.menu2,.pr__grid,.af__head,.kap__head{grid-template-columns:1fr}
+  .bk{grid-template-columns:1fr;border-radius:18px}
+  .bk__sum{order:-1;padding:16px 20px}
+  .bk__sum h3,.bk__sum .where{display:none}
+  .bk__sum dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  .bk__sum dl>div{padding:0;border:0;min-width:0}
+  .bk__sum dl>div:first-child{grid-column:1/-1}
+  .bk__sum dd{font-size:16px;margin-top:5px}
+  .bk__sum dd.empty{font-size:13.5px}
+  .bk__sum .tot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(46,37,32,.14)}
+  .bk__sum .tot b{font-size:22px}
+  .bk__main{padding:22px 18px}
+  .bk__steps{gap:6px}
+  .bk__steps button{flex-direction:column;align-items:flex-start;gap:6px;font-size:12.5px}
+  .opts{grid-template-columns:1fr}
+  .flds{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr 1fr}
+  .info>div:last-child{grid-column:1/-1}
+  .bk__foot{flex-wrap:wrap}
+  .bk__hint{order:3;flex-basis:100%;text-align:left}
+  .bk__foot .btn{margin-left:auto}
   .collage{order:2}
   .who dl{grid-template-columns:1fr 1fr 1fr;gap:14px}
   .menu2 .grp+.grp{margin-top:44px}
@@ -395,6 +519,14 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
   .who dd{margin:0}
   .ook ul{grid-template-columns:1fr}
   .rows>div{grid-template-columns:1fr;gap:4px}
+  .info{grid-template-columns:1fr}
+  .uren{grid-template-columns:1fr}
+  .bk__steps span{font-size:11.5px}
+  .rev div,.ok .rev div{grid-template-columns:1fr auto;gap:4px 12px}
+  .rev dt{grid-column:1/-1}
+  .cal__grid,.cal__wd{gap:4px}
+  .cal__grid button{border-radius:10px;font-size:14.5px}
+  .slots button{min-width:0;flex:1 0 76px}
   .foot__top{grid-template-columns:1fr}
   .collage__b{border-width:6px}
   .collage__cap{display:none}
@@ -402,7 +534,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
   .brand b{font-size:21px}
   .top .menu .btn{white-space:nowrap;padding:0 16px}
 }
-@media (prefers-reduced-motion:reduce){.hero__img img{transform:none!important}.stage figure{transition:none}}
+@media (prefers-reduced-motion:reduce){.js .arch{clip-path:none!important}.js .arch img{transform:none!important}.stage figure{transition:none}}
 </style>
 </head>
 <body>
@@ -415,24 +547,27 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
     <a class="brand" href="#top" aria-label="Cabane de Beauté, naar boven"><b>Cabane de Beauté</b><small>Bierbeek</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
       <a class="ul" href="#cabane">De Cabane</a><a class="ul" href="#huid">Gelaat</a><a class="ul" href="#bruiden">Bruiden</a><a class="ul" href="#prijs">Prijzen</a><a class="ul" href="#afspraak">Contact</a>
-      <a class="btn" href="https://salonkee.be/salon/cabane-de-beaute?lang=nl" target="_blank" rel="noopener">Boek online</a>
+      <a class="btn" href="#afspraak"><span class="xl">Maak een afspraak</span><span class="sm">Afspraak</span></a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/hero.webp" alt="Nathalie werkt de lippen van een klant bij met een lippenpotlood, in het zachte daglicht van de Cabane" width="2048" height="1364" fetchpriority="high"></figure>
-  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__band" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__txt">
-      <span class="lbl" data-in style="--d:0">Schoonheidssalon en bruidsstyling</span>
-      <h1><span class="ln"><span>Tijd voor jezelf,</span></span><span class="ln"><span>tussen de velden.</span></span></h1>
+      <span class="lbl" data-in style="--d:0">Schoonheidssalon in Bierbeek</span>
+      <h1><span class="ln"><span>Verzorging en make-up</span></span><span class="ln"><span>in een houten cabane.</span></span></h1>
       <div data-in style="--d:3">
-        <p>In een houten cabane in het landelijke Bierbeek verzorgt Nathalie je van kop tot teen. Voor je huid, voor een feest of voor je trouwdag.</p>
-        <div class="hero__btns"><a class="btn" href="https://salonkee.be/salon/cabane-de-beaute?lang=nl" target="_blank" rel="noopener">Boek je afspraak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#bruiden">Voor je trouwdag</a></div>
+        <p>Bij Nathalie, tussen de velden. Voor je huid, voor een feest of voor je trouwdag.</p>
+        <div class="hero__btns"><a class="btn" href="#afspraak">Maak je afspraak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#bruiden">Voor je trouwdag</a></div>
         <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJr-fC7zNlwUcRISG2SBOtIm0" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>64 reviews op Google</small></span></a>
       </div>
+    </div>
+    <div class="hero__art">
+      <figure class="arch"><img src="img/atelier.webp" alt="Nathalie brengt mascara aan bij een klant, in het daglicht van de Cabane" width="1364" height="2048" fetchpriority="high"></figure>
+      <figure class="inset" data-in style="--d:6"><img src="img/cabane.webp" alt="De houten Cabane in de tuin, met olijfboompjes en siergrassen" width="1125" height="1075"><figcaption>De Cabane</figcaption></figure>
     </div>
   </div>
 </section>
@@ -440,8 +575,8 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
 <section class="sec cab" id="cabane">
   <div class="wrap cab__grid">
     <div class="collage">
-      <figure class="collage__a" data-clip><img src="img/cabane.webp" alt="De houten Cabane in de tuin, met olijfboompjes in witte potten en siergrassen" width="1125" height="1075" loading="lazy" data-par="0.05"></figure>
-      <figure class="collage__b" data-rv><img src="img/atelier.webp" alt="Nathalie brengt oogmake-up aan bij een klant" width="1364" height="2048" loading="lazy" data-par="-0.05"></figure>
+      <figure class="collage__a" data-clip><img src="img/hero.webp" alt="Nathalie werkt de lippen van een klant bij met een lippenpotlood" width="2048" height="1364" loading="lazy" data-par="0.05"></figure>
+      <figure class="collage__b" data-rv><img src="img/lijn.webp" alt="Make-up die met een fijn penseel wordt aangebracht" width="1400" height="2100" loading="lazy" data-par="-0.05"></figure>
       <span class="collage__cap" data-rv="fade">Middelbosstraat 6, Bierbeek</span>
     </div>
     <div class="cab__txt">
@@ -494,7 +629,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
         <details><summary><span>Pro-collageen Power</span><b>€ 145</b></summary><div class="acc__a"><div><p>Een niet-invasieve anti-aging boost zonder injecties. Verzacht rimpels en herstelt de elasticiteit.</p></div></div></details>
         <h3>Peelings</h3>
         <details><summary><span>AOX Peeling System</span><b>€ 75</b></summary><div class="acc__a"><div><p>Een peeling in 2 stappen die het hele jaar kan, ook op een gevoelige huid. Aanbevolen als kuur van 4 behandelingen.</p></div></div></details>
-        <details><summary><span>P-40 of M-40 Chemical Peel</span><b>€ 75</b></summary><div class="acc__a"><div><p>Als flashbehandeling, of € 300 voor een kuur van 4. Enkel van oktober tot april.</p></div></div></details>
+        <details><summary><span>P-40 Chemical Peel</span><b>€ 75</b></summary><div class="acc__a"><div><p>Als flashbehandeling, of € 300 voor een kuur van 4, om de twee weken. Er is ook de M-40 met amandelzuur. Peelings doe ik enkel van oktober tot april.</p></div></div></details>
       </div>
     </div>
     <div class="ook" data-rv>
@@ -506,7 +641,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
         <li>Wenkbrauwen ontharen <b>€ 10</b></li>
         <li>Bovenlip ontharen <b>€ 10</b></li>
         <li>Gelaat ontharen <b>€ 25</b></li>
-        <li class="x">Manicure, pedicure en spraytan doe ik ook. Vraag gerust wat bij je past.</li>
       </ul>
     </div>
   </div>
@@ -516,7 +650,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
   <div class="wrap br__grid">
     <div class="br__pic">
       <div class="stage" id="stage">
-        <figure data-key="s1" class="on"><img src="img/lijn.webp" alt="Close-up van make-up die met een fijn penseel wordt aangebracht" width="1400" height="2100" loading="lazy"><figcaption>Het proefmoment</figcaption></figure>
+        <figure data-key="s1" class="on"><img src="img/krul.webp" alt="Losse golven met een gevlochten streng, van achteren gezien" width="1200" height="1600" loading="lazy"><figcaption>Het proefmoment</figcaption></figure>
         <figure data-key="s2"><img src="img/sluier.webp" alt="Bruid met een vlecht en sluier, van bovenaf gezien" width="1600" height="1200" loading="lazy"><figcaption>Klaar voor de grote dag</figcaption></figure>
         <figure data-key="s3"><img src="img/bos.webp" alt="Een lachend bruidspaar in het bos" width="1776" height="1184" loading="lazy"><figcaption>Tot de laatste dans</figcaption></figure>
       </div>
@@ -530,7 +664,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
           <small>Eerst</small>
           <h3>Een proefmoment in de Cabane</h3>
           <p>Samen zoeken we de make-up waarin jij je helemaal terugvindt. Die match leggen we vast op een face-chart, zodat je er op de grote dag uitziet zoals je had gedroomd.</p>
-          <figure class="step__img"><img src="img/lijn.webp" alt="" width="1400" height="2100" loading="lazy"></figure>
+          <figure class="step__img"><img src="img/krul.webp" alt="" width="1200" height="1600" loading="lazy"></figure>
         </div>
         <div class="step" data-key="s2">
           <small>De dag zelf</small>
@@ -554,7 +688,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
     <div>
       <span class="lbl" data-rv>Bruidsprijzen</span>
       <h2 class="h2"><span class="ln"><span>Wat kost</span></span><span class="ln"><span>je trouwdag?</span></span></h2>
-      <p class="lead" data-rv>Kies wat je wil en je ziet meteen de prijs. Geen kleine lettertjes.</p>
+      <p class="lead" data-rv>Kies wat je wil en je ziet meteen de prijs.</p>
       <form id="calc" onsubmit="return false">
         <fieldset class="field" data-rv><legend>Wat wil je?</legend>
           <div class="chips">
@@ -594,10 +728,9 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
     <p class="lead" data-rv>Voor een trouw, een feest of gewoon omdat het mag. Ik werk met minerale make-up van MII, met NEE en Germaine de Capuccini, en voor je haar met L'Oréal Professionnel.</p>
   </div>
   <div class="drag" id="looks" data-drag>
-    <figure class="look"><div class="zoom"><img src="img/bloemen.webp" alt="Halflang bruidskapsel met vlechten en een kransje droogbloemen" width="1200" height="1600" loading="lazy"></div><figcaption><b>Vlechten met bloemen</b><span>Bruid</span></figcaption></figure>
-    <figure class="look"><div class="zoom"><img src="img/krul.webp" alt="Losse golven met een gevlochten streng, van achteren" width="1200" height="1600" loading="lazy"></div><figcaption><b>Losse golven</b><span>Bruid</span></figcaption></figure>
+    <figure class="look"><div class="zoom"><img src="img/bloemen.webp" alt="Losse vlecht met kleine witte bloempjes, van achteren" width="1200" height="1600" loading="lazy"></div><figcaption><b>Vlecht met bloempjes</b><span>Bruid</span></figcaption></figure>
+    <figure class="look"><div class="zoom"><img src="img/krans.webp" alt="Halfopgestoken kapsel met een kransje droogbloemen, van achteren" width="1000" height="1333" loading="lazy"></div><figcaption><b>Kransje droogbloemen</b><span>Bruid</span></figcaption></figure>
     <figure class="look"><div class="zoom"><img src="img/chignon.webp" alt="Opgestoken kapsel met een losse knot" width="1046" height="1811" loading="lazy"></div><figcaption><b>Opgestoken</b><span>Feest</span></figcaption></figure>
-    <figure class="look"><div class="zoom"><img src="img/atelier.webp" alt="Make-up in de Cabane" width="1364" height="2048" loading="lazy"></div><figcaption><b>Make-up op maat</b><span>Elke dag</span></figcaption></figure>
     <a class="look look--ig" href="https://www.instagram.com/cabane.de.beaute/" target="_blank" rel="noopener"><b>Meer looks op Instagram</b><span>@cabane.de.beaute <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" style="display:inline;vertical-align:-3px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
   <div class="wrap kap__nav">
@@ -608,46 +741,100 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
 </section>
 
 <section class="sec af grain" id="afspraak">
-  <div class="wrap af__grid">
-    <div>
-      <span class="lbl" data-rv>Afspraak</span>
-      <h2 class="h2"><span class="ln"><span>Kom langs</span></span><span class="ln"><span>in de Cabane.</span></span></h2>
-      <p class="lead" data-rv>Boek online wanneer het jou past, of stuur me een bericht. Voor bruidsstyling plannen we eerst samen je proefmoment.</p>
-      <dl class="rows" data-rv>
-        <div><dt>Adres</dt><dd>Middelbosstraat 6<br>3360 Bierbeek<br><a class="ul" href="https://www.google.com/maps/place/?q=place_id:ChIJr-fC7zNlwUcRISG2SBOtIm0" target="_blank" rel="noopener">Route op Google Maps</a></dd></div>
-        <div><dt>Bellen</dt><dd><a class="ul" href="tel:+32479963722">0479 96 37 22</a></dd></div>
-        <div><dt>Mail</dt><dd><a class="ul" href="mailto:nathalie@cabanedebeaute.be">nathalie@cabanedebeaute.be</a></dd></div>
-        <div><dt>Open</dt><dd><ul class="uren">
-          <li data-day="1"><span>Maandag</span><span>9.15 tot 22.30</span></li>
-          <li data-day="2"><span>Dinsdag</span><span>9.15 tot 19.00</span></li>
-          <li data-day="3"><span>Woensdag</span><span>gesloten</span></li>
-          <li data-day="4"><span>Donderdag</span><span>9.15 tot 22.30</span></li>
-          <li data-day="5"><span>Vrijdag</span><span>9.15 tot 15.00</span></li>
-          <li data-day="6"><span>Zaterdag</span><span>9.15 tot 13.00</span></li>
-          <li data-day="7"><span>Zondag</span><span>gesloten</span></li>
-        </ul></dd></div>
-      </dl>
-      <a class="btn" href="https://salonkee.be/salon/cabane-de-beaute?lang=nl" target="_blank" rel="noopener">Boek online via Salonkee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <form class="form" id="f" novalidate data-wa="32479963722" data-mail="nathalie@cabanedebeaute.be" data-subject="Vraag via de website" data-intro="Dag Nathalie, ik heb een vraag via je website." data-rv>
-      <h3>Stuur me een berichtje</h3>
-      <p>Je bericht staat meteen klaar in WhatsApp. Ik antwoord zo snel ik kan.</p>
-      <div class="grid2">
-        <label class="field"><span>Je naam</span><input type="text" name="naam" autocomplete="name" required data-l="Naam"><em class="err">Vul je naam even in.</em></label>
-        <label class="field"><span>Telefoon</span><input type="tel" name="tel" autocomplete="tel" data-l="Telefoon"></label>
+  <div class="wrap">
+    <div class="af__head">
+      <div>
+        <span class="lbl" data-rv>Afspraak</span>
+        <h2 class="h2"><span class="ln"><span>Kies je moment</span></span><span class="ln"><span>in de Cabane.</span></span></h2>
       </div>
-      <fieldset class="field" data-l="Waarvoor"><legend>Waarvoor?</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" value="Gelaatsverzorging"><span>Gelaatsverzorging</span></label>
-          <label class="chip"><input type="checkbox" value="Make-up of hairdo"><span>Make-up of hairdo</span></label>
-          <label class="chip"><input type="checkbox" value="Bruidsstyling"><span>Bruidsstyling</span></label>
-          <label class="chip"><input type="checkbox" value="Iets anders"><span>Iets anders</span></label>
+      <p class="lead" data-rv>Kies wat je wil laten doen, een dag en een uur. Voor een bruid plannen we eerst het proefmoment.</p>
+    </div>
+
+    <div class="bk" id="bk" data-rv>
+      <div class="bk__main">
+        <ol class="bk__steps" aria-label="Stappen">
+          <li><button type="button" data-go="1"><i><b>1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Behandeling</span></button></li>
+          <li><button type="button" data-go="2"><i><b>2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Dag</span></button></li>
+          <li><button type="button" data-go="3"><i><b>3</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Uur</span></button></li>
+          <li><button type="button" data-go="4"><i><b>4</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Gegevens</span></button></li>
+        </ol>
+        <div class="bk__panes">
+          <div class="pn" data-pn="1">
+            <h3 tabindex="-1">Wat wil je laten doen?</h3>
+            <p class="sub">Je mag er gerust meer kiezen, bijvoorbeeld een verzorging en je wenkbrauwen.</p>
+            <div class="cats" id="cats" role="group" aria-label="Soort behandeling"></div>
+            <div class="opts" id="opts" role="group" aria-label="Behandelingen"></div>
+          </div>
+          <div class="pn" data-pn="2" hidden>
+            <h3 tabindex="-1">Wanneer past het jou?</h3>
+            <div class="cal">
+              <div class="cal__top"><strong id="calM" aria-live="polite"></strong><div>
+                <button type="button" class="cal__nav" id="calP" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <button type="button" class="cal__nav" id="calN" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+              <div class="cal__wd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+              <div class="cal__grid" id="calG"></div>
+              <p class="cal__note" id="calNote">Op woensdag en zondag is de Cabane dicht.</p>
+            </div>
+          </div>
+          <div class="pn" data-pn="3" hidden>
+            <h3 tabindex="-1">Welk uur?</h3>
+            <p class="sub" id="dayTxt"></p>
+            <div class="slots" id="slots"></div>
+          </div>
+          <div class="pn" data-pn="4" hidden>
+            <h3 tabindex="-1">Hoe kan ik je bereiken?</h3>
+            <form id="bkF" novalidate onsubmit="return false">
+              <div class="flds">
+                <label class="field wide"><span>Voornaam en naam</span><input type="text" id="bkN" autocomplete="name" required><em class="err">Vul je naam even in.</em></label>
+                <label class="field"><span>Gsm</span><input type="tel" id="bkT" autocomplete="tel" inputmode="tel" required><em class="err">Vul je gsm-nummer in.</em></label>
+                <label class="field"><span>E-mail</span><input type="email" id="bkE" autocomplete="email" required><em class="err">Vul een geldig mailadres in.</em></label>
+                <label class="field wide"><span>Nog iets dat ik moet weten?</span><textarea id="bkO" rows="3" placeholder="Bijvoorbeeld een gevoelige huid, of de datum van je trouw"></textarea></label>
+              </div>
+            </form>
+          </div>
+          <div class="pn" data-pn="5" hidden>
+            <h3 tabindex="-1">Klopt alles?</h3>
+            <dl class="rev" id="rev"></dl>
+          </div>
+          <div class="pn ok" data-pn="6" hidden>
+            <div class="ok__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h3 tabindex="-1">Gelukt, je afspraak staat genoteerd.</h3>
+            <dl class="rev" id="okRev"></dl>
+            <p class="next" id="okNext"></p>
+            <div class="ok__btns"><button type="button" class="btn" id="ics">In mijn agenda zetten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button type="button" class="btn btn--ghost" id="again">Nog een afspraak maken</button></div>
+            <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+          </div>
         </div>
-      </fieldset>
-      <label class="field"><span>Datum van je feest of trouw (als het voor een feest is)</span><input type="date" name="datum" data-l="Datum"></label>
-      <label class="field"><span>Je vraag</span><textarea name="vraag" data-l="Vraag"></textarea></label>
-      <div class="send"><button class="btn" type="submit">Zet klaar in WhatsApp</button><small>Liever mailen? <a class="ul" id="mailme" href="mailto:nathalie@cabanedebeaute.be">Stuur een mail</a></small></div>
-    </form>
+        <div class="bk__foot" id="bkFoot">
+          <button type="button" class="bk__back" id="bkBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button>
+          <p class="bk__hint" id="bkHint" aria-live="polite"></p>
+          <button type="button" class="btn" id="bkNext" disabled><span>Kies een dag</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <aside class="bk__sum" aria-label="Jouw afspraak">
+        <h3>Jouw afspraak</h3>
+        <dl>
+          <div><dt>Behandeling</dt><dd id="sW" class="empty">Nog niets gekozen</dd></div>
+          <div><dt>Dag</dt><dd id="sD" class="empty">Nog geen dag</dd></div>
+          <div><dt>Uur</dt><dd id="sU" class="empty">Nog geen uur</dd></div>
+        </dl>
+        <p class="tot" id="sT" hidden><span>Samen</span><b></b></p>
+        <p class="where">In de Cabane<br>Middelbosstraat 6, Bierbeek</p>
+      </aside>
+    </div>
+
+    <div class="info" data-rv>
+      <div><h4>Adres</h4><p>Middelbosstraat 6<br>3360 Bierbeek<br><a class="ul" href="https://www.google.com/maps/place/?q=place_id:ChIJr-fC7zNlwUcRISG2SBOtIm0" target="_blank" rel="noopener">Route op Google Maps</a></p></div>
+      <div><h4>Vraagje?</h4><p><a class="ul" href="tel:+32479963722">0479 96 37 22</a><br><a class="ul" href="mailto:nathalie@cabanedebeaute.be">nathalie@cabanedebeaute.be</a></p></div>
+      <div><h4>Open</h4><ul class="uren">
+          <li data-day="1"><span>ma</span><span>9.15 tot 22.30</span></li>
+          <li data-day="5"><span>vr</span><span>9.15 tot 15.00</span></li>
+          <li data-day="2"><span>di</span><span>9.15 tot 19.00</span></li>
+          <li data-day="6"><span>za</span><span>9.15 tot 13.00</span></li>
+          <li data-day="4"><span>do</span><span>9.15 tot 22.30</span></li>
+          <li><span>wo en zo</span><span>gesloten</span></li>
+        </ul></div>
+    </div>
   </div>
 </section>
 </main>
@@ -662,7 +849,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 5
     <div class="foot__bottom"><span>© 2026 Cabane de Beauté · BTW BE0773 726 438 · Foto's van Cabane de Beauté</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32479963722">Bellen</a><a class="go" href="https://salonkee.be/salon/cabane-de-beaute?lang=nl" target="_blank" rel="noopener">Boek online</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32479963722">Bellen</a><a class="go" href="#afspraak">Afspraak maken</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -780,6 +967,130 @@ ready(()=>{
   const st=document.getElementById('steps');
   const fill=()=>{const r=st.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.55-r.top)/r.height));st.style.setProperty('--fill',p.toFixed(3))};
   addEventListener('scroll',fill,{passive:true});if(window.__lenis)window.__lenis.on('scroll',fill);fill();
+})();
+
+/* ingebouwde agenda */
+(function(){
+  const $=id=>document.getElementById(id);
+  const bk=$('bk');if(!bk)return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CATS=[['g','Gelaat'],['w','Wimpers en brauwen'],['o','Ontharen'],['m','Make-up en haar'],['b','Bruid']];
+  const T=[
+    ['g','Ontdekkingsbehandeling',145,'Huidanalyse, advies en een volledige verzorging'],
+    ['g','Consult met huidanalyse',40,'Huidscan en advies voor thuis'],
+    ['g','Signature de Cabane',160,'De complete behandeling van het huis'],
+    ['g','Purexpert',110,'Zuivert en ontgift'],
+    ['g','Royal Jelly',110,'Voor een droge, doffe huid'],
+    ['g','Excel Therapy O2',130,'Zuurstofboost'],
+    ['g','Timexpert C+',130,'Vitamine C voor een vermoeide huid'],
+    ['g','Timexpert Hydraluronic',130,'Hyaluronzuur, meteen meer volume'],
+    ['g','Timexpert SRNS',145,'Voor een gevoelige huid'],
+    ['g','Pro-collageen Power',145,'Anti-aging zonder injecties'],
+    ['g','Microneedling',180,'Per sessie'],
+    ['g','Aquarenew',90,'Per sessie'],
+    ['g','Expert Lab Pigment Therapy',95,'Per sessie'],
+    ['g','AOX Peeling System',75,'Kan het hele jaar door'],
+    ['g','P-40 Chemical Peel',75,'Enkel van oktober tot april',1],
+    ['g','M-40 Chemical Peel',null,'Enkel van oktober tot april',1],
+    ['w','Wimpers verven',15],['w','Wenkbrauwen verven',15],['w','Wimpers en wenkbrauwen verven',25],
+    ['o','Wenkbrauwen ontharen',10],['o','Bovenlip ontharen',10],['o','Gelaat ontharen',25],
+    ['m','Make-up voor een feest',null,'MII, NEE of Germaine de Capuccini'],
+    ['m','Hairdo voor een feest',null,"Met L'Oréal Professionnel"],
+    ['b','Proefmoment bruidsmake-up',null,'€ 200 voor proef en trouwdag samen'],
+    ['b','Proefkapsel voor je trouw',null,'€ 200 voor proef en trouwdag samen'],
+    ['b','Proef make-up en kapsel',null,'€ 395 voor proef en trouwdag samen']
+  ];
+  const HRS={1:[9.25,22.5],2:[9.25,19],4:[9.25,22.5],5:[9.25,15],6:[9.25,13]};
+  const MN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  const S={step:1,cat:'g',sel:new Set(),day:null,time:null,view:null};
+  const today=new Date();today.setHours(0,0,0,0);
+  const maxD=new Date(today);maxD.setMonth(maxD.getMonth()+4);
+  S.view=new Date(today.getFullYear(),today.getMonth(),1);
+  const box='<span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  const eur=n=>'€ '+n;
+  const fmtT=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return H+'.'+String(m).padStart(2,'0')};
+  const fmtD=d=>DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];
+  const chosen=()=>T.filter((t,i)=>S.sel.has(i));
+  const peel=()=>chosen().some(t=>t[4]);
+  /* stap 1 */
+  const cats=$('cats'),opts=$('opts');
+  cats.innerHTML=CATS.map(c=>'<button type="button" data-c="'+c[0]+'" aria-pressed="'+(c[0]===S.cat)+'">'+c[1]+'<b></b></button>').join('');
+  const drawOpts=()=>{opts.innerHTML=T.map((t,i)=>t[0]!==S.cat?'':'<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+S.sel.has(i)+'">'+box+'<span><strong>'+t[1]+'</strong>'+(t[3]?'<small>'+t[3]+'</small>':'')+'</span>'+(t[2]!=null?'<em>'+eur(t[2])+'</em>':'<em></em>')+'</button>').join('')};
+  const drawCount=()=>cats.querySelectorAll('button').forEach(b=>{const n=chosen().filter(t=>t[0]===b.dataset.c).length;b.querySelector('b').textContent=n||''});
+  cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.c;cats.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawOpts()});
+  opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;
+    S.sel.has(i)?S.sel.delete(i):S.sel.add(i);b.setAttribute('aria-pressed',S.sel.has(i));
+    if(S.day&&!dayOk(S.day)){S.day=null;S.time=null}
+    drawCount();sync()});
+  /* stap 2 */
+  const dayOk=d=>{if(d<today||d>maxD)return false;if(!HRS[d.getDay()])return false;if(peel()&&d.getMonth()>=4&&d.getMonth()<=8)return false;return slotsFor(d).length>0};
+  const slotsFor=d=>{const h=HRS[d.getDay()];if(!h)return[];const out=[];const now=new Date();
+    for(let t=h[0];t<=h[1]-1;t+=1){if(d.getTime()===today.getTime()&&t<now.getHours()+now.getMinutes()/60+1)continue;out.push(t)}return out};
+  const drawCal=()=>{const v=S.view,y=v.getFullYear(),m=v.getMonth();$('calM').textContent=MN[m]+' '+y;
+    const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let h='';
+    for(let i=0;i<first;i++)h+='<span></span>';
+    for(let d=1;d<=n;d++){const dt=new Date(y,m,d),ok=dayOk(dt),on=S.day&&dt.getTime()===S.day.getTime(),td=dt.getTime()===today.getTime();
+      h+='<button type="button" data-d="'+d+'"'+(ok?'':' disabled')+' aria-pressed="'+!!on+'" class="'+(td?'today':'')+'" aria-label="'+fmtD(dt)+(td?', vandaag':'')+(ok?'':', niet mogelijk')+'">'+d+'</button>'}
+    $('calG').innerHTML=h;
+    $('calP').disabled=y===today.getFullYear()&&m===today.getMonth();
+    $('calN').disabled=new Date(y,m+1,1)>maxD;
+    $('calNote').textContent=peel()?'Op woensdag en zondag is de Cabane dicht. Een chemische peeling doe ik enkel van oktober tot april.':'Op woensdag en zondag is de Cabane dicht.'};
+  $('calP').onclick=()=>{S.view=new Date(S.view.getFullYear(),S.view.getMonth()-1,1);drawCal()};
+  $('calN').onclick=()=>{S.view=new Date(S.view.getFullYear(),S.view.getMonth()+1,1);drawCal()};
+  $('calG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    const d=new Date(S.view.getFullYear(),S.view.getMonth(),+b.dataset.d);
+    if(!S.day||S.day.getTime()!==d.getTime())S.time=null;S.day=d;
+    $('calG').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sync()});
+  /* stap 3 */
+  const drawSlots=()=>{if(!S.day)return;$('dayTxt').textContent='Op '+fmtD(S.day)+'.';
+    const sl=slotsFor(S.day),g=[['Voormiddag',t=>t<12],['Namiddag',t=>t>=12&&t<17],['Avond',t=>t>=17]];
+    $('slots').innerHTML=g.map(([n,f])=>{const l=sl.filter(f);if(!l.length)return'';return'<section><h4>'+n+'</h4><div>'+l.map(t=>'<button type="button" data-t="'+t+'" aria-pressed="'+(S.time===t)+'">'+fmtT(t)+'</button>').join('')+'</div></section>'}).join('')};
+  $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.time=+b.dataset.t;
+    $('slots').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sync()});
+  /* stap 4 */
+  const F={n:$('bkN'),t:$('bkT'),e:$('bkE'),o:$('bkO')};
+  const valid={n:()=>F.n.value.trim().length>1,t:()=>F.t.value.replace(/\D/g,'').length>=9,e:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.e.value.trim())};
+  ['n','t','e'].forEach(k=>{F[k].addEventListener('input',()=>{if(valid[k]())F[k].parentElement.classList.remove('bad');sync()});
+    F[k].addEventListener('blur',()=>F[k].parentElement.classList.toggle('bad',!valid[k]()&&F[k].value!==''))});
+  /* samenvatting */
+  const wTxt=()=>chosen().map(t=>t[1]).join(', ');
+  const total=()=>{const c=chosen();if(!c.length||c.some(t=>t[2]==null))return null;return c.reduce((a,t)=>a+t[2],0)};
+  const setSum=(id,v,empty)=>{const el=$(id);el.textContent=v||empty;el.classList.toggle('empty',!v)};
+  const ready=st=>st===1?S.sel.size>0:st===2?!!S.day:st===3?S.time!=null:st===4?valid.n()&&valid.t()&&valid.e():true;
+  const why={1:'Kies eerst wat je wil laten doen.',2:'Kies eerst een dag.',3:'Kies eerst een uur.',4:'Vul je naam, gsm en e-mail in.'};
+  const nextLbl={1:'Kies een dag',2:'Kies een uur',3:'Vul je gegevens in',4:'Bekijk je afspraak',5:'Bevestig je afspraak'};
+  const sync=()=>{setSum('sW',wTxt(),'Nog niets gekozen');setSum('sD',S.day?fmtD(S.day):'','Nog geen dag');setSum('sU',S.time!=null?fmtT(S.time)+' uur':'','Nog geen uur');
+    const tt=total();$('sT').hidden=tt==null;if(tt!=null)$('sT').querySelector('b').textContent=eur(tt);
+    const ok=ready(S.step);$('bkNext').disabled=!ok;$('bkHint').textContent=ok||S.step>4?'':why[S.step];
+    bk.querySelectorAll('.bk__steps button').forEach(b=>{const n=+b.dataset.go;const done=n<S.step||S.step>=5;
+      b.classList.toggle('is-done',done&&S.step<6||S.step===6);b.classList.toggle('is-now',n===S.step);
+      b.disabled=!(done&&S.step<6);if(n===S.step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})};
+  const rows=(withEdit)=>{const r=[['Behandeling',wTxt(),1],['Dag',fmtD(S.day),2],['Uur',fmtT(S.time)+' uur',3],['Naam',F.n.value.trim(),4],['Gsm',F.t.value.trim(),4],['E-mail',F.e.value.trim(),4]];
+    if(F.o.value.trim())r.push(['Opmerking',F.o.value.trim(),4]);const tt=total();if(tt!=null)r.splice(1,0,['Prijs',eur(tt),1]);
+    return r.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1].replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</dd>'+(withEdit?'<button type="button" data-go="'+x[2]+'">Wijzig</button>':'')+'</div>').join('')};
+  const go=(n,focus=true)=>{S.step=n;
+    if(n===2){if(S.day)S.view=new Date(S.day.getFullYear(),S.day.getMonth(),1);drawCal()}
+    if(n===3)drawSlots();
+    if(n===5)$('rev').innerHTML=rows(true);
+    if(n===6){$('okRev').innerHTML=rows(false);$('okNext').textContent='Je krijgt zo een bevestiging per mail op '+F.e.value.trim()+'. Lukt het toch niet? Bel of sms Nathalie op 0479 96 37 22.'}
+    bk.querySelectorAll('.pn').forEach(p=>{const on=+p.dataset.pn===n;p.hidden=!on;p.classList.remove('enter');if(on&&!still){void p.offsetWidth;p.classList.add('enter')}});
+    $('bkBack').hidden=n===1||n===6;$('bkFoot').hidden=n===6;
+    $('bkNext').querySelector('span').textContent=nextLbl[n]||'';
+    sync();
+    if(focus){const h=bk.querySelector('[data-pn="'+n+'"] h3');h&&h.focus({preventScroll:true});
+      const r=bk.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5){const y=scrollY+r.top-90;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:still?'auto':'smooth'})}}};
+  $('bkNext').onclick=()=>{if(!ready(S.step)){if(S.step===4)['n','t','e'].forEach(k=>F[k].parentElement.classList.toggle('bad',!valid[k]()));return}go(S.step+1)};
+  $('bkBack').onclick=()=>go(S.step-1);
+  bk.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b||b.id==='bkNext')return;if(b.closest('.bk__steps')&&b.disabled)return;go(+b.dataset.go)});
+  $('again').onclick=()=>{S.sel.clear();S.day=null;S.time=null;S.cat='g';Object.values(F).forEach(f=>f.value='');
+    cats.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='g'));drawOpts();drawCount();go(1)};
+  $('ics').onclick=()=>{const d=S.day,H=Math.floor(S.time),M=Math.round((S.time-H)*60);const p=n=>String(n).padStart(2,'0');
+    const st=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(H)+p(M)+'00';
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cabane de Beaute//NL','BEGIN:VEVENT','UID:'+Date.now()+'@cabanedebeaute.be','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+st,'SUMMARY:Cabane de Beauté: '+wTxt(),'LOCATION:Middelbosstraat 6\\, 3360 Bierbeek','DESCRIPTION:Bij Nathalie in de Cabane. Tel. 0479 96 37 22','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='afspraak-cabane-de-beaute.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+  drawOpts();go(1,false);
+  const mb=document.querySelector('.mbar');if(mb&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>mb.classList.toggle('off',e.isIntersecting))).observe(bk);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
