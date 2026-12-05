@@ -10,7 +10,7 @@
 <meta property="og:title" content="Hoeve Freline, hoeve-ijs in Lievegem">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/hoevefreline/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23b3123f%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fbf6ee%27%3EF%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/hoorntje.webp" as="image">
+<link rel="preload" href="img/taartbloem.webp" as="image">
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:400 800;font-style:normal;font-display:swap;src:url(fonts/bricolage-grotesque-400-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Nunito Sans';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/nunito-sans-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -191,32 +191,35 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-
 .menu{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px;white-space:nowrap}
 .menu .btn .s{display:none}
+.menu{gap:28px}
 
-/* hero: grote letters en een fotorij */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(var(--nav,88px) + clamp(24px,5vh,56px));background:var(--cream);overflow:hidden}
-.hero__top{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
-.hero h1{font-size:clamp(54px,6.6vw,112px);line-height:.92;margin-top:22px;color:var(--navy)}
-.hero h1 .ln{white-space:nowrap}
+/* hero: kop op crème, de ijstaart rond op een roze vlak met de frambozen erbij */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:960px;background:var(--cream);overflow:hidden}
+.hero__zone{position:absolute;right:0;top:0;bottom:0;width:43%;background:var(--pink);border-bottom-left-radius:clamp(80px,12vw,220px)}
+.hero__in{position:relative;height:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:center;padding-top:var(--nav,88px)}
+.hero__in>*{min-width:0}
+.hero h1{font-size:clamp(30px,4.55vw,80px);line-height:.98;margin-top:22px;color:var(--navy)}
+.hero h1 .ln>span{white-space:nowrap}
 .hero h1 em{font-style:normal;color:var(--berry)}
-.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.6;color:var(--ink2);max-width:29em}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.6;color:var(--ink2);max-width:27em;margin-top:24px}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero .btn--ghost{--fg:var(--navy)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:24px;color:var(--navy);text-decoration:none;font-size:14px}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--navy);text-decoration:none;font-size:14px}
 .gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(31,37,70,.3)}
 .gl svg{width:19px;height:19px}
 .gl b{font-weight:800;font-size:16px}
 .gl .st{color:var(--berry);letter-spacing:.08em;margin-left:5px}
 .gl small{display:block;font-size:13px;color:var(--ink2)}
-.row{flex:1;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px;margin-top:clamp(36px,5vh,60px);min-height:300px;padding:0 14px 14px}
-.row figure{position:relative;overflow:hidden;border-radius:10px}
-.row img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.2s var(--ease)}
-.in .row img{transform:scale(1)}
-.js .row figure{clip-path:inset(100% 0 0 0 round 10px);transition:clip-path 1.3s var(--ease-io)}
-.js .in .row figure{clip-path:inset(0 0 0 0 round 10px)}
-.js .in .row figure:nth-child(2){transition-delay:.12s}.js .in .row figure:nth-child(3){transition-delay:.24s}
-.row figcaption{position:absolute;left:14px;bottom:14px;z-index:2;font:800 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(31,37,70,.55);padding:8px 12px;border-radius:99px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.row .r1 img{object-position:50% 70%}
-.row .r2 img{object-position:50% 35%}
+.hero__art{position:relative;display:grid;place-items:center;height:100%}
+.disc{width:min(100%,62vh,560px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 50px 90px -50px rgba(179,18,63,.55)}
+.disc img{width:100%;height:100%;object-fit:cover}
+.js .disc{clip-path:circle(0% at 50% 50%);transition:clip-path 1.5s var(--ease) .15s}
+.js .disc img{transform:scale(1.15) rotate(-6deg);transition:transform 2.4s var(--ease) .15s}
+.js .hero.in .disc{clip-path:circle(50% at 50% 50%)}
+.js .hero.in .disc img{transform:none}
+.berry{position:absolute;left:0;bottom:calc(50% - min(100%,62vh,560px)/2 - 10px);width:clamp(140px,13vw,210px);aspect-ratio:1/1.2;border-radius:18px;overflow:hidden;border:8px solid var(--cream);box-shadow:0 30px 50px -30px rgba(31,37,70,.55)}
+.berry img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.berry figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:800 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(0deg,rgba(31,37,70,.6),transparent)}
 
 /* fruit: panelen */
 .fr{background:var(--navy);color:var(--cream)}
@@ -262,21 +265,130 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-
 .quote .by b{color:var(--navy)}
 .tt .btn{margin-top:28px}
 
-/* schepijs */
-.sp__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(48px,7vw,120px);align-items:start}
-.sp__img{overflow:hidden;border-radius:12px;aspect-ratio:4/3}
-.sp__img img{width:100%;height:100%;object-fit:cover}
-.smaak{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.smaak span{padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid rgba(31,37,70,.12);font-weight:700;font-size:15px}
-.pots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
-.pots div{padding:22px;border-radius:12px;background:var(--cream2)}
-.pots b{display:block;font:800 clamp(30px,2.6vw,40px)/1 var(--display);color:var(--berry);letter-spacing:-.02em}
-.pots span{display:block;margin-top:8px;font-size:15px;color:var(--ink2)}
-.eind{margin-top:30px;border-radius:12px;background:var(--navy);color:var(--cream);padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
-.eind small{font:800 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#ff8fae}
-.eind h3{font-size:clamp(26px,2.2vw,34px);margin-top:10px}
-.eind p{margin-top:10px;font-size:15.5px;color:rgba(251,246,238,.8)}
-.eind .btn{--bg:var(--cream);--fg:var(--navy);--btn-hover:#fff}
+/* webshop in de site */
+.sh{background:var(--cream)}
+.sh__head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.sh__head .lead{margin-top:0}
+.sh__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(36px,4vw,56px);position:sticky;top:calc(var(--nav-s,62px) + 8px);z-index:5;padding:10px;border-radius:999px;background:rgba(251,246,238,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px -20px rgba(31,37,70,.4)}
+.flt{display:flex;flex-wrap:wrap;gap:6px}
+.flt button{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px/1 var(--text);color:var(--navy);transition:background-color .25s,color .25s}
+.flt button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+@media (hover:hover){.flt button:not([aria-pressed="true"]):hover{background:var(--cream2)}}
+.cartbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--berry);color:#fff;font:800 15px/1 var(--text);transition:transform .25s var(--ease),background-color .25s}
+.cartbtn svg{width:20px;height:20px}
+.cartbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#fff;color:var(--berry);font-size:12.5px}
+.cartbtn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.08)}}
+@media (hover:hover){.cartbtn:hover{background:var(--berry2)}}
+.cats2{margin-top:30px;display:grid;gap:22px}
+.cat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);padding:clamp(18px,2vw,26px);border-radius:22px;background:#fff;box-shadow:0 30px 60px -50px rgba(31,37,70,.5)}
+.cat[hidden]{display:none}
+.cat.enter{animation:cIn .35s var(--ease) both}
+@keyframes cIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cat__side figure{aspect-ratio:1/1.05;border-radius:16px;overflow:hidden}
+.cat__side img{width:100%;height:100%;object-fit:cover}
+.cat__side h3{font-size:clamp(26px,2.2vw,34px);margin-top:18px}
+.cat__side p{margin-top:8px;font-size:15px;color:var(--ink2)}
+.cat__side .tag{display:inline-block;margin-top:12px;padding:7px 12px;border-radius:99px;background:var(--pink);color:var(--berry);font:800 12px/1.2 var(--text);letter-spacing:.04em}
+.prods{display:grid;align-content:start}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;padding:18px 0;border-bottom:1px solid rgba(31,37,70,.1)}
+.prod:first-child{padding-top:4px}
+.prod:last-child{border-bottom:0}
+.prod h4{font:800 20px/1.15 var(--display);letter-spacing:-.02em;color:var(--navy)}
+.prod .d{margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--ink2);max-width:36em}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ch button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid rgba(31,37,70,.16);font:700 14px/1 var(--text);color:var(--navy);transition:background-color .2s,color .2s,border-color .2s}
+.ch button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.ch button:disabled{opacity:.35;cursor:not-allowed}
+@media (hover:hover){.ch button:not([aria-pressed="true"]):not(:disabled):hover{border-color:var(--navy)}}
+.ch--fl button{min-height:38px;font-size:13.5px;padding:0 12px}
+.buy{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px;min-width:170px}
+.buy .pr{font:800 26px/1 var(--display);color:var(--berry);letter-spacing:-.02em;white-space:nowrap}
+.buy .row2{display:flex;align-items:center;gap:8px}
+.qty{display:inline-flex;align-items:center;border-radius:99px;background:var(--cream2)}
+.qty button{width:40px;height:44px;display:grid;place-items:center;font:800 20px/1 var(--text);color:var(--navy);border-radius:99px}
+.qty button:disabled{opacity:.3}
+.qty span{min-width:26px;text-align:center;font:800 16px/1 var(--text)}
+.add{min-height:44px;padding:0 18px;border-radius:99px;background:var(--navy);color:var(--cream);font:800 14.5px/1 var(--text);white-space:nowrap;transition:background-color .25s,transform .2s var(--ease)}
+.add:active{transform:scale(.96)}
+.add.ok{background:var(--leaf)}
+@media (hover:hover){.add:not(.ok):hover{background:var(--navy2)}}
+.sh__note{margin-top:22px;font-size:15px;color:var(--ink2)}
+/* mandje */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(20,24,47,.45);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+.ov.on{opacity:1;visibility:visible;transition-delay:0s}
+.drw{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(460px,100vw);background:var(--cream);color:var(--ink);display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:-30px 0 60px -30px rgba(20,24,47,.5)}
+.drw.on{transform:none;visibility:visible;transition-delay:0s}
+.drw__h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 14px}
+.drw__h h3{font-size:26px;outline:none}
+.x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--cream2)}
+.x svg{width:20px;height:20px}
+.dst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 22px 14px}
+.dst span{height:4px;border-radius:4px;background:var(--cream2);transition:background-color .3s}
+.dst span.on{background:var(--berry)}
+.drw__b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 22px 20px}
+.vw[hidden]{display:none}
+.vw.enter{animation:cIn .3s var(--ease) both}
+.vw h4{font:800 19px/1.2 var(--display);color:var(--navy);margin:18px 0 10px}
+.vw h4:first-child{margin-top:6px}
+.empty{padding:40px 0;text-align:center;color:var(--ink2)}
+.ci{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid rgba(31,37,70,.1)}
+.ci b{font:800 16.5px/1.25 var(--display);color:var(--navy)}
+.ci small{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
+.ci .pr{font:800 16px/1.2 var(--text);text-align:right;white-space:nowrap}
+.ci .row2{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.ci .rm{font:700 13.5px/1 var(--text);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.ci .qty button{height:38px;width:36px}
+.pick{padding:14px 16px;border-radius:14px;background:var(--pink);color:var(--navy);font-size:15px}
+.pick b{display:block;font:800 16px/1.3 var(--display)}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dl button,.tl2 button,.pay button{min-height:56px;padding:8px 10px;border-radius:14px;background:#fff;border:1.5px solid rgba(31,37,70,.12);font:700 14.5px/1.2 var(--text);color:var(--navy);transition:background-color .2s,color .2s,border-color .2s}
+.dl button small{display:block;font-weight:600;font-size:12px;opacity:.7;margin-top:3px}
+.dl button:disabled{opacity:.35;cursor:not-allowed}
+.tl2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tl2 button{min-height:48px}
+.dl button[aria-pressed="true"],.tl2 button[aria-pressed="true"],.pay button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+@media (hover:hover){.dl button:not([aria-pressed="true"]):not(:disabled):hover,.tl2 button:not([aria-pressed="true"]):hover,.pay button:not([aria-pressed="true"]):hover{border-color:var(--navy)}}
+.hnote{margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.pay{display:grid;gap:10px}
+.pay button{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 18px;text-align:left;font-size:16px}
+.pay button i{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;flex:none;opacity:.5}
+.pay button[aria-pressed="true"] i{border:6px solid var(--berry);opacity:1;background:#fff}
+.drw .field{margin-top:14px}
+.drw .field input,.drw .field textarea{background:#fff}
+.sum2 div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(31,37,70,.1);font-size:15px}
+.sum2 dt{font:800 11.5px/1.7 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.sum2 dd{margin:0}
+.done{text-align:left}
+.done .ic{width:64px;height:64px;border-radius:50%;background:var(--berry);display:grid;place-items:center;margin:8px 0 18px}
+.done .ic svg{width:30px;height:30px;color:#fff}
+.done .ic path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr2 .6s var(--ease) .25s forwards}
+@keyframes dr2{to{stroke-dashoffset:0}}
+.done h4{font-size:26px!important;margin:0!important;line-height:1.1}
+.done .nr{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:99px;background:var(--cream2);font:800 15px/1 var(--text);color:var(--navy)}
+.done p{margin-top:14px;font-size:15.5px;color:var(--ink2)}
+.demo{margin-top:16px;font-size:12.5px;color:rgba(31,37,70,.5)}
+.drw__f{padding:16px 22px 22px;border-top:1px solid rgba(31,37,70,.1);background:var(--cream)}
+.drw__f[hidden]{display:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.tot span{font-size:15px;color:var(--ink2)}
+.tot b{font:800 28px/1 var(--display);color:var(--navy)}
+.fbt{display:flex;gap:10px;align-items:center}
+.fbt .btn{flex:1}
+.fbt .bk2{min-height:54px;padding:0 16px;border-radius:99px;font:700 15px/1 var(--text);color:var(--ink2);background:var(--cream2)}
+.fbt .bk2[hidden]{display:none}
+.why{margin-top:8px;min-height:18px;font-size:13.5px;color:var(--ink2);text-align:center}
+.drw .btn[disabled]{opacity:.38;cursor:not-allowed;box-shadow:none}
+.drw .btn[disabled]::before{display:none}
+.fcart{position:fixed;right:18px;bottom:18px;z-index:45;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;border-radius:99px;background:var(--berry);color:#fff;font:800 15.5px/1 var(--text);box-shadow:0 18px 40px -16px rgba(179,18,63,.8);transform:translateY(calc(100% + 140px));visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.fcart.on{transform:none;visibility:visible;transition-delay:0s}
+.fcart svg{width:20px;height:20px}
+.mcart{position:relative}
+.mcart b{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--berry);color:#fff;font:800 11.5px/20px var(--text);text-align:center;padding:0 5px}
+.mcart b:empty{display:none}
+.menu .mcart{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--cream2)}
+.menu .mcart svg{width:21px;height:21px}
+body.lock{overflow:hidden}
 
 /* ijskar */
 .kar{background:var(--berry);color:#fff}
@@ -330,20 +442,34 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-
 .foot__bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:64px;padding-top:24px;border-top:1px solid rgba(251,246,238,.14);font-size:13.5px;color:rgba(251,246,238,.55)}
 
 @media (max-width:1100px){.menu{gap:20px}.menu .hm{display:none}}
-@media (max-width:1024px) and (min-width:861px){.hero__top{grid-template-columns:1fr}.hero h1{font-size:clamp(54px,8vw,90px)}.price{right:0}}
+@media (max-width:1100px) and (min-width:861px){.hero h1{font-size:clamp(30px,4.6vw,80px)}.price{right:0}}
 @media (max-width:860px){
   :root{--nav:70px;--nav-s:62px}
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 18px;font-size:14px}
   .menu .btn .l{display:none}.menu .btn .s{display:inline}
-  .hero{min-height:0;padding-top:calc(var(--nav) + 34px)}
-  .hero__top{grid-template-columns:1fr;gap:20px}
-  .hero h1{font-size:clamp(34px,9.8vw,60px)}
-  .row{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;min-height:0;padding:0 var(--pad) 40px;gap:10px}
-  .row figure{aspect-ratio:3/4}
-  .row .r2{grid-column:1/-1;grid-row:1;aspect-ratio:4/3}
+  .hero{height:auto;min-height:0;max-height:none}
+  .hero__in{grid-template-columns:1fr;gap:34px;padding-top:calc(var(--nav) + 28px);padding-bottom:56px}
+  .hero__zone{top:auto;height:44%;width:100%;border-bottom-left-radius:0;border-top-left-radius:120px}
+  .hero h1{font-size:clamp(29px,8.3vw,60px)}
+  .disc{width:min(84vw,420px)}
+  .berry{left:2%;bottom:-6%;width:clamp(118px,34vw,180px);border-width:6px}
   .h2{font-size:clamp(34px,9.6vw,56px)}
-  .fr__head,.tt__grid,.sp__grid,.kar__grid,.ct__grid,.foot__top{grid-template-columns:1fr}
+  .fr__head,.tt__grid,.sh__head,.kar__grid,.ct__grid,.foot__top{grid-template-columns:1fr}
+  .sh__bar{border-radius:20px;top:calc(var(--nav-s,62px) + 6px)}
+  .flt{gap:4px}
+  .flt button{white-space:nowrap;padding:0 12px;font-size:14px;min-height:40px}
+  .sh__bar .cartbtn{display:none}
+  .cat{grid-template-columns:1fr;border-radius:18px}
+  .cat__side{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;align-items:center}
+  .cat__side figure{grid-row:span 3;aspect-ratio:1;border-radius:12px}
+  .cat__side h3{margin-top:0;font-size:24px}
+  .cat__side p{margin-top:0}
+  .cat__side .tag{margin-top:0;justify-self:start}
+  .prod{grid-template-columns:1fr}
+  .buy{flex-direction:row;align-items:center;min-width:0}
+  .drw{top:auto;width:100vw;height:min(90svh,760px);border-radius:22px 22px 0 0;transform:translateY(104%)}
+  .fcart{bottom:84px;right:12px}
   .panes{flex-direction:column;height:auto;min-height:0}
   .pane{flex:none;height:150px;transition:height .9s var(--ease)}
   .pane.on{height:400px}
@@ -352,7 +478,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-
   .eind{grid-template-columns:1fr}
   .kar__img{aspect-ratio:4/4.4}
 }
-@media (prefers-reduced-motion:reduce){.js .row figure{clip-path:none!important}.row img{transform:none}}
+@media (prefers-reduced-motion:reduce){.js .disc{clip-path:none!important}.js .disc img{transform:none!important}}
 </style>
 </head>
 <body>
@@ -364,29 +490,29 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Hoeve Freline, naar boven"><b>Hoeve Freline</b><small>hoeve-ijs · Lievegem</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
-      <a class="ul" href="#fruit">Eigen fruit</a><a class="ul" href="#taarten">IJstaarten</a><a class="ul hm" href="#schepijs">Schepijs</a><a class="ul hm" href="#ijskar">IJskar</a><a class="ul hm" href="#contact">Uren</a>
-      <a class="btn" href="https://hoevefreline.be/webshop/" target="_blank" rel="noopener"><span class="l">Naar de webshop</span><span class="s">Webshop</span></a>
+      <a class="ul" href="#fruit">Eigen fruit</a><a class="ul" href="#taarten">IJstaarten</a><a class="ul hm" href="#shop">Webshop</a><a class="ul hm" href="#ijskar">IJskar</a><a class="ul hm" href="#contact">Uren</a>
+      <a class="btn" href="#shop"><span class="l">Bestel online</span><span class="s">Bestel</span></a><button type="button" class="mcart" data-open aria-label="Open je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="cnt2"></b></button>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap hero__top">
+  <div class="hero__zone" aria-hidden="true"></div>
+  <div class="wrap hero__in">
     <div>
       <span class="lbl" data-in style="--d:0">Hoeve-ijs · Lievegem</span>
       <h1><span class="ln"><span>IJs van eigen melk,</span></span><span class="ln"><span>met <em>bessen van hier.</em></span></span></h1>
+      <div data-in style="--d:3">
+        <p>Melk van onze koeien en fruit van eigen kweek. Haal je ijs of ijstaart af op de hoeve, of proef in de zomer op het terras.</p>
+        <div class="hero__btns"><a class="btn" href="#shop">Bestel online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#taarten">Bekijk de ijstaarten</a></div>
+        <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJh6ZbbAJlw0cRRN9EWBiySFM" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>24 reviews op Google</small></span></a>
+      </div>
     </div>
-    <div data-in style="--d:3">
-      <p>Melk van de koeien op de hoeve en vruchten van eigen kweek, daar begint ons ambachtelijk ijs. Proef in de zomer op ons terras, of bestel je smaak of ijstaart online.</p>
-      <div class="hero__btns"><a class="btn" href="https://hoevefreline.be/webshop/" target="_blank" rel="noopener">Bestel online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#taarten">Bekijk de ijstaarten</a></div>
-      <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJh6ZbbAJlw0cRRN9EWBiySFM" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>24 reviews op Google</small></span></a>
+    <div class="hero__art">
+      <figure class="disc"><img src="img/taartbloem.webp" alt="Een ronde ijstaart van bovenaf, met witte bolletjes, rode bessen en eetbare bloemen" width="1600" height="1581" fetchpriority="high"></figure>
+      <figure class="berry" data-in style="--d:6"><img src="img/frambozen.webp" alt="Rijpe frambozen aan de struik op de hoeve" width="1600" height="1067"><figcaption>Van onze struiken</figcaption></figure>
     </div>
-  </div>
-  <div class="row">
-    <figure class="r1"><img src="img/struiken.webp" alt="Frambozenstruiken op de hoeve, met een witte tent erachter" width="1350" height="1800"><figcaption>Op de hoeve</figcaption></figure>
-    <figure class="r2"><img src="img/hoorntje.webp" alt="Een hoorntje met roze ijs, met de wei op de achtergrond" width="1338" height="1387" fetchpriority="high"><figcaption>Op het terras</figcaption></figure>
-    <figure class="r3"><img src="img/taartbloem.webp" alt="Een ijstaart met witte bolletjes, rode bessen en eetbare bloemen" width="1600" height="1581"><figcaption>IJstaart</figcaption></figure>
   </div>
 </section>
 
@@ -422,30 +548,24 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-
         <li><div><b>Afhalen op de hoeve</b><span>Koudekeuken 8 in Lievegem.</span></div></li>
       </ol>
       <blockquote class="quote" data-rv><p>ijstaart besteld voor kerstavond. pluspunt was dat ik vroeg voor ijs bereid zonder eieren en dat was geen probleem. En ze was super lekker.Een aanrader .</p><div class="by"><b>Sabine Rondas</b> · getuigenis op de website</div></blockquote>
-      <a class="btn" href="https://hoevefreline.be/webshop/" target="_blank" rel="noopener" data-rv>Bestel je ijstaart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#shop" data-f="taart" data-rv>Bestel je ijstaart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
-<section class="sec sp" id="schepijs">
-  <div class="wrap sp__grid">
-    <div>
-      <span class="lbl" data-rv>Schepijs en frisco's</span>
-      <h2 class="h2"><span class="ln"><span>Een liter mee,</span></span><span class="ln"><span>of een potje.</span></span></h2>
-      <p class="lead" data-rv>Al ons ijs maken we ambachtelijk, met pure ingrediënten. Schepijs krijg je in dozen van 1 liter of in potjes van 120 ml, en er zijn ook frisco's.</p>
-      <div class="smaak" data-st><span>Vanille</span><span>Aardbei</span><span>Blauwbes</span><span>Bosvruchten</span><span>Yoghurt kers</span><span>Frambozensorbet</span><span>Bramensorbet</span><span>Rode jeneverbessorbet</span></div>
-      <div class="pots" data-st>
-        <div><b>€ 2,50</b><span>een potje van 120 ml</span></div>
-        <div><b>€ 9</b><span>een doos van 1 liter</span></div>
-      </div>
+<section class="sec sh" id="shop">
+  <div class="wrap">
+    <div class="sh__head">
+      <div><span class="lbl" data-rv>Webshop</span>
+      <h2 class="h2"><span class="ln"><span>Bestel online,</span></span><span class="ln"><span>haal af op de hoeve.</span></span></h2></div>
+      <p class="lead" data-rv>Kies je ijstaart, schepijs of iets voor de feesttafel. Je haalt alles af op de hoeve, Koudekeuken 8 in Lievegem.</p>
     </div>
-    <div>
-      <figure class="sp__img" data-clip><img src="img/toog.webp" alt="IJsbakken in de toog met vanille, framboos, bosvruchten en meer" loading="lazy" width="1600" height="1200"></figure>
-      <div class="eind" data-rv>
-        <div><small>Eindejaar</small><h3>Feestbestellingen afhalen op 24/12 en 31/12</h3><p>Van 9u tot 12u en van 13u tot 16u. Voor 24/12 bestel je tot en met 19/12, voor 31/12 tot en met 26/12.</p></div>
-        <a class="btn" href="https://hoevefreline.be/webshop/" target="_blank" rel="noopener">Bekijk de folder</a>
-      </div>
+    <div class="sh__bar">
+      <div class="flt" role="group" aria-label="Soort" id="flt"><button type="button" data-f="all" aria-pressed="true">Alles</button><button type="button" data-f="taart" aria-pressed="false">IJstaarten</button><button type="button" data-f="schep" aria-pressed="false">Schepijs</button><button type="button" data-f="feest" aria-pressed="false">Feest</button><button type="button" data-f="frisco" aria-pressed="false">Frisco's</button></div>
+      <button type="button" class="cartbtn" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Mandje <b id="cnt">0</b></button>
     </div>
+    <div class="cats2" id="cats2"></div>
+    <p class="sh__note">Lactosevrij of zonder toegevoegde suikers? Die smaken vind je bij het schepijs.</p>
   </div>
 </section>
 
@@ -516,7 +636,48 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-
     <div class="foot__bottom"><span>© 2026 Hoeve Freline · BTW BE 0729.742.777</span><span>Foto's: Hoeve Freline</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32477084701">Bellen</a><a class="go" href="https://hoevefreline.be/webshop/" target="_blank" rel="noopener">Webshop</a></nav>
+<div class="ov" id="ov"></div>
+<aside class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dh" aria-hidden="true">
+  <div class="drw__h"><h3 id="dh" tabindex="-1">Je mandje</h3><button type="button" class="x" id="dx" aria-label="Sluit het mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dst" id="dst" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="drw__b" id="db">
+    <div class="vw" data-v="1"><div id="lines"></div></div>
+    <div class="vw" data-v="2" hidden>
+      <div class="pick"><b>Afhalen op de hoeve</b>Koudekeuken 8, 9950 Lievegem</div>
+      <h4>Welke dag?</h4><div class="dl" id="dl"></div><p class="hnote" id="dnote"></p>
+      <h4>Hoe laat?</h4><div class="tl2" id="tl2"></div>
+    </div>
+    <div class="vw" data-v="3" hidden>
+      <form id="cf" novalidate onsubmit="return false">
+        <label class="field"><span>Voornaam en naam</span><input type="text" id="cn" autocomplete="name" required><em class="err">Vul je naam even in.</em></label>
+        <label class="field"><span>Gsm</span><input type="tel" id="ct" autocomplete="tel" inputmode="tel" required><em class="err">Vul je gsm-nummer in.</em></label>
+        <label class="field"><span>E-mail</span><input type="email" id="ce" autocomplete="email" required><em class="err">Vul een geldig mailadres in.</em></label>
+        <label class="field"><span>Nog iets dat we moeten weten?</span><textarea id="co" rows="3" placeholder="Bijvoorbeeld het opschrift voor je frisco's, of een allergie"></textarea></label>
+      </form>
+    </div>
+    <div class="vw" data-v="4" hidden>
+      <h4>Hoe wil je betalen?</h4>
+      <div class="pay" id="pay"><button type="button" data-p="Betalen bij afhalen" aria-pressed="false"><i></i>Betalen bij afhalen</button><button type="button" data-p="Online met Bancontact" aria-pressed="false"><i></i>Online met Bancontact</button></div>
+      <h4>Je bestelling</h4><dl class="sum2" id="sum2"></dl>
+    </div>
+    <div class="vw done" data-v="5" hidden>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h4>Bedankt, je bestelling staat genoteerd.</h4>
+      <span class="nr" id="onr"></span>
+      <dl class="sum2" id="osum" style="margin-top:16px"></dl>
+      <p id="onx"></p>
+      <button type="button" class="btn" id="more" style="margin-top:20px">Verder kijken</button>
+      <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+    </div>
+  </div>
+  <div class="drw__f" id="df">
+    <div class="tot"><span>Totaal</span><b id="tot">€ 0,00</b></div>
+    <div class="fbt"><button type="button" class="bk2" id="dback" hidden>Terug</button><button type="button" class="btn" id="dnext">Afrekenen</button></div>
+    <p class="why" id="why" aria-live="polite"></p>
+  </div>
+</aside>
+<button type="button" class="fcart" id="fcart" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span id="fct">Mandje</span></button>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32477084701">Bellen</a><a class="go" href="#shop">Bestel online</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -631,6 +792,107 @@ ready(()=>{
   sb.forEach(b=>b.addEventListener('click',()=>setS(b.dataset.s)));
   const m=new Date().getMonth()+1;setS(m===5?'m':(m>=6&&m<=9?'z':'w'));
   document.querySelectorAll('[data-pre]').forEach(a=>a.addEventListener('click',()=>{const c=[...document.querySelectorAll('#waar input')].find(x=>x.value===a.dataset.pre);if(c)c.checked=true}));
+})();
+
+/* webshop */
+(function(){
+  const $=id=>document.getElementById(id);const root=$('cats2');if(!root)return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const eur=n=>'€ '+n.toFixed(2).replace('.',',');
+  const P5=[['4 personen',16,'4 pers.'],['6 personen',24,'6 pers.'],['8 personen',32,'8 pers.'],['10 personen',40,'10 pers.'],['12 personen',48,'12 pers.']];
+  const FL=['Vanille','Aardbei','Banaan','Blauwbes','Bosvruchten','Bramensorbet','Chocolade','Citroensorbet','Cuberdon','Frambozensorbet','Karamel','Kiwi','Mokka','Pistache','Rode jeneverbessorbet','Speculoos','Stracciatella','Witte chocolade','Yoghurt-blauwbes','Yoghurt kers','Lactosevrij','Zonder toegevoegde suikers'];
+  const C=[
+   {k:'taart',t:'IJstaarten',img:'bessentaart',w:960,h:904,alt:'Een ijstaart vol frambozen, bramen en blauwe bessen',p:'Per aantal personen, van € 16 voor 4 tot € 48 voor 12.',tag:'Afhalen op 24/12 of 31/12',dated:1,items:[
+     {n:'Framboos en vanille',d:'Framboossorbet en vanille-ijs, afgewerkt met ganache van pure chocolade.',o:P5},
+     {n:'Chocolade en mokka',d:'Chocolade- en mokka-ijs onder een laag meringue.',o:P5},
+     {n:'Chocolade en praliné',d:'Praliné- en chocolade-ijs, afgewerkt met meringue.',o:P5},
+     {n:'Karamel en walnoten',d:'Walnoten en karamel, afgewerkt met chocoladeganache.',o:P5},
+     {n:'Stracciatella en bramensorbet',d:'Stracciatella-ijs en bramensorbet, afgewerkt met meringue.',o:P5},
+     {n:'Vanille en speculoos',d:'Vanille- en speculoosijs, afgewerkt met chocoladeganache.',o:P5}]},
+   {k:'schep',t:'Schepijs',img:'toog',w:1600,h:1200,alt:'IJsbakken in de toog met verschillende smaken',p:'Huisbereid met verse hoevemelk. In een potje van 120 ml of een doos van 1 liter.',items:[
+     {n:'Schepijs',d:'Kies je smaak en de grootte.',fl:FL,o:[['Potje 120 ml',2.5],['Doos 1 liter',9]]}]},
+   {k:'feest',t:'Feest',img:'feest',w:1600,h:1067,alt:'Een feestelijke ijstaart met blauwe bessen en een plaatje Prettige Feestdagen',p:'Voor op de eindejaarstafel.',tag:'Afhalen op 24/12 of 31/12',dated:1,items:[
+     {n:'1 persoonstaartjes',d:'Vier smaken, ook samen in een gezelschapsbox.',o:[['Karamel met ganache',4.2],['Banaan en stracciatella',4.2],['Cuberdon en speculoos',4.2],['Framboos en vanille',4.2],['Gezelschapsbox (4 taartjes)',16]]},
+     {n:'Feestglaasjes',d:'Een glaasje voor op je feesttafel.',o:[['Chocolade en yoghurt-blauwbes',4.2],['Citroen en framboos met meringue',4.2],['Citroen en framboos, zonder toegevoegde suikers',4.2]]},
+     {n:'Gnoom',d:'Vanille-ijs met fruitspiegel.',o:[['Per stuk',4.2]]},
+     {n:'Chocolade en framboos',d:'Vanille- en chocolade-ijs zonder toegevoegde suikers, met een chocoladeband en frambozen.',o:[['Per stuk',4.2]]},
+     {n:"Feestfrisco's",d:"Drie frisco's, om te geven of voor jezelf.",o:[['Met framboossorbet',8.5],['Met vanille-ijs',8.5]]}]},
+   {k:'frisco',t:"Frisco's",img:'friscos',w:1600,h:900,alt:"Huisgemaakte frisco's met chocolade en witte strepen",p:'Huisgemaakt, op basis van chocolade en vanille-ijs.',items:[
+     {n:"Gepersonaliseerde frisco's",d:'Met jouw opschrift. Zet de tekst bij de opmerking als je afrekent.',o:[['Vanille, per stuk',2.8]]}]}];
+  /* producten tekenen */
+  const st=[];let id=0;
+  root.innerHTML=C.map(c=>'<article class="cat" data-c="'+c.k+'"><div class="cat__side"><figure><img src="img/'+c.img+'.webp" alt="'+c.alt+'" width="'+c.w+'" height="'+c.h+'" loading="lazy"></figure><h3>'+c.t+'</h3><p>'+c.p+'</p>'+(c.tag?'<span class="tag">'+c.tag+'</span>':'')+'</div><div class="prods">'+c.items.map(it=>{const i=id++;st[i]={c,it,o:0,f:it.fl?0:null,q:1};
+     return '<div class="prod" data-i="'+i+'"><div><h4>'+it.n+'</h4><p class="d">'+it.d+'</p>'+(it.fl?'<div class="ch ch--fl" role="group" aria-label="Smaak">'+it.fl.map((f,j)=>'<button type="button" data-fl="'+j+'" aria-pressed="'+(j===0)+'">'+f+'</button>').join('')+'</div>':'')+(it.o.length>1?'<div class="ch" role="group" aria-label="Keuze">'+it.o.map((o,j)=>'<button type="button" data-o="'+j+'" aria-pressed="'+(j===0)+'">'+(o[2]||o[0])+'</button>').join('')+'</div>':'')+'</div><div class="buy"><span class="pr">'+eur(it.o[0][1])+'</span><div class="row2"><span class="qty"><button type="button" data-q="-1" aria-label="Eén minder">−</button><span aria-live="polite">1</span><button type="button" data-q="1" aria-label="Eén meer">+</button></span><button type="button" class="add">In mandje</button></div></div></div>'}).join('')+'</div></article>').join('');
+  const prow=i=>root.querySelector('.prod[data-i="'+i+'"]');
+  const optOk=(S,j)=>!(S.it.fl&&S.it.fl[S.f]==='Yoghurt kers'&&S.it.o[j][0].startsWith('Potje'));
+  const drawP=i=>{const S=st[i],r=prow(i);if(!optOk(S,S.o))S.o=1;
+    r.querySelectorAll('[data-o]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.o===S.o);b.disabled=!optOk(S,+b.dataset.o)});
+    r.querySelectorAll('[data-fl]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fl===S.f));
+    r.querySelector('.pr').textContent=eur(S.it.o[S.o][1]*S.q);r.querySelector('.qty span').textContent=S.q;r.querySelector('[data-q="-1"]').disabled=S.q<=1};
+  root.addEventListener('click',e=>{const r=e.target.closest('.prod');if(!r)return;const i=+r.dataset.i,S=st[i];const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.o!=null)S.o=+b.dataset.o;else if(b.dataset.fl!=null)S.f=+b.dataset.fl;else if(b.dataset.q)S.q=Math.max(1,Math.min(50,S.q+ +b.dataset.q));
+    else if(b.classList.contains('add')){addCart(S);b.classList.add('ok');b.textContent='In je mandje';setTimeout(()=>{b.classList.remove('ok');b.textContent='In mandje'},1400);S.q=1}
+    drawP(i)});
+  /* filter */
+  const setF=f=>{$('flt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+    root.querySelectorAll('.cat').forEach(c=>{const on=f==='all'||c.dataset.c===f;c.hidden=!on;c.classList.remove('enter');if(on&&!still){void c.offsetWidth;c.classList.add('enter')}})};
+  $('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.f)});
+  document.querySelectorAll('a[data-f]').forEach(a=>a.addEventListener('click',()=>setF(a.dataset.f)));
+  /* mandje */
+  const cart=[];
+  const addCart=S=>{const label=[S.it.fl?S.it.fl[S.f]:null,S.it.o.length>1||S.it.fl?S.it.o[S.o][0]:null].filter(Boolean).join(', ');const key=S.it.n+'|'+label;
+    const ex=cart.find(x=>x.key===key);if(ex)ex.q+=S.q;else cart.push({key,n:S.it.fl?'Schepijs '+S.it.fl[S.f].toLowerCase():S.it.n,l:S.it.fl?S.it.o[S.o][0]:label,p:S.it.o[S.o][1],q:S.q,dated:!!S.c.dated});
+    upd(true)};
+  const total=()=>cart.reduce((a,x)=>a+x.p*x.q,0);const count=()=>cart.reduce((a,x)=>a+x.q,0);
+  const upd=bump=>{const n=count();$('cnt').textContent=n;$('cnt2').textContent=n||'';$('fct').textContent='Mandje · '+n+' · '+eur(total());$('fcart').classList.toggle('on',n>0&&!D.open);
+    if(bump)document.querySelectorAll('.cartbtn,.fcart').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')});$('tot').textContent=eur(total());if(D.open&&D.v===1)drawLines();sync()};
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const drawLines=()=>{$('lines').innerHTML=cart.length?cart.map((x,i)=>'<div class="ci"><div><b>'+esc(x.n)+'</b>'+(x.l?'<small>'+esc(x.l)+'</small>':'')+'</div><span class="pr">'+eur(x.p*x.q)+'</span><div class="row2"><span class="qty"><button type="button" data-cq="-1" data-ci="'+i+'" aria-label="Eén minder"'+(x.q<=1?' disabled':'')+'>−</button><span>'+x.q+'</span><button type="button" data-cq="1" data-ci="'+i+'" aria-label="Eén meer">+</button></span><button type="button" class="rm" data-rm="'+i+'">Verwijder</button></div></div>').join(''):'<p class="empty">Je mandje is nog leeg.</p>'};
+  $('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm!=null)cart.splice(+b.dataset.rm,1);else if(b.dataset.cq){const x=cart[+b.dataset.ci];x.q=Math.max(1,x.q+ +b.dataset.cq)}drawLines();upd()});
+  /* afhalen */
+  const MN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],DN=['zo','ma','di','wo','do','vr','za'],DL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  const hrs=d=>{const m=d.getMonth(),w=d.getDay();if(m===4)return(w===6||w===0)?[13.5,18]:null;if(m>=5&&m<=8)return(w===3||w===6||w===0)?[13.5,18]:null;return(w>=2&&w<=6)?[13.5,17]:null};
+  const fT=h=>{const a=Math.floor(h),m=Math.round((h-a)*60);return a+'u'+(m?m:'')};
+  const t0=new Date();t0.setHours(0,0,0,0);const Y=t0.getMonth()===11?t0.getFullYear():t0.getFullYear()-(t0.getMonth()<1?1:0);
+  const dated=()=>cart.some(x=>x.dated);
+  const days=()=>{if(dated()){const y=t0.getMonth()===11?t0.getFullYear():t0.getFullYear();return[[new Date(y,11,24),new Date(y,11,19)],[new Date(y,11,31),new Date(y,11,26)]].map(([d,last])=>({d,ok:t0<=last,sub:'bestellen tot '+last.getDate()+'/12',h:[9,10,11,13,14,15]}))}
+    const o=[];const d=new Date(t0);while(o.length<9){d.setDate(d.getDate()+1);const h=hrs(d);if(h){const sl=[];for(let t=h[0];t<=h[1]-.5;t+=.5)sl.push(t);o.push({d:new Date(d),ok:true,sub:MN[d.getMonth()].slice(0,3),h:sl})}}return o};
+  const O={day:null,time:null,pay:null};let DS=[];
+  const drawDays=()=>{DS=days();if(O.day!=null&&(!DS[O.day]||!DS[O.day].ok)){O.day=null;O.time=null}
+    $('dl').innerHTML=DS.map((x,i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+(O.day===i)+'"'+(x.ok?'':' disabled')+'>'+DN[x.d.getDay()]+' '+x.d.getDate()+'/'+(x.d.getMonth()+1)+'<small>'+x.sub+'</small></button>').join('');
+    $('dnote').textContent=dated()?'IJstaarten en feestbestellingen haal je af op 24 of 31 december, tussen 9u en 12u of tussen 13u en 16u.':'Het winkeltje is open van dinsdag tot zaterdag, 13u30 tot 17u (oktober tot april).';drawTimes()};
+  const drawTimes=()=>{const x=O.day!=null?DS[O.day]:null;$('tl2').innerHTML=x?x.h.map(t=>'<button type="button" data-t="'+t+'" aria-pressed="'+(O.time===t)+'">'+fT(t)+'</button>').join(''):'<p class="hnote" style="grid-column:1/-1;margin:0">Kies eerst een dag.</p>'};
+  $('dl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(O.day!==+b.dataset.d)O.time=null;O.day=+b.dataset.d;drawDays();sync()});
+  $('tl2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;O.time=+b.dataset.t;drawTimes();sync()});
+  const F={n:$('cn'),t:$('ct'),e:$('ce'),o:$('co')};
+  const V={n:()=>F.n.value.trim().length>1,t:()=>F.t.value.replace(/\D/g,'').length>=9,e:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.e.value.trim())};
+  ['n','t','e'].forEach(k=>{F[k].addEventListener('input',()=>{if(V[k]())F[k].parentElement.classList.remove('bad');sync()});F[k].addEventListener('blur',()=>F[k].parentElement.classList.toggle('bad',!V[k]()&&F[k].value!==''))});
+  $('pay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;O.pay=b.dataset.p;$('pay').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sync()});
+  const when=()=>{const x=DS[O.day];return DL[x.d.getDay()]+' '+x.d.getDate()+' '+MN[x.d.getMonth()]+' om '+fT(O.time)};
+  const sumRows=()=>[['Bestelling',cart.map(x=>x.q+' x '+x.n+(x.l?' ('+x.l+')':'')).join('<br>')],['Afhalen',esc(when())+'<br>Koudekeuken 8, Lievegem'],['Naam',esc(F.n.value.trim())],['Gsm',esc(F.t.value.trim())],['E-mail',esc(F.e.value.trim())]].concat(F.o.value.trim()?[['Opmerking',esc(F.o.value.trim())]]:[]).concat(O.pay?[['Betalen',O.pay]]:[]).concat([['Totaal',eur(total())]]).map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+  /* lade */
+  const D={open:false,v:1,from:null};
+  const ready=v=>v===1?cart.length>0:v===2?O.day!=null&&O.time!=null:v===3?V.n()&&V.t()&&V.e():v===4?!!O.pay:true;
+  const why={1:'Je mandje is nog leeg.',2:'Kies een dag en een uur.',3:'Vul je naam, gsm en e-mail in.',4:'Kies hoe je wil betalen.'};
+  const lbl={1:'Afrekenen',2:'Verder naar je gegevens',3:'Verder naar betalen',4:'Plaats je bestelling'};
+  const ttl={1:'Je mandje',2:'Afhalen',3:'Je gegevens',4:'Betalen',5:'Gelukt'};
+  const sync=()=>{const ok=ready(D.v);$('dnext').disabled=!ok;$('why').textContent=ok?'':why[D.v]||''};
+  const view=v=>{D.v=v;if(v===1)drawLines();if(v===2)drawDays();if(v===4)$('sum2').innerHTML=sumRows();
+    if(v===5){$('onr').textContent='Bestelnummer FR-'+String(Date.now()%100000).padStart(5,'0');$('osum').innerHTML=sumRows();$('onx').textContent='Je krijgt een bevestiging per mail op '+F.e.value.trim()+'. Tot op de hoeve!'}
+    document.querySelectorAll('#drw .vw').forEach(x=>{const on=+x.dataset.v===v;x.hidden=!on;x.classList.remove('enter');if(on&&!still){void x.offsetWidth;x.classList.add('enter')}});
+    $('dh').textContent=ttl[v];$('dst').querySelectorAll('span').forEach((x,i)=>x.classList.toggle('on',i<Math.min(v,4)));$('dst').style.visibility=v===5?'hidden':'';
+    $('df').hidden=v===5;$('dback').hidden=v===1;$('dnext').textContent=lbl[v]||'';$('db').scrollTop=0;sync();$('dh').focus({preventScroll:true})};
+  const open=from=>{D.open=true;D.from=from||null;$('drw').classList.add('on');$('drw').setAttribute('aria-hidden','false');$('ov').classList.add('on');document.body.classList.add('lock');if(window.__lenis)window.__lenis.stop();
+    if(D.v===5){}else view(D.v);upd()};
+  const close=()=>{D.open=false;$('drw').classList.remove('on');$('drw').setAttribute('aria-hidden','true');$('ov').classList.remove('on');document.body.classList.remove('lock');if(window.__lenis)window.__lenis.start();
+    if(D.v===5){cart.length=0;O.day=O.time=O.pay=null;Object.values(F).forEach(f=>f.value='');$('pay').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));D.v=1}
+    upd();if(D.from)D.from.focus()};
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b)));
+  $('dx').onclick=close;$('ov').onclick=close;$('more').onclick=close;
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open)close();if(e.key==='Tab'&&D.open){const f=[...$('drw').querySelectorAll('button:not([disabled]):not([hidden]),input,textarea')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  $('dnext').onclick=()=>{if(!ready(D.v)){if(D.v===3)['n','t','e'].forEach(k=>F[k].parentElement.classList.toggle('bad',!V[k]()));return}view(D.v+1)};
+  $('dback').onclick=()=>view(D.v-1);
+  upd();
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
