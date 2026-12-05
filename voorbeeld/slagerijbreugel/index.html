@@ -192,23 +192,28 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
 .menu{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px;--bg:var(--cheese);--fg:var(--char);--btn-hover:#f0c260}
 
-/* hero: tekst rechts, de toog links */
-.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--char);color:var(--cream)}
-.hero__img{position:absolute;inset:0;overflow:hidden}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:30% 40%}
-.js .hero__img img{transform:scale(1.1);transition:transform 2.6s var(--ease)}
-.js .hero.in .hero__img img{transform:scale(1.02)}
-.hero__veil{position:absolute;inset:0;background:linear-gradient(270deg,rgba(26,20,17,.92) 0,rgba(26,20,17,.8) 30%,rgba(26,20,17,.3) 52%,rgba(26,20,17,0) 66%),linear-gradient(180deg,rgba(26,20,17,.55) 0,rgba(26,20,17,0) 170px),linear-gradient(0deg,rgba(26,20,17,.35) 0,rgba(26,20,17,0) 30%)}
-.hero__in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding-top:var(--nav,88px);padding-bottom:clamp(44px,8vh,90px)}
-.hero__box{width:min(720px,50%)}
-.hero .lbl{color:var(--cheese)}
-.hero h1{font-size:clamp(52px,5.6vw,100px);font-weight:900;margin-top:22px;line-height:.88}
+/* hero: grote kop over de breedte, de toog eronder ingezet */
+.top{color:var(--ink)}.top.is-scrolled{color:var(--cream)}
+.hero{position:relative;background:var(--cream);color:var(--ink);height:clamp(680px,calc(100svh - 24px),940px);padding-top:calc(var(--nav,88px) + 18px);display:flex;flex-direction:column;overflow:hidden}
+.hero__top{container-type:inline-size}
+.hero .lbl{color:var(--ox)}
+.hero h1{font-size:min(9.6cqi,150px);font-weight:900;line-height:.86;margin-top:20px;letter-spacing:.002em}
 .hero h1 .ln>span{white-space:nowrap}
-.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.58;margin-top:26px;color:rgba(244,239,230,.86)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .btn{--bg:var(--cheese);--fg:var(--char);--btn-hover:#f0c260}
-.hero .btn--ghost{--bg:transparent;--fg:var(--cream);border-color:rgba(244,239,230,.45)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;text-decoration:none;font-size:14px}
+.hero h1 .ln:last-child>span{color:var(--ox)}
+.hero__row{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,100px);margin-top:clamp(22px,3.4vh,40px)}
+.hero__txt{padding-top:4px}
+.hero p{font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.6;color:var(--mute);max-width:27em}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .btn--ghost{--bg:transparent;--fg:var(--ink);border-color:rgba(30,27,24,.3)}
+.hero__pic{position:relative;min-height:260px}
+.hero__frame{position:absolute;inset:0;border-radius:6px 6px 0 0;overflow:hidden;background:var(--cream2);--clip-r:6px;--clip-from:0 0 100% 0}
+.hero__frame img{width:100%;height:100%;object-fit:cover;object-position:38% 32%}
+.hero__inset{position:absolute;z-index:2;left:clamp(-150px,-8vw,-70px);bottom:clamp(30px,5vh,56px);width:clamp(170px,15vw,240px);aspect-ratio:1;border:8px solid var(--cream);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,27,24,.55)}
+.hero__inset img{width:100%;height:100%;object-fit:cover}
+.js .hero__inset{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1.3s var(--ease);transition-delay:1s}
+.js .in .hero__inset{opacity:1;transform:none}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;text-decoration:none;font-size:14px;color:inherit}
+.gl .g{box-shadow:0 2px 12px rgba(0,0,0,.1)}
 .gl .g{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .gl svg{width:19px;height:19px}
 .gl b{font-weight:700;font-size:17px}
@@ -240,29 +245,141 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
 .hours li:last-child{border:0}
 .hours li.today{font-weight:700;color:var(--ox)}
 
-/* bestellen en leveren */
-.lv{background:var(--char);color:var(--cream)}
-.lv .lbl{color:var(--cheese)}
-.lv .lead{color:rgba(244,239,230,.72)}
-.lv__head{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:end}
-.lv__head .lead{margin-top:0}
-.route{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(50px,6vw,84px);border-top:1px solid rgba(244,239,230,.18);position:relative}
-.route::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--cheese);transform-origin:left;transform:scaleX(var(--r,0))}
-.route li{padding:30px 30px 34px 0}
-.route li+li{padding-left:30px;border-left:1px solid rgba(244,239,230,.12)}
-.route .n{font:900 60px/1 var(--display);color:var(--cheese)}
-.route h3{font-size:36px;margin-top:10px}
-.route p{margin-top:10px;color:rgba(244,239,230,.75);font-size:15.5px;max-width:22em}
-.zones{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,5vw,80px);margin-top:clamp(40px,5vw,70px);padding:clamp(24px,3vw,40px);background:#2a2622;border-radius:4px}
-.zones h3{font-size:40px}
-.zones p{margin-top:12px;color:rgba(244,239,230,.72);font-size:15.5px}
-.zones ul{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.zones li{padding:10px 14px;border:1px solid rgba(244,239,230,.22);border-radius:4px;font-size:15px}
-.fest{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;margin-top:20px;padding:24px 28px;background:var(--cheese);color:var(--char);border-radius:4px}
-.fest b{font:900 54px/.85 var(--display);text-transform:uppercase}
-.fest p{font-size:15.5px;max-width:42em}
-.fest p strong{display:block;font-size:17px;margin-bottom:2px}
-.fest .btn{--bg:var(--char);--fg:var(--cream);--btn-hover:#3a342e}
+/* online bestellen: eigen shop */
+.shop{background:var(--char);color:var(--cream)}
+.shop .lbl{color:var(--cheese)}
+.shop__head{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:end}
+.shop__head .lead{margin-top:0;color:rgba(244,239,230,.72)}
+.shop__info{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:22px;font-size:14.5px;color:rgba(244,239,230,.62)}
+.shop__info b{color:var(--cream);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(40px,5vw,64px)}
+.tabs button{min-height:46px;padding:0 20px;border:1.5px solid rgba(244,239,230,.22);border-radius:4px;font:800 19px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--cream);transition:background-color .25s var(--ease),color .25s,border-color .25s}
+.tabs button[aria-pressed="true"]{background:var(--cheese);border-color:var(--cheese);color:var(--char)}
+.tabs button:focus-visible{outline:2px solid var(--cheese);outline-offset:3px}
+@media (hover:hover){.tabs button:not([aria-pressed="true"]):hover{border-color:var(--cheese)}}
+.tabs small{font:600 12px/1 var(--text);margin-left:6px;opacity:.6}
+.shop__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,4vw,64px);margin-top:28px;align-items:start}
+.shop__pic{position:sticky;top:100px;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:#2a2622}
+.shop__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.shop__pic img.on{opacity:1;transform:none}
+.shop__pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;font-size:14px;color:rgba(244,239,230,.9);background:linear-gradient(0deg,rgba(20,17,15,.75),rgba(20,17,15,0))}
+.plist{min-width:0}
+.plist[hidden]{display:none}
+.plist .sub{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--cheese)}
+.plist .sub h3{font-size:34px;font-weight:800}
+.plist .sub span{font-size:14px;color:rgba(244,239,230,.6)}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(244,239,230,.12)}
+.pi h4{font:800 23px/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.pi p{margin-top:5px;font-size:14.5px;line-height:1.5;color:rgba(244,239,230,.66);max-width:34em}
+.pi .tg{display:inline-block;margin-top:8px;font:600 11.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--cheese)}
+.pi__r{display:flex;align-items:center;gap:18px;justify-content:flex-end}
+.pi__p{text-align:right;white-space:nowrap}
+.pi__p b{display:block;font:800 26px/1 var(--display);color:var(--cheese)}
+.pi__p small{font-size:12.5px;color:rgba(244,239,230,.55)}
+.add{min-width:132px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:4px;background:var(--cream);color:var(--char);font-weight:700;font-size:14.5px;transition:background-color .25s,transform .2s var(--ease)}
+.add:hover{background:#fff}
+.add:active{transform:scale(.97)}
+.add:focus-visible,.qs button:focus-visible{outline:2px solid var(--cheese);outline-offset:2px}
+.add svg{width:16px;height:16px}
+.qs{min-width:132px;display:inline-grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:46px;border:1.5px solid var(--cheese);border-radius:4px;color:var(--cream)}
+.qs button{height:44px;font-size:20px;line-height:1;color:var(--cream)}
+.qs button:hover{background:rgba(244,239,230,.08)}
+.qs output{text-align:center;font-weight:700;font-size:14px;white-space:nowrap}
+.pi .opt{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:14.5px;color:rgba(244,239,230,.78);margin-top:-2px}
+.pi .opt input{width:20px;height:20px;accent-color:var(--cheese)}
+.pi.inb{background:linear-gradient(90deg,rgba(227,173,60,.08),rgba(227,173,60,0))}
+.cartbtn{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:14px;min-height:58px;padding:0 22px 0 18px;border-radius:999px;background:var(--cheese);color:var(--char);font-weight:700;font-size:15.5px;box-shadow:0 20px 40px -16px rgba(0,0,0,.55);transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .5s var(--ease),opacity .3s}
+.cartbtn.on{transform:none;opacity:1;pointer-events:auto}
+.cartbtn i{font-style:normal;min-width:26px;height:26px;border-radius:13px;background:var(--char);color:var(--cream);display:grid;place-items:center;font-size:13px;padding:0 7px}
+.cartbtn svg{width:22px;height:22px}
+.cartbtn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.dr{position:fixed;inset:0;z-index:80;visibility:hidden}
+.dr.open{visibility:visible}
+.dr__veil{position:absolute;inset:0;background:rgba(18,15,13,.55);opacity:0;transition:opacity .35s var(--ease)}
+.dr.open .dr__veil{opacity:1}
+.dr__panel{position:absolute;top:0;right:0;bottom:0;width:min(470px,100%);background:var(--cream);color:var(--ink);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:-30px 0 60px -30px rgba(0,0,0,.5)}
+.dr.open .dr__panel{transform:none}
+.dr__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dr__top h2{font-size:34px;font-weight:800;outline:none}
+.dr__x{width:44px;height:44px;display:grid;place-items:center;border-radius:4px}
+.dr__x:hover{background:var(--cream2)}
+.dr__x:focus-visible{outline:2px solid var(--ox);outline-offset:2px}
+.dr__x svg{width:22px;height:22px}
+.dsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px 24px 0}
+.dsteps span{font:600 12.5px/1.2 var(--text);color:var(--mute);padding-bottom:10px;border-bottom:3px solid var(--line)}
+.dsteps span.on{color:var(--ink);border-color:var(--ox)}
+.dsteps span.ok{color:var(--ink);border-color:var(--cheese)}
+.dr__body{flex:1;overflow:auto;padding:8px 24px 24px;overscroll-behavior:contain}
+.dst[hidden]{display:none}
+.dst.enter{animation:pin .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes pin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dst h3{font-size:30px;font-weight:800;margin-top:18px;outline:none}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.empty b{display:block;font:800 30px/1 var(--display);text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.ln2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ln2 h4{font:800 20px/1.1 var(--display);text-transform:uppercase}
+.ln2 small{display:block;color:var(--mute);font-size:13.5px;margin-top:3px}
+.ln2 .lt{font-weight:700;text-align:right;white-space:nowrap}
+.ln2 .qs{border-color:var(--line);color:var(--ink);min-width:124px}
+.ln2 .qs button{color:var(--ink)}
+.ln2 .qs button:hover{background:var(--cream2)}
+.ln2 .rm{justify-self:end;font-size:13.5px;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 4px}
+.ln2 .rm:hover{color:var(--ox)}
+.tot{margin-top:18px}
+.tot div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;color:var(--mute)}
+.tot div.big{margin-top:6px;padding-top:12px;border-top:2px solid var(--ink);color:var(--ink);font-weight:700;font-size:17px}
+.tot div.big b{font:800 30px/1 var(--display)}
+.hint{margin-top:12px;font-size:14px;color:var(--ox)}
+.meth{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.meth label,.chs label,.pay label{position:relative;display:flex}
+.meth input,.chs input,.pay input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.meth span{flex:1;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.meth span b{font:800 21px/1 var(--display);text-transform:uppercase}
+.meth span small{font-size:13px;color:var(--mute);line-height:1.4}
+.meth input:checked+span,.pay input:checked+span{border-color:var(--ox);box-shadow:0 0 0 1px var(--ox)}
+.meth input:focus-visible+span,.chs input:focus-visible+span,.pay input:focus-visible+span{outline:2px solid var(--cheese);outline-offset:2px}
+.grp{margin-top:22px}
+.grp>span,.grp>label>span{display:block;font:600 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chs.t{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chs span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 4px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font-size:14px;font-weight:600;line-height:1.2;text-align:center;transition:background-color .2s,border-color .2s,color .2s}
+.chs span small{font-size:11.5px;font-weight:500;color:var(--mute)}
+.chs input:checked+span{background:var(--ox);border-color:var(--ox);color:var(--cream)}
+.chs input:checked+span small{color:rgba(244,239,230,.8)}
+@media (hover:hover){.chs label:hover span,.meth label:hover span,.pay label:hover span{border-color:var(--ox)}}
+.dnote{margin-top:12px;font-size:13.5px;color:var(--mute)}
+.dr .field{margin-top:14px}
+.dr .field>span{font-size:12px}
+.dr select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--inp-line);border-radius:4px;background:#fff;color:var(--ink)}
+.dr select:focus{outline:none;border-color:var(--ox);box-shadow:0 0 0 4px rgba(94,25,22,.14)}
+.dr .err{color:var(--ox);font-style:normal;font-size:13.5px;margin-top:6px}
+.dr .field.bad .err{display:block}
+.pay{display:grid;gap:8px}
+.pay span{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font-weight:600;font-size:15px}
+.pay span small{font-weight:500;color:var(--mute);font-size:13px}
+.ov{margin-top:22px;padding:16px 18px;background:var(--cream2);border-radius:4px;font-size:14.5px}
+.ov div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.ov div span:last-child{text-align:right}
+.ov div.big{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700}
+.dr__foot{padding:16px 24px 20px;border-top:1px solid var(--line);background:var(--cream)}
+.dr__foot[hidden]{display:none}
+.dr__foot .row{display:flex;align-items:center;gap:12px}
+.dr__foot .bk{min-height:52px;padding:0 14px;border-radius:4px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.dr__foot .bk:hover{background:var(--cream2)}
+.dr__foot .bk[hidden]{display:none}
+.dr__foot .bk svg{width:18px;height:18px}
+.dr__foot .btn{flex:1;min-height:54px}
+.dr__foot .btn[disabled]{--bg:#d9d1c3;--fg:#8a8076;border-color:#d9d1c3;cursor:not-allowed;box-shadow:none}
+.dr__foot .btn[disabled]::before{display:none}
+.dr__foot .why{margin-top:8px;font-size:13.5px;color:var(--mute);min-height:1em}
+.done{padding-top:22px}
+.done .ok{width:56px;height:56px;border-radius:50%;background:var(--ox);color:var(--cream);display:grid;place-items:center}
+.done .ok svg{width:26px;height:26px}
+.done h3{font-size:36px}
+.done>p{margin-top:10px;color:var(--mute);font-size:15px}
+.done .nr{display:inline-block;margin-top:16px;padding:8px 12px;border-radius:4px;background:var(--cheese);font-weight:700;letter-spacing:.06em}
+.done .btn{margin-top:22px;width:100%}
+.done .demo{margin-top:18px;font-size:12.5px;color:var(--mute);text-align:center}
 
 /* catering berekenen */
 .ca{background:var(--ox);color:var(--cream)}
@@ -355,34 +472,39 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
 .foot a{color:var(--cream)}
 .foot__bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:64px;padding-top:24px;border-top:1px solid rgba(244,239,230,.12);font-size:13.5px;color:rgba(244,239,230,.5)}
 
-@media (max-width:1100px){.menu{gap:20px}.menu .hide-m{display:none}.hero__box{width:min(600px,58%)}.extra{grid-template-columns:1fr 1fr}.extra li:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:1100px){.menu{gap:20px}.menu .hide-m{display:none}.hero__row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.shop__grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.extra{grid-template-columns:1fr 1fr}.extra li:nth-child(3){padding-left:0;border-left:0}}
 @media (max-width:860px){
   :root{--nav:70px;--nav-s:62px}
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 18px;font-size:14px}
-  .top{color:var(--ink)}.top.is-scrolled{color:var(--cream)}
-  .hero{height:auto;min-height:0;background:var(--cream);color:var(--ink);display:flex;flex-direction:column}
-  .hero__in{order:1;height:auto;align-items:stretch;padding-top:calc(var(--nav) + 28px);padding-bottom:28px}
-  .hero__box{width:auto}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.6;margin:0 var(--pad);border-radius:4px}
-  .hero__veil{display:none}
-  .hero h1{font-size:clamp(44px,13.6vw,80px)}
-  .hero .lbl{color:var(--ox)}.hero .lbl::before{background:var(--ox)}
-  .hero p{color:var(--mute)}
-  .hero .btn{--bg:var(--ox);--fg:var(--cream);--btn-hover:var(--ox2)}
-  .hero .btn--ghost{--bg:transparent;--fg:var(--ink);border-color:rgba(30,27,24,.35)}
-  .gl .g{box-shadow:0 2px 10px rgba(0,0,0,.1)}
+  .hero{height:auto;padding-top:calc(var(--nav) + 28px)}
+  .hero__row{display:flex;flex-direction:column;gap:32px;margin-top:22px}
+  .hero__pic{aspect-ratio:4/3.4;min-height:0;margin-bottom:0}
+  .hero__frame{border-radius:6px 6px 0 0}
+  .hero__inset{left:auto;right:12px;bottom:-1px;width:34%;border-width:6px;border-bottom-width:0;border-radius:6px 6px 0 0}
   .h2{font-size:clamp(42px,12.4vw,72px)}
-  .wi__grid,.lv__head,.zones,.ca__grid,.jd__top,.ct__grid,.foot__top{grid-template-columns:1fr}
+  .wi__grid,.shop__head,.shop__grid,.ca__grid,.jd__top,.ct__grid,.foot__top{grid-template-columns:1fr}
   .wi__pics{padding-bottom:60px}
-  .route{grid-template-columns:1fr}
-  .route li,.route li+li{padding:24px 0;border-left:0;border-bottom:1px solid rgba(244,239,230,.12)}
-  .fest{grid-template-columns:1fr;gap:12px}
+  .shop__grid{grid-template-columns:1fr}
+  .shop__pic{display:none}
+  .plist .sub{flex-direction:column;align-items:flex-start;gap:6px}
+  .tabs{gap:6px}
+  .tabs button{padding:0 14px;font-size:17px}
+  .pi{grid-template-columns:1fr;gap:12px}
+  .pi__r{justify-content:space-between}
+  .pi__p{text-align:left}
+  .cartbtn{display:none}
+  .dr__panel{top:auto;left:0;width:100%;max-height:92svh;border-radius:14px 14px 0 0;transform:translateY(104%)}
+  .dr__top{padding:16px 18px}
+  .dr__top h2{font-size:28px}
+  .dsteps,.dr__body,.dr__foot{padding-left:18px;padding-right:18px}
+  .chs,.chs.t{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mbar .go.has{background:var(--cheese)}
   .forms{grid-template-columns:1fr}
   .extra{grid-template-columns:1fr}.extra li,.extra li+li{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}
   .ct__list li{grid-template-columns:1fr;gap:2px}
 }
-@media (prefers-reduced-motion:reduce){.js .hero__img img{transform:none}}
+@media (prefers-reduced-motion:reduce){.dr__panel,.dr__veil,.cartbtn,.dst.enter{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -394,25 +516,29 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Slagerij Breugel, naar boven"><b>Breugel</b><small>Slagerij · Tervuren</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
-      <a class="ul" href="#winkel">De winkel</a><a class="ul" href="#leveren">Bestellen</a><a class="ul" href="#catering">Catering</a><a class="ul hide-m" href="#atelier">Atelier</a><a class="ul hide-m" href="#jardin">Zaal Jardin</a>
-      <a class="btn" href="https://webshop.slagerijbreugel.be" target="_blank" rel="noopener">Bestel online</a>
+      <a class="ul" href="#winkel">De winkel</a><a class="ul" href="#bestel">Bestellen</a><a class="ul" href="#catering">Catering</a><a class="ul hide-m" href="#atelier">Atelier</a><a class="ul hide-m" href="#jardin">Zaal Jardin</a>
+      <a class="btn" href="#bestel">Bestel online</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/toog.webp" alt="Een medewerkster in een schort met Breugel erop aan de toog, tussen de kaas en de vleesvitrine" width="2200" height="1464" fetchpriority="high"></figure>
-  <div class="hero__veil" aria-hidden="true"></div>
-  <div class="wrap hero__in"><div class="hero__box">
-    <span class="lbl" data-in style="--d:0">Slager, kaas en traiteur in Tervuren</span>
-    <h1><span class="ln"><span>Vers van de toog,</span></span><span class="ln"><span>tot je hele feest.</span></span></h1>
-    <div data-in style="--d:4">
-      <p>Elke dag vers vlees, charcuterie, huisgemaakte bereidingen en meer dan 100 kazen. En voor je feest: hapjes, buffetten en barbecue, alles vers bereid in ons eigen atelier.</p>
-      <div class="hero__btns"><a class="btn" href="https://webshop.slagerijbreugel.be" target="_blank" rel="noopener">Bestel online <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#catering">Reken je feest uit</a></div>
+  <div class="wrap hero__top">
+    <span class="lbl" data-in style="--d:0">Vlees, kaas en catering</span>
+    <h1><span class="ln"><span>Slagerij en traiteur</span></span><span class="ln"><span>in hartje Tervuren.</span></span></h1>
+  </div>
+  <div class="wrap hero__row">
+    <div class="hero__txt" data-in style="--d:3">
+      <p>Vers vlees, charcuterie en meer dan 100 kazen. Schotels, hapjes en desserten bestel je hier online, om af te halen of thuis te laten leveren.</p>
+      <div class="hero__btns"><a class="btn" href="#bestel">Bestel online <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#catering">Catering voor je feest</a></div>
       <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJc65gT1zZw0cRvaOIpZyWdi4" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,7</b><span class="st" aria-hidden="true">★★★★★</span><small>70 reviews op Google</small></span></a>
     </div>
-  </div></div>
+    <div class="hero__pic">
+      <figure class="hero__frame" data-clip><img src="img/toog.webp" alt="Een medewerkster in een schort met Breugel erop snijdt kaas aan de toog" width="2200" height="1464" fetchpriority="high"></figure>
+      <figure class="hero__inset"><img src="img/vuurschaal.webp" alt="Côtes à l'os op de vuurschaal" width="1600" height="1200"></figure>
+    </div>
+  </div>
 </section>
 
 <section class="sec wi" id="winkel">
@@ -429,7 +555,7 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
         <li><h3>Kaasschotel</h3><span class="p">€&nbsp;16 p.p.</span><small>250 gram kaas in 10 soorten, afgewerkt met vers fruit, garnituren en confituur.</small></li>
         <li><h3>Kaas en vleesschotel</h3><span class="p">€&nbsp;18 p.p.</span><small>200 gram kaas en 50 gram fijne vleeswaren. Je voorkeuren geef je gewoon door.</small></li>
       </ul>
-      <div class="wi__go" data-rv><a class="btn" href="https://www.slagerijbreugel.be/kaasschotel" target="_blank" rel="noopener">Bestel je schotel <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="wi__go" data-rv><a class="btn" href="#bestel" data-cat="schotels">Bestel je schotel <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="hours" data-rv><h4>Open in de winkel</h4><ul>
         <li data-day="2"><span>Dinsdag en woensdag</span><span>8 tot 18 uur</span></li>
         <li data-day="4"><span>Donderdag</span><span>8 tot 14 uur</span></li>
@@ -440,30 +566,68 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
   </div>
 </section>
 
-<section class="sec lv grain" id="leveren">
+<section class="sec shop grain" id="bestel">
   <div class="wrap">
-    <div class="lv__head">
+    <div class="shop__head">
       <div><span class="lbl" data-rv>Online bestellen</span>
       <h2 class="h2"><span class="ln"><span>Bestel vanuit</span></span><span class="ln"><span>je zetel.</span></span></h2></div>
-      <p class="lead" data-rv>Wij maken het voor je klaar. Je haalt het af in de winkel, of we brengen het bij je thuis.</p>
+      <div><p class="lead" data-rv>Kies wat je wil, wij maken het klaar. Je haalt het af in de winkel, of we brengen het bij je thuis.</p>
+      <p class="shop__info" data-rv><span><b>Afhalen</b> di tot za, Kerkstraat 5</span><span><b>Gratis levering</b> vanaf € 40</span><span><b>Voor 9 uur besteld</b> is dezelfde dag geleverd</span></p></div>
     </div>
-    <ol class="route" id="route">
-      <li data-rv><span class="n">01</span><h3>Bestel online</h3><p>In onze webshop kies je wat je wil, van vlees en kaas tot schotels.</p></li>
-      <li data-rv><span class="n">02</span><h3>Afhalen</h3><p>Van dinsdag tot zaterdag in de winkel, Kerkstraat 5 in Tervuren.</p></li>
-      <li data-rv><span class="n">03</span><h3>Of laten leveren</h3><p>Gratis vanaf € 40, daaronder betaal je € 5. Voor 9 uur besteld is dezelfde dag geleverd.</p></li>
-    </ol>
-    <div class="zones" data-rv>
-      <div><h3>Waar leveren we?</h3><p>Op dinsdag, woensdag en vrijdag in de namiddag vanaf 14 uur, op zaterdag in de voormiddag vanaf 8.30 uur.</p></div>
-      <ul><li>Tervuren</li><li>Duisburg</li><li>Vossem</li><li>Moorsel</li><li>Bertem</li><li>Leefdaal</li><li>Wezembeek-Oppem</li><li>Sterrebeek</li><li>Overijse</li><li>Hoeilaart</li><li>Eizer</li><li>Huldenberg</li></ul>
-    </div>
-    <div class="fest" data-rv>
-      <b>Feest<br>folder</b>
-      <p><strong>Kerst en nieuwjaar: feestmenu aan € 50 p.p.</strong>Bestellen kan enkel via de webshop: voor Kerstmis tot en met 18 december, voor Nieuwjaar tot en met 24 december. Tijdens de feestdagen leveren we niet, afhalen kan op het afgesproken uur.</p>
-      <a class="btn" href="https://www.slagerijbreugel.be/feestfolder" target="_blank" rel="noopener">Bekijk de folder</a>
+    <div class="tabs" role="group" aria-label="Kies een soort">
+<button type="button" data-cat="schotels" aria-pressed="true">Schotels<small>9</small></button>
+<button type="button" data-cat="hapjes" aria-pressed="false">Hapjes<small>9</small></button>
+<button type="button" data-cat="broodjes" aria-pressed="false">Broodjes en wraps<small>5</small></button>
+<button type="button" data-cat="desserten" aria-pressed="false">Desserten<small>6</small></button>
+</div>
+    <div class="shop__grid">
+      <figure class="shop__pic" aria-hidden="true">
+<img src="img/carpaccio.webp" alt="" data-cat="schotels" loading="lazy" width="1600" height="1200" class="on">
+<img src="img/hapjes.webp" alt="" data-cat="hapjes" loading="lazy" width="1100" height="1467">
+<img src="img/klant.webp" alt="" data-cat="broodjes desserten" loading="lazy" width="750" height="1000">
+<figcaption>Alles vers bereid in ons eigen atelier.</figcaption></figure>
+      <div>
+<div class="plist" data-cat="schotels"><div class="sub"><h3>Koude schotels</h3><span>Prijs per persoon, mooi gelegd en klaar om op tafel te zetten.</span></div>
+<article class="pi" data-id="tapas"><div><h4>Tapasschotel</h4><p>Fijne vleeswaren, kaas, olijven en garnituren.</p><span class="tg">Voor 4, 6 of 8 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 12</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="tapas" aria-label="Tapasschotel toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="vitello"><div><h4>Vitelloschotel</h4><p>Fijn gesneden kalfsvlees met rucola, zongedroogde tomaatjes en tonijndressing.</p><span class="tg">Vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 14</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="vitello" aria-label="Vitelloschotel toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="carpaccio"><div><h4>Carpaccio van rund</h4><p>Fijn gesneden rundsvlees met rucola, parmezaan en tapenade van basilicum.</p><span class="tg">Vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 14</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="carpaccio" aria-label="Carpaccio van rund toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="burrata"><div><h4>Burrataschotel</h4><p>Burrata, rucola, tapenade van zongedroogde tomaat en olijfolie.</p><span class="tg">Vegetarisch, vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 14</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="burrata" aria-label="Burrataschotel toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="zwaardvis"><div><h4>Carpaccio van zwaardvis</h4><p>Verse zwaardvis, fijn gesneden en gemarineerd in kruidenolie, met frisse salade.</p><span class="tg">Vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 16</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="zwaardvis" aria-label="Carpaccio van zwaardvis toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="zalm"><div><h4>Gerookte zalm</h4><p>Gerookte zalm met tuinkers, radijs en kerstomaatjes.</p><span class="tg">Vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 16</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="zalm" aria-label="Gerookte zalm toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="tomscampi"><div><h4>Tomaat scampi</h4><p>Opgevulde tomaat met frisse scampisalade, twee halve per persoon.</p><span class="tg">Vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 16</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="tomscampi" aria-label="Tomaat scampi toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="kaas"><div><h4>Kaasschotel</h4><p>250 gram kaas in 10 soorten, met noten, vers fruit en confituur.</p><span class="tg">Vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 16</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="kaas" aria-label="Kaasschotel toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="kaasvlees"><div><h4>Kaas en vlees</h4><p>10 soorten kaas en fijne vleeswaren, met vers fruit en garnituren.</p><span class="tg">Vanaf 2 personen</span></div><div class="pi__r"><div class="pi__p"><b>€ 18</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="kaasvlees" aria-label="Kaas en vlees toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+</div>
+<div class="plist" data-cat="hapjes" hidden><div class="sub"><h3>Hapjes</h3><span>€ 3,50 per stuk. Mix gerust vlees, vis en vegetarisch.</span></div>
+<article class="pi" data-id="h-vitello"><div><h4>Vitello tonato</h4><p>Traag gegaard kalfsvlees, tonijndressing, kappertjes.</p><span class="tg">Vlees</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-vitello" aria-label="Vitello tonato toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-carpaccio"><div><h4>Carpaccio van rund</h4><p>Fijn gesneden rundsvlees, tapenade van pesto en pijnboompitjes.</p><span class="tg">Vlees</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-carpaccio" aria-label="Carpaccio van rund toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-chicken"><div><h4>Barbecue chicken</h4><p>Gerookte kip, zongedroogde tomaatjes en barbecuedressing.</p><span class="tg">Vlees</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-chicken" aria-label="Barbecue chicken toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-zalm"><div><h4>Gerookte zalm</h4><p>Limoendressing, komkommer.</p><span class="tg">Vis</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-zalm" aria-label="Gerookte zalm toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-tartaar"><div><h4>Tartaar van zalm</h4><p>Handgesneden, met komkommer, uitjes en dressing.</p><span class="tg">Vis</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-tartaar" aria-label="Tartaar van zalm toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-scampi"><div><h4>Scampisalade</h4><p>Opgebakken scampi, fijne kruiden en een lichte dressing.</p><span class="tg">Vis</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-scampi" aria-label="Scampisalade toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-quinoa"><div><h4>Mexicaanse quinoa</h4><p>Limoendressing, komkommer.</p><span class="tg">Vegetarisch</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-quinoa" aria-label="Mexicaanse quinoa toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-mozza"><div><h4>Mozzarella tomaat</h4><p>Frisse tomaatjes met mozzarellaballetjes.</p><span class="tg">Vegetarisch</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-mozza" aria-label="Mozzarella tomaat toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="h-couscous"><div><h4>Couscous feta</h4><p>Couscous met gegrilde groentjes en feta.</p><span class="tg">Vegetarisch</span></div><div class="pi__r"><div class="pi__p"><b>€ 3,50</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="h-couscous" aria-label="Couscous feta toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+</div>
+<div class="plist" data-cat="broodjes" hidden><div class="sub"><h3>Broodjes en wraps</h3><span>Voor een lunch op het werk of bij de familie.</span></div>
+<article class="pi" data-id="broodjes"><div><h4>Mini broodjesmix</h4><p>Mini pistoletjes en sandwiches met huisgemaakt beleg en salades.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 1,75</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="broodjes" aria-label="Mini broodjesmix toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div><label class="opt"><input type="checkbox" data-x="broodjes"> Met groentjes (+ € 0,25 per stuk)</label></article>
+<article class="pi" data-id="wrapbox"><div><h4>Wrapbox</h4><p>Zes halve wraps in een box.</p><span class="tg">6 halve wraps</span></div><div class="pi__r"><div class="pi__p"><b>€ 20</b><small>per box</small></div><div class="ctl"><button type="button" class="add" data-add="wrapbox" aria-label="Wrapbox toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="w-zalm"><div><h4>Halve wrap zalm</h4><p>Met limoen.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="w-zalm" aria-label="Halve wrap zalm toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="w-chicken"><div><h4>Halve wrap chicken</h4><p>Met curry.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="w-chicken" aria-label="Halve wrap chicken toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="w-mozza"><div><h4>Halve wrap mozzarella</h4><p>Met pesto.</p><span class="tg">Vegetarisch</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="w-mozza" aria-label="Halve wrap mozzarella toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+</div>
+<div class="plist" data-cat="desserten" hidden><div class="sub"><h3>Desserten</h3><span>Huisgemaakt in ons atelier.</span></div>
+<article class="pi" data-id="d-creme"><div><h4>Crème brûlée</h4><p>Huisgemaakt.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="d-creme" aria-label="Crème brûlée toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="d-choco"><div><h4>Chocolademousse</h4><p>Huisgemaakt.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="d-choco" aria-label="Chocolademousse toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="d-spec"><div><h4>Mousse van speculaas</h4><p>Huisgemaakt.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="d-spec" aria-label="Mousse van speculaas toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="d-tira"><div><h4>Tiramisu</h4><p>Huisgemaakt.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="d-tira" aria-label="Tiramisu toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="d-panna"><div><h4>Panna cotta</h4><p>Huisgemaakt.</p><span class="tg">Per stuk</span></div><div class="pi__r"><div class="pi__p"><b>€ 4</b><small>per stuk</small></div><div class="ctl"><button type="button" class="add" data-add="d-panna" aria-label="Panna cotta toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+<article class="pi" data-id="d-buffet"><div><h4>Dessertenbuffet</h4><p>Mousse van speculaas, panna cotta, chocolademousse en koffiegarnituur.</p><span class="tg">Per persoon</span></div><div class="pi__r"><div class="pi__p"><b>€ 10</b><small>per persoon</small></div><div class="ctl"><button type="button" class="add" data-add="d-buffet" aria-label="Dessertenbuffet toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button></div></div></article>
+</div>
+      </div>
     </div>
   </div>
 </section>
-
 <section class="sec ca" id="catering">
   <div class="wrap">
     <span class="lbl" data-rv>Catering en barbecue</span>
@@ -512,12 +676,7 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
       <article class="it"><figure><img src="img/vuurschaal.webp" alt="Dikke stukken rund op de rand van een vuurschaal met vlammen" loading="lazy" width="1600" height="1200"></figure><h3>Barbecue aan huis</h3><p>Onze bbq-chef komt vanaf 20 personen, met barbecue, houtskool en al het materiaal.</p></article>
     </div>
     <div class="dragbar" data-for="at"><i></i></div>
-    <ul class="extra" data-st>
-      <li><b>Hapjes</b><span>Vlees, vis of vegetarisch, <i>€&nbsp;3,50</i> per stuk</span></li>
-      <li><b>Broodjes</b><span>Mini broodjesmix, <i>€&nbsp;1,75</i> per stuk</span></li>
-      <li><b>Wrapbox</b><span>6 halve wraps voor <i>€&nbsp;20</i></span></li>
-      <li><b>Desserten</b><span>Huisgemaakt, <i>€&nbsp;4</i> per stuk</span></li>
-    </ul>
+
   </div>
 </section>
 
@@ -568,17 +727,68 @@ h1,h2,h3{letter-spacing:-.005em;line-height:.92;text-transform:uppercase}
 </section>
 </main>
 
+<button type="button" class="cartbtn" id="cartbtn" aria-haspopup="dialog" aria-controls="dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Je mandje</span><i id="cartn">0</i><b id="cartt">€ 0,00</b></button>
+<div class="dr" id="dr" aria-hidden="true">
+  <div class="dr__veil" data-close></div>
+  <div class="dr__panel" role="dialog" aria-modal="true" aria-labelledby="drt">
+    <div class="dr__top"><h2 id="drt" tabindex="-1">Je bestelling</h2><button type="button" class="dr__x" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dsteps" id="dsteps"><span data-s="1">1 Mandje</span><span data-s="2">2 Afhalen of leveren</span><span data-s="3">3 Gegevens</span></div>
+    <div class="dr__body" id="drb">
+      <div class="dst" data-p="1">
+        <div id="lines"></div>
+        <div class="tot" id="tot1"></div>
+      </div>
+      <div class="dst" data-p="2" hidden>
+        <h3 tabindex="-1">Hoe wil je het krijgen?</h3>
+        <div class="meth" role="radiogroup" aria-label="Afhalen of leveren">
+          <label><input type="radio" name="how" value="afhalen" checked><span><b>Afhalen</b><small>In de winkel, Kerkstraat 5</small></span></label>
+          <label><input type="radio" name="how" value="leveren"><span><b>Leveren</b><small>Gratis vanaf €&nbsp;40, anders €&nbsp;5</small></span></label>
+        </div>
+        <div id="lev" hidden>
+          <label class="field grp" id="f-gem"><span>Gemeente</span><select name="gem"><option value="">Kies je gemeente</option><option>Tervuren</option><option>Duisburg</option><option>Vossem</option><option>Moorsel</option><option>Bertem</option><option>Leefdaal</option><option>Wezembeek-Oppem</option><option>Sterrebeek</option><option>Overijse</option><option>Hoeilaart</option><option>Eizer</option><option>Huldenberg</option></select></label>
+          <label class="field" id="f-adr"><span>Straat en nummer</span><input type="text" name="adr" autocomplete="street-address"><em class="err">Vul je straat en nummer in.</em></label>
+        </div>
+        <div class="grp"><span id="dlab">Welke dag?</span><div class="chs" id="days" role="radiogroup" aria-labelledby="dlab"></div></div>
+        <div class="grp" id="uurg"><span id="ulab">Hoe laat?</span><div class="chs t" id="hours" role="radiogroup" aria-labelledby="ulab"></div></div>
+        <p class="dnote" id="dnote"></p>
+      </div>
+      <div class="dst" data-p="3" hidden>
+        <h3 tabindex="-1">Op welke naam?</h3>
+        <label class="field" id="f-nm"><span>Naam</span><input type="text" name="naam" autocomplete="name"><em class="err">Vul je naam in.</em></label>
+        <label class="field" id="f-tel"><span>Telefoon</span><input type="tel" name="tel" autocomplete="tel"><em class="err">Een nummer waarop we je kunnen bellen.</em></label>
+        <label class="field" id="f-ml"><span>E-mail</span><input type="email" name="mail" autocomplete="email"><em class="err">Kijk je e-mailadres nog eens na.</em></label>
+        <label class="field"><span>Nog iets dat we moeten weten? <small style="text-transform:none;letter-spacing:0;font-weight:400">(mag leeg)</small></span><textarea name="opm" rows="2" placeholder="Bv. welke kazen je liever niet hebt"></textarea></label>
+        <div class="grp"><span id="plab">Hoe betaal je?</span><div class="pay" id="pay" role="radiogroup" aria-labelledby="plab"></div></div>
+        <div class="ov" id="ov"></div>
+      </div>
+      <div class="dst done" data-p="4" hidden>
+        <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 tabindex="-1">Bedankt, je bestelling is binnen.</h3>
+        <span class="nr" id="bnr"></span>
+        <p id="donep"></p>
+        <div class="ov" id="ov2"></div>
+        <button type="button" class="btn" id="newo">Nieuwe bestelling</button>
+        <p class="demo">Dit is een demonstratie: er werd niets echt besteld of verstuurd.</p>
+      </div>
+    </div>
+    <div class="dr__foot" id="drf">
+      <div class="row"><button type="button" class="bk" id="dback" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button><button type="button" class="btn" id="dnext">Verder</button></div>
+      <p class="why" id="dwhy" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot__top">
       <div><a class="brand" href="#top"><b>Breugel</b><small>Slagerij · Tervuren</small></a><p>Vlees- en kaasspecialist, catering, barbecue en feestzaal Jardin, in het centrum van Tervuren.</p></div>
       <div><h4>Winkel</h4><ul><li>Kerkstraat 5, 3080 Tervuren</li><li>Di, wo en vr: 8 tot 18 uur</li><li>Do en za: 8 tot 14 uur</li><li>Zo en ma: gesloten</li></ul></div>
-      <div><h4>Bestellen</h4><ul><li><a class="ul" href="https://webshop.slagerijbreugel.be" target="_blank" rel="noopener">Webshop</a></li><li><a class="ul" href="tel:+3227673266">02 767 32 66</a></li><li><a class="ul" href="mailto:info@slagerijbreugel.be">info@slagerijbreugel.be</a></li></ul></div>
+      <div><h4>Bestellen</h4><ul><li><a class="ul" href="#bestel">Online bestellen</a></li><li><a class="ul" href="tel:+3227673266">02 767 32 66</a></li><li><a class="ul" href="mailto:info@slagerijbreugel.be">info@slagerijbreugel.be</a></li></ul></div>
     </div>
     <div class="foot__bottom"><span>© 2026 Slagerij Breugel · Foto's van Slagerij Breugel</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+3227673266">Bellen</a><a class="go" href="https://webshop.slagerijbreugel.be" target="_blank" rel="noopener">Bestel online</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+3227673266">Bellen</a><a class="go" href="#bestel" id="mgo">Bestel online</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -711,13 +921,158 @@ ready(()=>{
   upd(false);
   document.getElementById('ask').addEventListener('click',()=>{document.getElementById('gasten').value=n;
     const v=document.getElementById('vraag');if(!v.value.trim())v.value='Graag een offerte voor '+cur().n.toLowerCase()+'.'});
-  /* lijn die volloopt */
-  const r=document.getElementById('route');
-  const ur=()=>{const b=r.getBoundingClientRect();r.style.setProperty('--r',still?1:Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.5))).toFixed(3))};
-  addEventListener('scroll',ur,{passive:true});if(window.__lenis)window.__lenis.on('scroll',ur);ur();
   /* di en wo staan op één regel */
   if(new Date().getDay()===3)document.querySelectorAll('[data-day="2"]').forEach(x=>x.classList.add('today'));
   if(new Date().getDay()===1)document.querySelectorAll('[data-day="7"]').forEach(x=>x.classList.add('today'));
+})();
+const PROD={"tapas": {"cat": "schotels", "n": "Tapasschotel", "p": 12, "u": "pp", "opts": [4, 6, 8]}, "vitello": {"cat": "schotels", "n": "Vitelloschotel", "p": 14, "u": "pp", "min": 2}, "carpaccio": {"cat": "schotels", "n": "Carpaccio van rund", "p": 14, "u": "pp", "min": 2}, "burrata": {"cat": "schotels", "n": "Burrataschotel", "p": 14, "u": "pp", "min": 2}, "zwaardvis": {"cat": "schotels", "n": "Carpaccio van zwaardvis", "p": 16, "u": "pp", "min": 2}, "zalm": {"cat": "schotels", "n": "Gerookte zalm", "p": 16, "u": "pp", "min": 2}, "tomscampi": {"cat": "schotels", "n": "Tomaat scampi", "p": 16, "u": "pp", "min": 2}, "kaas": {"cat": "schotels", "n": "Kaasschotel", "p": 16, "u": "pp", "min": 2}, "kaasvlees": {"cat": "schotels", "n": "Kaas en vlees", "p": 18, "u": "pp", "min": 2}, "h-vitello": {"cat": "hapjes", "n": "Vitello tonato", "p": 3.5, "u": "st", "min": 1}, "h-carpaccio": {"cat": "hapjes", "n": "Carpaccio van rund", "p": 3.5, "u": "st", "min": 1}, "h-chicken": {"cat": "hapjes", "n": "Barbecue chicken", "p": 3.5, "u": "st", "min": 1}, "h-zalm": {"cat": "hapjes", "n": "Gerookte zalm", "p": 3.5, "u": "st", "min": 1}, "h-tartaar": {"cat": "hapjes", "n": "Tartaar van zalm", "p": 3.5, "u": "st", "min": 1}, "h-scampi": {"cat": "hapjes", "n": "Scampisalade", "p": 3.5, "u": "st", "min": 1}, "h-quinoa": {"cat": "hapjes", "n": "Mexicaanse quinoa", "p": 3.5, "u": "st", "min": 1}, "h-mozza": {"cat": "hapjes", "n": "Mozzarella tomaat", "p": 3.5, "u": "st", "min": 1}, "h-couscous": {"cat": "hapjes", "n": "Couscous feta", "p": 3.5, "u": "st", "min": 1}, "broodjes": {"cat": "broodjes", "n": "Mini broodjesmix", "p": 1.75, "u": "st", "min": 1, "extra": ["met groentjes", 0.25]}, "wrapbox": {"cat": "broodjes", "n": "Wrapbox", "p": 20, "u": "box", "min": 1}, "w-zalm": {"cat": "broodjes", "n": "Halve wrap zalm", "p": 4, "u": "st", "min": 1}, "w-chicken": {"cat": "broodjes", "n": "Halve wrap chicken", "p": 4, "u": "st", "min": 1}, "w-mozza": {"cat": "broodjes", "n": "Halve wrap mozzarella", "p": 4, "u": "st", "min": 1}, "d-creme": {"cat": "desserten", "n": "Crème brûlée", "p": 4, "u": "st", "min": 1}, "d-choco": {"cat": "desserten", "n": "Chocolademousse", "p": 4, "u": "st", "min": 1}, "d-spec": {"cat": "desserten", "n": "Mousse van speculaas", "p": 4, "u": "st", "min": 1}, "d-tira": {"cat": "desserten", "n": "Tiramisu", "p": 4, "u": "st", "min": 1}, "d-panna": {"cat": "desserten", "n": "Panna cotta", "p": 4, "u": "st", "min": 1}, "d-buffet": {"cat": "desserten", "n": "Dessertenbuffet", "p": 10, "u": "pp", "min": 1}};
+(function(){
+  const shop=document.getElementById('bestel');if(!shop)return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DAG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],DK=['zo','ma','di','wo','do','vr','za'];
+  const MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  /* echte uren: di en wo 8 tot 18, do 8 tot 14, vr 8 tot 18, za 8 tot 14 */
+  const OPEN={2:[8,18],3:[8,18],4:[8,14],5:[8,18],6:[8,14]};
+  /* leveren: di, wo en vr in de namiddag vanaf 14 u, za in de voormiddag vanaf 8.30 u */
+  const LEV={2:'namiddag vanaf 14 u',3:'namiddag vanaf 14 u',5:'namiddag vanaf 14 u',6:'voormiddag vanaf 8.30 u'};
+  const NOLEV=['12-24','12-25','12-26','12-31','1-1'];
+  const cart={};let step=1,lastFocus=null;
+  const $=id=>document.getElementById(id);
+  const eur=v=>'€ '+v.toLocaleString('nl-BE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const unitL=(p,q)=>p.u==='pp'?(q===1?'persoon':'personen'):p.u==='box'?(q===1?'box':'boxen'):'stuks';
+  const key=(id,x)=>id+(x?'+x':'');
+  const lp=k=>{const [id,x]=k.split('+');const p=PROD[id];return p.p+(x&&p.extra?p.extra[1]:0)};
+  const lname=k=>{const [id,x]=k.split('+');const p=PROD[id];return p.n+(x&&p.extra?', '+p.extra[0]:'')};
+  const minQ=p=>p.opts?p.opts[0]:(p.min||1);
+  const up=(p,q)=>{if(p.opts){const i=p.opts.indexOf(q);return i<p.opts.length-1?p.opts[i+1]:q}return q+1};
+  const down=(p,q)=>{if(p.opts){const i=p.opts.indexOf(q);return i>0?p.opts[i-1]:0}return q-1<minQ(p)?0:q-1};
+  const sub=()=>Object.keys(cart).reduce((a,k)=>a+lp(k)*cart[k],0);
+  const count=()=>Object.keys(cart).length;
+  const how=()=>document.querySelector('input[name=how]:checked').value;
+  const fee=()=>how()==='leveren'&&sub()<40?5:0;
+  /* filter */
+  const tabs=[...shop.querySelectorAll('.tabs button')];
+  function setCat(c){tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));
+    shop.querySelectorAll('.plist').forEach(l=>l.hidden=l.dataset.cat!==c);
+    shop.querySelectorAll('.shop__pic img').forEach(i=>i.classList.toggle('on',i.dataset.cat.split(' ').includes(c)))}
+  tabs.forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.cat)));
+  document.querySelectorAll('a[data-cat]').forEach(a=>a.addEventListener('click',()=>setCat(a.dataset.cat)));
+  /* knoppen in de lijst */
+  function ctl(id){
+    const art=shop.querySelector('.pi[data-id="'+id+'"]'),c=art.querySelector('.ctl'),p=PROD[id];
+    const x=art.querySelector('[data-x]');const k=key(id,x&&x.checked);const q=cart[k]||0;
+    art.classList.toggle('inb',Object.keys(cart).some(z=>z.split('+')[0]===id));
+    if(!q){c.innerHTML='<button type="button" class="add" aria-label="'+p.n+' toevoegen aan je mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button>';
+      c.firstChild.addEventListener('click',()=>{cart[k]=minQ(p);sync(id,true)});return}
+    c.innerHTML='<div class="qs" role="group" aria-label="Aantal '+p.n+'"><button type="button" aria-label="Minder">−</button><output aria-live="polite">'+q+' '+(p.u==='pp'?'pers.':unitL(p,q))+'</output><button type="button" aria-label="Meer">+</button></div>';
+    const [m,,pl]=c.firstChild.children;
+    m.addEventListener('click',()=>{const n=down(p,cart[k]);if(n)cart[k]=n;else delete cart[k];sync(id,true)});
+    pl.addEventListener('click',()=>{cart[k]=up(p,cart[k]);sync(id,true)});
+  }
+  function sync(id,focus){ctl(id);if(focus){const b=shop.querySelector('.pi[data-id="'+id+'"] .ctl button:last-child');b&&b.focus()}cartUI();if(step===1)drawLines()}
+  shop.querySelectorAll('[data-x]').forEach(x=>x.addEventListener('change',()=>ctl(x.dataset.x)));
+  /* mandjeknop */
+  const cb=$('cartbtn'),mgo=$('mgo');
+  function cartUI(){const n=Object.values(cart).length;cb.classList.toggle('on',n>0);
+    $('cartn').textContent=n;$('cartt').textContent=eur(sub());
+    if(mgo){mgo.textContent=n?'Mandje · '+eur(sub()):'Bestel online';mgo.classList.toggle('has',n>0)}}
+  if(mgo)mgo.addEventListener('click',e=>{if(count()){e.preventDefault();e.stopImmediatePropagation();openDr()}},true);
+  cb.addEventListener('click',()=>openDr());
+  /* lade */
+  const dr=$('dr'),panel=dr.querySelector('.dr__panel'),panes=[...dr.querySelectorAll('.dst')],nx=$('dnext'),bk=$('dback'),why=$('dwhy');
+  function openDr(){lastFocus=document.activeElement;dr.classList.add('open');dr.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
+    if(window.__lenis)window.__lenis.stop();show(step===4?1:step);setTimeout(()=>$('drt').focus(),60)}
+  function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';if(window.__lenis)window.__lenis.start();
+    if(step===4){step=1}lastFocus&&lastFocus.focus&&lastFocus.focus()}
+  dr.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeDr));
+  document.addEventListener('keydown',e=>{if(!dr.classList.contains('open'))return;
+    if(e.key==='Escape')closeDr();
+    if(e.key==='Tab'){const f=[...panel.querySelectorAll('button,input,select,textarea,a[href],[tabindex="-1"]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
+      const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  function drawLines(){
+    const L=$('lines');L.textContent='';
+    if(!count()){L.innerHTML='<div class="empty"><b>Je mandje is leeg</b>Kies iets uit de lijst om te beginnen.</div>';$('tot1').textContent='';return}
+    Object.keys(cart).forEach(k=>{const id=k.split('+')[0],p=PROD[id],q=cart[k];
+      const d=document.createElement('div');d.className='ln2';
+      d.innerHTML='<div><h4></h4><small></small></div><span class="lt"></span><div class="qs" role="group"><button type="button" aria-label="Minder">−</button><output></output><button type="button" aria-label="Meer">+</button></div><button type="button" class="rm">Verwijder</button>';
+      d.querySelector('h4').textContent=lname(k);d.querySelector('small').textContent=eur(lp(k))+' '+({pp:'per persoon',st:'per stuk',box:'per box'})[p.u];
+      d.querySelector('.lt').textContent=eur(lp(k)*q);d.querySelector('output').textContent=q+' '+(p.u==='pp'?'pers.':unitL(p,q));
+      d.querySelector('.qs').setAttribute('aria-label','Aantal '+lname(k));
+      const [m,,pl]=d.querySelector('.qs').children;
+      m.addEventListener('click',()=>{const n=down(p,cart[k]);if(n)cart[k]=n;else delete cart[k];ctl(id);cartUI();drawLines();refresh()});
+      pl.addEventListener('click',()=>{cart[k]=up(p,cart[k]);ctl(id);cartUI();drawLines();refresh()});
+      d.querySelector('.rm').addEventListener('click',()=>{delete cart[k];ctl(id);cartUI();drawLines();refresh();$('drt').focus()});
+      L.appendChild(d)});
+    const s=sub();$('tot1').innerHTML='<div><span>Subtotaal</span><span>'+eur(s)+'</span></div>'+(s<40?'<p class="hint">Nog '+eur(40-s)+' en we leveren gratis.</p>':'<p class="hint">Je bestelling wordt gratis geleverd als je dat wil.</p>');
+  }
+  /* dagen en uren */
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const early=now.getHours()<9;
+  function dayList(){const out=[];const lev=how()==='leveren';
+    for(let i=0;out.length<8&&i<40;i++){const d=new Date(today);d.setDate(d.getDate()+i);const w=d.getDay();
+      if(i===0&&!early)continue;
+      if(lev){if(!LEV[w]||NOLEV.includes((d.getMonth()+1)+'-'+d.getDate()))continue}else if(!OPEN[w])continue;
+      out.push(d)}return out}
+  const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  let selD='',selH='';
+  function drawDays(){const w=$('days');w.textContent='';const L=dayList();if(!L.some(d=>dkey(d)===selD))selD='';
+    L.forEach(d=>{const l=document.createElement('label');const k=dkey(d);
+      l.innerHTML='<input type="radio" name="dag" value="'+k+'"><span>'+DK[d.getDay()]+' '+d.getDate()+'<small>'+MND[d.getMonth()].slice(0,3)+'</small></span>';
+      const r=l.querySelector('input');r.checked=selD===k;r.setAttribute('aria-label',DAG[d.getDay()]+' '+d.getDate()+' '+MND[d.getMonth()]);
+      r.addEventListener('change',()=>{selD=k;selH='';drawHours();refresh()});w.appendChild(l)});
+    drawHours()}
+  function selDate(){if(!selD)return null;const [y,m,d]=selD.split('-').map(Number);return new Date(y,m-1,d)}
+  function drawHours(){const w=$('hours');w.textContent='';const g=$('uurg');const lev=how()==='leveren';const d=selDate();
+    g.hidden=lev||!d;
+    $('dnote').textContent=lev?(d?'We leveren op '+DAG[d.getDay()]+' in de '+LEV[d.getDay()]+'. Tijdens de feestdagen leveren we niet, afhalen kan wel.':'We leveren op dinsdag, woensdag en vrijdag in de namiddag, op zaterdag in de voormiddag. Voor 9 uur besteld is dezelfde dag geleverd.'):'Voor 9 uur besteld kan je dezelfde dag nog afhalen, vanaf de middag.';
+    if(lev||!d)return;
+    const [o,c]=OPEN[d.getDay()];const same=d.getTime()===today.getTime();
+    for(let t=o*60+30;t<=c*60-30;t+=30){if(same&&t<12*60)continue;const h=Math.floor(t/60),m=t%60;const v=h+'.'+String(m).padStart(2,'0');
+      const l=document.createElement('label');l.innerHTML='<input type="radio" name="uur" value="'+v+'"><span>'+v+' u</span>';
+      const r=l.querySelector('input');r.checked=selH===v;r.addEventListener('change',()=>{selH=v;refresh()});w.appendChild(l)}}
+  document.querySelectorAll('input[name=how]').forEach(r=>r.addEventListener('change',()=>{$('lev').hidden=how()!=='leveren';drawDays();drawPay();refresh()}));
+  function drawPay(){const w=$('pay');const cur=(w.querySelector('input:checked')||{}).value;w.textContent='';
+    const o=how()==='leveren'?[['online','Online met Bancontact','na je bestelling']]:[['winkel','Betalen bij afhalen','in de winkel'],['online','Online met Bancontact','na je bestelling']];
+    o.forEach((x,i)=>{const l=document.createElement('label');l.innerHTML='<input type="radio" name="betaal" value="'+x[0]+'"><span>'+x[1]+'<small>'+x[2]+'</small></span>';
+      const r=l.querySelector('input');r.checked=cur?cur===x[0]:i===0;r.addEventListener('change',refresh);w.appendChild(l)})}
+  const val=n=>(document.querySelector('#dr [name="'+n+'"]')||{}).value||'';
+  const mailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('mail').trim());
+  const telOk=()=>val('tel').replace(/[^0-9]/g,'').length>=9;
+  function problem(n){
+    if(n===1&&!count())return 'Je mandje is nog leeg.';
+    if(n===2){if(how()==='leveren'){if(!val('gem'))return 'Kies je gemeente.';if(val('adr').trim().length<4)return 'Vul je straat en nummer in.'}
+      if(!selD)return 'Kies een dag.';if(how()==='afhalen'&&!selH)return 'Kies een uur om af te halen.'}
+    if(n===3){if(!val('naam').trim())return 'Vul je naam in.';if(!telOk())return 'Vul je telefoonnummer in.';if(!mailOk())return 'Vul je e-mailadres in.'}
+    return ''}
+  function when(){const d=selDate();if(!d)return '';return DAG[d.getDay()]+' '+d.getDate()+' '+MND[d.getMonth()]+(how()==='leveren'?', '+LEV[d.getDay()]:', om '+selH+' u')}
+  function ovHTML(){const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+    let h=Object.keys(cart).map(k=>'<div><span>'+(PROD[k.split('+')[0]].u==='pp'?e(lname(k))+' voor '+cart[k]+' personen':cart[k]+' × '+e(lname(k)))+'</span><span>'+eur(lp(k)*cart[k])+'</span></div>').join('');
+    h+='<div><span>'+(how()==='leveren'?'Levering in '+e(val('gem')):'Afhalen in de winkel')+'</span><span>'+(fee()?eur(fee()):'gratis')+'</span></div>';
+    h+='<div><span>'+e(when())+'</span><span></span></div>';
+    h+='<div class="big"><span>Totaal</span><span>'+eur(sub()+fee())+'</span></div>';return h}
+  function refresh(){const pr=problem(step);nx.disabled=!!pr;why.textContent=pr;
+    if(step===3)$('ov').innerHTML=ovHTML();
+    nx.textContent=step===3?'Plaats je bestelling'+(innerWidth>440?' · '+eur(sub()+fee()):''):step===1?'Verder · '+eur(sub()):'Verder';}
+  function show(n){step=n;
+    panes.forEach(p=>{const on=+p.dataset.p===n;if(on&&p.hidden){p.hidden=false;p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter')}else if(!on)p.hidden=true});
+    dr.querySelectorAll('#dsteps span').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k===n);s.classList.toggle('ok',k<n||n===4)});
+    bk.hidden=n===1||n===4;$('drf').hidden=n===4;
+    if(n===1)drawLines();if(n===2){$('lev').hidden=how()!=='leveren';drawDays()}if(n===3)drawPay();
+    refresh();$('drb').scrollTop=0;
+    const h=dr.querySelector('.dst[data-p="'+n+'"] h3');if(h&&dr.classList.contains('open'))h.focus({preventScroll:true})}
+  bk.addEventListener('click',()=>show(step-1));
+  dr.addEventListener('input',e=>{const f={naam:'f-nm',tel:'f-tel',mail:'f-ml',adr:'f-adr'}[e.target.name];if(f)$(f).classList.remove('bad');refresh()});
+  dr.addEventListener('change',refresh);
+  [['tel','f-tel',telOk],['mail','f-ml',mailOk]].forEach(([n,f,ok])=>document.querySelector('#dr [name="'+n+'"]').addEventListener('blur',e=>$(f).classList.toggle('bad',e.target.value.trim().length>0&&!ok())));
+  nx.addEventListener('click',()=>{if(problem(step))return;if(step<3){show(step+1);return}
+    const nr='BR-'+String(Date.now()).slice(-6);$('bnr').textContent='Bestelling '+nr;
+    $('ov2').innerHTML=ovHTML();
+    const b=(document.querySelector('#dr input[name=betaal]:checked')||{}).value;
+    $('donep').textContent=(how()==='leveren'?'We brengen je bestelling op '+when()+'. ':'Je bestelling ligt klaar op '+when()+'. ')+(b==='online'?'Je krijgt zo een mail met de betaallink en je bevestiging op ':'Je betaalt bij het afhalen. De bevestiging krijg je per mail op ')+val('mail').trim()+'.';
+    show(4)});
+  $('newo').addEventListener('click',()=>{Object.keys(cart).forEach(k=>delete cart[k]);Object.keys(PROD).forEach(ctl);cartUI();selD='';selH='';
+    ['naam','tel','mail','opm','adr'].forEach(n=>{const x=document.querySelector('#dr [name="'+n+'"]');if(x)x.value=''});closeDr()});
+  Object.keys(PROD).forEach(ctl);cartUI();show(1);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
