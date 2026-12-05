@@ -183,36 +183,42 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
 .sec{padding:clamp(96px,11vw,166px) 0;position:relative}
 
 /* kop */
-.top{color:#fff}
+.top{color:var(--ink)}
+.top.is-scrolled{color:var(--melk)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;flex-direction:column;text-decoration:none;color:inherit;line-height:1}
 .brand b{font:800 26px/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
 .brand small{font:800 10.5px/1 var(--text);letter-spacing:.22em;text-transform:uppercase;margin-top:6px;color:var(--hooi)}
 .menu{display:flex;align-items:center;gap:28px;font-size:15.5px;font-weight:700}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px}
-.top:not(.is-scrolled) .brand,.top:not(.is-scrolled) .menu a.ul{text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.top:not(.is-scrolled) .brand small{color:var(--roest)}
+.top:not(.is-scrolled) .menu .btn{--bg:var(--wei);--fg:#fff;--btn-hover:var(--wei2)}
 
-/* hero: de kudde in de wei */
-.hero{position:relative;height:100vh;height:100svh;min-height:680px;max-height:1080px;background:var(--wei-d);color:#fff;overflow:hidden}
-.hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:40% 45%;transform:scale(1.07);transition:transform 2.6s var(--ease)}
-.hero.in .hero__img img{transform:scale(1)}
-.hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(16,26,10,.5) 0,rgba(16,26,10,0) 20%),radial-gradient(130% 95% at 100% 100%,rgba(16,26,10,.95) 0,rgba(16,26,10,.86) 36%,rgba(16,26,10,.4) 58%,rgba(16,26,10,0) 74%)}
-.hero__in{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:flex-end;padding-bottom:clamp(40px,6vh,76px)}
-.hero__txt{width:min(640px,52%)}
-.hero .lbl{color:var(--hooi)}
-.hero h1{font-size:clamp(50px,5.6vw,96px);margin-top:20px}
+/* hero: kop op hooikleur, de kudde in een schuurgevel, de kalfjes in een kader dat erin overlapt */
+.hero{position:relative;background:var(--hooi-l);color:var(--ink);padding:calc(var(--nav,88px) + clamp(16px,3vh,40px)) 0 clamp(48px,7vh,88px);overflow:hidden}
+.hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,5vw,96px);align-items:center;min-height:calc(100svh - var(--nav,88px) - clamp(80px,12vh,140px));max-height:780px}
+.hero .lbl{color:var(--roest)}
+.hero h1{font-size:clamp(44px,5.4vw,92px);margin-top:22px;color:var(--wei-d)}
 .hero h1 .ln>span{white-space:nowrap}
-.hero h1 .y{color:var(--hooi)}
-.hero p{font-size:clamp(17px,1.25vw,19px);line-height:1.55;margin-top:22px;color:rgba(255,255,255,.9)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero .btn--ghost{--fg:#fff;border-color:rgba(255,255,255,.5)}
+.hero h1 .y{color:var(--roest)}
+.hero p{font-size:clamp(17px,1.25vw,19px);line-height:1.58;margin-top:22px;color:var(--ink2);max-width:30em}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn:not(.btn--ghost){--bg:var(--wei);--fg:#fff;--btn-hover:var(--wei2)}
+.hero .btn--ghost{--fg:var(--ink);border-color:rgba(29,36,23,.3)}
 .gl{display:inline-flex;align-items:center;gap:12px;margin-top:24px;color:inherit;text-decoration:none;font-size:14px}
-.gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:800;font-size:16px}
-.gl .stars{color:var(--hooi);letter-spacing:.06em;margin-left:4px}
-.gl small{display:block;font-size:13px;opacity:.78}
+.gl .stars{color:#d29a12;letter-spacing:.06em;margin-left:4px}
+.gl small{display:block;font-size:13px;color:var(--ink2)}
+.hero__vis{position:relative;padding:0 0 clamp(30px,4vw,56px) clamp(30px,4vw,60px)}
+.barn{position:relative;aspect-ratio:1/1.02;max-height:calc(100svh - var(--nav,88px) - 150px);margin-left:auto;clip-path:polygon(50% 0,100% 24%,100% 100%,0 100%,0 24%);background:var(--wei)}
+.barn img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.js .hero .barn img{transform:scale(1.12);transition:transform 2.4s var(--ease) .1s}
+.js .hero.in .barn img{transform:none}
+.barn-wrap{max-width:620px;margin-left:auto;--clip-from:30% 0 0 0}
+.calf{position:absolute;left:0;bottom:0;width:clamp(170px,17vw,270px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:7px solid var(--hooi-l);box-shadow:0 30px 50px -26px rgba(16,26,10,.55)}
+.calf img{width:100%;height:100%;object-fit:cover}
 
 /* drie ingangen */
 .dr .lbl{color:var(--roest)}
@@ -267,56 +273,200 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
 .extra{margin-top:30px;border-top:2px solid var(--ink)}
 .extra li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(29,36,23,.16);font-size:16px}
 .extra li strong{font:800 17px/1.3 var(--display);color:var(--roest-d);white-space:nowrap}
-.plan{background:#fff;border-radius:24px;padding:clamp(24px,3vw,44px);box-shadow:0 50px 90px -60px rgba(60,40,0,.45)}
-.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kinds label{position:relative}
-.kinds input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
-.kinds span{display:block;height:100%;padding:16px 16px 18px;border-radius:14px;border:2px solid rgba(29,36,23,.12);transition:background-color .35s var(--ease),border-color .35s,color .35s,transform .2s var(--ease)}
-.kinds span b{display:block;font:800 18px/1.15 var(--display);letter-spacing:-.02em}
-.kinds span em{display:block;margin-top:6px;font-style:normal;font-size:14px;color:var(--ink2)}
-.kinds input:checked+span{background:var(--wei);border-color:var(--wei);color:#fff}
-.kinds input:checked+span em{color:rgba(255,255,255,.75)}
-.kinds input:focus-visible+span{outline:2px solid var(--roest);outline-offset:2px}
-.kinds input:active+span{transform:scale(.98)}
-.count{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(29,36,23,.1)}
-.count[hidden]{display:none}
-.count span b{display:block;font-weight:800}
-.count span small{color:var(--ink2);font-size:14px}
+.fs__pic{margin-top:30px;border-radius:22px;overflow:hidden;aspect-ratio:4/3.2}
+.fs__pic img{width:100%;height:100%;object-fit:cover}
+.fs__side{position:sticky;top:110px}
+/* feest boeken */
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:18px;background:rgba(29,36,23,.07);margin-bottom:12px}
+.mode button{min-height:54px;border-radius:13px;font:800 16px/1.15 var(--display);letter-spacing:-.01em;color:var(--ink2);transition:background-color .3s var(--ease),color .3s}
+.mode button small{display:block;font:600 12.5px/1.2 var(--text);letter-spacing:0;margin-top:2px}
+.mode button[aria-pressed="true"]{background:#fff;color:var(--wei-d);box-shadow:0 8px 20px -12px rgba(60,40,0,.4)}
+.app{background:#fff;border-radius:24px;padding:clamp(20px,2.8vw,40px);box-shadow:0 50px 90px -60px rgba(60,40,0,.45);min-width:0}
+.stp{display:flex;gap:4px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.stp button{flex:1;min-width:0;min-height:46px;display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border-radius:999px;font:700 14.5px/1.1 var(--text);color:var(--ink2);text-align:left;transition:background-color .3s var(--ease),color .3s}
+.stp button i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--display);font-style:normal;border:2px solid rgba(29,36,23,.2)}
+.stp button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stp button[aria-current="step"]{background:var(--melk2);color:var(--ink)}
+.stp button[aria-current="step"] i{background:var(--wei);border-color:var(--wei);color:#fff}
+.stp button.done i{background:var(--hooi);border-color:var(--hooi);color:var(--wei-d)}
+.stp button:disabled{cursor:default;opacity:.5}
+@media (hover:hover){.stp button:not(:disabled):not([aria-current]):hover{background:rgba(29,36,23,.05);color:var(--ink)}}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;min-height:40px}
+.sum__c{display:flex;flex-wrap:wrap;gap:6px}
+.sum__c span{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:99px;background:var(--melk2);font-size:14px;font-weight:700}
+.sum__c em{font-style:normal;font-size:14px;color:var(--ink2)}
+.sum__p{font:800 30px/1 var(--display);letter-spacing:-.03em;color:var(--roest-d);white-space:nowrap}
+.sum__p small{font:600 13px/1 var(--text);color:var(--ink2);margin-right:6px;letter-spacing:0}
+.pn{padding-top:18px}
+.pn[hidden]{display:none}
+.js .pn.enter{animation:pin .28s var(--ease) both}
+.js .pn.enter.back{animation-name:pinb}
+@keyframes pin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes pinb{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.pn h3{font-size:clamp(28px,2.5vw,38px)}
+.pn .hint{margin-top:8px;font-size:15.5px;color:var(--ink2)}
+.ql{display:block;margin-top:22px;font:800 12.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(29,36,23,.1)}
+.cnt span b{display:block;font-weight:800}
+.cnt span small{color:var(--ink2);font-size:14px}
+.cnt[hidden]{display:none}
 .step{display:flex;align-items:center;gap:6px}
-.step button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(29,36,23,.16);font:800 20px/1 var(--text);transition:background-color .3s,border-color .3s,transform .15s}
-@media (hover:hover){.step button:hover{border-color:var(--wei);background:#eef3e8}}
+.step button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(29,36,23,.16);font:800 20px/1 var(--text);transition:background-color .3s,border-color .3s,transform .15s}
+.step button:disabled{opacity:.3}
+@media (hover:hover){.step button:not(:disabled):hover{border-color:var(--wei);background:#eef3e8}}
 .step button:active{transform:scale(.92)}
 .step output{min-width:44px;text-align:center;font:800 22px/1 var(--display)}
-.counts{margin-top:14px}
-.res{margin-top:22px;padding:24px 26px;border-radius:18px;background:var(--wei);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.res small{display:block;font-size:14px;color:rgba(255,255,255,.72);margin-bottom:6px;max-width:26em}
-.res b{display:block;font:800 clamp(38px,3.8vw,58px)/1 var(--display);letter-spacing:-.04em;color:var(--hooi)}
-.plan .note{margin-top:14px;font-size:14px;line-height:1.55;color:var(--ink2)}
+.ex{display:grid;gap:8px;margin-top:14px}
+.exo{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:2px solid rgba(29,36,23,.12);text-align:left;transition:background-color .3s var(--ease),border-color .3s,color .3s}
+.exo i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid rgba(29,36,23,.3);display:grid;place-items:center;transition:all .3s var(--ease)}
+.exo i svg{width:14px;height:14px;opacity:0}
+.exo span{flex:1;min-width:0}
+.exo b{display:block;font-weight:800;font-size:16px}
+.exo small{display:block;font-size:14px;color:var(--ink2)}
+.exo strong{font:800 16px/1.2 var(--display);color:var(--roest-d);white-space:nowrap}
+@media (hover:hover){.exo:hover{border-color:var(--wei)}}
+.exo[aria-pressed="true"]{border-color:var(--wei);background:#eef3e8}
+.exo[aria-pressed="true"] i{background:var(--wei);border-color:var(--wei);color:#fff}
+.exo[aria-pressed="true"] i svg{opacity:1}
+.exo:disabled{opacity:.45;cursor:not-allowed}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fmo{padding:16px;border-radius:14px;border:2px solid rgba(29,36,23,.12);text-align:left;transition:all .3s var(--ease)}
+.fmo b{display:block;font:800 18px/1.15 var(--display)}
+.fmo small{display:block;margin-top:6px;font-size:14px;color:var(--ink2)}
+.fmo em{display:block;margin-top:8px;font-style:normal;font-weight:800;color:var(--roest-d)}
+.fmo[aria-pressed="true"]{background:var(--wei);border-color:var(--wei);color:#fff}
+.fmo[aria-pressed="true"] small{color:rgba(255,255,255,.75)}
+.fmo[aria-pressed="true"] em{color:var(--hooi)}
+.cal{margin-top:16px;max-width:520px}
+.cal__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cal__head b{font:800 24px/1 var(--display);text-transform:capitalize;letter-spacing:-.02em}
+.cal__head button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(29,36,23,.16);display:grid;place-items:center}
+.cal__head button svg{width:18px;height:18px}
+.cal__head button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.cal__head button:not(:disabled):hover{background:var(--wei);border-color:var(--wei);color:#fff}}
+.cal__wd,.cal__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal__wd{margin-top:14px}
+.cal__wd span{text-align:center;font:800 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:6px 0}
+.cal__days button{min-width:0;height:48px;border-radius:12px;background:var(--melk2);border:2px solid transparent;font:700 16px/1 var(--text);transition:background-color .2s,border-color .2s,color .2s}
+.cal__days button:disabled{background:transparent;color:rgba(29,36,23,.28);cursor:default}
+.cal__days button.today{border-color:var(--roest)}
+.cal__days button[aria-pressed="true"]{background:var(--wei);color:#fff;border-color:var(--wei)}
+@media (hover:hover){.cal__days button:not(:disabled):not([aria-pressed="true"]):hover{border-color:var(--wei)}}
+.cal__note{margin-top:12px;font-size:14px;color:var(--ink2)}
+.f3{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fl{display:block;margin-top:14px}
+.fl>span{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.fl>span small{font-weight:400;color:var(--ink2)}
+.fl input,.fl textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid rgba(29,36,23,.14);border-radius:12px;padding:12px 14px;min-height:50px;transition:border-color .25s,box-shadow .25s}
+.fl textarea{min-height:84px;resize:vertical}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:var(--wei);box-shadow:0 0 0 4px rgba(36,57,26,.14)}
+.fl.bad input{border-color:#b3261e}
+.fl .err{color:#b3261e}
+.fl.bad .err{display:block}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid rgba(29,36,23,.14)}
+.bar[hidden],.bkb[hidden]{display:none}
+.bar .why{flex:1;min-width:170px;font-size:14.5px;color:var(--ink2)}
+.bar .btn{margin-left:auto;white-space:nowrap;--bg:var(--wei);--fg:#fff;--btn-hover:var(--wei2)}
+.bar .btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed;box-shadow:none}
+.bar .btn[aria-disabled="true"]::before{display:none}
+.bkb{min-height:46px;padding:0 4px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.bkb svg{width:18px;height:18px}
+.ovl{margin-top:16px;border-top:1px solid rgba(29,36,23,.14)}
+.ovl li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(29,36,23,.14);font-size:16px}
+.ovl li>span{font:800 12px/1.3 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.ovl li>button{font-size:14px;font-weight:800;color:var(--roest-d);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.ovl li.tot{font:800 26px/1 var(--display);border-bottom:0;color:var(--roest-d)}
+.okc{width:60px;height:60px;border-radius:50%;background:var(--wei);color:var(--hooi);display:grid;place-items:center}
+.okc svg{width:28px;height:28px}
+.dn h3{margin-top:16px}
+.dn .ovl li{grid-template-columns:130px minmax(0,1fr)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.acts [hidden]{display:none}
+.acts .btn:not(.btn--ghost){--bg:var(--wei);--fg:#fff;--btn-hover:var(--wei2)}
+.acts .btn--ghost{--fg:var(--ink);border-color:rgba(29,36,23,.3)}
+.demo{margin-top:18px;font-size:13px;color:var(--ink2);opacity:.85}
 
-/* hoevewinkel */
+/* hoevewinkel met Wagyu-shop */
 .hw__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,100px);align-items:start}
 .hw .lbl{color:var(--roest)}
 .clock{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:22px 24px;border-radius:18px;background:var(--wei);color:#fff}
 .clock b{font:800 clamp(40px,4vw,60px)/1 var(--display);letter-spacing:-.04em;color:var(--hooi);white-space:nowrap}
 .clock span{font-size:15.5px;line-height:1.45}
-.hw__pic{margin-top:22px;border-radius:20px;overflow:hidden;aspect-ratio:4/3}
-.hw__pic img{width:100%;height:100%;object-fit:cover}
-.shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.shelf article{padding:24px;border-radius:18px;background:var(--melk2)}
-.shelf h3{font-size:clamp(22px,2vw,28px)}
-.shelf ul{margin-top:12px}
-.shelf li{padding:6px 0;font-size:15.5px;line-height:1.45;border-bottom:1px dashed rgba(29,36,23,.18)}
-.shelf li:last-child{border:0}
-.shelf article.wagyu{grid-column:1/-1;padding:0;display:grid;grid-template-columns:1fr;gap:0;border-radius:18px;overflow:hidden;background:var(--wei-d);color:#fff}
-.wagyu figure{min-height:260px}
-.wagyu img{width:100%;height:100%;object-fit:cover}
-.wagyu>div{padding:26px 28px}
-.wagyu h3{font-size:clamp(26px,2.4vw,34px)}
-.wagyu p{margin-top:8px;font-size:15px;color:rgba(255,255,255,.75)}
-.wagyu ul{margin-top:14px}
-.wagyu li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15.5px}
-.wagyu li strong{font:800 16px/1.3 var(--display);color:var(--hooi);white-space:nowrap}
-.wagyu .btn{margin-top:18px}
+.also{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.also li{padding:8px 14px;border-radius:99px;background:var(--melk2);font-size:14.5px;font-weight:700}
+.shop{border-radius:24px;overflow:hidden;background:var(--wei-d);color:#fff;box-shadow:0 50px 90px -60px rgba(16,26,10,.7)}
+.shop__top{position:relative;height:clamp(170px,16vw,230px)}
+.shop__top img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.shop__top::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,38,15,.95),rgba(24,38,15,.1) 70%)}
+.shop__top div{position:absolute;left:26px;right:26px;bottom:20px;z-index:1}
+.shop__top h3{font-size:clamp(28px,2.6vw,38px)}
+.shop__top p{margin-top:6px;font-size:15px;color:rgba(255,255,255,.8)}
+.shop__body{padding:20px 26px 26px}
+.flt{display:flex;flex-wrap:wrap;gap:6px}
+.flt button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid rgba(255,255,255,.2);font-weight:700;font-size:14.5px;transition:all .25s var(--ease)}
+.flt button[aria-pressed="true"]{background:var(--hooi);border-color:var(--hooi);color:var(--wei-d)}
+@media (hover:hover){.flt button[aria-pressed="false"]:hover{border-color:rgba(255,255,255,.5)}}
+.prods{margin-top:14px}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.prod[hidden]{display:none}
+.prod b{display:block;font:800 18px/1.2 var(--display);letter-spacing:-.01em}
+.prod small{display:block;font-size:14px;color:rgba(255,255,255,.65)}
+.prod strong{font:800 18px/1 var(--display);color:var(--hooi);white-space:nowrap}
+.prod .step button{border-color:rgba(255,255,255,.25);color:#fff}
+@media (hover:hover){.prod .step button:not(:disabled):hover{background:rgba(255,255,255,.12);border-color:#fff}}
+.prod .step output{color:#fff}
+.add{min-height:46px;padding:0 18px;border-radius:99px;background:var(--hooi);color:var(--wei-d);font-weight:800;font-size:15px;white-space:nowrap;transition:transform .2s var(--ease),background-color .25s}
+@media (hover:hover){.add:hover{background:#f7d57c}}
+.add:active{transform:scale(.96)}
+.shop__foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px}
+.shop__foot p{font-size:14px;color:rgba(255,255,255,.7)}
+.cartbtn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 20px;border-radius:99px;background:#fff;color:var(--wei-d);font-weight:800;font-size:15.5px}
+.cartbtn i{font-style:normal;min-width:26px;height:26px;padding:0 6px;border-radius:99px;background:var(--roest);color:#fff;display:grid;place-items:center;font-size:13px}
+.cartbtn:disabled{opacity:.5;cursor:default}
+/* mandje */
+.dw{position:fixed;inset:0;z-index:60;pointer-events:none;visibility:hidden;transition:visibility 0s .5s}
+.dw.on{visibility:visible;transition:none}
+.dw__bg{position:absolute;inset:0;background:rgba(16,26,10,.5);opacity:0;transition:opacity .35s var(--ease)}
+.dw__p{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--melk);color:var(--ink);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s var(--ease);box-shadow:-30px 0 60px -30px rgba(0,0,0,.4)}
+.dw.on{pointer-events:auto}
+.dw.on .dw__bg{opacity:1}
+.dw.on .dw__p{transform:none}
+.dw__h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid rgba(29,36,23,.12)}
+.dw__h h3{font-size:24px}
+.dw__x{width:46px;height:46px;border-radius:50%;border:2px solid rgba(29,36,23,.16);display:grid;place-items:center}
+.dw__x svg{width:18px;height:18px}
+.dw__b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 22px 20px}
+.dw__f{padding:16px 22px 20px;border-top:1px solid rgba(29,36,23,.12);background:#fff}
+.dw__tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800}
+.dw__tot b{font:800 28px/1 var(--display);color:var(--roest-d)}
+.dw__f .btn{width:100%;margin-top:12px;--bg:var(--wei);--fg:#fff;--btn-hover:var(--wei2)}
+.dw__f .btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+.dw__f .btn[aria-disabled="true"]::before{display:none}
+.dw__why{margin-top:8px;font-size:13.5px;color:var(--ink2);min-height:1em}
+.dw__back{min-height:44px;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+.dw__back[hidden]{display:none}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(29,36,23,.12)}
+.ci b{font:800 16px/1.2 var(--display)}
+.ci small{display:block;font-size:13.5px;color:var(--ink2)}
+.ci strong{font:800 16px/1 var(--display);text-align:right}
+.ci .step button{width:40px;height:40px}
+.ci .rm{font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--ink2);justify-self:end;min-height:40px}
+.empty{padding:30px 0;color:var(--ink2)}
+.ck h4{font:800 12.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:20px 0 10px}
+.ck .only{padding:14px 16px;border-radius:14px;border:2px solid var(--wei);background:#eef3e8;font-size:15px}
+.ck .only b{display:block;font-weight:800}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.days button,.tb button,.pay button{min-height:56px;border-radius:12px;background:#fff;border:2px solid rgba(29,36,23,.12);font-weight:800;font-size:14.5px;line-height:1.2;padding:6px;transition:all .25s var(--ease)}
+.days button small{display:block;font-weight:600;font-size:12.5px;color:var(--ink2)}
+.tb,.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pay{grid-template-columns:1fr 1fr}
+.days button[aria-pressed="true"],.tb button[aria-pressed="true"],.pay button[aria-pressed="true"]{background:var(--wei);border-color:var(--wei);color:#fff}
+.days button[aria-pressed="true"] small{color:rgba(255,255,255,.75)}
+@media (hover:hover){.days button:hover,.tb button:hover,.pay button:hover{border-color:var(--wei)}}
+.ck .fl{margin-top:10px}
+.ordno{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:10px;background:var(--hooi-l);font-weight:800;letter-spacing:.06em}
+@media (max-width:860px){.dw__p{top:auto;left:0;width:100%;max-height:90svh;border-radius:22px 22px 0 0;transform:translateY(102%)}}
+@media (prefers-reduced-motion:reduce){.js .pn.enter{animation:none}.dw__p,.dw__bg{transition:none}}
 
 /* over ons en contact */
 .ct{background:var(--wei-d);color:var(--melk)}
@@ -347,29 +497,34 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
 
 @media (max-width:1100px){.menu a.ul{display:none}}
 @media (max-width:1024px){
-  .hero__txt{width:min(600px,72%)}
-  .kinds{grid-template-columns:1fr}
-  .shelf{grid-template-columns:1fr}
-  .wagyu{grid-template-columns:1fr}
+  .hero__grid{grid-template-columns:1fr 1fr;gap:32px}.hero h1{font-size:clamp(40px,5vw,60px)}
 }
 @media (max-width:860px){
   .top{color:var(--ink)}
-  .brand small{color:var(--roest)}
-  .top:not(.is-scrolled) .brand,.top:not(.is-scrolled) .menu a.ul{text-shadow:none}
-  .hero{height:auto;min-height:0;max-height:none;background:var(--melk);color:var(--ink);display:flex;flex-direction:column}
-  .hero__in{order:1;height:auto;display:block;padding-top:calc(var(--nav,88px) + 20px);padding-bottom:30px}
-  .hero__txt{width:auto}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.1;overflow:hidden}
-  .hero__veil{display:none}
-  .hero .lbl{color:var(--roest)}
-  .hero h1{font-size:clamp(30px,9.8vw,64px)}
-  .hero h1 .y{color:var(--roest)}
-  .hero p{color:var(--ink2)}
-  .hero .btn--ghost{--fg:var(--ink);border-color:rgba(29,36,23,.3)}
-  .hero .btn:not(.btn--ghost){--bg:var(--wei);--fg:#fff;--btn-hover:var(--wei2)}
-  .gl .g{box-shadow:0 2px 10px rgba(0,0,0,.1)}
-  .gl .stars{color:#d9a21c}
+  .hero__grid{grid-template-columns:1fr;min-height:0;max-height:none;gap:36px}
+  .hero h1{font-size:clamp(30px,10vw,64px)}
+  .hero__vis{padding:0 0 30px 30px}
+  .barn{max-height:none}
+  .calf{width:44%;border-width:5px}
   .dr__head,.sm__grid,.fs__grid,.hw__grid,.ct__grid{grid-template-columns:minmax(0,1fr)}
+  .fs__side{position:relative;top:0}
+  .fs__pic{display:none}
+  .app{padding:18px 16px 20px;border-radius:20px}
+  .stp button{flex:none;padding:4px}
+  .stp button span{display:none}
+  .stp button[aria-current="step"]{flex:1;padding-right:12px}
+  .stp button[aria-current="step"] span{display:block}
+  .fm,.f3{grid-template-columns:1fr}
+  .ovl li,.dn .ovl li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .ovl li>span{grid-column:1/-1}
+  .bar .why{order:3;flex-basis:100%;min-width:0}
+  .bar .btn{flex:1;min-width:0;padding:0 16px}
+  .acts .btn{flex:1 1 100%}
+  .cal__days button{height:44px;font-size:15px}
+  .shop__body{padding:16px 16px 20px}
+  .prod{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .prod>div:first-child{grid-column:1/-1}
+  .mbar.off{transform:translateY(140%)!important}
   .doors{flex-direction:column;height:auto}
   .door{flex:none;min-height:340px}
   .door .door__more{grid-template-rows:1fr;opacity:1}
@@ -403,15 +558,19 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/kudde.webp" alt="Roodbonte en zwarte runderen lopen door de wei, met hoge bomen erachter" width="2200" height="1467" fetchpriority="high"></figure>
-  <div class="hero__veil"></div>
-  <div class="hero__in wrap">
+  <div class="wrap hero__grid">
     <div class="hero__txt">
-      <span class="lbl" data-in>Boerderij aan de Schelde</span>
-      <h1><span class="ln"><span>Landelijk leven,</span></span><span class="ln"><span class="y">warm beleven</span></span></h1>
-      <p data-in style="--d:3">Een pannenkoek of hoeve-ijs terwijl de kinderen tussen de dieren ravotten. Een feestje op de boerderij. Of verse melk en Wagyu van eigen kweek in de hoevewinkel, elke dag van 6u tot 22u.</p>
-      <div class="hero__btns" data-in style="--d:4"><a class="btn" href="#feesten">Plan je feestje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#bezoek">Wat kom je doen?</a></div>
-      <a class="gl" data-in style="--d:5" href="https://www.google.com/maps/place/?q=place_id:ChIJ1QXwmY4Nw0cRO4SY3w0Vmrk" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2C1.2 8.5.8 10.2.8 12s.4 3.5 1.2 5l3.7-3z"/><path fill="#EA4335" d="M12 5.3c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2 15 1 12 1 7.6 1 3.8 3.5 2 7l3.7 2.9C6.6 7.3 9.1 5.3 12 5.3z"/></svg></span><span><b>4,8</b><span class="stars">★★★★★</span><small>29 reviews op Google</small></span></a>
+      <span class="lbl" data-in>Heurne, Oudenaarde</span>
+      <h1><span class="ln"><span>Smulboerderij</span></span><span class="ln"><span class="y">aan de Schelde.</span></span></h1>
+      <div data-in style="--d:3">
+        <p>Pannenkoeken en hoeve-ijs op het terras, de kinderen tussen de dieren. Vier hier je feestje, of haal Wagyu van eigen kweek.</p>
+        <div class="hero__btns"><a class="btn" href="#feesten" data-mode="verj">Plan een feestje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#winkel">Bestel Wagyu</a></div>
+        <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJ1QXwmY4Nw0cRO4SY3w0Vmrk" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2C1.2 8.5.8 10.2.8 12s.4 3.5 1.2 5l3.7-3z"/><path fill="#EA4335" d="M12 5.3c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2 15 1 12 1 7.6 1 3.8 3.5 2 7l3.7 2.9C6.6 7.3 9.1 5.3 12 5.3z"/></svg></span><span><b>4,8</b><span class="stars">★★★★★</span><small>29 reviews op Google</small></span></a>
+      </div>
+    </div>
+    <div class="hero__vis">
+      <div class="barn-wrap" data-clip><figure class="barn"><img src="img/kudde.webp" alt="Roodbonte en zwarte runderen lopen door de wei, met hoge bomen erachter" width="2200" height="1467" fetchpriority="high"></figure></div>
+      <div data-in style="--d:6"><figure class="calf"><img src="img/kalfjes.webp" alt="Hereford-koeien en kalfjes liggen in het gras onder een grote boom" width="1920" height="1440"></figure></div>
     </div>
   </div>
 </section>
@@ -424,8 +583,8 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
     </div>
     <div class="doors" data-rv>
       <a class="door on" href="#smullen"><img src="img/terras.webp" alt="Het terras en het erf van bovenaf, met picknicktafels en bezoekers in de zon" width="1600" height="1200" loading="lazy"><div class="door__t"><small>Smulboerderij</small><h3>Smullen en spelen</h3><div class="door__more"><div><p>Pannenkoeken, hoeve-ijs, koffie en gebak, op het terras of in het zaaltje. De kinderen ontdekken ondertussen de dieren.</p><span class="go">Meer weten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></div></a>
-      <a class="door" href="#feesten"><img src="img/alpacas.webp" alt="Alpaca's in de wei bij laagstaande avondzon" width="1100" height="1467" loading="lazy"><div class="door__t"><small>Feesten</small><h3>Feest op de boerderij</h3><div class="door__more"><div><p>Een verjaardagsfeestje met pannenkoeken, een babyborrel, communie of lentefeest, of de hele locatie voor jezelf.</p><span class="go">Reken je feest uit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></div></a>
-      <a class="door" href="#winkel"><img src="img/wagyu.webp" alt="Een stuk gemarmerd Wagyu-rundvlees" width="1200" height="1148" loading="lazy"><div class="door__t"><small>Hoevewinkel</small><h3>Vers van het hof</h3><div class="door__more"><div><p>Zelfbediening, elke dag van 6u tot 22u. Verse zuivel, hoeve-ijs, eieren, aardappelen en Wagyu van eigen kweek.</p><span class="go">Naar de winkel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></div></a>
+      <a class="door" href="#feesten"><img src="img/alpacas.webp" alt="Alpaca's in de wei bij laagstaande avondzon" width="1100" height="1467" loading="lazy"><div class="door__t"><small>Feesten</small><h3>Feest op de boerderij</h3><div class="door__more"><div><p>Een verjaardagsfeestje met pannenkoeken, een babyborrel, communie of lentefeest, of de hele locatie voor jezelf.</p><span class="go">Plan je feest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></div></a>
+      <a class="door" href="#winkel"><img src="img/wagyu.webp" alt="Een stuk gemarmerd Wagyu-rundvlees" width="1200" height="1148" loading="lazy"><div class="door__t"><small>Hoevewinkel</small><h3>Vers van het hof</h3><div class="door__more"><div><p>Zelfbediening, elke dag van 6u tot 22u. Verse zuivel, hoeve-ijs, eieren, aardappelen en Wagyu van eigen kweek.</p><span class="go">Bestel Wagyu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></div></a>
     </div>
   </div>
 </section>
@@ -456,31 +615,99 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
 
 <section class="sec fs" id="feesten">
   <div class="wrap fs__grid">
-    <div>
+    <div class="fs__side">
       <span class="lbl" data-rv>Feesten</span>
-      <h2 class="h2"><span class="ln"><span>Reken je feest</span></span><span class="ln"><span>meteen uit</span></span></h2>
-      <p class="lead" data-rv>Een sfeervol zaaltje, een boerderijtuin, dieren en speeltuigen. Kies je feest en het aantal gasten, en je ziet wat het kost. Op maat kan altijd.</p>
-      <ul class="extra" data-st>
-        <li><span>Knutselen met zoutdeeg</span><strong>€ 4,50 per kind</strong></li>
-        <li><span>Schilderen als een echte Picasso</span><strong>€ 7,50 per kind</strong></li>
-        <li><span>Rondleiding bij de dieren, max. 15 kinderen</span><strong>€ 45 per groep</strong></li>
-        <li><span>Boerderijspel met raadsels, ongeveer 1 uur</span><strong>€ 12,50 pp</strong></li>
-        <li><span>Fotoshoot op de boerderij, 10 bewerkte foto's</span><strong>€ 150</strong></li>
-      </ul>
+      <h2 class="h2"><span class="ln"><span>Vier het op</span></span><span class="ln"><span>de boerderij</span></span></h2>
+      <p class="lead" data-rv>Een verjaardag tussen de dieren, of een familiefeest met BBQ in het zaaltje. Kies je dag en je ziet meteen wat het kost.</p>
+      <figure class="fs__pic" data-clip><img src="img/alpacas.webp" alt="Alpaca's in de wei bij laagstaande avondzon" width="1100" height="1467" loading="lazy" style="object-position:50% 40%"></figure>
     </div>
-    <form class="plan" id="plan" onsubmit="return false" data-rv>
-      <div class="kinds">
-        <label><input type="radio" name="k" value="verj" checked><span><b>Verjaardags&shy;feestje</b><em>14u tot 17u, pannenkoeken à volonté</em></span></label>
-        <label><input type="radio" name="k" value="bbq"><span><b>Familiefeest met BBQ</b><em>Communie, lentefeest, familie</em></span></label>
-        <label><input type="radio" name="k" value="warm"><span><b>Familiefeest met warme schotel</b><em>Stoofvlees, hespenrolletjes of vol-au-vent</em></span></label>
+    <div data-rv>
+      <div class="mode" role="group" aria-label="Welk feest?">
+        <button type="button" data-m="verj" aria-pressed="true">Verjaardagsfeestje<small>14u tot 17u</small></button>
+        <button type="button" data-m="fam" aria-pressed="false">Familiefeest<small>vanaf 20 personen</small></button>
       </div>
-      <div class="counts">
-        <div class="count" id="cv" hidden><span><b>Volwassenen</b><small>vanaf 12 jaar</small></span><div class="step" data-t="v"><button type="button" data-d="-1" aria-label="Eén volwassene minder">−</button><output id="nv">16</output><button type="button" data-d="1" aria-label="Eén volwassene meer">+</button></div></div>
-        <div class="count"><span><b>Kinderen</b><small id="kl">jarige en vriendjes</small></span><div class="step" data-t="k"><button type="button" data-d="-1" aria-label="Eén kind minder">−</button><output id="nk">12</output><button type="button" data-d="1" aria-label="Eén kind meer">+</button></div></div>
-      </div>
-      <div class="res" aria-live="polite"><div><small id="rl">Verjaardagsfeestje voor 12 kinderen</small><b id="rv">€ 180</b></div><a class="btn" href="#contact">Vraag je datum aan</a></div>
-      <p class="note" id="rn">Minimumprijs € 180, goed voor 12 kinderen. Elk kind extra kost € 15. Je reservatie is vast na een voorschot van € 50.</p>
-    </form>
+      <form class="app" id="app" novalidate>
+        <nav class="stp" id="stp" aria-label="Stappen"></nav>
+        <div class="sum"><div class="sum__c" id="sumc" aria-live="polite"></div><div class="sum__p" id="sump" aria-live="polite"></div></div>
+
+        <div class="pn" data-k="v-n">
+          <h3>Hoeveel kinderen komen er?</h3>
+          <p class="hint">Pannenkoeken à volonté en melk of water inbegrepen. € 180 voor 12 kinderen, elk kind extra € 15.</p>
+          <div class="cnt"><span><b>Kinderen</b><small>de jarige en de vriendjes</small></span><div class="step"><button type="button" data-st="vk" data-d="-1" aria-label="Eén kind minder">&minus;</button><output id="vk">12</output><button type="button" data-st="vk" data-d="1" aria-label="Eén kind meer">+</button></div></div>
+          <div class="cnt"><span><b>Begeleiders</b><small>minstens 1 volwassene per 5 kinderen</small></span><div class="step"><button type="button" data-st="va" data-d="-1" aria-label="Eén begeleider minder">&minus;</button><output id="va">3</output><button type="button" data-st="va" data-d="1" aria-label="Eén begeleider meer">+</button></div></div>
+        </div>
+        <div class="pn" data-k="v-x" hidden>
+          <h3>Nog iets extra?</h3>
+          <p class="hint">Mag, hoeft niet. Kies gerust meer dan één.</p>
+          <div class="ex" id="vx">
+            <button type="button" class="exo" data-x="zout" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Knutselen met zoutdeeg</b><small>45 min tot 1 uur, het werkje gaat mee naar huis</small></span><strong>€ 4,50 per kind</strong></button>
+            <button type="button" class="exo" data-x="verf" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Schilderen als een echte Picasso</b><small>In de plaats van zoutdeeg, ook mee naar huis</small></span><strong>€ 7,50 per kind</strong></button>
+            <button type="button" class="exo" data-x="golf" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Boerengolf op de weide</b><small>Met een grote bal en een klomp als club</small></span><strong>€ 3 per kind, € 4,50 per volwassene</strong></button>
+            <button type="button" class="exo" data-x="rond" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Rondleiding bij de dieren</b><small>45 min tot 1 uur met iemand van de boerderij, max. 15 kinderen</small></span><strong>€ 45 per groep</strong></button>
+          </div>
+        </div>
+        <div class="pn" data-k="v-d" hidden>
+          <h3>Op welke dag?</h3>
+          <p class="hint">Feestjes lopen van 14u tot 17u, tijdens onze openingsuren. In december, januari en februari zijn we enkel op zondag open.</p>
+          <div class="cal" id="vcal"></div>
+        </div>
+        <div class="pn" data-k="v-g" hidden>
+          <h3>Wie mogen we noteren?</h3>
+          <div class="f3">
+            <label class="fl"><span>Jouw naam</span><input type="text" id="vnm" autocomplete="name" required><em class="err">Vul je naam in.</em></label>
+            <label class="fl"><span>Naam van de jarige <small>(mag leeg)</small></span><input type="text" id="vjr"></label>
+            <label class="fl"><span>Gsm</span><input type="tel" id="vgsm" autocomplete="tel" inputmode="tel" required><em class="err">Vul je gsm-nummer in.</em></label>
+            <label class="fl"><span>E-mail</span><input type="email" id="vml" autocomplete="email" required><em class="err">Vul een geldig mailadres in.</em></label>
+          </div>
+          <label class="fl"><span>Nog iets dat we moeten weten? <small>(mag leeg blijven)</small></span><textarea id="vopm" placeholder="Bv. een allergie, of hoe oud de jarige wordt"></textarea></label>
+        </div>
+
+        <div class="pn" data-k="f-f" hidden>
+          <h3>Welke formule, en met hoeveel?</h3>
+          <p class="hint">Aperitief, eten, zoete tafel, koffie en thee, met de zaal en de speelruimte van 11u tot 18u30. Drank apart.</p>
+          <div class="fm" id="ff">
+            <button type="button" class="fmo" data-f="bbq" aria-pressed="false"><b>BBQ-buffet</b><small>Hoevevlees, salades, gepofte aardappel en een groentenbuffet</small><em>€ 62,50 · kind € 39</em></button>
+            <button type="button" class="fmo" data-f="warm" aria-pressed="false"><b>Warme schotel</b><small>Met puree en een groentenbuffet</small><em>€ 55 · kind € 27,50</em></button>
+          </div>
+          <div class="cnt"><span><b>Volwassenen</b><small>vanaf 12 jaar</small></span><div class="step"><button type="button" data-st="fa" data-d="-1" aria-label="Eén volwassene minder">&minus;</button><output id="fa">20</output><button type="button" data-st="fa" data-d="1" aria-label="Eén volwassene meer">+</button></div></div>
+          <div class="cnt"><span><b>Kinderen</b><small>tot 12 jaar</small></span><div class="step"><button type="button" data-st="fk" data-d="-1" aria-label="Eén kind minder">&minus;</button><output id="fk">6</output><button type="button" data-st="fk" data-d="1" aria-label="Eén kind meer">+</button></div></div>
+        </div>
+        <div class="pn" data-k="f-d" hidden>
+          <h3>Welke dag past jullie?</h3>
+          <p class="hint">We bekijken of de zaal vrij is en sturen je een voorstel.</p>
+          <div class="cal" id="fcal"></div>
+        </div>
+        <div class="pn" data-k="f-g" hidden>
+          <h3>Hoe bereiken we je?</h3>
+          <div class="f3">
+            <label class="fl"><span>Naam</span><input type="text" id="fnm" autocomplete="name" required><em class="err">Vul je naam in.</em></label>
+            <label class="fl"><span>Gsm</span><input type="tel" id="fgsm" autocomplete="tel" inputmode="tel" required><em class="err">Vul je gsm-nummer in.</em></label>
+            <label class="fl" style="grid-column:1/-1"><span>E-mail</span><input type="email" id="fml" autocomplete="email" required><em class="err">Vul een geldig mailadres in.</em></label>
+          </div>
+          <label class="fl"><span>Wat vieren jullie? <small>(mag leeg blijven)</small></span><textarea id="fopm" placeholder="Bv. een communie, of een verjaardag van oma"></textarea></label>
+        </div>
+
+        <div class="pn" data-k="ov" hidden>
+          <h3>Klopt alles?</h3>
+          <p class="hint">Kijk het nog even na.</p>
+          <ul class="ovl" id="ovl"></ul>
+        </div>
+        <div class="pn dn" data-k="dn" hidden>
+          <span class="okc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 id="dnh">Gelukt, het feestje staat genoteerd.</h3>
+          <p class="hint" id="dnp"></p>
+          <ul class="ovl" id="dnl"></ul>
+          <div class="acts"><button type="button" class="btn" id="ics">In mijn agenda zetten</button><button type="button" class="btn btn--ghost" id="again">Nog een feest plannen</button></div>
+          <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+        </div>
+
+        <div class="bar" id="bar">
+          <button type="button" class="bkb" id="bkb" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button>
+          <span class="why" id="why" aria-live="polite"></span>
+          <button type="button" class="btn" id="nx" aria-disabled="true">Volgende <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -488,15 +715,24 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
   <div class="wrap hw__grid">
     <div>
       <span class="lbl" data-rv>Hoevewinkel</span>
-      <h2 class="h2"><span class="ln"><span>Winkelen op</span></span><span class="ln"><span>je eigen tempo</span></span></h2>
+      <h2 class="h2"><span class="ln"><span>Zelf winkelen,</span></span><span class="ln"><span>elke dag</span></span></h2>
       <p class="lead" data-rv>Zelfbediening met een kiosk: je kiest, rekent af met je kaart en gaat. De ingang ligt aan de achterkant van de boerderij, in de Weistraat.</p>
       <div class="clock" data-rv><b>6u tot 22u</b><span>Elke dag open, ook op zon- en feestdagen. Verse zuivel op dinsdag en vrijdag vanaf 17u.</span></div>
-      <figure class="hw__pic" data-clip><img src="img/ochtend.webp" alt="Zonsopgang boven een veld in de ochtendnevel" width="1800" height="1200" loading="lazy"></figure>
+      <ul class="also" data-st><li>Verse melk en karnemelk</li><li>Yoghurt en pudding</li><li>Hoeve-ijs</li><li>Aardappelen</li><li>Schapenkaas uit Brakel</li><li>Eieren</li><li>Hereford- en Wagyuworst</li></ul>
     </div>
-    <div class="shelf" data-st>
-      <article><h3>Van de boerderij</h3><ul><li>Verse volle melk en karnemelk</li><li>Yoghurt en pudding</li><li>Hoeve-ijs van onze eigen melk</li><li>Aardappelen recht van het veld</li><li>Hereford- en Wagyuworst en burgers</li></ul></article>
-      <article><h3>Uit de streek</h3><ul><li>Schapenkaas en -yoghurt uit Brakel</li><li>Eieren van De kip van Len</li><li>Wijnen van Cruysem</li><li>Koffie van Buizerd &amp; Saars</li><li>Honing van de imker</li></ul></article>
-      <article class="wagyu"><div><h3>Wagyu van eigen kweek</h3><p>Vriesvers, bestel online en haal af op de boerderij.</p><ul><li><span>Pure burger, per 2</span><strong>€ 9,50</strong></li><li><span>Steak eerste keuze, 200 g</span><strong>€ 11,40</strong></li><li><span>Stoofvlees, 750 g</span><strong>€ 27,75</strong></li><li><span>Entrecote, 350 g</span><strong>€ 52,50</strong></li></ul><a class="btn" href="https://www.hoftenheuvel.be/category/all-products" target="_blank" rel="noopener">Naar de webshop</a></div></article>
+    <div class="shop" data-rv>
+      <div class="shop__top"><img src="img/wagyu.webp" alt="Een stuk gemarmerd Wagyu-rundvlees" width="1200" height="1148" loading="lazy"><div><h3>Wagyu van eigen kweek</h3><p>Vriesvers. Bestel hier en haal af op de boerderij.</p></div></div>
+      <div class="shop__body">
+        <div class="flt" role="group" aria-label="Toon"><button type="button" data-f="all" aria-pressed="true">Alles</button><button type="button" data-f="steak" aria-pressed="false">Steak en entrecote</button><button type="button" data-f="burger" aria-pressed="false">Burgers</button><button type="button" data-f="stoof" aria-pressed="false">Stoofvlees</button></div>
+        <div class="prods" id="prods">
+          <div class="prod" data-c="burger" data-id="burger"><div><b>Pure burger</b><small>per 2 stuks</small></div><strong>€ 9,50</strong><button type="button" class="add" data-add="burger">In mijn mandje</button></div>
+          <div class="prod" data-c="steak" data-id="steak200"><div><b>Steak eerste keuze</b><small>200 g</small></div><strong>€ 11,40</strong><button type="button" class="add" data-add="steak200">In mijn mandje</button></div>
+          <div class="prod" data-c="steak" data-id="steak250"><div><b>Steak eerste keuze</b><small>250 g</small></div><strong>€ 14,25</strong><button type="button" class="add" data-add="steak250">In mijn mandje</button></div>
+          <div class="prod" data-c="steak" data-id="entrecote"><div><b>Entrecote</b><small>350 g</small></div><strong>€ 52,50</strong><button type="button" class="add" data-add="entrecote">In mijn mandje</button></div>
+          <div class="prod" data-c="stoof" data-id="stoof"><div><b>Stoofvlees</b><small>750 g</small></div><strong>€ 27,75</strong><button type="button" class="add" data-add="stoof">In mijn mandje</button></div>
+        </div>
+        <div class="shop__foot"><p>Prijzen incl. btw. Afhalen op de boerderij.</p><button type="button" class="cartbtn" id="cartbtn">Mijn mandje <i id="cartn">0</i></button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -550,7 +786,20 @@ h1,h2,h3{letter-spacing:-.03em;line-height:.98}
     <div class="foot__bottom"><span>© 2026 Hof ten Heuvel. Foto's van Hof ten Heuvel</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32485286260">Bellen</a><a class="go" href="#feesten">Plan je feestje</a></nav>
+<div class="dw" id="dw" aria-hidden="true" data-bleed>
+  <div class="dw__bg" data-close></div>
+  <div class="dw__p" role="dialog" aria-modal="true" aria-labelledby="dwh">
+    <div class="dw__h"><h3 id="dwh">Mijn mandje</h3><button type="button" class="dw__x" data-close aria-label="Sluit het mandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dw__b" id="dwb"></div>
+    <div class="dw__f" id="dwf">
+      <div class="dw__tot"><span>Totaal</span><b id="dwt">€ 0</b></div>
+      <button type="button" class="btn" id="dwn" aria-disabled="true">Afrekenen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="dw__why" id="dww" aria-live="polite"></p>
+      <button type="button" class="dw__back" id="dwbk" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button>
+    </div>
+  </div>
+</div>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32485286260">Bellen</a><a class="go" href="#feesten" data-mode="verj">Plan je feestje</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -661,22 +910,156 @@ ready(()=>{
   const doors=[...document.querySelectorAll('.door')];
   doors.forEach(d=>{d.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:861px)').matches)doors.forEach(x=>x.classList.toggle('on',x===d))});
     d.addEventListener('focus',()=>doors.forEach(x=>x.classList.toggle('on',x===d)))});
-  /* feest */
-  const f=document.getElementById('plan'),cv=document.getElementById('cv'),nv=document.getElementById('nv'),nk=document.getElementById('nk'),kl=document.getElementById('kl'),rl=document.getElementById('rl'),rv=document.getElementById('rv'),rn=document.getElementById('rn');
-  let v=16,k=12;
+})();
+
+(function(){
+  const f=document.getElementById('app');if(!f)return;
+  const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],MN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const today=new Date();today.setHours(0,0,0,0);
+  const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const long=d=>DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];
+  const short=d=>DN[d.getDay()].slice(0,2)+' '+d.getDate()+' '+MN[d.getMonth()].slice(0,3);
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
   const eur=x=>'€ '+x.toLocaleString('nl-BE',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});
-  const upd=()=>{const t=f.querySelector('input[name=k]:checked').value;
-    cv.hidden=t==='verj';nv.textContent=v;nk.textContent=k;
-    if(t==='verj'){kl.textContent='jarige en vriendjes';rl.textContent='Verjaardagsfeestje voor '+k+' kinderen';rv.textContent=eur(Math.max(180,k*15));
-      rn.textContent='Minimumprijs € 180, goed voor 12 kinderen. Elk kind extra kost € 15. Je reservatie is vast na een voorschot van € 50.'}
-    else{const a=t==='bbq'?62.5:55,c=t==='bbq'?39:27.5;kl.textContent='tot 12 jaar';
-      rl.textContent=(t==='bbq'?'Familiefeest met BBQ':'Familiefeest met warme schotel')+' voor '+v+' volwassenen en '+k+' kinderen, zonder drank';
-      rv.textContent=eur(v*a+k*c);
-      rn.textContent=(v+k<20?'Let op: een familiefeest kan vanaf 20 personen. ':'')+'Aperitief, '+(t==='bbq'?'BBQ-buffet':'warme schotel met puree en groentenbuffet')+', zoete tafel, koffie en thee, zaal en speelruimte van 11u tot 18u30. Je datum ligt vast na een voorschot van 30%.'}};
-  f.addEventListener('change',upd);
-  f.querySelectorAll('.step').forEach(s=>s.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const d=parseInt(b.dataset.d);
-    if(s.dataset.t==='v')v=Math.min(120,Math.max(0,v+d));else k=Math.min(80,Math.max(0,k+d));upd()})));
-  upd();
+  const S={m:'verj',vk:12,va:3,x:[],vd:null,ff:'',fa:20,fk:6,fd:null};
+  const LIM={vk:[1,40],va:[1,20],fa:[0,120],fk:[0,80]};
+  const FL={verj:[['v-n','Kinderen'],['v-x','Extra'],['v-d','Dag'],['v-g','Gegevens']],fam:[['f-f','Formule'],['f-d','Dag'],['f-g','Gegevens']]};
+  const XT={zout:['Knutselen met zoutdeeg',()=>4.5*S.vk],verf:['Schilderen',()=>7.5*S.vk],golf:['Boerengolf',()=>3*S.vk+4.5*S.va],rond:['Rondleiding',()=>45]};
+  let cur=0,reach=0,stage='step';
+  const P=k=>f.querySelector('.pn[data-k="'+k+'"]');
+  const nx=$('nx'),bk=$('bkb'),why=$('why'),bar=$('bar');
+  const mail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()),gsm=v=>v.replace(/\D/g,'').length>=9;
+  const gq=pre=>!$(pre+'nm').value.trim()?'Vul je naam in.':(!gsm($(pre+'gsm').value)?'Vul je gsm-nummer in.':(!mail($(pre+'ml').value)?'Vul je mailadres in.':''));
+  const chk={'v-n':()=>S.va*5<S.vk?'Voorzie minstens 1 begeleider per 5 kinderen.':'','v-x':()=>'','v-d':()=>S.vd?'':'Kies een dag.','v-g':()=>gq('v'),
+    'f-f':()=>!S.ff?'Kies een formule.':(S.fa+S.fk<20?'Een familiefeest kan vanaf 20 personen.':''),'f-d':()=>S.fd?'':'Kies een dag.','f-g':()=>gq('f')};
+  const base=()=>Math.max(180,180+(S.vk-12)*15);
+  const vPrice=()=>base()+S.x.reduce((t,k)=>t+XT[k][1](),0);
+  const fPrice=()=>S.ff?(S.ff==='bbq'?S.fa*62.5+S.fk*39:S.fa*55+S.fk*27.5):0;
+  /* tellers */
+  f.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const id=b.dataset.st,l=LIM[id];S[id]=Math.min(l[1],Math.max(l[0],S[id]+(+b.dataset.d)));
+    if(id==='vk'&&S.vk>15&&S.x.includes('rond'))S.x=S.x.filter(x=>x!=='rond');drawC();upd()});
+  const drawC=()=>{Object.keys(LIM).forEach(id=>{$(id).textContent=S[id];f.querySelectorAll('[data-st="'+id+'"]').forEach(b=>b.disabled=(+b.dataset.d<0&&S[id]<=LIM[id][0])||(+b.dataset.d>0&&S[id]>=LIM[id][1]))});
+    $('vx').querySelectorAll('[data-x]').forEach(b=>{b.setAttribute('aria-pressed',S.x.includes(b.dataset.x));if(b.dataset.x==='rond'){b.disabled=S.vk>15;b.querySelector('small').textContent=S.vk>15?'Kan met maximum 15 kinderen':'45 min tot 1 uur met iemand van de boerderij, max. 15 kinderen'}});
+    $('ff').querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.ff))};
+  $('vx').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||b.disabled)return;const k=b.dataset.x;
+    if(S.x.includes(k))S.x=S.x.filter(x=>x!==k);else{S.x.push(k);if(k==='zout')S.x=S.x.filter(x=>x!=='verf');if(k==='verf')S.x=S.x.filter(x=>x!=='zout')}drawC();upd()});
+  $('ff').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;S.ff=b.dataset.f;drawC();upd()});
+  /* kalender */
+  const openV=d=>{const m=d.getMonth(),w=d.getDay();return (m===11||m<=1)?w===0:(w===0||w===3||w===6)};
+  const cal=(el,get,set,ok,note)=>{let view=new Date(today.getFullYear(),today.getMonth(),1);const max=new Date(today.getFullYear(),today.getMonth()+12,1);
+    const draw=()=>{const y=view.getFullYear(),mo=view.getMonth(),first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate(),sel=get();
+      let h='<div class="cal__head"><button type="button" data-c="-1" aria-label="Vorige maand"'+(view<=new Date(today.getFullYear(),today.getMonth(),1)?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b aria-live="polite">'+MN[mo]+' '+y+'</b><button type="button" data-c="1" aria-label="Volgende maand"'+(view>=max?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>';
+      h+='<div class="cal__wd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div><div class="cal__days">';
+      for(let i=1;i<(first.getDay()+6)%7+1;i++)h+='<span></span>';
+      for(let d=1;d<=days;d++){const dt=new Date(y,mo,d),k=key(dt),dis=dt<=today||!ok(dt);
+        h+='<button type="button" data-d="'+k+'" class="'+(k===key(today)?'today':'')+'" aria-pressed="'+!!(sel&&key(sel)===k)+'" aria-label="'+long(dt)+(dt>today&&!ok(dt)?', gesloten':'')+(k===key(today)?', vandaag':'')+'"'+(dis?' disabled':'')+'>'+d+'</button>'}
+      h+='</div><p class="cal__note">'+note+'</p>';el.innerHTML=h};
+    el.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),b=e.target.closest('[data-d]');
+      if(c&&!c.disabled){view=new Date(view.getFullYear(),view.getMonth()+(+c.dataset.c),1);draw();el.querySelector('[data-c="'+c.dataset.c+'"]')?.focus();return}
+      if(b&&!b.disabled){const [Y,M,D]=b.dataset.d.split('-').map(Number);set(new Date(Y,M-1,D));draw();el.querySelector('[data-d="'+b.dataset.d+'"]')?.focus();upd()}});
+    draw();return{draw,reset:()=>{view=new Date(today.getFullYear(),today.getMonth(),1);draw()}}};
+  const vc=cal($('vcal'),()=>S.vd,d=>S.vd=d,openV,'Grijs: dan zijn we gesloten. Rood omrand: vandaag.');
+  const fc=cal($('fcal'),()=>S.fd,d=>S.fd=d,()=>true,'Rood omrand: vandaag.');
+  /* samenvatting */
+  const chips=()=>{const a=[];if(S.m==='verj'){a.push(S.vk+(S.vk===1?' kind':' kinderen'));S.x.forEach(k=>a.push(XT[k][0]));if(S.vd)a.push(short(S.vd)+', 14u')}
+    else{if(S.ff)a.push(S.ff==='bbq'?'BBQ-buffet':'Warme schotel');a.push(S.fa+' volw. + '+S.fk+' kind.');if(S.fd)a.push(short(S.fd))}
+    $('sumc').innerHTML=a.map(x=>'<span>'+x+'</span>').join('');const pr=S.m==='verj'?vPrice():fPrice();$('sump').innerHTML=pr?'<small>totaal</small>'+eur(pr):''};
+  const rows=()=>S.m==='verj'?[['Kinderen',S.vk+' kinderen, '+S.va+' begeleiders',0],['Feestje',eur(base())+(S.vk>12?' (€ 180 + '+(S.vk-12)+' × € 15)':' (minimumprijs, tot 12 kinderen)'),0]].concat(S.x.map(k=>[XT[k][0],eur(XT[k][1]()),1])).concat([['Dag',cap(long(S.vd))+', 14u tot 17u',2],['Naam',$('vnm').value.trim()+($('vjr').value.trim()?', feestje voor '+$('vjr').value.trim():''),3],['Gsm',$('vgsm').value.trim(),3],['E-mail',$('vml').value.trim(),3]]).concat($('vopm').value.trim()?[['Opmerking',$('vopm').value.trim(),3]]:[])
+    :[['Formule',S.ff==='bbq'?'BBQ-buffet':'Warme schotel',0],['Gasten',S.fa+' volwassenen en '+S.fk+' kinderen',0],['Dag',cap(long(S.fd))+', 11u tot 18u30',1],['Naam',$('fnm').value.trim(),2],['Gsm',$('fgsm').value.trim(),2],['E-mail',$('fml').value.trim(),2]].concat($('fopm').value.trim()?[['Gelegenheid',$('fopm').value.trim(),2]]:[]);
+  const list=(ul,edit)=>{ul.innerHTML='';rows().forEach(r=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('div');a.textContent=r[0];b.textContent=r[1];li.append(a,b);
+      if(edit){const c=document.createElement('button');c.type='button';c.textContent='Wijzig';c.setAttribute('aria-label','Wijzig '+r[0].toLowerCase());c.addEventListener('click',()=>show(r[2]));li.append(c)}ul.append(li)});
+    const t=document.createElement('li');t.className='tot';t.innerHTML='<span>Totaal'+(S.m==='fam'?', zonder drank':'')+'</span><div>'+eur(S.m==='verj'?vPrice():fPrice())+'</div>';ul.append(t)};
+  const tabs=()=>{const fl=FL[S.m];$('stp').innerHTML=fl.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i===cur&&stage==='step'?' aria-current="step"':'')+(i>reach||stage==='done'?' disabled':'')+' class="'+(i<reach&&!chk[x[0]]()&&!(i===cur&&stage==='step')?'done':'')+'"><i>'+(i+1)+'</i><span>'+x[1]+'</span></button>').join('')};
+  $('stp').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)show(+b.dataset.i)});
+  const ARR=' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const upd=()=>{chips();tabs();if(stage==='step'){const m=chk[FL[S.m][cur][0]]();nx.setAttribute('aria-disabled',m?'true':'false');why.textContent=m||(cur===FL[S.m].length-1?'Alles ingevuld.':'')}};
+  let shown=null;
+  const swap=(k,back,focus=true)=>{if(shown)shown.hidden=true;const p=P(k);p.hidden=false;shown=p;
+    if(!still){p.classList.remove('enter','back');void p.offsetWidth;p.classList.add('enter');if(back)p.classList.add('back')}
+    if(focus){const h=p.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true});const r=f.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5){const y=scrollY+r.top-100;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:still?'auto':'smooth'})}}};
+  const show=(i,focus=true)=>{const back=i<cur||stage!=='step';stage='step';cur=i;reach=Math.max(reach,i);swap(FL[S.m][i][0],back,focus);bk.hidden=i===0;bar.hidden=false;nx.innerHTML='Volgende'+ARR;upd()};
+  const over=()=>{stage='ov';swap('ov',false);list($('ovl'),true);bk.hidden=false;nx.setAttribute('aria-disabled','false');nx.innerHTML=(S.m==='verj'?'Feestje vastleggen':'Aanvraag versturen')+ARR;why.textContent='';chips();tabs()};
+  const done=()=>{stage='done';swap('dn',false);list($('dnl'),false);bar.hidden=true;
+    if(S.m==='verj'){$('dnh').textContent='Gelukt, het feestje staat genoteerd.';$('dnp').textContent='We verwachten jullie op '+long(S.vd)+' om 14u. Je krijgt een bevestiging per mail op '+$('vml').value.trim()+'. Je feestje ligt vast na een voorschot van € 50, binnen de 7 dagen. Het juiste aantal kinderen geef je ten laatste de dag ervoor door.';$('ics').hidden=false;$('again').textContent='Nog een feestje plannen'}
+    else{$('dnh').textContent='Je aanvraag is binnen.';$('dnp').textContent='We kijken of de zaal vrij is op '+long(S.fd)+' en sturen je een voorstel per mail op '+$('fml').value.trim()+'. Je datum ligt vast na een voorschot van 30%.';$('ics').hidden=true;$('again').textContent='Nog een feest plannen'}
+    chips();tabs()};
+  nx.addEventListener('click',()=>{if(stage==='ov'){done();return}const k=FL[S.m][cur][0],m=chk[k]();
+    if(m){why.textContent=m;if(k==='v-g'||k==='f-g'){const pre=k[0];const e=[pre+'nm',pre+'gsm',pre+'ml'].map($).find((x,j)=>j===0?!x.value.trim():j===1?!gsm(x.value):!mail(x.value));if(e){e.closest('.fl').classList.add('bad');e.focus()}}return}
+    if(cur<FL[S.m].length-1)show(cur+1);else over()});
+  bk.addEventListener('click',()=>{if(stage==='ov')show(FL[S.m].length-1);else if(cur>0)show(cur-1)});
+  f.addEventListener('input',e=>{const c=e.target.closest('.fl');if(c)c.classList.remove('bad');upd()});
+  f.addEventListener('submit',e=>e.preventDefault());
+  const setMode=(m,focus)=>{S.m=m;document.querySelectorAll('.mode [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));reach=0;cur=0;show(0,focus)};
+  document.querySelectorAll('.mode [data-m]').forEach(b=>b.addEventListener('click',()=>{if(S.m!==b.dataset.m)setMode(b.dataset.m,false)}));
+  document.querySelectorAll('a[data-mode]').forEach(a=>a.addEventListener('click',()=>{if(stage!=='done'&&S.m!==a.dataset.mode)setMode(a.dataset.mode,false)}));
+  $('again').addEventListener('click',()=>{f.reset();Object.assign(S,{vk:12,va:3,x:[],vd:null,ff:'',fa:20,fk:6,fd:null});drawC();vc.reset();fc.reset();reach=0;show(0)});
+  $('ics').addEventListener('click',()=>{const st=new Date(S.vd);st.setHours(14,0);const en=new Date(S.vd);en.setHours(17,0);
+    const z=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+'0000';
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hof ten Heuvel//Feestje//NL','BEGIN:VEVENT','UID:'+Date.now()+'@hoftenheuvel','DTSTAMP:'+z(new Date()),'DTSTART:'+z(st),'DTEND:'+z(en),'SUMMARY:Verjaardagsfeestje op Hof ten Heuvel','LOCATION:Heurnestraat 325\\, 9700 Oudenaarde','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='feestje-hof-ten-heuvel.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+  drawC();show(0,false);
+  const mb=document.querySelector('.mbar');if(mb&&'IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));mb.classList.toggle('off',seen.size>0)},{threshold:0});io.observe(f);io.observe(document.getElementById('winkel'))}
+})();
+/* Wagyu-shop */
+(function(){
+  const $=id=>document.getElementById(id);const pr=$('prods');if(!pr)return;
+  const PD={burger:['Pure burger','per 2 stuks',9.5],steak200:['Steak eerste keuze','200 g',11.4],steak250:['Steak eerste keuze','250 g',14.25],entrecote:['Entrecote','350 g',52.5],stoof:['Stoofvlees','750 g',27.75]};
+  const eur=x=>'€ '+x.toLocaleString('nl-BE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const C={};let st='cart',last=null;const O={d:null,t:'',pay:''};
+  const DN=['zo','ma','di','wo','do','vr','za'],MN=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],DL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],ML=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const dw=$('dw'),dwb=$('dwb'),dwn=$('dwn'),dww=$('dww'),dwbk=$('dwbk'),dwh=$('dwh');
+  const n=()=>Object.values(C).reduce((a,b)=>a+b,0),tot=()=>Object.entries(C).reduce((a,[k,q])=>a+PD[k][2]*q,0);
+  document.querySelectorAll('.flt [data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.flt [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));pr.querySelectorAll('.prod').forEach(p=>p.hidden=b.dataset.f!=='all'&&p.dataset.c!==b.dataset.f)}));
+  const qty=k=>'<div class="step"><button type="button" data-q="'+k+'" data-d="-1" aria-label="Eén '+PD[k][0].toLowerCase()+' minder">&minus;</button><output>'+C[k]+'</output><button type="button" data-q="'+k+'" data-d="1" aria-label="Eén '+PD[k][0].toLowerCase()+' meer"'+(C[k]>=20?' disabled':'')+'>+</button></div>';
+  const drawShop=()=>{pr.querySelectorAll('.prod').forEach(p=>{const k=p.dataset.id,slot=p.children[2];
+      if(C[k]){if(!slot.classList.contains('step')){slot.outerHTML=qty(k)}else{p.children[2].outerHTML=qty(k)}}else if(!slot.classList.contains('add')){slot.outerHTML='<button type="button" class="add" data-add="'+k+'">In mijn mandje</button>'}});
+    $('cartn').textContent=n();};
+  pr.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');
+    if(a){C[a.dataset.add]=1;drawShop();pr.querySelector('[data-id="'+a.dataset.add+'"] [data-d="1"]')?.focus();return}
+    if(q){const k=q.dataset.q;C[k]=Math.max(0,Math.min(20,C[k]+(+q.dataset.d)));if(!C[k])delete C[k];drawShop();const f=pr.querySelector('[data-id="'+k+'"] [data-q][data-d="'+q.dataset.d+'"]')||pr.querySelector('[data-add="'+k+'"]');f?.focus()}});
+  const days=()=>{const o=[];const d=new Date();d.setHours(0,0,0,0);for(let i=1;i<=8;i++){const x=new Date(d);x.setDate(d.getDate()+i);o.push(x)}return o};
+  const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const render=()=>{dwbk.hidden=st==='cart'||st==='done';$('dwf').hidden=st==='done';
+    if(st==='cart'){dwh.textContent='Mijn mandje';const ks=Object.keys(C);
+      dwb.innerHTML=ks.length?ks.map(k=>'<div class="ci"><div><b>'+PD[k][0]+'</b><small>'+PD[k][1]+' · '+eur(PD[k][2])+'</small></div><strong>'+eur(PD[k][2]*C[k])+'</strong>'+qty(k)+'<button type="button" class="rm" data-rm="'+k+'">Verwijder</button></div>').join(''):'<p class="empty">Je mandje is nog leeg. Kies iets uit de lijst.</p>';
+      dwn.innerHTML='Afrekenen'+ARR;dwn.setAttribute('aria-disabled',ks.length?'false':'true');dww.textContent=ks.length?'':'Voeg eerst iets toe.'}
+    else if(st==='pick'){dwh.textContent='Afhalen';
+      dwb.innerHTML='<div class="ck"><h4>Hoe</h4><div class="only"><b>Afhalen op de boerderij</b>Heurnestraat 325, Oudenaarde</div><h4>Welke dag?</h4><div class="days">'+days().map(d=>'<button type="button" data-day="'+key(d)+'" aria-pressed="'+(O.d&&key(O.d)===key(d))+'">'+DN[d.getDay()]+' '+d.getDate()+'<small>'+MN[d.getMonth()]+'</small></button>').join('')+'</div><h4>Hoe laat?</h4><div class="tb">'+['6u tot 12u','12u tot 17u','17u tot 22u'].map(t=>'<button type="button" data-t="'+t+'" aria-pressed="'+(O.t===t)+'">'+t+'</button>').join('')+'</div></div>';
+      const m=!O.d?'Kies een dag.':(!O.t?'Kies een tijdstip.':'');dwn.innerHTML='Verder'+ARR;dwn.setAttribute('aria-disabled',m?'true':'false');dww.textContent=m}
+    else if(st==='info'){dwh.textContent='Je gegevens';
+      if(!dwb.querySelector('#on')){dwb.innerHTML='<div class="ck"><label class="fl"><span>Naam</span><input type="text" id="on" autocomplete="name"></label><label class="fl"><span>Gsm</span><input type="tel" id="og" autocomplete="tel" inputmode="tel"></label><label class="fl"><span>E-mail</span><input type="email" id="oe" autocomplete="email"></label><h4>Betalen</h4><div class="pay"><button type="button" data-pay="Betalen bij afhalen" aria-pressed="'+(O.pay==='Betalen bij afhalen')+'">Bij het afhalen</button><button type="button" data-pay="Online met Bancontact" aria-pressed="'+(O.pay==='Online met Bancontact')+'">Online met Bancontact</button></div></div>';
+        ['on','og','oe'].forEach(i=>{if(O[i])$(i).value=O[i]})}
+      vInfo()}
+    else if(st==='ov'){dwh.textContent='Klopt alles?';
+      dwb.innerHTML='<div class="ck">'+Object.keys(C).map(k=>'<div class="ci"><div><b>'+C[k]+' × '+PD[k][0]+'</b><small>'+PD[k][1]+'</small></div><strong>'+eur(PD[k][2]*C[k])+'</strong></div>').join('')+'<h4>Afhalen</h4><p>'+DL[O.d.getDay()]+' '+O.d.getDate()+' '+ML[O.d.getMonth()]+', '+O.t+'</p><h4>Gegevens</h4><p>'+esc(O.on)+', '+esc(O.og)+'<br>'+esc(O.oe)+'</p><h4>Betalen</h4><p>'+O.pay+'</p></div>';
+      dwn.innerHTML='Plaats je bestelling'+ARR;dwn.setAttribute('aria-disabled','false');dww.textContent=''}
+    else if(st==='done'){dwh.textContent='Bedankt!';const no='HTH-'+String(Date.now()).slice(-5);
+      dwb.innerHTML='<div class="ck dn"><span class="okc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 style="margin-top:16px;font-size:30px">Je bestelling is geplaatst.</h3><span class="ordno">Bestelling '+no+'</span><p class="hint" style="margin-top:12px">Haal ze af op '+DL[O.d.getDay()]+' '+O.d.getDate()+' '+ML[O.d.getMonth()]+', '+O.t+', op de boerderij. Je krijgt een bevestiging per mail op '+esc(O.oe)+'.</p>'+Object.keys(C).map(k=>'<div class="ci"><div><b>'+C[k]+' × '+PD[k][0]+'</b><small>'+PD[k][1]+'</small></div><strong>'+eur(PD[k][2]*C[k])+'</strong></div>').join('')+'<div class="dw__tot" style="margin-top:14px"><span>Totaal, '+O.pay.toLowerCase()+'</span><b>'+eur(tot())+'</b></div><div class="acts"><button type="button" class="btn btn--ghost" id="newo">Nieuwe bestelling</button></div><p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p></div>';
+      $('newo').addEventListener('click',()=>{Object.keys(C).forEach(k=>delete C[k]);Object.assign(O,{d:null,t:'',pay:'',on:'',og:'',oe:''});st='cart';drawShop();render()})}
+    $('dwt').textContent=eur(tot())};
+  const esc=t=>(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const vInfo=()=>{O.on=$('on').value.trim();O.og=$('og').value.trim();O.oe=$('oe').value.trim();
+    const m=!O.on?'Vul je naam in.':(O.og.replace(/\D/g,'').length<9?'Vul je gsm-nummer in.':(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(O.oe)?'Vul je mailadres in.':(!O.pay?'Kies hoe je betaalt.':'')));
+    dwn.innerHTML='Verder'+ARR;dwn.setAttribute('aria-disabled',m?'true':'false');dww.textContent=m};
+  const ARR=' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  dwb.addEventListener('click',e=>{const q=e.target.closest('[data-q]'),rm=e.target.closest('[data-rm]'),dy=e.target.closest('[data-day]'),t=e.target.closest('[data-t]'),py=e.target.closest('[data-pay]');
+    if(q){const k=q.dataset.q;C[k]=Math.max(0,Math.min(20,C[k]+(+q.dataset.d)));if(!C[k])delete C[k];drawShop();render();return}
+    if(rm){delete C[rm.dataset.rm];drawShop();render();return}
+    if(dy){const [Y,M,D]=dy.dataset.day.split('-').map(Number);O.d=new Date(Y,M-1,D);render();dwb.querySelector('[data-day="'+dy.dataset.day+'"]').focus();return}
+    if(t){O.t=t.dataset.t;render();dwb.querySelector('[data-t="'+O.t+'"]').focus();return}
+    if(py){O.pay=py.dataset.pay;dwb.querySelectorAll('[data-pay]').forEach(b=>b.setAttribute('aria-pressed',b===py));vInfo()}});
+  dwb.addEventListener('input',()=>{if(st==='info')vInfo()});
+  const flow=['cart','pick','info','ov','done'];
+  dwn.addEventListener('click',()=>{if(dwn.getAttribute('aria-disabled')==='true')return;st=flow[flow.indexOf(st)+1];render();dwb.scrollTop=0;dwh.focus()});
+  dwbk.addEventListener('click',()=>{st=flow[flow.indexOf(st)-1];render()});
+  dwh.tabIndex=-1;
+  const open=()=>{last=document.activeElement;dw.classList.add('on');dw.setAttribute('aria-hidden','false');if(window.__lenis)window.__lenis.stop();document.documentElement.style.overflow='hidden';render();setTimeout(()=>dw.querySelector('.dw__x').focus(),60)};
+  const close=()=>{dw.classList.remove('on');dw.setAttribute('aria-hidden','true');if(window.__lenis)window.__lenis.start();document.documentElement.style.overflow='';if(st==='done'){Object.keys(C).forEach(k=>delete C[k]);Object.assign(O,{d:null,t:'',pay:''});st='cart';drawShop()}last&&last.focus()};
+  $('cartbtn').addEventListener('click',open);
+  dw.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&dw.classList.contains('on'))close()});
+  drawShop();
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
