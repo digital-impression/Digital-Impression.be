@@ -10,7 +10,7 @@
 <meta property="og:title" content="Hoeve De Sterappel, B&amp;B en restaurant in Piringen">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/sterappel/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23211e1a%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23e9c9a0%27%3ES%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/zaal.webp" as="image">
+<link rel="preload" href="img/terras.webp" as="image">
 <style>
 @font-face{font-family:'Albert Sans';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/albert-sans-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Literata';font-weight:500 700;font-style:normal;font-display:swap;src:url(fonts/literata-500-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -196,34 +196,40 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
 @media (max-width:560px){.menu .btn--ghost{display:none}}
 @media (max-width:400px){.menu .btn{padding:0 14px;font-size:14px;min-height:42px}.brand b{font-size:21px}}
 
-/* hero: de zaal bij avondlicht */
-.hero{position:relative;height:100vh;height:100svh;min-height:640px;background:var(--night);color:#fff;overflow:hidden}
-.hero__pic{position:absolute;inset:0;margin:0}
-.hero__pic img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.js .hero__pic img{transform:scale(1.1);opacity:0;transition:transform 2.6s var(--ease),opacity 1.4s var(--ease)}
-.js .hero.in .hero__pic img{transform:none;opacity:1}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(26,23,20,.86) 0,rgba(26,23,20,.66) 34%,rgba(26,23,20,.12) 64%,rgba(26,23,20,0) 80%),linear-gradient(0deg,rgba(26,23,20,.55),rgba(26,23,20,0) 40%),linear-gradient(180deg,rgba(26,23,20,.5),rgba(26,23,20,0) 160px)}
-.hero__in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav,88px)}
-.hero__txt{max-width:none}
-.hero .lbl{color:var(--gold)}
-.hero h1{font-size:clamp(46px,5.2vw,86px);line-height:.98;margin-top:24px}
+/* hero: linnen vlak, het terras in een kader met een puntgevel, een kamer schuift erover */
+.top{color:var(--ink)}
+.top.is-scrolled{color:#fff}
+.top:not(.is-scrolled) .menu .btn--ghost{--fg:var(--ink);border-color:rgba(33,30,26,.28)}
+.hero{position:relative;background:var(--linen);color:var(--ink);padding:calc(var(--nav,88px) + clamp(6px,1.5vh,24px)) 0 clamp(70px,9vh,110px);overflow:hidden}
+.hero__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:stretch}
+.hero__txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vh,30px) 0 clamp(90px,14vh,150px)}
+.hero .lbl{color:var(--brick)}
+.hero h1{font-size:clamp(30px,4.4vw,74px);line-height:1;margin-top:22px}
 .hero h1 .ln>span{white-space:nowrap}
-.hero p.sub{font-size:clamp(17px,1.3vw,19px);line-height:1.58;color:rgba(255,255,255,.84);max-width:29em;margin-top:26px}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn--ghost{--fg:#fff;border-color:rgba(255,255,255,.42)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:34px;text-decoration:none;font-size:14px}
-.gl .g{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.hero h1 em{font-style:normal;color:var(--brick)}
+.hero p.sub{font-size:clamp(17px,1.3vw,19px);line-height:1.58;color:var(--ink2);max-width:28em;margin-top:22px}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn--ghost{--fg:var(--ink);border-color:rgba(33,30,26,.3)}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;text-decoration:none;font-size:14px;align-self:flex-start}
+.gl .g{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(33,30,26,.3)}
 .gl svg{width:20px;height:20px}
 .gl b{font-weight:700;font-size:17px}
-.gl .st{color:#f0b43c;letter-spacing:.05em;margin-left:5px}
-.gl small{display:block;font-size:13px;opacity:.75}
-@media (max-width:1200px) and (min-width:861px){.hero::after{background:linear-gradient(90deg,rgba(26,23,20,.9) 0,rgba(26,23,20,.78) 45%,rgba(26,23,20,.2) 75%,rgba(26,23,20,0) 90%),linear-gradient(180deg,rgba(26,23,20,.5),rgba(26,23,20,0) 160px)}.hero p.sub{max-width:24em}}
+.gl .st{color:#d99a1f;letter-spacing:.05em;margin-left:5px}
+.gl small{display:block;font-size:13px;color:var(--ink2)}
+.hero__fig{position:relative;height:clamp(480px,calc(100svh - 170px),720px)}
+.hero__big{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%);border-radius:0 0 18px 18px}
+.hero__big img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.js .hero__big img{transform:scale(1.12);transition:transform 2.4s var(--ease)}
+.js .hero.in .hero__big img{transform:none}
+.hero__small{position:absolute;left:-16%;bottom:-8%;width:50%;border:8px solid var(--linen);border-radius:18px;overflow:hidden;background:var(--linen);box-shadow:0 40px 70px -36px rgba(33,30,26,.55)}
+.hero__small img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px}
 @media (max-width:860px){
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero::after{display:none}
-  .hero__in{order:1;padding-top:calc(var(--nav,88px) + 26px);padding-bottom:34px}
-  .hero h1{font-size:clamp(30px,9vw,52px)}
-  .hero__pic{order:2;position:relative;inset:auto;aspect-ratio:4/3.6;margin:0 var(--pad) 34px;border-radius:14px;overflow:hidden}
+  .hero{padding-bottom:clamp(80px,18vw,110px)}
+  .hero__g{grid-template-columns:1fr;gap:30px}
+  .hero__txt{padding:14px 0 0}
+  .hero h1{font-size:clamp(30px,8.6vw,56px)}
+  .hero__fig{height:auto;aspect-ratio:4/4.2}
+  .hero__small{left:auto;right:-2%;bottom:-10%;width:48%;border-width:6px}
 }
 
 /* verhaal */
@@ -314,23 +320,13 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
 .ob__pic{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/4.4}
 .ob__pic img{width:100%;height:112%;object-fit:cover;margin-top:-6%}
 .ob__list{margin-top:26px;font-size:16px;color:#5a4a33;max-width:32em}
-.calc{margin-top:36px;background:var(--cream);border-radius:8px;padding:clamp(20px,2.6vw,32px);box-shadow:0 40px 80px -50px rgba(70,45,20,.55)}
-.calc__row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(33,30,26,.1)}
-.calc__row b{font-weight:700}
-.calc__row small{display:block;font-size:13.5px;color:var(--ink2)}
-.calc__row .pp{font-size:14.5px;color:var(--ink2);white-space:nowrap}
-.step{display:flex;align-items:center;gap:4px;border:1.5px solid rgba(33,30,26,.18);border-radius:99px;padding:3px}
-.step button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;transition:background-color .3s}
-@media (hover:hover){.step button:hover{background:var(--linen)}}
-.step button:active{transform:scale(.92)}
-.step output{min-width:24px;text-align:center;font-weight:700}
-.calc__fd{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:15px;cursor:pointer}
-.calc__fd input{width:20px;height:20px;accent-color:var(--brick)}
-.calc__tot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:18px;padding-top:18px;border-top:2px solid var(--ink)}
-.calc__tot span{font-size:14px;color:var(--ink2)}
-.calc__tot b{font:650 44px/1 var(--display);letter-spacing:-.03em}
+.obp{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.obp div{background:var(--cream);border-radius:8px;padding:16px 18px}
+.obp b{display:block;font:650 28px/1 var(--display);letter-spacing:-.02em}
+.obp span{display:block;margin-top:6px;font-size:14.5px;color:var(--ink2)}
+.ob .btn{margin-top:26px}
+.ob small.fine{display:block;margin-top:12px;font-size:14px;color:#5a4a33}
 @media (max-width:860px){.ob__grid{grid-template-columns:1fr}.ob__pic{aspect-ratio:4/3.3}}
-@media (max-width:420px){.calc__row{grid-template-columns:1fr auto}.calc__row .pp{display:none}}
 
 /* feesten */
 .fs{background:var(--brick)}
@@ -351,21 +347,25 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
 @media (max-width:860px){.fs__head{grid-template-columns:1fr}}
 @media (max-width:460px){.nums{grid-template-columns:1fr}.nums li{border-right:0;padding-left:0!important;padding-bottom:22px;border-top:1px solid rgba(255,255,255,.25)}.nums li:first-child{border-top:0}}
 
-/* contact */
-.ct__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,100px);align-items:start}
-.ct__grid>*{min-width:0}
-.info{margin-top:40px;border-top:1px solid rgba(33,30,26,.15)}
-.info>div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid rgba(33,30,26,.15);font-size:16px}
-.info dt{font:650 12px/1.9 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
-.info dd{margin:0;overflow-wrap:anywhere}
-.form{background:#fff;border-radius:8px;padding:clamp(26px,3.4vw,46px);box-shadow:0 50px 90px -60px rgba(33,30,26,.55)}
-.form h3{font-size:clamp(28px,2.4vw,36px)}
-.form>p{margin-top:10px;color:var(--ink2);font-size:16px}
-.form .field input,.form .field textarea{background:var(--cream)}
-.form .btn{--btn-bg:var(--night);--btn-hover:#3a342d;width:100%;margin-top:28px}
-.form small.fine{display:block;text-align:center;margin-top:14px;font-size:13.5px;color:var(--ink2)}
-@media (max-width:860px){.ct__grid{grid-template-columns:1fr}}
-@media (max-width:600px){.info>div{grid-template-columns:1fr;gap:4px}}
+/* reserveren */
+.ct{background:var(--cream);color:var(--ink)}
+.ct__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:end}
+.ct .lead{margin-top:0}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:clamp(30px,4vw,48px) 0 18px}
+.mode{display:flex;align-items:center;gap:16px;min-height:76px;padding:12px 18px 12px 12px;border-radius:10px;background:#fff;color:var(--ink);text-align:left;border:1.5px solid rgba(33,30,26,.1);transition:background-color .35s var(--ease),border-color .35s,transform .2s var(--ease)}
+.mode img{width:56px;height:56px;border-radius:6px;object-fit:cover;flex:none}
+.mode b{display:block;font:650 21px/1.1 var(--display)}
+.mode small{display:block;font-size:13.5px;color:var(--ink2);margin-top:3px}
+.mode[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.mode[aria-pressed=true] small{color:rgba(255,255,255,.7)}
+@media (hover:hover){.mode:not([aria-pressed=true]):hover{border-color:var(--brick)}}
+.mode:active{transform:scale(.98)}
+#bk{--bk-bg:#fff;--bk-ink:var(--ink);--bk-mute:var(--ink2);--bk-line:rgba(33,30,26,.12);--bk-soft:var(--cream);--bk-sum-bg:var(--linen);--bk-acc:var(--brick);--bk-acc-ink:#fff;--bk-hi:var(--brick);--bk-sel:#fdf6ee;--bk-r:8px;--bk-display:var(--display);--bk-shadow:0 50px 100px -60px rgba(33,30,26,.45)}
+.info{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.info>div{padding:16px 18px;border-radius:8px;background:var(--linen);font-size:15.5px}
+.info dt{font:650 11.5px/1.6 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.info dd{margin:4px 0 0;overflow-wrap:anywhere}
+@media (max-width:860px){.ct__head,.info,.obp{grid-template-columns:1fr}.modes{grid-template-columns:1fr}.mode{min-height:64px}}
 
 /* voet */
 .foot{background:var(--night);color:rgba(255,255,255,.7);padding:clamp(60px,7vw,90px) 0 36px;font-size:15px}
@@ -375,6 +375,204 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
 .foot a{color:#fff}
 .foot small{display:block;margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.65}
 @media (max-width:860px){.foot__top{grid-template-columns:1fr}}
+@media (max-width:380px){.bk{padding:16px 14px}}
+@media (max-width:420px){.ct .h2{font-size:8.6vw}}
+/*BK*/
+/* boekmodule */
+.bk{--bk-r:18px;container-type:inline-size;background:var(--bk-bg);color:var(--bk-ink);border-radius:calc(var(--bk-r) + 8px);padding:clamp(18px,3vw,40px);box-shadow:var(--bk-shadow,0 50px 100px -60px rgba(0,0,0,.45));position:relative}
+:where(.bk) button{font:inherit;color:inherit}
+.bk :focus-visible{outline:2px solid var(--bk-hi);outline-offset:2px}
+.bk__steps{display:flex;gap:6px;counter-reset:s;position:relative;padding-bottom:18px;margin-bottom:clamp(20px,2.6vw,32px);border-bottom:1px solid var(--bk-line)}
+.bk__steps::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--bk-hi);transform-origin:0 50%;transform:scaleX(var(--prog,0));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bk__steps li{flex:1;min-width:0}
+.bk__steps button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 6px 4px 0;text-align:left;border-radius:10px;color:var(--bk-mute);transition:color .3s}
+.bk__steps button b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bk-line);font:600 13px/1 var(--text);transition:background-color .35s,border-color .35s,color .35s}
+.bk__steps button span{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk__steps button:disabled{cursor:default}
+.bk__steps .is-on button{color:var(--bk-ink)}
+.bk__steps .is-on button b{background:var(--bk-acc);border-color:var(--bk-acc);color:var(--bk-acc-ink)}
+.bk__steps .is-done button{color:var(--bk-ink)}
+.bk__steps .is-done button b{border-color:var(--bk-hi);color:var(--bk-ink)}
+@media (hover:hover){.bk__steps button:not(:disabled):hover span{text-decoration:underline;text-underline-offset:4px}}
+.bk__grid{display:grid;gap:clamp(20px,3vw,40px)}
+@container (min-width:780px){.bk__grid{grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);align-items:start}}
+.bk__main{min-width:0;display:flex;flex-direction:column}
+.bk__body{min-height:var(--bk-minh,320px)}
+.bk__pane{transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1)}
+.bk__pane.enter{opacity:0;transform:translateX(var(--dx,24px));transition:none}
+.bk__q h3{font-family:var(--bk-display,var(--display));font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.02em;outline:none}
+.bk__q p{margin-top:8px;color:var(--bk-mute);font-size:15.5px;max-width:38em}
+.bk__part{margin-top:22px}
+.bk__lbl{font:600 12.5px/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--bk-mute);margin-bottom:12px}
+.bk__lbl i,.bk-f i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500;opacity:.8}
+.bk__note{margin-top:14px;font-size:14.5px;color:var(--bk-mute)}
+.bk__note b{color:var(--bk-ink)}
+.bk__empty{padding:22px;border-radius:var(--bk-r);background:var(--bk-soft);color:var(--bk-mute);font-size:15px}
+/* keuzes */
+.bk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.bk-tabs button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--bk-line);font-size:14.5px;font-weight:600;transition:background-color .3s,border-color .3s,color .3s}
+.bk-cnt{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:8px;border-radius:99px;background:var(--bk-acc);color:var(--bk-acc-ink);font-size:12px}
+.bk-cnt:empty{display:none}
+.bk-tabs button[aria-pressed=true]{background:var(--bk-ink);border-color:var(--bk-ink);color:var(--bk-bg)}
+@media (hover:hover){.bk-tabs button:hover{border-color:var(--bk-ink)}}
+.bk-opts{display:grid;gap:8px}
+.bk-opt{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:60px;padding:12px 16px 12px 18px;text-align:left;border-radius:var(--bk-r);background:var(--bk-soft);border:1.5px solid transparent;transition:background-color .3s,border-color .3s,transform .2s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.bk-opt__t{flex:1;min-width:0}
+.bk-opt__t b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}
+.bk-opt__t small{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--bk-mute)}
+.bk-opt__m{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:14px;color:var(--bk-mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bk-opt__m .bk-pr{font-weight:700;font-size:16px;color:var(--bk-ink)}
+.bk-opt__c{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--bk-line);display:grid;place-items:center;transition:background-color .3s,border-color .3s}
+.bk-opt__c svg{width:15px;height:15px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+.bk-opt[aria-pressed=true]{border-color:var(--bk-acc);background:var(--bk-sel,var(--bk-soft));box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
+.bk-opt[aria-pressed=true] .bk-opt__c{background:var(--bk-acc);border-color:var(--bk-acc);color:var(--bk-acc-ink)}
+.bk-opt[aria-pressed=true] .bk-opt__c svg{opacity:1;transform:none}
+@media (hover:hover){.bk-opt:hover{border-color:color-mix(in srgb,var(--bk-acc) 45%,transparent)}}
+.bk-opt:active{transform:scale(.985)}
+.bk-opt__img{flex:none;width:64px;height:64px;border-radius:calc(var(--bk-r) - 6px);overflow:hidden}
+.bk-opt__img img{width:100%;height:100%;object-fit:cover}
+.bk-opt.has-img{padding-left:10px}
+/* kaarten met foto */
+.bk-pick--cards .bk-opts{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.bk-pick--cards .bk-opt{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;min-height:0}
+.bk-pick--cards .bk-opt__img{width:100%;height:auto;aspect-ratio:4/3;border-radius:0}
+.bk-pick--cards .bk-opt__img img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.bk-pick--cards .bk-opt:hover .bk-opt__img img{transform:scale(1.05)}}
+.bk-pick--cards .bk-opt__t{padding:14px 16px 4px}
+.bk-pick--cards .bk-opt__m{flex-direction:row;justify-content:space-between;align-items:baseline;padding:0 16px 16px}
+.bk-pick--cards .bk-opt__c{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border-color:transparent;color:#111}
+/* chips */
+.bk-pick--chips .bk-opts{display:flex;flex-wrap:wrap;gap:8px}
+.bk-pick--chips .bk-opt{width:auto;min-height:48px;padding:0 18px;border-radius:99px;gap:10px}
+.bk-pick--chips .bk-opt__t b{font-size:15.5px}
+.bk-pick--chips .bk-opt__c{display:none}
+.bk-pick--chips .bk-opt[aria-pressed=true]{background:var(--bk-acc);color:var(--bk-acc-ink)}
+.bk-pick--chips .bk-opt[aria-pressed=true] small,.bk-pick--chips .bk-opt[aria-pressed=true] .bk-opt__m,.bk-pick--chips .bk-opt[aria-pressed=true] .bk-pr{color:inherit}
+.bk-pick--chips .bk-opt__m{flex-direction:row}
+/* teller */
+.bk-step{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:var(--bk-soft)}
+.bk-step button{width:48px;height:48px;border-radius:50%;background:var(--bk-bg);font-size:22px;line-height:1;display:grid;place-items:center;transition:transform .2s,opacity .3s}
+.bk-step button:disabled{opacity:.35;cursor:default}
+.bk-step button:active{transform:scale(.92)}
+.bk-step output{min-width:130px;text-align:center;font-size:16px}
+.bk-step output b{font:700 24px/1 var(--bk-display,var(--display));margin-right:4px}
+/* kalender */
+.bk-cal{max-width:460px}
+.bk-cal__bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bk-cal__bar b{font:600 17px/1 var(--text);text-transform:capitalize}
+.bk-cal__bar button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--bk-line);transition:background-color .3s,opacity .3s}
+.bk-cal__bar button svg{width:18px;height:18px}
+.bk-cal__bar button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.bk-cal__bar button:not(:disabled):hover{background:var(--bk-soft)}}
+.bk-cal__wd,.bk-cal__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.bk-cal__wd span{text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--bk-mute);padding:6px 0}
+.bk-cal__days button{position:relative;min-height:44px;aspect-ratio:1/.9;border-radius:12px;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--bk-soft);transition:background-color .25s,color .25s,transform .2s}
+.bk-cal__days button:disabled{background:transparent;color:color-mix(in srgb,var(--bk-mute) 55%,transparent);font-weight:400;cursor:default;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bk-mute) 35%,transparent)}
+.bk-cal__days button.is-today::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--bk-hi)}
+.bk-cal__days button[aria-pressed=true]{background:var(--bk-acc);color:var(--bk-acc-ink)}
+.bk-cal__days button.is-in:disabled{text-decoration:none;color:var(--bk-ink);background:color-mix(in srgb,var(--bk-acc) 12%,var(--bk-soft));border-radius:6px}
+.bk-cal__days button.is-in{background:color-mix(in srgb,var(--bk-acc) 18%,var(--bk-soft));border-radius:6px}
+@media (hover:hover){.bk-cal__days button:not(:disabled):not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--bk-acc) 22%,var(--bk-soft))}}
+.bk-cal__days button:not(:disabled):active{transform:scale(.94)}
+/* uren */
+.bk-time__g+.bk-time__g{margin-top:18px}
+.bk-time__g>p{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bk-mute);margin-bottom:8px}
+.bk-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}
+.bk-slots button{min-height:46px;border-radius:12px;background:var(--bk-soft);border:1.5px solid transparent;font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .25s,border-color .25s,color .25s,transform .2s}
+.bk-slots button[aria-pressed=true]{background:var(--bk-acc);color:var(--bk-acc-ink)}
+@media (hover:hover){.bk-slots button:not([aria-pressed=true]):hover{border-color:var(--bk-acc)}}
+.bk-slots button:active{transform:scale(.95)}
+/* gegevens */
+.bk-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bk-f{display:block}
+.bk-f.full{grid-column:1/-1}
+.bk-f span{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.bk-f input,.bk-f textarea{width:100%;font:inherit;font-size:16px;color:var(--bk-ink);background:var(--bk-field,var(--bk-soft));border:1.5px solid var(--bk-line);border-radius:12px;padding:13px 15px;min-height:50px;transition:border-color .3s,box-shadow .3s}
+.bk-f textarea{min-height:96px;resize:vertical}
+.bk-f input::placeholder,.bk-f textarea::placeholder{color:color-mix(in srgb,var(--bk-mute) 75%,transparent)}
+.bk-f input:focus,.bk-f textarea:focus{outline:none;border-color:var(--bk-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--bk-acc) 20%,transparent)}
+@container (max-width:520px){.bk-form{grid-template-columns:1fr}}
+/* voet van de module */
+.bk__foot[hidden]{display:none}
+.bk.is-sent .bk__sum{display:none}
+.bk.is-sent .bk__grid{grid-template-columns:1fr}
+.bk.is-sent .bk__done{max-width:760px}
+.bk__foot{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid var(--bk-line)}
+.bk__back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 10px;border-radius:99px;font-weight:600;font-size:15px}
+.bk__back svg,.bk__next svg{width:18px;height:18px}
+@media (hover:hover){.bk__back:hover{background:var(--bk-soft)}}
+.bk__why{flex:1;text-align:right;font-size:14px;color:var(--bk-mute);line-height:1.35}
+.bk__why.shake{animation:bkshake .35s}
+@keyframes bkshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bk__next{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--bk-acc);color:var(--bk-acc-ink);font-weight:600;font-size:16px;white-space:nowrap;transition:opacity .3s,transform .2s,box-shadow .35s}
+.bk__next[aria-disabled=true]{opacity:.42}
+.bk__next:not([aria-disabled=true]):active{transform:scale(.97)}
+@media (hover:hover){.bk__next:not([aria-disabled=true]):hover{box-shadow:0 16px 32px -18px rgba(0,0,0,.6)}.bk__next:not([aria-disabled=true]):hover svg{transform:translateX(3px)}}
+.bk__next svg{transition:transform .35s}
+.bk__next.is-send{background:var(--bk-send,var(--bk-acc));color:var(--bk-send-ink,var(--bk-acc-ink))}
+/* samenvatting */
+.bk__sum{border-radius:var(--bk-r);background:var(--bk-sum-bg,var(--bk-soft));padding:22px 22px 20px}
+.bk__sumt{font:600 12.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--bk-mute);margin-bottom:10px}
+.bk__sum li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--bk-line);font-size:14.5px}
+.bk__sum li span{color:var(--bk-mute)}
+.bk__sum li b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+.bk__sum li.is-empty b{font-weight:400;color:color-mix(in srgb,var(--bk-mute) 70%,transparent)}
+.bk__tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.bk__tot span{font-size:14px;color:var(--bk-mute)}
+.bk__tot b{font:700 34px/1 var(--bk-display,var(--display));letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bk__fine{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--bk-mute)}
+@container (max-width:779px){
+  .bk__sum{order:-1;padding:12px 14px;border-radius:14px}
+  .bk__sumt{display:none}
+  .bk__sum ul{display:flex;flex-wrap:wrap;gap:6px}
+  .bk__sum li{padding:6px 11px;border:0;border-radius:99px;background:var(--bk-bg);font-size:13.5px;gap:6px}
+  .bk__sum li.is-empty{display:none}
+  .bk__sum ul:not(:has(li:not(.is-empty))){display:none}
+  .bk__tot{margin-top:8px}.bk__tot b{font-size:24px}
+  .bk__sum .bk__fine{display:none}
+  .bk__grid{gap:16px}
+}
+/* overzicht en bevestiging */
+.bk-ov{margin-top:20px;border-top:1px solid var(--bk-line)}
+.bk-ov div{display:grid;grid-template-columns:minmax(90px,.35fr) 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--bk-line);font-size:15.5px}
+.bk-ov dt{color:var(--bk-mute)}
+.bk-ov dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.bk-ov__tot{margin-top:18px;padding:16px 18px;border-radius:var(--bk-r);background:var(--bk-soft)}
+.bk-ov__tot p{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:3px 0;font-variant-numeric:tabular-nums}
+.bk-ov__tot p.t{margin-top:8px;padding-top:10px;border-top:1px solid var(--bk-line);align-items:baseline}
+.bk-ov__tot p.t b{font:700 28px/1 var(--bk-display,var(--display))}
+.bk-ov__tot small{display:block;margin-top:8px;font-size:13.5px;color:var(--bk-mute)}
+.bk__done{text-align:left}
+.bk__ok{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--bk-acc);color:var(--bk-acc-ink);margin-bottom:18px;animation:bkpop .6s cubic-bezier(.22,1,.36,1)}
+.bk__ok svg{width:28px;height:28px}
+@keyframes bkpop{from{transform:scale(.4);opacity:0}}
+.bk__done h3{font-family:var(--bk-display,var(--display));font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.02em;outline:none}
+.bk__done>p{margin-top:10px;color:var(--bk-mute);max-width:36em}
+.bk__again{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px}
+.bk__cal{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--bk-acc);color:var(--bk-acc-ink);font-weight:600}
+.bk__cal svg{width:19px;height:19px}
+.bk__ref{margin-top:14px;font-size:15px;color:var(--bk-mute)}
+.bk__ref b{color:var(--bk-ink);letter-spacing:.06em;margin-left:6px}
+.bk__demo{margin-top:22px;font-size:13px;color:var(--bk-mute);opacity:.85}
+.bk__next.is-busy{opacity:.7;cursor:progress}
+.bk__new{min-height:48px;padding:0 20px;border-radius:99px;border:1.5px solid var(--bk-line);font-weight:600}
+.bk__alt{margin-top:18px;font-size:14.5px;color:var(--bk-mute);text-align:center}
+.bk__alt a{color:var(--bk-ink);font-weight:600;text-underline-offset:4px}
+@container (max-width:560px){
+  .bk__steps{gap:4px}
+  .bk__steps button{flex-direction:column;align-items:center;gap:6px;padding:0}
+  .bk__steps button span{font-size:11px;max-width:none;overflow:visible;letter-spacing:-.01em}
+  .bk__steps li:not(.is-on) button span{opacity:.75}
+  .bk__foot{flex-wrap:wrap}
+  .bk__why{order:-1;flex-basis:100%;text-align:left}
+  .bk__next{flex:1;justify-content:center}
+  .bk-opt{padding:12px 12px 12px 14px;gap:12px}
+  .bk-ov div{grid-template-columns:1fr;gap:2px}
+}
+.bk-in .mbar{transform:translateY(140%)!important}
+@media (prefers-reduced-motion:reduce){.bk__pane,.bk__steps::after{transition:none}.bk__ok{animation:none}}
+
+/*BK-END*/
 </style>
 </head>
 <body>
@@ -387,24 +585,25 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
     <a class="brand" href="#top" aria-label="Hoeve De Sterappel, naar boven"><small>Hoeve</small><b>De Sterappel</b></a>
     <nav class="menu" aria-label="Hoofdmenu">
       <a class="ul" href="#restaurant">Restaurant</a><a class="ul" href="#kamers">Kamers</a><a class="ul" href="#ontbijt">Zondagontbijt</a><a class="ul" href="#feesten">Feesten</a>
-      <a class="btn btn--ghost" href="#reserveren">Tafel</a>
-      <a class="btn" href="https://reservations.cubilis.eu/hoeve-de-sterappel-piringen?language=nl-NL" target="_blank" rel="noopener">Kamer boeken</a>
+      <a class="btn btn--ghost" href="#reserveren" data-mode="tafel">Tafel</a>
+      <a class="btn" href="#reserveren" data-mode="kamer">Kamer boeken</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__pic"><img src="img/zaal.webp" alt="De restaurantzaal met houten tafels, beige stoelen en kaarslicht tegen een donkere damasten wand" width="2200" height="1467" fetchpriority="high"></figure>
-  <div class="wrap hero__in">
+  <div class="wrap hero__g">
     <div class="hero__txt">
-      <span class="lbl" data-in style="--d:0">B&amp;B en restaurant in Piringen</span>
-      <h1><span class="ln"><span>Eten en slapen</span></span><span class="ln"><span>op een oude hoeve.</span></span></h1>
-      <div data-in style="--d:3">
-        <p class="sub">Een hoeve tussen de velden en de fruitbomen, op 3 km van Tongeren. Met ons gezin en onze drie hondjes ontvangen we je graag aan tafel of voor een nacht.</p>
-        <div class="hero__btns"><a class="btn" href="#reserveren">Reserveer een tafel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="https://reservations.cubilis.eu/hoeve-de-sterappel-piringen?language=nl-NL" target="_blank" rel="noopener">Boek een kamer</a></div>
-        <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJ2UUilA3iwEcR8dVwibuypxY" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,7</b><span class="st" aria-hidden="true">★★★★★</span><small>473 reviews op Google</small></span></a>
-      </div>
+      <span class="lbl" data-in style="--d:0">Piringen, bij Tongeren</span>
+      <h1><span class="ln"><span>Eten en slapen</span></span><span class="ln"><span>op een <em>oude hoeve.</em></span></span></h1>
+      <p class="sub" data-in style="--d:3">Een bistro met seizoensmenu, kamers in de hoeve en op zondag een groot ontbijt. Met ons gezin ontvangen we je graag aan tafel of voor een nacht.</p>
+      <div class="hero__btns" data-in style="--d:4"><a class="btn" href="#reserveren" data-mode="tafel">Reserveer een tafel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#reserveren" data-mode="kamer">Boek een kamer</a></div>
+      <div data-in style="--d:5"><a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJ2UUilA3iwEcR8dVwibuypxY" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,7</b><span class="st" aria-hidden="true">★★★★★</span><small>473 reviews op Google</small></span></a></div>
+    </div>
+    <div class="hero__fig">
+      <figure class="hero__big" data-in style="--d:1"><img src="img/terras.webp" alt="Gedekte tafels op het zonnige terras op de koer, tussen bakstenen gebouwen en groene hagen" width="2000" height="1500" fetchpriority="high"></figure>
+      <figure class="hero__small" data-in style="--d:6"><img src="img/standaard.webp" alt="Een kamer onder het schuine dak met een tweepersoonsbed" width="1500" height="1125"></figure>
     </div>
   </div>
 </section>
@@ -420,8 +619,8 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
     </div>
     <div class="pics">
       <figure class="a" data-clip><img src="img/koer.webp" alt="De binnenkoer met kasseien, een geknotte boom en parasols tussen de bakstenen gebouwen" width="1800" height="1012" loading="lazy" data-par="0.05"></figure>
-      <figure class="b" data-rv="scale"><img src="img/terras.webp" alt="Gedekte tafels op het terras op de koer onder een parasol" width="1200" height="900" loading="lazy"></figure>
-      <p>De binnenkoer, met het terras achteraan.</p>
+      <figure class="b" data-rv="scale"><img src="img/zaal.webp" alt="De restaurantzaal met houten tafels en beige stoelen bij kaarslicht" width="2200" height="1467" loading="lazy"></figure>
+      <p>De binnenkoer en de zaal.</p>
     </div>
   </div>
 </section>
@@ -478,7 +677,7 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
       <div class="rs__figs"><figure class="f1" data-clip><img src="img/gerecht1.webp" alt="Een bord met rauwe vis, een gamba, groene blaadjes en eetbare bloemen" width="1100" height="1255" loading="lazy"></figure>
       <figure class="f2" data-rv="scale"><img src="img/gerecht2.webp" alt="Een smal bord met een krokante kroket op rode carpaccio met kiemgroenten" width="1100" height="1467" loading="lazy"></figure></div>
       <dl class="hrs" data-rv><dt>Vrijdag</dt><dd>18 tot 22 uur</dd><dt>Zaterdag</dt><dd>18 tot 22 uur</dd><dt>Zondag</dt><dd>18 tot 22 uur</dd><dt>Winter</dt><dd>Rustiger, in het weekend zijn we er. Vanaf maart elke dag.</dd></dl>
-      <div class="rs__btns" data-rv><a class="btn" href="#reserveren">Reserveer een tafel</a><a class="btn btn--ghost" href="https://www.hoevedesterappel.com/_files/ugd/56f5d5_071148707e024f9b92426b72df634cbe.pdf" target="_blank" rel="noopener">Volledige kaart</a></div>
+      <div class="rs__btns" data-rv><a class="btn" href="#reserveren" data-mode="tafel">Reserveer een tafel</a><a class="btn btn--ghost" href="https://www.hoevedesterappel.com/_files/ugd/56f5d5_071148707e024f9b92426b72df634cbe.pdf" target="_blank" rel="noopener">Volledige kaart</a></div>
     </div>
   </div>
 </section>
@@ -510,9 +709,9 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
           <figure data-k="cha"><img src="img/charme.webp" alt="Een kamer met een groot bed, grijze plaid, een luster en een kast in licht hout" width="1500" height="1000" loading="lazy"></figure>
           <figure data-k="sui"><img src="img/suite.webp" alt="Een kamer met houten wanden, een tafel met tulpen en een zacht bed op de voorgrond" width="1500" height="998" loading="lazy"></figure>
         </div>
-        <div class="rp on" id="p1" role="tabpanel" aria-labelledby="r1"><p>Alle basiscomfort voor twee, met een open badkamer. Het dakraam geeft deze kamer net dat kleine extraatje. Een goed bed en 's morgens een lekker ontbijt.</p><div class="price"><small>Per nacht</small><b>v.a. € 130</b><span>Ontbijt inbegrepen</span><a class="btn" href="https://reservations.cubilis.eu/hoeve-de-sterappel-piringen?language=nl-NL" target="_blank" rel="noopener">Bekijk wat vrij is</a></div></div>
-        <div class="rp" id="p2" role="tabpanel" aria-labelledby="r2"><p>Rustiek ingericht, met de balans tussen modern en landelijk. Je hebt een ruime aparte badkamer en ook in de kamer zelf veel plaats. Je vindt ze in de hoeve en in Huis 10.</p><div class="price"><small>Per nacht</small><b>v.a. € 160</b><span>Ontbijt inbegrepen</span><a class="btn" href="https://reservations.cubilis.eu/hoeve-de-sterappel-piringen?language=nl-NL" target="_blank" rel="noopener">Bekijk wat vrij is</a></div></div>
-        <div class="rp" id="p3" role="tabpanel" aria-labelledby="r3"><p>Voor een avond helemaal tot rust komen: een lounge, een regendouche, een infraroodbank, een sauna en een groot bad met jets.</p><div class="price"><small>Per nacht</small><b>v.a. € 190</b><span>Ontbijt inbegrepen</span><a class="btn" href="https://reservations.cubilis.eu/hoeve-de-sterappel-piringen?language=nl-NL" target="_blank" rel="noopener">Bekijk wat vrij is</a></div></div>
+        <div class="rp on" id="p1" role="tabpanel" aria-labelledby="r1"><p>Alle basiscomfort voor twee, met een open badkamer. Het dakraam geeft deze kamer net dat kleine extraatje. Een goed bed en 's morgens een lekker ontbijt.</p><div class="price"><small>Per nacht</small><b>v.a. € 130</b><span>Ontbijt inbegrepen</span><a class="btn" href="#reserveren" data-mode="kamer" data-room="std">Boek deze kamer</a></div></div>
+        <div class="rp" id="p2" role="tabpanel" aria-labelledby="r2"><p>Rustiek ingericht, met de balans tussen modern en landelijk. Je hebt een ruime aparte badkamer en ook in de kamer zelf veel plaats. Je vindt ze in de hoeve en in Huis 10.</p><div class="price"><small>Per nacht</small><b>v.a. € 160</b><span>Ontbijt inbegrepen</span><a class="btn" href="#reserveren" data-mode="kamer" data-room="cha">Boek deze kamer</a></div></div>
+        <div class="rp" id="p3" role="tabpanel" aria-labelledby="r3"><p>Voor een avond helemaal tot rust komen: een lounge, een regendouche, een infraroodbank, een sauna en een groot bad met jets.</p><div class="price"><small>Per nacht</small><b>v.a. € 190</b><span>Ontbijt inbegrepen</span><a class="btn" href="#reserveren" data-mode="kamer" data-room="sui">Boek deze kamer</a></div></div>
       </div>
     </div>
   </div>
@@ -525,14 +724,9 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
       <span class="lbl" data-rv>Elke zondag</span>
       <h2 class="h2"><span class="ln"><span>Zondagontbijt</span></span><span class="ln"><span>op de hoeve.</span></span></h2>
       <p class="ob__list" data-rv>Van 8.30 tot 10.30 uur, zonder shiften: je komt wanneer je wil. Vers gebakken broodjes, koffiekoeken, charcuterie en kazen, vers fruit, spek en eitjes. Cava, fruitsap en warme dranken zijn inbegrepen.</p>
-      <div class="calc" data-rv aria-live="polite">
-        <div class="calc__row"><div><b>Volwassenen</b><small>Vanaf 16 jaar</small></div><span class="pp">€ 29,5</span><div class="step"><button type="button" data-d="-1" data-c="a" aria-label="Eén volwassene minder">&minus;</button><output id="ca">2</output><button type="button" data-d="1" data-c="a" aria-label="Eén volwassene meer">+</button></div></div>
-        <div class="calc__row"><div><b>Jongeren</b><small>12 tot 16 jaar</small></div><span class="pp">€ 23,5</span><div class="step"><button type="button" data-d="-1" data-c="b" aria-label="Eén jongere minder">&minus;</button><output id="cb">0</output><button type="button" data-d="1" data-c="b" aria-label="Eén jongere meer">+</button></div></div>
-        <div class="calc__row"><div><b>Kinderen</b><small>6 tot 12 jaar</small></div><span class="pp">€ 18</span><div class="step"><button type="button" data-d="-1" data-c="c" aria-label="Eén kind minder">&minus;</button><output id="cc">0</output><button type="button" data-d="1" data-c="c" aria-label="Eén kind meer">+</button></div></div>
-        <div class="calc__row"><div><b>Kleintjes</b><small>Jonger dan 6</small></div><span class="pp">€ 12</span><div class="step"><button type="button" data-d="-1" data-c="d" aria-label="Eén kleintje minder">&minus;</button><output id="cd">0</output><button type="button" data-d="1" data-c="d" aria-label="Eén kleintje meer">+</button></div></div>
-        <label class="calc__fd"><input type="checkbox" id="fd"> Feestdag, Moederdag of Vaderdag (€ 3 extra vanaf 12 jaar)</label>
-        <div class="calc__tot"><span>Samen</span><b id="ctot">€ 59</b></div>
-      </div>
+      <div class="obp" data-st><div><b>€ 29,5</b><span>Volwassenen, vanaf 16 jaar</span></div><div><b>€ 23,5</b><span>Jongeren van 12 tot 16</span></div><div><b>€ 18</b><span>Kinderen van 6 tot 12</span></div><div><b>€ 12</b><span>Kleintjes jonger dan 6</span></div></div>
+      <a class="btn" href="#reserveren" data-mode="ontbijt" data-rv>Reserveer het zondagontbijt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <small class="fine" data-rv>Op feestdagen, Moederdag en Vaderdag komt er € 3 bij vanaf 12 jaar.</small>
     </div>
   </div>
 </section>
@@ -556,37 +750,23 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
 </section>
 
 <section class="sec ct" id="reserveren">
-  <div class="wrap ct__grid">
-    <div>
-      <span class="lbl" data-rv>Reserveren</span>
-      <h2 class="h2"><span class="ln"><span>Een tafel</span></span><span class="ln"><span>of een kamer?</span></span></h2>
-      <p class="lead" data-rv>Een tafel reserveer je met een telefoontje of een berichtje. Met 7 of meer? Bel dan altijd even. Een kamer boek je online, of je stuurt een mailtje.</p>
-      <dl class="info" data-st>
-        <div><dt>Bellen</dt><dd><a class="ul" href="tel:+32486882581">0486 88 25 81</a> of <a class="ul" href="tel:+32470463418">0470 46 34 18</a></dd></div>
-        <div><dt>Mail</dt><dd><a class="ul" href="mailto:hoevedesterappel@gmail.com">hoevedesterappel@gmail.com</a></dd></div>
-        <div><dt>Kamers</dt><dd><a class="ul" href="https://reservations.cubilis.eu/hoeve-de-sterappel-piringen?language=nl-NL" target="_blank" rel="noopener">Online boeken</a> of <a class="ul" href="mailto:bedenbreakfast.hoevedesterappel@gmail.com">bedenbreakfast.hoevedesterappel@gmail.com</a></dd></div>
-        <div><dt>Adres</dt><dd>Tomstraat 4, 3700 Piringen (Tongeren). Parkeren kan op het pleintje, 20 meter verder.</dd></div>
-        <div><dt>Volg ons</dt><dd><a class="ul" href="https://www.instagram.com/hoevedesterappel/" target="_blank" rel="noopener">Instagram</a> en <a class="ul" href="https://www.facebook.com/hoevedesterapppel/" target="_blank" rel="noopener">Facebook</a></dd></div>
-      </dl>
+  <div class="wrap">
+    <div class="ct__head">
+      <div><span class="lbl" data-rv>Reserveren</span>
+      <h2 class="h2"><span class="ln"><span>Een tafel, een kamer</span></span><span class="ln"><span>of het ontbijt?</span></span></h2></div>
+      <p class="lead" data-rv>Kies wat je wil reserveren en volg de stappen. Met 7 of meer aan tafel, of voor een feest? Bel ons even op 0486 88 25 81.</p>
     </div>
-    <form class="form" id="f" novalidate data-wa="32486882581" data-intro="Dag, ik wil graag reserveren via de website." data-rv>
-      <h3>Stuur ons een berichtje</h3>
-      <p>Je bericht staat meteen klaar in WhatsApp. We laten je weten of het lukt.</p>
-      <fieldset class="field" data-l="Voor"><legend>Ik wil graag</legend><div class="chips">
-        <label class="chip"><input type="radio" name="wat" value="een tafel" checked><span>Een tafel</span></label>
-        <label class="chip"><input type="radio" name="wat" value="een kamer"><span>Een kamer</span></label>
-        <label class="chip"><input type="radio" name="wat" value="het zondagontbijt"><span>Zondagontbijt</span></label>
-        <label class="chip"><input type="radio" name="wat" value="een feest"><span>Een feest</span></label>
-      </div></fieldset>
-      <label class="field"><span>Je naam</span><input type="text" name="naam" autocomplete="name" required data-l="Naam"><em class="err">Vul je naam even in.</em></label>
-      <div class="grid2">
-        <label class="field"><span>Datum</span><input type="text" name="datum" placeholder="Bijvoorbeeld: zaterdag 12 april" data-l="Datum"></label>
-        <label class="field"><span>Met hoeveel</span><input type="number" name="pers" min="1" max="120" inputmode="numeric" data-l="Personen"></label>
-      </div>
-      <label class="field"><span>Nog iets dat we moeten weten</span><textarea name="vraag" rows="3" placeholder="Een allergie, een hond die meekomt, een verjaardag" data-l="Opmerking"></textarea></label>
-      <button class="btn" type="submit">Verstuur via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <small class="fine">Met 7 of meer: bel <a class="ul" href="tel:+32486882581">0486 88 25 81</a></small>
-    </form>
+    <div class="modes" role="group" aria-label="Wat wil je reserveren?" data-rv>
+      <button type="button" class="mode" data-m="tafel" aria-pressed="true"><img src="img/gerecht1.webp" alt=""><span><b>Een tafel</b><small>Vrijdag tot zondag, 's avonds</small></span></button>
+      <button type="button" class="mode" data-m="kamer" aria-pressed="false"><img src="img/charme.webp" alt=""><span><b>Een kamer</b><small>Vanaf € 130 per nacht</small></span></button>
+      <button type="button" class="mode" data-m="ontbijt" aria-pressed="false"><img src="img/ontbijt.webp" alt=""><span><b>Zondagontbijt</b><small>Van 8.30 tot 10.30 uur</small></span></button>
+    </div>
+    <div id="bk" data-rv><noscript><p>Reserveren kan ook telefonisch op 0486 88 25 81.</p></noscript></div>
+    <dl class="info" data-st>
+      <div><dt>Bellen</dt><dd><a class="ul" href="tel:+32486882581">0486 88 25 81</a> of <a class="ul" href="tel:+32470463418">0470 46 34 18</a></dd></div>
+      <div><dt>Mail</dt><dd><a class="ul" href="mailto:hoevedesterappel@gmail.com">hoevedesterappel@gmail.com</a></dd></div>
+      <div><dt>Adres</dt><dd>Tomstraat 4, 3700 Piringen. Parkeren op het pleintje, 20 meter verder.</dd></div>
+    </dl>
   </div>
 </section>
 </main>
@@ -602,7 +782,7 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.02}
   </div>
 </footer>
 
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32486882581">Bellen</a><a class="go" href="https://reservations.cubilis.eu/hoeve-de-sterappel-piringen?language=nl-NL" target="_blank" rel="noopener">Kamer boeken</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32486882581">Bellen</a><a class="go" href="#reserveren">Reserveren</a></nav>
 
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
@@ -720,12 +900,283 @@ ready(()=>{
     figs.forEach(f=>{if(f.classList.contains('on')&&f.dataset.k!==k){f.classList.remove('on');f.classList.add('was');setTimeout(()=>f.classList.remove('was'),1100)}});
     figs.forEach(f=>{if(f.dataset.k===k)f.classList.add('on')})};
   rooms.forEach((r,i)=>{r.addEventListener('click',()=>pick(r));r.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%rooms.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i-1+rooms.length)%rooms.length;if(j!==null){e.preventDefault();rooms[j].focus();pick(rooms[j])}})});
-  /* zondagontbijt: rekenhulp */
-  const n={a:2,b:0,c:0,d:0},p={a:29.5,b:23.5,c:18,d:12},fd=document.getElementById('fd'),tot=document.getElementById('ctot');
-  const eur=v=>'€ '+(Math.round(v*10)/10).toString().replace('.',',');
-  const calc=()=>{let t=0;for(const k in n){document.getElementById('c'+k).textContent=n[k];t+=n[k]*p[k]}if(fd.checked)t+=3*(n.a+n.b);tot.textContent=eur(t)};
-  document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.c;n[k]=Math.max(0,Math.min(30,n[k]+ +b.dataset.d));calc()}));
-  fd.addEventListener('change',calc);calc();
+})();
+//BK
+/* boekmodule: stappen, kalender, uren, gegevens, overzicht en bevestiging */
+function Boek(root,C){
+  if(!root)return;
+  const S={};const steps=C.steps.slice();let cur=0,far=0,sent=false;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const eur=n=>'€ '+(Math.round(n*100)%100?n.toFixed(2).replace('.',','):String(Math.round(n)));
+  const DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],DS=['zo','ma','di','wo','do','vr','za'];
+  const MN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const t0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+  const same=(a,b)=>a&&b&&a.getTime()===b.getTime();
+  const sD=d=>DS[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()].slice(0,3);
+  const lD=d=>DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];
+  const mins=s=>{const[a,b]=s.split(':');return +a*60+(+b||0)};
+  const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+  const H={eur,sD,lD,hm,S,sel:k=>{const p=part(k);if(!p||!p.items)return[];const v=S[k];const a=Array.isArray(v)?v:(v!=null?[v]:[]);return p.items.filter(i=>a.includes(i.v))},val:k=>S[k]};
+  C.H=H;
+  const parts=()=>steps.flatMap(s=>s.parts);
+  const part=k=>parts().find(p=>p.k===k);
+  const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  /* standaardwaarden */
+  parts().forEach(p=>{if(p.def!=null)S[p.k]=p.def;if(p.t==='form')p.fields.forEach(f=>S[f.k]=S[f.k]||'')});
+  /* geldigheid per deel */
+  const need=p=>{
+    if(p.check){const r=p.check(S[p.k],H);if(r)return r}
+    if(p.opt||p.t==='info')return'';
+    if(p.t==='pick'){const v=S[p.k];return(p.multi?(v&&v.length):v!=null)?'':(p.need||'Maak eerst een keuze')}
+    if(p.t==='count')return'';
+    if(p.t==='date')return S[p.k]?'':(p.need||'Kies eerst een dag');
+    if(p.t==='range'){const v=S[p.k]||{};return !v.a?(p.need||'Kies je aankomst'):!v.b?(p.needB||'Kies nu je vertrek'):''}
+    if(p.t==='time')return S[p.k]?'':(p.need||'Kies eerst een uur');
+    if(p.t==='form'){for(const f of p.fields){const v=(S[f.k]||'').trim();if(f.req&&!v)return 'Vul je '+f.l.toLowerCase()+' in';if(f.type==='tel'&&v&&v.replace(/\D/g,'').length<9)return 'Dat gsm-nummer lijkt niet volledig';if(f.type==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v))return 'Dat mailadres klopt nog niet';if(f.pc&&v&&!/^\d{4}$/.test(v))return 'Een postcode heeft 4 cijfers'}return''}
+    return''};
+  const stepNeed=i=>{for(const p of steps[i].parts){const n=need(p);if(n)return n}return''};
+  /* samenvatting per deel */
+  const sumOf=p=>{const v=S[p.k];
+    if(p.sum)return p.sum(v,H)||'';
+    if(p.t==='pick'){const it=H.sel(p.k);return it.map(i=>i.short||i.name).join(', ')}
+    if(p.t==='count')return v+' '+(v===1?p.unit[0]:p.unit[1]);
+    if(p.t==='date')return v?sD(v):'';
+    if(p.t==='range')return v&&v.a?(sD(v.a)+(v.b?' tot '+sD(v.b):'')):'';
+    if(p.t==='time')return v||'';
+    if(p.t==='form')return (S[p.fields[0].k]||'').trim();
+    return''};
+  /* opbouw */
+  root.classList.add('bk');root.innerHTML='';
+  const allTabs=steps.map(s=>s.tab).concat(['Overzicht']);
+  const head=document.createElement('ol');head.className='bk__steps';
+  head.innerHTML=allTabs.map((t,i)=>'<li><button type="button" data-go="'+i+'"><b>'+(i+1)+'</b><span>'+esc(t)+'</span></button></li>').join('');
+  const grid=document.createElement('div');grid.className='bk__grid';
+  const main=document.createElement('div');main.className='bk__main';
+  const body=document.createElement('div');body.className='bk__body';body.setAttribute('aria-live','polite');
+  const foot=document.createElement('div');foot.className='bk__foot';
+  foot.innerHTML='<button type="button" class="bk__back">'+back+'<span>Terug</span></button><p class="bk__why" aria-live="polite"></p><button type="button" class="bk__next"><span>Verder</span>'+arrow+'</button>';
+  main.append(body,foot);
+  const aside=document.createElement('aside');aside.className='bk__sum';aside.setAttribute('aria-label','Jouw keuze');
+  grid.append(main,aside);root.append(head,grid);
+  if(C.altUrl){const a=document.createElement('p');a.className='bk__alt';a.innerHTML=esc(C.altText||'Liever meteen zelf vastleggen?')+' <a href="'+esc(C.altUrl)+'" target="_blank" rel="noopener">'+esc(C.altLink||'Open de online agenda')+'</a>';root.append(a)}
+  const bBack=foot.querySelector('.bk__back'),bNext=foot.querySelector('.bk__next'),why=foot.querySelector('.bk__why');
+  head.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b||b.disabled)return;go(+b.dataset.go)});
+  bBack.addEventListener('click',()=>go(cur-1));
+  bNext.addEventListener('click',()=>{if(cur===steps.length){send();return}const n=stepNeed(cur);if(n){why.textContent=n;why.classList.add('shake');setTimeout(()=>why.classList.remove('shake'),400);return}go(cur+1)});
+  function total(){return C.total?C.total(H):null}
+  function renderSum(){
+    const rows=steps.map((s,i)=>s.parts.filter(p=>p.sl&&!(p.t==='count'&&!S[p.k])).map(p=>{const v=sumOf(p);return '<li class="'+(v?'':'is-empty')+'"><span>'+esc(p.sl)+'</span><b>'+(v?esc(v):(p.opt?(p.none||'geen voorkeur'):'nog te kiezen'))+'</b></li>'}).join('')).join('');
+    const T=total();
+    aside.innerHTML='<p class="bk__sumt">'+esc(C.sumTitle||'Jouw keuze')+'</p><ul>'+rows+'</ul>'+(T?'<div class="bk__tot"><span>'+esc(T.label||'Totaal')+'</span><b>'+(T.txt||eur(T.total))+'</b></div>'+(T.note?'<p class="bk__fine">'+esc(T.note)+'</p>':''):'')+(C.sumNote?'<p class="bk__fine">'+C.sumNote+'</p>':'');
+  }
+  function renderHead(){
+    let ok=0;while(ok<steps.length&&!stepNeed(ok))ok++;
+    head.querySelectorAll('li').forEach((li,i)=>{const b=li.firstChild;li.className=i===cur&&!sent?'is-on':(i<cur||sent||(i<ok&&i<=far)?'is-done':'');
+      b.disabled=sent||!(i<=ok&&i<=far+1&&i!==cur);if(i===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    head.style.setProperty('--prog',(sent?1:cur/steps.length));
+  }
+  function renderFoot(){
+    foot.hidden=sent;bBack.style.visibility=cur>0?'visible':'hidden';
+    const last=cur===steps.length;const n=last?'':stepNeed(cur);
+    bNext.querySelector('span').textContent=last?(C.cta||'Bevestig je afspraak'):'Verder';
+    bNext.classList.toggle('is-send',last);bNext.setAttribute('aria-disabled',n?'true':'false');
+    why.textContent=n?n+'.':(last?(C.ctaNote||''):'');
+  }
+  function refresh(){root.classList.toggle('is-sent',sent);renderSum();renderHead();renderFoot()}
+  function go(i,dir){if(i<0||i>steps.length)return;const d=dir||(i>cur?1:-1);cur=i;far=Math.max(far,i);draw(d);
+    const r=root.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6){const y=scrollY+r.top-90;if(window.__lenis)window.__lenis.scrollTo(y,{duration:.8});else scrollTo({top:y,behavior:still?'auto':'smooth'})}}
+  function draw(d){
+    body.innerHTML='';const box=document.createElement('div');box.className='bk__pane';
+    if(sent)box.append(doneView());else if(cur===steps.length)box.append(overview());else{
+      const s=steps[cur];const h=document.createElement('div');h.className='bk__q';h.innerHTML='<h3 tabindex="-1">'+esc(s.q)+'</h3>'+(s.sub?'<p>'+s.sub+'</p>':'');box.append(h);
+      s.parts.forEach(p=>box.append(R[p.t](p)))}
+    body.append(box);
+    if(!still&&d){box.style.setProperty('--dx',(d>0?24:-24)+'px');box.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.remove('enter')))}
+    refresh();
+    const f=box.querySelector('h3,h4');if(f&&d)f.focus({preventScroll:true});
+  }
+  /* weergave per soort */
+  const R={};
+  R.info=p=>{const e=document.createElement('div');e.className='bk__info';e.innerHTML=p.html;return e};
+  R.pick=p=>{const w=document.createElement('div');w.className='bk__part bk-pick bk-pick--'+(p.style||'list');
+    if(p.label)w.innerHTML='<p class="bk__lbl">'+esc(p.label)+(p.opt?' <i>(mag)</i>':'')+'</p>';
+    const groups=p.groups?[...new Set(p.items.map(i=>i.g))]:null;let g=groups?(p.g0||groups[0]):null;
+    if(groups){const tb=document.createElement('div');tb.className='bk-tabs';tb.setAttribute('role','group');tb.setAttribute('aria-label','Soort');
+      tb.innerHTML=groups.map(x=>'<button type="button" data-g="'+esc(x)+'" aria-pressed="'+(x===g)+'">'+esc(x)+'<i class="bk-cnt"></i></button>').join('');
+      tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;p.g0=g;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});w.append(tb)}
+    const ul=document.createElement('div');ul.className='bk-opts';w.append(ul);
+    const isOn=v=>p.multi?(S[p.k]||[]).includes(v):S[p.k]===v;
+    function list(){const its=p.items.filter(i=>!groups||i.g===g);
+      ul.innerHTML=its.map(i=>{const meta=[i.dur?(i.durTxt||(i.dur>=60?(Math.floor(i.dur/60)+' u'+(i.dur%60?' '+i.dur%60:'')):i.dur+' min')):'',i.priceTxt||(i.price!=null?(i.from?'vanaf ':'')+eur(i.price):'')].filter(Boolean);
+        return '<button type="button" class="bk-opt'+(i.img?' has-img':'')+'" data-v="'+esc(i.v)+'" aria-pressed="'+isOn(i.v)+'">'+(i.img?'<span class="bk-opt__img"><img src="'+esc(i.img)+'" alt="" loading="lazy"></span>':'')+'<span class="bk-opt__t"><b>'+esc(i.name)+'</b>'+(i.sub?'<small>'+esc(i.sub)+'</small>':'')+'</span>'+(meta.length?'<span class="bk-opt__m">'+meta.map((m,j)=>'<span'+(j===meta.length-1&&(i.price!=null||i.priceTxt)?' class="bk-pr"':'')+'>'+esc(m)+'</span>').join('')+'</span>':'')+'<span class="bk-opt__c" aria-hidden="true">'+chk+'</span></button>'}).join('')}
+    ul.addEventListener('click',e=>{const b=e.target.closest('.bk-opt');if(!b)return;const v=p.items.find(i=>String(i.v)===b.dataset.v).v;
+      if(p.multi){const a=(S[p.k]||[]).slice();const j=a.indexOf(v);if(j>-1)a.splice(j,1);else a.push(v);S[p.k]=a}else S[p.k]=(p.opt&&S[p.k]===v)?null:v;
+      ul.querySelectorAll('.bk-opt').forEach(x=>{const xv=p.items.find(i=>String(i.v)===x.dataset.v).v;x.setAttribute('aria-pressed',isOn(xv))});
+      if(p.onPick)p.onPick(H);invalidate(p.k);refresh()});
+    const cnt=()=>{if(!groups)return;w.querySelectorAll('.bk-tabs button').forEach(b=>{const n=p.items.filter(i=>i.g===b.dataset.g&&isOn(i.v)).length;b.querySelector('.bk-cnt').textContent=n?n:''})};
+    ul.addEventListener('click',cnt);list();cnt();return w};
+  R.count=p=>{const w=document.createElement('div');w.className='bk__part bk-count';
+    w.innerHTML=(p.label?'<p class="bk__lbl" id="lb-'+p.k+'">'+esc(p.label)+'</p>':'')+'<div class="bk-step"><button type="button" class="m" aria-label="Eén minder">&minus;</button><output aria-live="polite"></output><button type="button" class="p" aria-label="Eén meer">+</button></div>'+(p.note?'<p class="bk__note">'+p.note+'</p>':'');
+    const o=w.querySelector('output'),m=w.querySelector('.m'),pl=w.querySelector('.p');
+    const set=()=>{o.innerHTML='<b>'+S[p.k]+'</b> '+(S[p.k]===1?p.unit[0]:p.unit[1]);m.disabled=S[p.k]<=p.min;pl.disabled=p.max&&S[p.k]>=p.max;refresh()};
+    m.onclick=()=>{S[p.k]=Math.max(p.min,S[p.k]-1);set()};pl.onclick=()=>{S[p.k]=p.max?Math.min(p.max,S[p.k]+1):S[p.k]+1;set()};
+    if(S[p.k]==null)S[p.k]=p.min;setTimeout(set);return w};
+  /* kalender (dag of bereik) */
+  function cal(p,range){const w=document.createElement('div');w.className='bk__part bk-cal'+(range?' is-range':'');
+    const min=new Date(t0());min.setDate(min.getDate()+(p.lead||0));const max=new Date(t0());max.setDate(max.getDate()+(p.weeks||10)*7);
+    const v=S[p.k];let m=new Date((range?(v&&v.a):v)||min);m.setDate(1);
+    const can=d=>d>=min&&d<=max&&(!p.open||p.open(d,H));
+    w.innerHTML=(p.label?'<p class="bk__lbl">'+esc(p.label)+'</p>':'')+'<div class="bk-cal__bar"><button type="button" class="pv" aria-label="Vorige maand">'+back+'</button><b aria-live="polite"></b><button type="button" class="nx" aria-label="Volgende maand">'+arrow+'</button></div><div class="bk-cal__wd" aria-hidden="true">'+['ma','di','wo','do','vr','za','zo'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="bk-cal__days" role="group"></div><p class="bk__note"></p>';
+    const days=w.querySelector('.bk-cal__days'),title=w.querySelector('.bk-cal__bar b'),pv=w.querySelector('.pv'),nx=w.querySelector('.nx'),note=w.querySelector('.bk__note');
+    function paint(){title.textContent=MN[m.getMonth()]+' '+m.getFullYear();
+      const first=new Date(m),off=(first.getDay()+6)%7,n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),T=t0();
+      let h='';for(let i=0;i<off;i++)h+='<span></span>';
+      const val=S[p.k];
+      for(let d=1;d<=n;d++){const x=new Date(m.getFullYear(),m.getMonth(),d);const ok=can(x);let cls=[];
+        if(same(x,T))cls.push('is-today');
+        let on=false;if(range&&val){if(same(x,val.a)){cls.push('is-a');on=true}if(same(x,val.b)){cls.push('is-b');on=true}if(val.a&&val.b&&x>val.a&&x<val.b)cls.push('is-in')}else if(!range&&same(x,val))on=true;
+        const closedTxt=!ok&&x>=T&&x<=max&&p.open?', gesloten':'';
+        h+='<button type="button" class="'+cls.join(' ')+'" data-d="'+d+'" aria-pressed="'+on+'"'+(ok||(range&&val&&val.a&&!val.b&&x>val.a&&x<=max&&(p.openOut||p.open||(()=>true))(x,H))?'':' disabled')+' aria-label="'+lD(x)+closedTxt+(same(x,T)?', vandaag':'')+'">'+d+'</button>'}
+      days.innerHTML=h;
+      const pm=new Date(m);pm.setMonth(pm.getMonth()-1);pv.disabled=new Date(m.getFullYear(),m.getMonth(),0)<min;
+      nx.disabled=new Date(m.getFullYear(),m.getMonth()+1,1)>max;
+      const nt=p.note?p.note(S[p.k],H):'';note.innerHTML=nt||'';note.hidden=!nt}
+    pv.onclick=()=>{m.setMonth(m.getMonth()-1);paint()};nx.onclick=()=>{m.setMonth(m.getMonth()+1);paint()};
+    days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const x=new Date(m.getFullYear(),m.getMonth(),+b.dataset.d);
+      if(range){const v=S[p.k]||{};if(!v.a||v.b||x<=v.a)S[p.k]={a:x,b:null};else{
+          if(p.maxN&&(x-v.a)/864e5>p.maxN){S[p.k]={a:x,b:null}}else S[p.k]={a:v.a,b:x}}}
+      else S[p.k]=x;
+      invalidate(p.k);paint();refresh();const f=days.querySelector('[data-d="'+b.dataset.d+'"]');if(f)f.focus()});
+    paint();return w}
+  R.date=p=>cal(p,false);R.range=p=>cal(p,true);
+  /* uren */
+  R.time=p=>{const w=document.createElement('div');w.className='bk__part bk-time';
+    const d=p.date?p.date(H):S[p.on];const dur=p.dur?p.dur(H):0;const step=p.step||30;
+    let slots=[];if(d){(p.hours(d,H)||[]).forEach(([a,b])=>{let s=mins(a),e=mins(b)-(p.lastBeforeClose!=null?p.lastBeforeClose:dur);for(let t=s;t<=e;t+=step)slots.push(t)})}
+    const now=new Date();if(d&&same(d,t0())){const nm=now.getHours()*60+now.getMinutes()+(p.leadMin||60);slots=slots.filter(t=>t>=nm)}
+    if(S[p.k]&&!slots.map(hm).includes(S[p.k]))S[p.k]=null;
+    const parts=[['Voormiddag',0,720],['Namiddag',720,1050],['Avond',1050,1440]];
+    const lab=typeof p.label==='function'?p.label(H):p.label;let h=(lab?'<p class="bk__lbl">'+esc(lab)+'</p>':'');
+    if(!d)h+='<p class="bk__empty">Kies eerst een dag.</p>';else if(!slots.length)h+='<p class="bk__empty">Op '+lD(d)+' lukt het niet meer. Kies een andere dag.</p>';
+    else parts.forEach(([n,a,b])=>{const ss=slots.filter(t=>t>=a&&t<b);if(!ss.length)return;h+='<div class="bk-time__g"><p>'+n+'</p><div class="bk-slots">'+ss.map(t=>'<button type="button" aria-pressed="'+(S[p.k]===hm(t))+'">'+hm(t)+'</button>').join('')+'</div></div>'});
+    if(p.note)h+='<p class="bk__note">'+p.note(H)+'</p>';
+    w.innerHTML=h;
+    w.addEventListener('click',e=>{const b=e.target.closest('.bk-slots button');if(!b)return;S[p.k]=b.textContent;w.querySelectorAll('.bk-slots button').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh()});
+    return w};
+  R.form=p=>{const w=document.createElement('div');w.className='bk__part bk-form';
+    w.innerHTML=p.fields.map(f=>'<label class="bk-f'+(f.full||f.type==='textarea'?' full':'')+'"><span>'+esc(f.l)+(f.req?'':' <i>(mag)</i>')+'</span>'+(f.type==='textarea'?'<textarea name="'+f.k+'" rows="3" placeholder="'+esc(f.ph||'')+'"></textarea>':'<input name="'+f.k+'" type="'+(f.type||'text')+'" autocomplete="'+(f.ac||'off')+'" '+(f.type==='tel'?'inputmode="tel" ':'')+(f.pc?'inputmode="numeric" maxlength="4" ':'')+'placeholder="'+esc(f.ph||'')+'">')+'</label>').join('');
+    w.querySelectorAll('input,textarea').forEach(i=>{i.value=S[i.name]||'';i.addEventListener('input',()=>{S[i.name]=i.value;renderSum();renderHead();renderFoot()})});
+    return w};
+  function invalidate(k){steps.forEach(s=>s.parts.forEach(p=>{if(p.t==='time'&&(p.on===k||(p.dep||[]).includes(k)))S[p.k]=null}))}
+  /* overzicht */
+  function lines(){const r=[];steps.forEach(s=>s.parts.forEach(p=>{if(p.t==='info')return;if(p.t==='count'&&!S[p.k])return;if(p.t==='form'){p.fields.forEach(f=>{const v=(S[f.k]||'').trim();if(v)r.push([f.sl||f.l,v])});return}
+    const v=p.long?p.long(S[p.k],H):(p.t==='date'&&S[p.k]?lD(S[p.k]):p.t==='range'&&S[p.k]&&S[p.k].b?lD(S[p.k].a)+' tot '+lD(S[p.k].b):sumOf(p));if(v)r.push([p.sl||p.label||s.tab,v])}));return r}
+  function overview(){const e=document.createElement('div');e.className='bk__ov';const T=total();
+    e.innerHTML='<div class="bk__q"><h3 tabindex="-1">'+esc(C.ovTitle||'Klopt dit zo?')+'</h3><p>'+(C.ovSub||'Kijk alles nog even na. Wil je iets wijzigen, tik dan bovenaan op de stap.')+'</p></div><dl class="bk-ov">'+lines().map(([a,b])=>'<div><dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd></div>').join('')+'</dl>'+(T?'<div class="bk-ov__tot">'+(T.lines||[]).map(([a,b])=>'<p><span>'+esc(a)+'</span><span>'+(typeof b==='string'?esc(b):eur(b))+'</span></p>').join('')+'<p class="t"><span>'+esc(T.label||'Totaal')+'</span><b>'+(T.txt||eur(T.total))+'</b></p>'+(T.note?'<small>'+esc(T.note)+'</small>':'')+'</div>':'');
+    return e}
+  let ref='';
+  function send(){const n=stepNeed(steps.length-1);if(n)return;bNext.setAttribute('aria-disabled','true');bNext.classList.add('is-busy');bNext.querySelector('span').textContent=C.busy||'Even geduld';
+    setTimeout(()=>{bNext.classList.remove('is-busy');ref=(C.refPrefix||'R')+'-'+String(Math.floor(1000+Math.random()*9000));sent=true;draw(1);if(C.onDone)C.onDone(H)},still?0:700)}
+  function ics(){const E=C.ics(H);if(!E)return;const z=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+(E.allDay?'':'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00');
+    const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//demo//NL','BEGIN:VEVENT','UID:'+Date.now()+'@demo','DTSTAMP:'+z(new Date())+(E.allDay?'T000000':''),(E.allDay?'DTSTART;VALUE=DATE:':'DTSTART:')+z(E.start),(E.allDay?'DTEND;VALUE=DATE:':'DTEND:')+z(E.end),'SUMMARY:'+E.title,'LOCATION:'+(E.location||'').replace(/,/g,'\\,'),'DESCRIPTION:'+(E.desc||'').replace(/\n/g,'\\n').replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=(C.icsName||'afspraak')+'.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+  function reset(){Object.keys(S).forEach(k=>delete S[k]);parts().forEach(p=>{if(p.def!=null)S[p.k]=p.def;if(p.t==='form')p.fields.forEach(f=>S[f.k]='')});sent=false;cur=0;far=0;draw(-1)}
+  function doneView(){const e=document.createElement('div');e.className='bk__done';const T=total();
+    const mail=(S.mail||S.email||'').trim();
+    e.innerHTML='<span class="bk__ok" aria-hidden="true">'+chk+'</span><h3 tabindex="-1">'+esc(C.doneTitle||'Gelukt, je afspraak staat genoteerd')+'</h3><p>'+(typeof C.doneText==='function'?C.doneText(H,mail):(C.doneText||''))+'</p>'+(ref?'<p class="bk__ref">'+esc(C.refLabel||'Reservatienummer')+' <b>'+ref+'</b></p>':'')+'<dl class="bk-ov">'+lines().map(([a,b])=>'<div><dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd></div>').join('')+(T?'<div><dt>'+esc(T.label||'Totaal')+'</dt><dd>'+(T.txt||eur(T.total))+'</dd></div>':'')+'</dl><div class="bk__again">'+(C.ics?'<button type="button" class="bk__cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>'+esc(C.icsLabel||'In mijn agenda zetten')+'</span></button>':'')+'<button type="button" class="bk__new">'+esc(C.againLabel||'Nog een afspraak maken')+'</button></div><p class="bk__demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>';
+    const cb=e.querySelector('.bk__cal');if(cb)cb.onclick=ics;e.querySelector('.bk__new').onclick=reset;return e}
+  draw(0);
+  /* belbalk weg zolang de module in beeld is */
+  if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(x=>document.documentElement.classList.toggle('bk-in',x.isIntersecting)),{threshold:0,rootMargin:'-20% 0px -20% 0px'}).observe(root)}
+  /* knoppen die een keuze voorinvullen: data-bk-pick="k=v" */
+  const pickTo=(k,v)=>{const p=part(k);if(!p)return;const it=p.items.find(i=>String(i.v)===String(v));if(!it)return;
+    if(p.multi)S[k]=[it.v];else S[k]=it.v;if(p.groups)p.g0=it.g;const si=steps.findIndex(s=>s.parts.includes(p));sent=false;cur=si;far=Math.max(far,si);draw(1)};
+  H.pick=pickTo;
+  if(!C.noLinks)document.querySelectorAll('[data-bk-pick]').forEach(a=>a.addEventListener('click',()=>{const[k,v]=a.dataset.bkPick.split('=');pickTo(k,v)}));
+  return H;
+}
+
+//BK-END
+(function(){
+  const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)};
+  const nthSun=(y,mo,n)=>{const d=new Date(y,mo,1);d.setDate(1+((7-d.getDay())%7)+7*(n-1));return d};
+  const feest=d=>{const y=d.getFullYear(),t=d.getTime(),e=easter(y),pk=new Date(e);pk.setDate(pk.getDate()+49);
+    if([e,pk,nthSun(y,4,2),nthSun(y,5,2)].some(x=>x.getTime()===t))return true;return ['1-1','5-1','7-21','8-15','11-1','11-11','12-25','12-26'].includes((d.getMonth()+1)+'-'+d.getDate())};
+  const nights=v=>v&&v.a&&v.b?Math.round((v.b-v.a)/864e5):0;
+  const ics=(title,mins)=>H=>{const d=H.val('dag'),u=H.val('uur');if(!d||!u)return null;const[a,b]=u.split(':');const st=new Date(d);st.setHours(+a,+b);return{start:st,end:new Date(st.getTime()+mins*6e4),title,location:'Tomstraat 4, 3700 Piringen'}};
+  const form=(ph)=>({t:'form',k:'f',fields:[{k:'naam',l:'Naam',req:true,ac:'name',ph:'Voor- en achternaam'},{k:'gsm',l:'Gsm',type:'tel',req:true,ac:'tel',ph:'04xx xx xx xx'},{k:'mail',l:'Mail',type:'email',req:true,ac:'email',ph:'Voor je bevestiging',full:true},{k:'opm',l:'Nog iets dat we moeten weten?',sl:'Opmerking',type:'textarea',ph}]});
+  const done=(H,m)=>'Je krijgt zo een bevestiging per mail'+(m?' op <b>'+m.replace(/[<>&"]/g,'')+'</b>':'')+'. Iets wijzigen? Bel ons op 0486 88 25 81.';
+  const M={
+    tafel:{cta:'Reserveer deze tafel',refPrefix:'ST',refLabel:'Reservatienummer',sumTitle:'Jouw tafel',doneTitle:'Gelukt, je tafel staat genoteerd',doneText:done,icsName:'sterappel-tafel',ics:ics('Tafel bij Hoeve De Sterappel',150),againLabel:'Nog een reservatie maken',
+      steps:[
+        {tab:'Personen',q:'Met hoeveel komen jullie?',parts:[
+          {t:'pick',k:'pers',style:'chips',sl:'Personen',def:2,items:[1,2,3,4,5,6].map(n=>({v:n,name:n+(n>1?' personen':' persoon')})).concat([{v:7,name:'7 of meer'}]),check:v=>v===7?'Met 7 of meer? Bel ons even op 0486 88 25 81':''}
+        ]},
+        {tab:'Dag',q:'Wanneer kom je eten?',sub:'Het restaurant is open op vrijdag, zaterdag en zondag.',parts:[
+          {t:'date',k:'dag',sl:'Dag',weeks:12,open:d=>[0,5,6].includes(d.getDay()),need:'Kies eerst een dag'}
+        ]},
+        {tab:'Uur',q:'Hoe laat schuif je aan?',sub:'De keuken is open tot 20.30 uur.',parts:[
+          {t:'time',k:'uur',on:'dag',sl:'Uur',step:30,dur:()=>0,hours:()=>[['18:00','20:30']],need:'Kies eerst een uur'}
+        ]},
+        {tab:'Gegevens',q:'Op wiens naam?',parts:[form('Een allergie, een kinderstoel, een verjaardag of een hond die meekomt...')]}
+      ]},
+    kamer:{cta:'Boek deze kamer',refPrefix:'SK',refLabel:'Boekingsnummer',sumTitle:'Jouw verblijf',doneTitle:'Gelukt, je kamer staat genoteerd',doneText:done,againLabel:'Nog een boeking maken',
+      icsName:'sterappel-kamer',ics:H=>{const v=H.val('stay'),u=H.val('in');if(!v||!v.b)return null;const st=new Date(v.a);const[a,b]=(u||'17:00').split(':');st.setHours(+a,+b);const e=new Date(v.b);e.setHours(11,0);return{start:st,end:e,title:'Overnachting Hoeve De Sterappel',location:'Tomstraat 4, 3700 Piringen'}},
+      steps:[
+        {tab:'Kamer',q:'Welke kamer wil je?',sub:'Ontbijt is altijd inbegrepen, tussen 8 en 10 uur.',parts:[
+          {t:'pick',k:'kamer',style:'cards',sl:'Kamer',need:'Kies eerst een kamer',items:[
+            {v:'std',name:'Standaardkamer',sub:'Met dakraam en open badkamer',priceTxt:'vanaf € 130',price:130,img:'img/standaard.webp'},
+            {v:'cha',name:'Charmekamer',sub:'Ruim, met aparte badkamer',priceTxt:'vanaf € 160',price:160,img:'img/charme.webp'},
+            {v:'sui',name:'Junior suite',sub:'Met sauna, infraroodbank en bad met jets',priceTxt:'vanaf € 190',price:190,img:'img/suite.webp'}]},
+          {t:'pick',k:'hond',style:'chips',label:'Komt je hond mee?',sl:'Hond',def:0,items:[{v:0,name:'Nee',short:'Geen'},{v:1,name:'1 hond',priceTxt:'€ 20 per nacht'},{v:2,name:'2 honden',priceTxt:'€ 40 per nacht'}]}
+        ]},
+        {tab:'Data',q:'Wanneer kom je logeren?',sub:'Tik eerst op je aankomst, dan op je vertrek.',parts:[
+          {t:'range',k:'stay',sl:'Verblijf',weeks:52,maxN:21,need:'Kies je aankomst',needB:'Kies nu je vertrek',
+            sum:v=>v&&v.a?H0.sD(v.a)+(v.b?' tot '+H0.sD(v.b):''):'',
+            note:(v,H)=>{const n=nights(v);return v&&v.a&&!v.b?'Aankomst op <b>'+H.lD(v.a)+'</b>. Kies nu je vertrek.':n?'<b>'+n+(n>1?' nachten':' nacht')+'</b>':''},
+            long:(v,H)=>v&&v.b?H.lD(v.a)+' tot '+H.lD(v.b)+' ('+nights(v)+(nights(v)>1?' nachten':' nacht')+')':''}
+        ]},
+        {tab:'Aankomst',q:'Met hoeveel en hoe laat?',parts:[
+          {t:'pick',k:'gasten',style:'chips',label:'Gasten',sl:'Gasten',def:2,items:[{v:1,name:'1 persoon'},{v:2,name:'2 personen'}]},
+          {t:'time',k:'in',sl:'Aankomst',dep:['stay'],date:H=>(H.val('stay')||{}).a,label:'Hoe laat kom je aan? Inchecken kan van 17 tot 21 uur',step:30,dur:()=>0,hours:()=>[['17:00','21:00']],need:'Kies een uur van aankomst'}
+        ]},
+        {tab:'Gegevens',q:'Op wiens naam?',parts:[form('Iets te vieren, een vraag over het ontbijt, of ook een tafel voor het avondeten...')]}
+      ],
+      total:H=>{const k=H.sel('kamer')[0],n=nights(H.val('stay')),hd=H.val('hond')||0,g=H.val('gasten')||2;if(!k)return null;
+        if(!n)return{lines:[],total:k.price,label:'Per nacht vanaf',note:'Ontbijt inbegrepen.'};
+        const L=[[k.name+', '+n+(n>1?' nachten':' nacht'),k.price*n]];if(hd)L.push([hd+(hd>1?' honden':' hond')+', '+n+(n>1?' nachten':' nacht'),20*hd*n]);L.push(['Toeristenbelasting, ter plaatse',2*g*n]);
+        return{lines:L,total:L.reduce((a,x)=>a+x[1],0),label:'Vanaf',note:'Ontbijt inbegrepen. De prijs per nacht kan hoger liggen volgens de periode.'}}},
+    ontbijt:{cta:'Reserveer het ontbijt',refPrefix:'SO',refLabel:'Reservatienummer',sumTitle:'Jouw ontbijt',doneTitle:'Gelukt, je ontbijt staat genoteerd',doneText:done,icsName:'sterappel-ontbijt',ics:ics('Zondagontbijt bij Hoeve De Sterappel',90),againLabel:'Nog een reservatie maken',
+      steps:[
+        {tab:'Gasten',q:'Met wie kom je ontbijten?',sub:'Cava, fruitsap en warme dranken zijn inbegrepen.',parts:[
+          {t:'count',k:'a',label:'Volwassenen, vanaf 16 jaar, € 29,5',min:1,max:30,def:2,unit:['volwassene','volwassenen'],sl:'Volwassenen'},
+          {t:'count',k:'b',label:'Jongeren van 12 tot 16, € 23,5',min:0,max:30,def:0,unit:['jongere','jongeren'],sl:'Jongeren'},
+          {t:'count',k:'c',label:'Kinderen van 6 tot 12, € 18',min:0,max:30,def:0,unit:['kind','kinderen'],sl:'Kinderen'},
+          {t:'count',k:'d',label:'Kleintjes jonger dan 6, € 12',min:0,max:30,def:0,unit:['kleintje','kleintjes'],sl:'Kleintjes'}
+        ]},
+        {tab:'Zondag',q:'Welke zondag?',parts:[
+          {t:'date',k:'dag',sl:'Zondag',weeks:12,open:d=>d.getDay()===0,need:'Kies eerst een zondag',note:d=>d&&feest(d)?'<b>Feestdag:</b> er komt € 3 bij per persoon vanaf 12 jaar.':''}
+        ]},
+        {tab:'Uur',q:'Hoe laat kom je?',sub:'Het ontbijt loopt van 8.30 tot 10.30 uur, zonder shiften.',parts:[
+          {t:'time',k:'uur',on:'dag',sl:'Uur',step:30,dur:()=>0,hours:()=>[['08:30','10:00']],need:'Kies eerst een uur'}
+        ]},
+        {tab:'Gegevens',q:'Op wiens naam?',parts:[form('Een allergie, een kinderstoel of iets te vieren...')]}
+      ],
+      total:H=>{const a=H.val('a')||0,b=H.val('b')||0,c=H.val('c')||0,d=H.val('d')||0,dg=H.val('dag');const L=[];
+        if(a)L.push([a+' x volwassene',29.5*a]);if(b)L.push([b+' x jongere',23.5*b]);if(c)L.push([c+' x kind',18*c]);if(d)L.push([d+' x kleintje',12*d]);
+        if(dg&&feest(dg)&&(a+b))L.push(['Feestdag, vanaf 12 jaar',3*(a+b)]);
+        return{lines:L,total:L.reduce((x,y)=>x+y[1],0),label:'Samen',note:'Je betaalt ter plaatse.'}}}
+  };
+  const H0={sD:d=>['zo','ma','di','wo','do','vr','za'][d.getDay()]+' '+d.getDate()+' '+['jan','feb','maa','apr','mei','jun','jul','aug','sep','okt','nov','dec'][d.getMonth()]};
+  const el=document.getElementById('bk'),btns=[...document.querySelectorAll('.mode')];let cur=null,api=null;
+  const mount=(m,room)=>{if(m!==cur){cur=m;M[m].noLinks=true;M[m].busy='Even geduld';api=Boek(el,M[m]);btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+    if(room&&api)api.pick('kamer',room)};
+  btns.forEach(b=>b.addEventListener('click',()=>mount(b.dataset.m)));
+  document.querySelectorAll('[data-mode]').forEach(a=>a.addEventListener('click',()=>mount(a.dataset.mode,a.dataset.room)));
+  mount('tafel');
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
