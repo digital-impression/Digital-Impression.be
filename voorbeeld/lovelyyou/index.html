@@ -259,18 +259,150 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-
 .bz .btn{margin-top:30px}
 
 /* contact */
-.ct__grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,100px);align-items:start}
 .ways{margin-top:34px;display:grid;gap:10px}
 .way{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border:1px solid rgba(27,26,24,.15);text-decoration:none;color:var(--ink);transition:background-color .4s var(--ease),border-color .4s,transform .35s var(--ease)}
 .way b{font:600 22px/1.1 var(--display)}
 .way small{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
 .way svg{width:20px;height:20px;flex:none;transition:transform .4s var(--ease)}
 @media (hover:hover){.way:hover{background:#fff;border-color:var(--ink)}.way:hover svg{transform:translateX(5px)}}
-.form{background:#fff;padding:clamp(26px,3.2vw,48px);box-shadow:0 40px 80px -60px rgba(0,0,0,.35)}
-.form h3{font-size:clamp(32px,2.8vw,44px)}
-.form>p{margin-top:10px;color:var(--ink2);font-size:15.5px}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
-.send small{font-size:14px;color:var(--ink2)}
+
+/* shoot plannen: eigen agenda */
+.ct{background:var(--bone)}
+.ct__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.ct__head .lead{margin-top:0}
+.bx{margin-top:clamp(40px,5vw,64px);background:#fff;display:grid;grid-template-columns:minmax(0,1fr) 340px;box-shadow:0 50px 100px -70px rgba(0,0,0,.45)}
+.bx__main{padding:clamp(22px,3.4vw,50px);min-width:0}
+.y-steps{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid rgba(27,26,24,.12)}
+.y-steps button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 6px;font-size:15px;font-weight:600;color:var(--ink2);border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.y-steps button i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--text);font-style:normal;border:1.5px solid currentColor;transition:background-color .3s,color .3s,border-color .3s}
+.y-steps button[aria-current="step"]{color:var(--ink);border-bottom-color:var(--cobalt)}
+.y-steps button[aria-current="step"] i{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.y-steps button.done{color:var(--ink)}
+.y-steps button.done i{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.y-steps button:disabled{opacity:.45;cursor:not-allowed}
+.y-steps button.done:disabled{opacity:1;cursor:default}
+.y-pane{padding-top:30px}
+.y-pane[hidden]{display:none}
+.js .y-pane.enter{animation:ypin .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes ypin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.y-pane h3{font-size:clamp(28px,2.6vw,40px);line-height:1.05}
+.y-sub{color:var(--ink2);margin-top:10px;font-size:16px}
+.y-q{margin-top:26px}
+.y-k{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.y-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.y-card{min-height:64px;padding:12px 16px;text-align:left;border:1px solid rgba(27,26,24,.16);background:var(--bone);font:600 19px/1.15 var(--display);letter-spacing:-.01em;display:flex;flex-direction:column;justify-content:center;gap:3px;transition:border-color .25s var(--ease),background-color .25s,color .25s,transform .2s var(--ease)}
+.y-card small{font:500 13.5px/1.2 var(--text);color:var(--ink2);letter-spacing:0}
+.y-card[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.y-card[aria-pressed="true"] small{color:rgba(244,241,236,.7)}
+@media (hover:hover){.y-card:hover{border-color:var(--ink)}}
+.y-card:active,.y-day:active,.y-slot:active{transform:scale(.97)}
+.y-stepper{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(27,26,24,.16);background:var(--bone);padding-right:16px}
+.y-stepper button{width:48px;height:48px;display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.y-stepper button:disabled{opacity:.3;cursor:not-allowed}
+.y-stepper output{min-width:30px;text-align:center;font:600 24px/1 var(--display)}
+.y-stepper span{font-size:15px;color:var(--ink2);margin-left:4px}
+.y-cal{max-width:480px;margin-top:22px}
+.y-cal__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.y-cal__head b{font:600 26px/1 var(--display)}
+.y-cal__nav{display:flex;gap:6px}
+.y-cal__nav button{width:44px;height:44px;border:1px solid rgba(27,26,24,.16);display:grid;place-items:center;transition:border-color .25s,opacity .25s}
+.y-cal__nav button svg{width:18px;height:18px}
+.y-cal__nav button:disabled{opacity:.3;cursor:not-allowed}
+@media (hover:hover){.y-cal__nav button:not(:disabled):hover{border-color:var(--ink)}}
+.y-wd,.y-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.y-wd{margin-top:18px}
+.y-wd span{text-align:center;font-size:13px;font-weight:700;color:var(--ink2);padding-bottom:6px}
+.y-day{aspect-ratio:1;min-height:44px;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;display:grid;place-items:center;position:relative;transition:background-color .2s,color .2s,box-shadow .2s}
+.y-day:disabled{color:#b9b2a7;cursor:not-allowed}
+.y-day.today::after{content:"";position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--cobalt)}
+.y-day:not(:disabled){background:var(--bone);box-shadow:inset 0 0 0 1px rgba(27,26,24,.12)}
+@media (hover:hover){.y-day:not(:disabled):hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
+.y-day[aria-pressed="true"]{background:var(--cobalt)!important;color:#fff;box-shadow:none!important}
+.y-day[aria-pressed="true"].today::after{background:#fff}
+.y-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.y-slot{min-height:50px;border:1px solid rgba(27,26,24,.16);background:var(--bone);font-weight:600;font-variant-numeric:tabular-nums;transition:border-color .2s,background-color .2s,color .2s}
+@media (hover:hover){.y-slot:hover{border-color:var(--ink)}}
+.y-slot[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.y-fld{display:block;margin-top:18px}
+.y-fld[hidden]{display:none}
+.y-fld>span{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.y-fld input,.y-fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bone);border:1px solid rgba(27,26,24,.16);border-radius:0;padding:14px 16px;transition:border-color .25s,box-shadow .25s}
+.y-fld textarea{min-height:100px;resize:vertical}
+.y-fld input:focus,.y-fld textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(47,75,179,.15)}
+.y-fld em{display:none;font-style:normal;font-size:14px;color:#b3261e;margin-top:6px}
+.y-fld.bad em{display:block}.y-fld.bad input{border-color:#b3261e}
+.y-two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.y-ov{margin-top:22px;border-top:1px solid rgba(27,26,24,.12)}
+.y-ov div{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(27,26,24,.12)}
+.y-ov dt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.y-ov dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.y-ov button{font-size:14.5px;font-weight:600;color:var(--cobalt);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.y-act{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid rgba(27,26,24,.12)}
+.y-back{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink2);padding:0 4px}
+.y-back svg{width:17px;height:17px}
+.y-back:hover{color:var(--ink)}
+.y-why{font-size:14.5px;color:var(--ink2);flex:1;min-width:180px;text-align:right}
+.y-act .btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.y-act .btn:disabled::before{display:none}
+.y-end{justify-content:flex-end}
+.y-ok{max-width:580px}
+.y-ok:focus{outline:none}
+.y-mark{width:60px;height:60px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center}
+.y-mark svg{width:28px;height:28px}
+.y-ok h3{margin-top:22px}
+.y-ok .y-ov div{grid-template-columns:130px minmax(0,1fr)}
+.y-ok>p{margin-top:18px;color:var(--ink2);line-height:1.6}
+.y-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.y-btns .btn--ghost{--fg:var(--ink)}
+.y-demo{margin-top:24px;font-size:13.5px!important;color:#9b958b!important}
+.y-sum{position:relative;background:var(--night);color:var(--bone);display:flex;flex-direction:column;min-height:100%}
+.y-sum__img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.y-sum__img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .45s var(--ease),transform 1.2s var(--ease)}
+.y-sum__img img.swap{opacity:0;transform:scale(1.04)}
+.y-sum__in{padding:clamp(20px,2.4vw,30px)}
+.y-sum h4{font:700 12px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--cobalt2)}
+.y-sum ul{margin-top:12px}
+.y-sum li{padding:13px 0;border-bottom:1px solid rgba(244,241,236,.12);font-size:15.5px}
+.y-sum li small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,236,.55)}
+.y-sum li b{font-weight:600;display:block;margin-top:4px}
+.y-sum li.empty b{color:rgba(244,241,236,.4);font-weight:500}
+.ct .ways{margin-top:clamp(28px,3vw,40px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.in-bk .mbar{transform:translateY(140%)!important}
+@media (max-width:1100px){.bx{grid-template-columns:minmax(0,1fr) 280px}.y-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .ct__head{grid-template-columns:minmax(0,1fr)}
+  .ct .ways{grid-template-columns:minmax(0,1fr)}
+  .bx{grid-template-columns:minmax(0,1fr)}
+  .y-sum{order:-1;flex-direction:row;align-items:stretch;min-height:0}
+  .y-sum.none{display:none}
+  .y-sum__img{width:96px;aspect-ratio:auto;flex:none}
+  .y-sum__in{padding:12px 16px;flex:1;min-width:0}
+  .y-sum h4{display:none}
+  .y-sum ul{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+  .y-sum li{padding:2px 0;border:0;font-size:14px;max-width:100%}
+  .y-sum li.empty{display:none}
+  .y-sum li small{display:none}
+  .y-sum li b{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:560px){
+  .y-two{grid-template-columns:minmax(0,1fr)}
+  .y-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .y-card{min-height:58px;font-size:16px;padding:10px 12px}
+  .y-cal__head b{font-size:22px;white-space:nowrap}
+  .y-steps button{padding:0 6px 0 4px;font-size:0;gap:0}
+  .y-steps button i{font-size:13px}
+  .y-steps button[aria-current="step"]{font-size:14.5px;gap:8px;padding-right:10px}
+  .y-ov div{grid-template-columns:minmax(0,1fr) auto}
+  .y-ov dt{grid-column:1/-1}
+  .y-ok .y-ov div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .y-why{text-align:left;order:3;flex-basis:100%}
+  .y-act .btn{flex:1;white-space:nowrap;padding:0 18px}
+  .y-back{font-size:0;gap:0;width:44px;justify-content:center;border:1px solid rgba(27,26,24,.16)}
+  .y-back svg{width:18px;height:18px}
+  .y-day{font-size:15px}
+}
+@media (max-width:400px){.y-act .btn svg{display:none}}
+@media (prefers-reduced-motion:reduce){.js .y-pane.enter{animation:none}}
 
 /* voet */
 .foot{background:var(--night);color:var(--bone);padding:72px 0 40px}
@@ -396,7 +528,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-
         <li>De ruimte<span>je zaak zoals klanten ze beleven</span></li>
         <li>Het werk<span>van een kapsel tot een cocktail</span></li>
       </ul>
-      <a class="btn" href="#contact" data-pre="Business shoot" data-rv>Vraag een business shoot aan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#contact" data-plan="Business shoot" data-rv>Vraag een business shoot aan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="bz__pics">
       <figure data-rv><div class="zoom" style="height:100%"><img src="img/business.webp" alt="Een kapper in het wit poseert met een schaar in zijn salon" loading="lazy" width="1143" height="1600"></div></figure>
@@ -406,36 +538,113 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-
 </section>
 
 <section class="sec ct" id="contact">
-  <div class="wrap ct__grid">
-    <div>
-      <span class="lbl" data-rv>Contact</span>
-      <h2 class="h2"><span class="ln"><span>Vertel ons wat</span></span><span class="ln"><span>jullie moment is.</span></span></h2>
-      <p class="lead" data-rv>Een aanzoek, een doopfeest of gewoon een mooie dag met het gezin: laat het ons weten, dan bekijken we samen wat past.</p>
-      <div class="ways" data-st>
-        <a class="way" href="tel:+32495266903"><span><b>0495 26 69 03</b><small>Bel of stuur een bericht</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="way" href="tel:+32473877416"><span><b>0473 87 74 16</b><small>Ons tweede nummer</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="way" href="https://www.instagram.com/Lovely__You__Photography/" target="_blank" rel="noopener"><span><b>Instagram</b><small>Ons nieuwste werk</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+  <div class="wrap">
+    <div class="ct__head">
+      <div><span class="lbl" data-rv>Shoot plannen</span>
+      <h2 class="h2"><span class="ln"><span>Vertel ons wat</span></span><span class="ln"><span>jullie moment is.</span></span></h2></div>
+      <p class="lead" data-rv>Een aanzoek, een doopfeest of gewoon een mooie dag met het gezin. Kies jullie shoot, een dag en een uur, en het staat meteen in onze agenda.</p>
     </div>
-    <form class="form" id="f" novalidate data-wa="32495266903" data-intro="Hallo Amber en Kevin, ik heb interesse in een fotoshoot." data-rv>
-      <h3>Plan jullie shoot</h3>
-      <p>Je bericht komt klaar te staan in WhatsApp, jij verstuurt het zelf.</p>
-      <fieldset class="field" data-l="Soort shoot"><legend>Waarvoor</legend>
-        <div class="chips" id="soort">
-          <label class="chip"><input type="checkbox" value="Huwelijk of aanzoek"><span>Huwelijk of aanzoek</span></label>
-          <label class="chip"><input type="checkbox" value="Gezin of koppel"><span>Gezin of koppel</span></label>
-          <label class="chip"><input type="checkbox" value="Zwangerschap of newborn"><span>Zwangerschap of newborn</span></label>
-          <label class="chip"><input type="checkbox" value="Doopsel of communie"><span>Doopsel of communie</span></label>
-          <label class="chip"><input type="checkbox" value="Business shoot"><span>Business shoot</span></label>
+
+    <div class="bx" id="bx" data-rv>
+      <div class="bx__main">
+        <nav class="y-steps" aria-label="Stappen">
+          <button type="button" data-go="1" aria-current="step"><i>1</i>Shoot</button>
+          <button type="button" data-go="2" disabled><i>2</i>Dag</button>
+          <button type="button" data-go="3" disabled><i>3</i>Uur</button>
+          <button type="button" data-go="4" disabled><i>4</i>Gegevens</button>
+        </nav>
+
+        <div class="y-pane" data-pane="1">
+          <h3>Wat willen jullie laten vastleggen?</h3>
+          <div class="y-q"><span id="q-shoot" class="y-k">Soort shoot</span>
+            <div class="y-cards" role="group" aria-labelledby="q-shoot">
+              <button type="button" class="y-card" data-shoot="Gezin en koppel" aria-pressed="false">Gezin en koppel</button>
+              <button type="button" class="y-card" data-shoot="Zwangerschap" aria-pressed="false">Zwangerschap</button>
+              <button type="button" class="y-card" data-shoot="Newborn" aria-pressed="false">Newborn</button>
+              <button type="button" class="y-card" data-shoot="Babyborrel en doopsel" aria-pressed="false">Babyborrel en doopsel</button>
+              <button type="button" class="y-card" data-shoot="Milestone, de eerste verjaardag" aria-pressed="false">Milestone<small>de eerste verjaardag</small></button>
+              <button type="button" class="y-card" data-shoot="Communie en lentefeest" aria-pressed="false">Communie en lentefeest</button>
+              <button type="button" class="y-card" data-shoot="Huwelijksaanzoek" aria-pressed="false">Huwelijksaanzoek</button>
+              <button type="button" class="y-card" data-shoot="Huwelijk" aria-pressed="false">Huwelijk</button>
+              <button type="button" class="y-card" data-shoot="Kerst" aria-pressed="false">Kerst</button>
+              <button type="button" class="y-card" data-shoot="Dieren" aria-pressed="false">Dieren</button>
+              <button type="button" class="y-card" data-shoot="Business shoot" aria-pressed="false">Business shoot<small>voor je zaak</small></button>
+            </div>
+          </div>
+          <div class="y-q" id="q-n"><span class="y-k" id="l-n">Met hoeveel staan jullie op de foto?</span>
+            <div class="y-stepper" role="group" aria-labelledby="l-n"><button type="button" id="n-min" aria-label="Eén persoon minder">−</button><output id="n-out" aria-live="polite">2</output><button type="button" id="n-plus" aria-label="Eén persoon meer">+</button><span id="n-lbl">personen</span></div>
+          </div>
+          <div class="y-act y-end"><span class="y-why" data-why="1">Kies eerst een soort shoot.</span><button class="btn" type="button" data-next="2" disabled>Kies een dag <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
-      </fieldset>
-      <div class="grid2">
-        <label class="field"><span>Naam</span><input type="text" name="naam" data-l="Naam" autocomplete="name" required><em class="err">Vul je naam even in.</em></label>
-        <label class="field"><span>Datum, als je die al weet</span><input type="date" name="datum" data-l="Datum"></label>
+
+        <div class="y-pane" data-pane="2" hidden>
+          <h3>Welke dag past jullie?</h3>
+          <p class="y-sub" id="dag-sub">Kies de dag van de shoot of van jullie feest.</p>
+          <div class="y-cal">
+            <div class="y-cal__head"><b id="cal-m" aria-live="polite"></b><div class="y-cal__nav"><button type="button" id="cal-prev" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="cal-next" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+            <div class="y-wd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+            <div class="y-days" id="cal-days"></div>
+          </div>
+          <div class="y-act"><button class="y-back" type="button" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button><span class="y-why" data-why="2">Kies eerst een dag.</span><button class="btn" type="button" data-next="3" disabled>Kies een uur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="y-pane" data-pane="3" hidden>
+          <h3>Hoe laat beginnen we?</h3>
+          <p class="y-sub" id="slot-day"></p>
+          <div class="y-q"><div class="y-slots" id="slots" role="group" aria-label="Uren"></div></div>
+          <div class="y-act"><button class="y-back" type="button" data-back="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button><span class="y-why" data-why="3">Kies eerst een uur.</span><button class="btn" type="button" data-next="4" disabled>Bijna klaar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="y-pane" data-pane="4" hidden>
+          <h3>Hoe bereiken we jullie?</h3>
+          <p class="y-sub">Jullie bevestiging komt in je mailbox.</p>
+          <div class="y-two">
+            <label class="y-fld" id="f-naam"><span>Je naam</span><input type="text" id="i-naam" autocomplete="name"><em>Vul je naam even in.</em></label>
+            <label class="y-fld" id="f-tel"><span>Je gsm</span><input type="tel" id="i-tel" autocomplete="tel" inputmode="tel"><em>Vul je gsm-nummer even in.</em></label>
+          </div>
+          <label class="y-fld" id="f-mail"><span>Je e-mailadres</span><input type="email" id="i-mail" autocomplete="email"><em>Vul een geldig e-mailadres in.</em></label>
+          <label class="y-fld" id="f-zaak" hidden><span>Naam van je zaak</span><input type="text" id="i-zaak" autocomplete="organization"></label>
+          <label class="y-fld"><span>Vertel ons meer</span><textarea id="i-opm" placeholder="Waar denken jullie aan? Een plek, een sfeer, wie er allemaal bij is"></textarea></label>
+          <div class="y-act"><button class="y-back" type="button" data-back="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button><button class="btn" type="button" id="to-ov">Bekijk jullie shoot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="y-pane" data-pane="5" hidden>
+          <h3>Klopt dit?</h3>
+          <p class="y-sub">Kijk alles nog even na voor je bevestigt.</p>
+          <dl class="y-ov" id="ov"></dl>
+          <div class="y-act"><button class="y-back" type="button" data-back="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button><button class="btn" type="button" id="send">Bevestig jullie shoot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="y-pane" data-pane="6" hidden>
+          <div class="y-ok" tabindex="-1" id="ok">
+            <span class="y-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h3>Gelukt, jullie shoot staat genoteerd</h3>
+            <dl class="y-ov" id="ok-ov"></dl>
+            <p id="ok-txt"></p>
+            <div class="y-btns"><button class="btn" type="button" id="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>In mijn agenda zetten</button><button class="btn btn--ghost" type="button" id="again">Nog een shoot plannen</button></div>
+            <p class="y-demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+          </div>
+        </div>
       </div>
-      <label class="field"><span>Vertel ons meer</span><textarea name="msg" data-l="Bericht" placeholder="Met hoeveel zijn jullie, waar denk je aan..."></textarea></label>
-      <div class="send"><button class="btn" type="submit">Verstuur via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><small>We antwoorden zo snel we kunnen.</small></div>
-    </form>
+
+      <aside class="y-sum" id="sum" aria-label="Jullie shoot">
+        <figure class="y-sum__img"><img id="sum-img" src="img/familie.webp" alt="" width="2200" height="1375" loading="lazy"></figure>
+        <div class="y-sum__in">
+          <h4>Jullie shoot</h4>
+          <ul>
+            <li class="empty" data-s="wat"><small>Shoot</small><b>Nog niets gekozen</b></li>
+            <li class="empty" data-s="dag"><small>Dag</small><b>Nog geen dag</b></li>
+            <li class="empty" data-s="uur"><small>Uur</small><b>Nog geen uur</b></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ways" data-st>
+      <a class="way" href="tel:+32495266903"><span><b>0495 26 69 03</b><small>Liever eerst bellen?</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="way" href="tel:+32473877416"><span><b>0473 87 74 16</b><small>Ons tweede nummer</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="way" href="https://www.instagram.com/Lovely__You__Photography/" target="_blank" rel="noopener"><span><b>Instagram</b><small>Ons nieuwste werk</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 </main>
@@ -557,8 +766,123 @@ ready(()=>{
 })();
 
 (function(){
-  document.querySelectorAll('[data-pre]').forEach(a=>a.addEventListener('click',()=>{const c=[...document.querySelectorAll('#soort input')].find(x=>x.value===a.dataset.pre);if(c)c.checked=true}));
   document.querySelectorAll('.cat').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}}));
+})();
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bx=$('#bx');if(!bx)return;
+/* uren volgens Google: elke dag 9 tot 17 */
+const OPEN=[540,1020];
+const IMG={'Gezin en koppel':'gezin','Zwangerschap':'zwanger','Newborn':'zwanger','Babyborrel en doopsel':'doopsel','Huwelijksaanzoek':'aanzoek','Huwelijk':'aanzoek','Kerst':'kerst','Business shoot':'business'};
+const DAGEN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const S={shoot:'',n:2,date:null,time:'',naam:'',tel:'',mail:'',zaak:'',opm:''};
+const si=$('#sum-img');let cur='familie';
+let step=1,maxStep=1;
+const today=new Date();today.setHours(0,0,0,0);
+const last=new Date(today);last.setFullYear(last.getFullYear()+1);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+const hm=m=>Math.floor(m/60)+'.'+String(m%60).padStart(2,'0');
+const dLong=d=>DAGEN[d.getDay()]+' '+d.getDate()+' '+MAANDEN[d.getMonth()]+(d.getFullYear()!==today.getFullYear()?' '+d.getFullYear():'');
+function slotsFor(d){const out=[],now=new Date();for(let m=OPEN[0];m<OPEN[1];m+=60){if(d.getTime()===today.getTime()&&m<now.getHours()*60+now.getMinutes()+120)continue;out.push(m)}return out}
+const open=d=>d>today&&d<=last&&slotsFor(d).length>0;
+const biz=()=>S.shoot==='Business shoot';
+const wie=()=>biz()?'':S.n+(S.n===1?' persoon':' personen');
+
+const ok1=()=>!!S.shoot,ok2=()=>!!S.date,ok3=()=>!!S.time;
+function show(n){
+  const cur=$('.y-pane:not([hidden])',bx),nx=$('.y-pane[data-pane="'+n+'"]',bx);
+  if(cur&&cur!==nx)cur.hidden=true;
+  nx.hidden=false;nx.classList.remove('enter');void nx.offsetWidth;nx.classList.add('enter');
+  step=n;maxStep=Math.max(maxStep,Math.min(n,4));
+  $$('.y-steps button',bx).forEach(b=>{const k=+b.dataset.go;b.removeAttribute('aria-current');if(k===n)b.setAttribute('aria-current','step');
+    b.classList.toggle('done',k<n||n>=5);b.disabled=n===6||k>maxStep});
+  if(n===2)renderCal();if(n===3)renderSlots();if(n===4)$('#f-zaak').hidden=!biz();if(n===5)fill($('#ov'),true);
+  const h=nx.querySelector('h3');if(h&&bx.contains(document.activeElement)){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+  const r=bx.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5){const y=scrollY+r.top-90;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})}
+}
+function gate(){
+  [[1,ok1()],[2,ok2()],[3,ok3()]].forEach(([k,v])=>{const b=$('[data-next="'+(k+1)+'"]',bx);if(b)b.disabled=!v;const w=$('[data-why="'+k+'"]',bx);if(w)w.style.visibility=v?'hidden':'visible'});
+  if(!ok1())maxStep=1;else if(!ok2())maxStep=Math.min(maxStep,2);else if(!ok3())maxStep=Math.min(maxStep,3);
+  if(step<6)$$('.y-steps button',bx).forEach(b=>b.disabled=+b.dataset.go>maxStep);
+  sum()}
+$$('[data-next]',bx).forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.next;maxStep=Math.max(maxStep,n);show(n);gate()}));
+$$('[data-back]',bx).forEach(b=>b.addEventListener('click',()=>show(+b.dataset.back)));
+$$('.y-steps button',bx).forEach(b=>b.addEventListener('click',()=>{if(!b.disabled)show(+b.dataset.go)}));
+
+function setShoot(v){S.shoot=v;$$('[data-shoot]',bx).forEach(c=>c.setAttribute('aria-pressed',c.dataset.shoot===v));
+  $('#q-n').hidden=biz();gate()}
+$$('[data-shoot]',bx).forEach(b=>b.addEventListener('click',()=>setShoot(b.dataset.shoot)));
+const no=$('#n-out'),nmin=$('#n-min'),nplus=$('#n-plus');
+const setN=n=>{S.n=Math.min(30,Math.max(1,n));no.textContent=S.n;$('#n-lbl').textContent=S.n===1?'persoon':'personen';nmin.disabled=S.n<=1;nplus.disabled=S.n>=30;gate()};
+nmin.addEventListener('click',()=>setN(S.n-1));nplus.addEventListener('click',()=>setN(S.n+1));setN(2);
+$$('[data-plan]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(step===6)reset();setShoot(b.dataset.plan);show(1);
+  const y=$('#contact').getBoundingClientRect().top+scrollY-70;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})}));
+
+const days=$('#cal-days'),mLbl=$('#cal-m'),prev=$('#cal-prev'),next=$('#cal-next');
+function renderCal(){
+  mLbl.textContent=MAANDEN[view.getMonth()]+' '+view.getFullYear();
+  days.innerHTML='';const first=(view.getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=0;i<first;i++)days.appendChild(document.createElement('span'));
+  for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),b=document.createElement('button');
+    b.type='button';b.className='y-day';b.textContent=d;if(dt.getTime()===today.getTime())b.classList.add('today');
+    b.disabled=!open(dt);
+    b.setAttribute('aria-label',dLong(dt)+(dt.getTime()===today.getTime()?', vandaag':'')+(b.disabled?', niet beschikbaar':''));
+    b.setAttribute('aria-pressed',!!(S.date&&S.date.getTime()===dt.getTime()));
+    b.addEventListener('click',()=>{if(!S.date||S.date.getTime()!==dt.getTime()){S.date=dt;S.time=''}
+      $$('.y-day',days).forEach(x=>x.setAttribute('aria-pressed',x===b));gate()});
+    days.appendChild(b)}
+  prev.disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  next.disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
+}
+prev.addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()});
+next.addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()});
+
+function renderSlots(){
+  const box=$('#slots');box.innerHTML='';if(!S.date)return;
+  $('#slot-day').textContent=dLong(S.date).replace(/^./,c=>c.toUpperCase())+', '+S.shoot.toLowerCase()+'.';
+  slotsFor(S.date).forEach(m=>{const b=document.createElement('button');b.type='button';b.className='y-slot';b.textContent=hm(m);
+    b.setAttribute('aria-pressed',S.time===hm(m));
+    b.addEventListener('click',()=>{S.time=hm(m);$$('.y-slot',box).forEach(x=>x.setAttribute('aria-pressed',x===b));gate()});
+    box.appendChild(b)});
+}
+
+const F={naam:$('#i-naam'),tel:$('#i-tel'),mail:$('#i-mail'),zaak:$('#i-zaak'),opm:$('#i-opm')};
+Object.values(F).forEach(i=>i.addEventListener('input',()=>i.closest('.y-fld').classList.remove('bad')));
+$('#to-ov').addEventListener('click',()=>{S.naam=F.naam.value.trim();S.tel=F.tel.value.trim();S.mail=F.mail.value.trim();S.zaak=F.zaak.value.trim();S.opm=F.opm.value.trim();
+  $('#f-naam').classList.toggle('bad',!S.naam);$('#f-tel').classList.toggle('bad',S.tel.replace(/\D/g,'').length<9);$('#f-mail').classList.toggle('bad',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.mail));
+  const bad=$('.y-fld.bad input',bx);if(bad){bad.focus();return}
+  show(5)});
+
+const rows=()=>{const r=[['Shoot',S.shoot,1]];if(!biz())r.push(['Op de foto',wie(),1]);r.push(['Dag',dLong(S.date),2],['Uur',S.time,3],['Naam',S.naam+(biz()&&S.zaak?', '+S.zaak:''),4],['Gsm',S.tel,4],['E-mail',S.mail,4]);if(S.opm)r.push(['Meer',S.opm,4]);return r};
+function fill(el,edit){el.innerHTML='';
+  rows().forEach(([k,v,g])=>{const d=document.createElement('div');d.innerHTML='<dt></dt><dd></dd>'+(edit?'<button type="button">Wijzig</button>':'');
+    d.children[0].textContent=k;d.children[1].textContent=v;
+    if(edit){d.children[2].setAttribute('aria-label','Wijzig '+k.toLowerCase());d.children[2].addEventListener('click',()=>show(g))}
+    el.appendChild(d)})}
+$('#send').addEventListener('click',()=>{fill($('#ok-ov'),false);
+  $('#ok-txt').textContent='Je krijgt een bevestiging per mail op '+S.mail+'. Amber of Kevin neemt nog contact met jullie op om de shoot samen voor te bereiden.';
+  show(6);$('#ok').focus({preventScroll:true})});
+$('#ics').addEventListener('click',()=>{
+  const d=S.date,[h,m]=S.time.split('.'),z=n=>String(n).padStart(2,'0');
+  const day=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate());
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lovely You Photography//Shoot//NL','BEGIN:VEVENT','UID:'+Date.now()+'@lovely-you-photography.be','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+day+'T'+z(h)+z(m)+'00',
+    'SUMMARY:Fotoshoot '+S.shoot.toLowerCase()+' met Lovely You Photography','DESCRIPTION:Vragen? Bel 0495 26 69 03.','END:VEVENT','END:VCALENDAR'];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='fotoshoot-lovely-you.ics';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+function reset(){Object.assign(S,{shoot:'',date:null,time:'',naam:'',tel:'',mail:'',zaak:'',opm:''});Object.values(F).forEach(i=>i.value='');
+  $$('[aria-pressed]',bx).forEach(x=>x.setAttribute('aria-pressed','false'));setN(2);$('#q-n').hidden=false;
+  maxStep=1;view=new Date(today.getFullYear(),today.getMonth(),1);gate()}
+$('#again').addEventListener('click',()=>{reset();show(1)});
+
+function sum(){
+  const set=(k,v,e)=>{const li=$('[data-s="'+k+'"]',bx);li.classList.toggle('empty',!v);li.querySelector('b').textContent=v||e};
+  set('wat',S.shoot?S.shoot+(biz()?'':', '+wie()):'','Nog niets gekozen');set('dag',S.date?dLong(S.date):'','Nog geen dag');set('uur',S.time,'Nog geen uur');
+  const want=IMG[S.shoot]||'familie';
+  if(want!==cur){cur=want;si.classList.add('swap');setTimeout(()=>{si.src='img/'+want+'.webp';si.onload=()=>si.classList.remove('swap');setTimeout(()=>si.classList.remove('swap'),400)},220)}
+  $('#sum').classList.toggle('none',!S.shoot)}
+gate();renderCal();
+if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('in-bk',e.isIntersecting)),{rootMargin:'-10% 0px -10% 0px'}).observe($('#contact'))}
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
