@@ -10,7 +10,7 @@
 <meta property="og:title" content="Plantarbor: zwemmen in je eigen tuin">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/plantarbor/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230f1d18%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23d9e4c4%27%3EP%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/hero.webp" as="image">
+<link rel="preload" href="img/vijver.webp" as="image">
 <style>
 @font-face{font-family:'Epilogue';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/epilogue-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Public Sans';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/public-sans-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -186,37 +186,41 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.04em}
 .sec{padding:clamp(96px,11vw,168px) 0;position:relative}
 
 /* kop */
-.top{color:var(--white)}
+.top{color:var(--pond)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.brand svg{width:34px;height:34px;flex:none;color:var(--leaf)}
+.brand svg{width:34px;height:34px;flex:none;color:var(--moss)}
+.top.is-scrolled .brand svg,.foot .brand svg{color:var(--leaf)}
 .brand b{display:block;font:700 24px/1 var(--display);letter-spacing:-.04em}
 .brand small{display:block;font:600 10.5px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;margin-top:6px;opacity:.7}
 .menu{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
 .menu a:not(.btn){color:inherit}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px}
 
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--pond);color:var(--white)}
-.hero__img{position:absolute;inset:0;overflow:hidden}
-.hero__img img{width:100%;height:110%;margin-top:-4%;object-fit:cover;object-position:50% 60%;transform:scale(1.1);transition:transform 2.8s var(--ease)}
-.in .hero__img img{transform:scale(1)}
-.hero__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,18,.88) 0,rgba(10,22,18,.62) 34%,rgba(10,22,18,.1) 62%,rgba(10,22,18,0) 74%),linear-gradient(to bottom,rgba(10,22,18,.55) 0,rgba(10,22,18,0) 190px),linear-gradient(to top,rgba(10,22,18,.5),rgba(10,22,18,0) 32%)}
-.hero__in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(46px,8vh,96px)}
-.hero__txt{max-width:780px}
-.hero .lbl{color:var(--leaf)}
-.hero h1{font-size:clamp(54px,6.8vw,116px);line-height:.9;margin-top:24px}
-.hero h1 .ln{white-space:nowrap}
-.hero h1 .l{color:var(--leaf)}
-.hero p{font-size:18.5px;line-height:1.55;max-width:31em;margin-top:26px;color:rgba(250,251,246,.86)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero .btn--ghost{--fg:var(--white);border-color:rgba(250,251,246,.45);--btn-hover:rgba(250,251,246,.12)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--white);text-decoration:none;font-size:14px}
-.gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+/* hero: tekst op een licht vlak, de vijver schuin ingesneden ernaast */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:980px;background:var(--mist);overflow:hidden}
+.hero__img{position:absolute;top:0;right:0;bottom:0;width:57%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);overflow:hidden}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.js .hero__img{clip-path:polygon(100% 0,100% 0,100% 100%,82% 100%);transition:clip-path 1.5s var(--ease-io) .1s}
+.js .hero.in .hero__img{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.js .hero__img img{transform:scale(1.12);transition:transform 2.6s var(--ease) .1s}
+.js .hero.in .hero__img img{transform:none}
+.hero__band{position:absolute;left:0;bottom:0;width:47%;height:clamp(10px,1.4vh,14px);background:var(--copper)}
+.hero__in{position:relative;z-index:2;height:100%;display:flex;align-items:center;padding-top:var(--nav,88px)}
+.hero__txt{width:44%;padding-bottom:clamp(20px,4vh,50px)}
+.hero .lbl{color:var(--copper2)}
+.hero h1{font-size:clamp(28px,4.15vw,72px);line-height:1;margin-top:22px;color:var(--pond)}
+.hero h1 .ln>span{white-space:nowrap}
+.hero h1 .l{color:var(--moss)}
+.hero p{font-size:clamp(17px,1.3vw,19px);line-height:1.58;max-width:27em;margin-top:24px;color:var(--ink2)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn--ghost{--fg:var(--pond);border-color:rgba(15,29,24,.28)}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--pond);text-decoration:none;font-size:14px}
+.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px -8px rgba(15,29,24,.4)}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:700;font-size:16px}
-.gl .st{color:#f1c35b;letter-spacing:.06em;margin-left:4px}
-.gl small{display:block;font-size:13px;opacity:.72}
+.gl .st{color:#d89b2b;letter-spacing:.06em;margin-left:4px}
+.gl small{display:block;font-size:13px;color:var(--ink2)}
 
 /* zwemvijver: gepinde beelden */
 .zv{background:var(--pond);color:var(--white)}
@@ -304,24 +308,90 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.04em}
 .q cite{display:block;margin-top:18px;font-style:normal;font:700 16px/1.2 var(--display)}
 .q cite small{display:block;margin-top:4px;font:400 13px/1.3 var(--text);color:var(--ink2)}
 
-/* contact */
+/* contact: offerte-keuzehulp in de site */
 .ct{background:var(--mist)}
 .ct .lbl{color:var(--copper2)}
-.ct__grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,100px);align-items:start}
-.ct__grid>*{min-width:0}
-.addr{margin-top:34px;border-top:1px solid rgba(15,29,24,.14)}
-.addr li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid rgba(15,29,24,.14);font-size:16.5px}
+.ct__head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.ct__head .lead{margin-top:0}
+.oq{--ln:rgba(15,29,24,.12);margin-top:clamp(40px,5vw,64px);background:var(--white);border-radius:24px;padding:clamp(22px,3.4vw,52px);box-shadow:0 50px 100px -70px rgba(15,29,24,.55)}
+.oq__bar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.oq__bar button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:44px;text-align:left;font:600 14px/1.2 var(--text);color:rgba(15,29,24,.42);cursor:default}
+.oq__bar button::before{content:"";display:block;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--copper) var(--f,0%),var(--mist2) var(--f,0%));transition:--f .5s}
+.oq__bar b{font:700 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase}
+.oq__bar .now{color:var(--pond)}.oq__bar .now::before{--f:50%}
+.oq__bar .done{color:var(--pond);cursor:pointer}.oq__bar .done::before{--f:100%}
+@media (hover:hover){.oq__bar .done:hover span{text-decoration:underline;text-underline-offset:3px}}
+.oq__panes{padding:clamp(28px,3.4vw,44px) 0 24px}
+.pn[hidden]{display:none}
+.pn.enter{animation:pIn .3s var(--ease) both}
+@keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pn h3{font-size:clamp(28px,2.6vw,42px);line-height:1.02;outline:none}
+.pn .sub{margin-top:8px;color:var(--ink2);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.card{position:relative;border-radius:18px;overflow:hidden;text-align:left;background:var(--pond);color:var(--white);box-shadow:0 0 0 0 var(--copper);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.card figure{aspect-ratio:4/3.4;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .3s}
+.card span{display:block;padding:14px 16px 16px}
+.card strong{display:block;font:700 19px/1.15 var(--display);letter-spacing:-.02em}
+.card small{display:block;margin-top:4px;font-size:13.5px;color:rgba(250,251,246,.72)}
+.card i{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(250,251,246,.9);border:2px solid rgba(15,29,24,.2);transition:background-color .25s,border-color .25s}
+.card i svg{width:15px;height:15px;color:#fff;opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s var(--ease)}
+@media (hover:hover){.card:hover img{transform:scale(1.05)}}
+.card:active{transform:scale(.985)}
+.card[aria-pressed="true"]{box-shadow:0 0 0 3px var(--copper)}
+.card[aria-pressed="true"] i{background:var(--copper);border-color:var(--copper)}
+.card[aria-pressed="true"] i svg{opacity:1;transform:none}
+.grp2{margin-top:24px}
+.grp2+.grp2{margin-top:30px}
+.grp2 h4{font:700 20px/1.2 var(--display);letter-spacing:-.02em}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.opts button{min-height:54px;padding:0 22px;border-radius:14px;background:var(--mist);border:1.5px solid transparent;font:600 16px/1.2 var(--text);text-align:left;transition:background-color .25s,border-color .25s,color .25s}
+@media (hover:hover){.opts button:hover{border-color:rgba(15,29,24,.3)}}
+.opts button[aria-pressed="true"]{background:var(--pond);color:var(--white)}
+.pc{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;margin-top:22px}
+.pc .field{margin:0;width:200px}
+.pc .field input{font:700 26px/1 var(--display);letter-spacing:.06em;padding:14px 18px}
+.pcm{min-height:52px;display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:14px;font-size:16px;background:var(--mist)}
+.pcm[hidden]{display:none}
+.pcm.in{background:#e1ecd0;color:#2d4a1c}
+.pcm svg{width:20px;height:20px;flex:none}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;max-width:700px;margin-top:8px}
+.fl .wide{grid-column:1/-1}
+.oq .field input,.oq .field textarea{background:var(--mist);border-color:transparent}
+.rvw{margin-top:22px;border-top:1px solid var(--ln);max-width:700px}
+.rvw div{display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--ln)}
+.rvw dt{font:600 12px/1.6 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.rvw dd{margin:0;font-size:16.5px}
+.rvw button{font:600 14px/1 var(--text);color:var(--copper2);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.ok .rvw div{grid-template-columns:130px 1fr}
+.ok__i{width:68px;height:68px;border-radius:50%;background:var(--lawn);display:grid;place-items:center;margin-bottom:22px}
+.ok__i svg{width:32px;height:32px;color:#fff}
+.ok__i path{stroke-dasharray:30;stroke-dashoffset:30;animation:dw .6s var(--ease) .25s forwards}
+@keyframes dw{to{stroke-dashoffset:0}}
+.ok .nx{margin-top:18px;color:var(--ink2);max-width:38em}
+.ok .btn{margin-top:24px;--bg:var(--pond);--fg:var(--white);--btn-hover:#18302a}
+.demo{margin-top:22px;font-size:13px;color:rgba(15,29,24,.5)}
+.chosen{display:flex;flex-wrap:wrap;gap:8px;min-height:0;margin-bottom:18px}
+.chosen:empty{display:none}
+.chosen li{padding:8px 14px;border-radius:999px;background:var(--mist);font-size:14px;color:var(--pond)}
+.chosen li b{font-weight:600;color:var(--ink2);margin-right:6px}
+.oq__foot{display:flex;align-items:center;gap:16px;padding-top:20px;border-top:1px solid var(--ln)}
+.oq__foot[hidden]{display:none}
+.back{min-height:48px;padding:0 18px 0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--text);color:var(--ink2);transition:background-color .25s}
+.back svg{width:18px;height:18px}.back[hidden]{display:none}
+@media (hover:hover){.back:hover{background:var(--mist)}}
+.hint{flex:1;text-align:right;font-size:14px;color:var(--ink2)}
+.oq .btn[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none}
+.oq .btn[disabled]::before{display:none}
+.ctinfo{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,5vw,80px);margin-top:clamp(40px,5vw,60px)}
+.ctinfo>*{min-width:0}
+.addr{border-top:1px solid rgba(15,29,24,.14)}
+.addr li{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid rgba(15,29,24,.14);font-size:16px}
 .addr li>span:first-child{font:600 12px/1.9 var(--text);letter-spacing:.15em;text-transform:uppercase;color:var(--ink2)}
 .addr a{color:var(--ink);overflow-wrap:anywhere}
-.towns{margin-top:30px}
 .towns h3{font:600 12.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .towns ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .towns li{padding:9px 14px;border-radius:999px;background:var(--white);font-size:14.5px;border:1px solid rgba(15,29,24,.08)}
-.form{background:var(--white);border-radius:18px;padding:clamp(26px,3.4vw,48px);box-shadow:0 40px 70px -50px rgba(15,29,24,.5)}
-.form h3{font-size:clamp(30px,2.8vw,42px);line-height:1}
-.form>p{margin-top:10px;color:var(--ink2);font-size:15.5px}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
-.send a{font-size:15px;color:var(--ink2)}
 
 /* voet */
 .foot{background:var(--pond);color:var(--white);padding:90px 0 40px}
@@ -336,22 +406,42 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.04em}
 @media (max-width:1100px){
   .menu{gap:22px}.menu .hide-m{display:none}
   .pnl{grid-template-columns:1fr}
-  .hero__img::after{background:linear-gradient(90deg,rgba(10,22,18,.9) 0,rgba(10,22,18,.7) 46%,rgba(10,22,18,.2) 74%,rgba(10,22,18,0) 88%),linear-gradient(to bottom,rgba(10,22,18,.55) 0,rgba(10,22,18,0) 190px)}
+  .hero__txt{width:47%}
+  .hero__img{width:52%}
+  .hero h1{font-size:clamp(28px,4.1vw,72px)}
 }
 @media (max-width:860px){
   :root{--nav:72px;--nav-s:62px}
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 18px;font-size:14px}
   .brand small{display:none}
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero__in{order:1;padding-top:calc(var(--nav) + 38px);padding-bottom:34px}
-  .hero__img{order:2;position:relative;inset:auto;aspect-ratio:4/3.3;margin:0 var(--pad) 40px;border-radius:16px}
-  .hero__img img{height:100%;margin:0}
-  .hero__img::after{display:none}
-  .hero h1{font-size:clamp(36px,10.6vw,60px)}
+  .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+  .hero__in{order:1;height:auto;padding-top:calc(var(--nav) + 30px);padding-bottom:36px}
+  .hero__txt{width:100%;padding:0}
+  .hero__img,.js .hero.in .hero__img{order:2;position:relative;inset:auto;width:100%;aspect-ratio:4/3.3;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}
+  .js .hero__img{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+  .hero__band{display:none}
+  .hero h1{font-size:clamp(27px,7.9vw,60px)}
   .hero p{font-size:17px}
   .h2{font-size:clamp(31px,8.8vw,58px)}
-  .zv__grid,.ab__head,.oo__grid,.ct__grid,.foot__top{grid-template-columns:1fr}
+  .zv__grid,.ab__head,.oo__grid,.ct__head,.ctinfo,.foot__top{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card figure{aspect-ratio:4/3}
+  .card strong{font-size:17px}
+  .card small{display:none}
+  .oq{padding:20px 16px;border-radius:20px}
+  .oq__bar{gap:5px}
+  .oq__bar button{font-size:12px}
+  .oq__bar button span{display:none}
+  .oq__bar .now span{display:block}
+  .oq__bar b{font-size:11px;letter-spacing:.06em}
+  .opts button{flex:1 1 auto;min-height:52px;padding:0 16px}
+  .fl{grid-template-columns:1fr}
+  .rvw div,.ok .rvw div{grid-template-columns:1fr auto;gap:4px 12px}
+  .rvw dt{grid-column:1/-1}
+  .oq__foot{flex-wrap:wrap}
+  .hint{order:3;flex-basis:100%;text-align:left}
+  .oq__foot .btn{margin-left:auto}
   .zv__stage{display:none}
   .zst{padding-top:0}
   .zst li{min-height:0;opacity:1;padding:34px 0;border-top:1px solid rgba(250,251,246,.12)}
@@ -365,9 +455,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.04em}
   .duo{grid-template-columns:1fr}
   .addr li{grid-template-columns:92px 1fr}
 }
+.mbar.off{transform:translateY(140%)!important}
 .mimg{display:none;margin-top:22px;border-radius:14px;overflow:hidden}
 .mimg img{width:100%;aspect-ratio:4/3;object-fit:cover}
-@media (prefers-reduced-motion:reduce){.hero__img img{transform:none}}
+@media (prefers-reduced-motion:reduce){.js .hero__img img{transform:none!important}.js .hero__img{transition:none!important}}
 </style>
 </head>
 <body>
@@ -387,14 +478,15 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.04em}
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/hero.webp" alt="Een strakke zwemvijver in een vers gemaaid, gestreept gazon, met een houten vlonder en herfstkleurige haagbeuken ernaast" width="2200" height="1469" fetchpriority="high"></figure>
+  <figure class="hero__img"><img src="img/vijver.webp" alt="Een zwemvijver met houten terras, siergrassen en waterplanten in een tuin bij een woning met een houten overkapping" width="1440" height="1080" fetchpriority="high"></figure>
+  <div class="hero__band" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__txt">
-      <span class="lbl" data-in style="--d:0">Tuinaanleg, zwemvijvers en bomen · Duffel</span>
-      <h1><span class="ln"><span>Zwemmen in je</span></span><span class="ln"><span class="l">eigen tuin.</span></span></h1>
+      <span class="lbl" data-in style="--d:0">Tuin, vijver en boom</span>
+      <h1><span class="ln"><span>Zwemvijvers en</span></span><span class="ln"><span class="l">tuinen rond Duffel.</span></span></h1>
       <div data-in style="--d:3">
-        <p>We bouwen biologisch gefilterde zwemvijvers, leggen tuinen aan van A tot Z en verzorgen je bomen. Zacht, chloorvrij water, met het gevoel dat je in een meer zwemt.</p>
-        <div class="hero__btns"><a class="btn" href="#contact">Gratis offerte vragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#zwemvijvers">Over zwemvijvers</a></div>
+        <p>We bouwen chloorvrije zwemvijvers, leggen tuinen aan van A tot Z en zorgen voor je bomen.</p>
+        <div class="hero__btns"><a class="btn" href="#contact">Vraag je offerte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#realisaties">Bekijk realisaties</a></div>
         <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJ8Q9cIC_7w0cRKj0R3CeGnsA" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>18 reviews op Google</small></span></a>
       </div>
     </div>
@@ -487,35 +579,73 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.04em}
 </section>
 
 <section class="sec ct" id="contact">
-  <div class="wrap ct__grid">
-    <div>
-      <span class="lbl" data-rv>Contact</span>
-      <h2 class="h2"><span class="ln"><span>Vertel ons over</span></span><span class="ln"><span>je tuin.</span></span></h2>
-      <ul class="addr">
+  <div class="wrap">
+    <div class="ct__head">
+      <div><span class="lbl" data-rv>Offerte op maat</span>
+      <h2 class="h2"><span class="ln"><span>Vertel ons over</span></span><span class="ln"><span>je tuin.</span></span></h2></div>
+      <p class="lead" data-rv>Vijf korte vragen, een minuut werk. Daarna komen we bij je terug voor een offerte op maat, gratis.</p>
+    </div>
+    <div class="oq" id="oq" data-rv>
+      <ol class="oq__bar" aria-label="Stappen"><li><button type="button" data-go="1"><b>Stap 1</b><span>Project</span></button></li><li><button type="button" data-go="2"><b>Stap 2</b><span>Omvang</span></button></li><li><button type="button" data-go="3"><b>Stap 3</b><span>Timing</span></button></li><li><button type="button" data-go="4"><b>Stap 4</b><span>Waar</span></button></li><li><button type="button" data-go="5"><b>Stap 5</b><span>Gegevens</span></button></li></ol>
+      <div class="oq__panes">
+        <div class="pn" data-pn="1">
+          <h3 tabindex="-1">Waar kunnen we je mee helpen?</h3>
+          <p class="sub">Kies gerust meer dan één.</p>
+          <div class="cards" id="cards"><button type="button" class="card" data-p="Zwemvijver" aria-pressed="false"><figure><img src="img/vlonder.webp" alt="" width="1440" height="1080" loading="lazy"></figure><span><strong>Zwemvijver</strong><small>Biologisch, zonder chloor</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button><button type="button" class="card" data-p="Tuinaanleg" aria-pressed="false"><figure><img src="img/trap.webp" alt="" width="1440" height="1080" loading="lazy"></figure><span><strong>Tuinaanleg</strong><small>Nieuwe tuin of opfrissing</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button><button type="button" class="card" data-p="Terras, oprit of afsluiting" aria-pressed="false"><figure><img src="img/petanque.webp" alt="" width="1617" height="1080" loading="lazy"></figure><span><strong>Terras of oprit</strong><small>Ook afsluitingen en drainage</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button><button type="button" class="card" data-p="Boomverzorging" aria-pressed="false"><figure><img src="img/park.webp" alt="" width="1617" height="1080" loading="lazy"></figure><span><strong>Bomen</strong><small>Snoeien, vellen, advies</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button></div>
+        </div>
+        <div class="pn" data-pn="2" hidden>
+          <h3 tabindex="-1">Hoe groot is het ongeveer?</h3>
+          <p class="sub">Een ruwe schatting is genoeg.</p>
+          <div class="grp2" id="gTuin"><h4>Je tuin</h4><div class="opts" role="group" data-g="tuin"><button type="button" aria-pressed="false">Tot 200 m²</button><button type="button" aria-pressed="false">200 tot 500 m²</button><button type="button" aria-pressed="false">500 tot 1.000 m²</button><button type="button" aria-pressed="false">Meer dan 1.000 m²</button><button type="button" aria-pressed="false">Geen idee</button></div></div>
+          <div class="grp2" id="gBoom"><h4>Aantal bomen</h4><div class="opts" role="group" data-g="boom"><button type="button" aria-pressed="false">Eén boom</button><button type="button" aria-pressed="false">2 tot 5 bomen</button><button type="button" aria-pressed="false">Meer dan 5 bomen</button></div></div>
+        </div>
+        <div class="pn" data-pn="3" hidden>
+          <h3 tabindex="-1">Wanneer wil je starten?</h3>
+          <div class="grp2"><div class="opts" role="group" data-g="tijd"><button type="button" aria-pressed="false">Zo snel mogelijk</button><button type="button" aria-pressed="false">Binnen 3 maanden</button><button type="button" aria-pressed="false">Binnen het jaar</button><button type="button" aria-pressed="false">Ik ben nog aan het dromen</button></div></div>
+          <div class="grp2"><h4>Heb je al een plan of tekening?</h4><div class="opts" role="group" data-g="plan"><button type="button" aria-pressed="false">Ja</button><button type="button" aria-pressed="false">Nee, dat mag Plantarbor doen</button></div></div>
+        </div>
+        <div class="pn" data-pn="4" hidden>
+          <h3 tabindex="-1">Waar ligt je tuin?</h3>
+          <div class="pc"><label class="field"><span>Postcode</span><input type="text" id="pc" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="2570"></label>
+          <p class="pcm" id="pcm" hidden aria-live="polite"></p></div>
+        </div>
+        <div class="pn" data-pn="5" hidden>
+          <h3 tabindex="-1">Hoe bereiken we je?</h3>
+          <form id="oqf" novalidate onsubmit="return false"><div class="fl">
+            <label class="field wide"><span>Voornaam en naam</span><input type="text" id="qn" autocomplete="name" required><em class="err">Vul even je naam in.</em></label>
+            <label class="field"><span>Gsm</span><input type="tel" id="qt" autocomplete="tel" inputmode="tel" required><em class="err">Vul je gsm-nummer in.</em></label>
+            <label class="field"><span>E-mail</span><input type="email" id="qe" autocomplete="email" required><em class="err">Vul een geldig mailadres in.</em></label>
+            <label class="field wide"><span>Nog iets over je tuin?</span><textarea id="qo" rows="3" placeholder="Bijvoorbeeld: we willen een zwemvijver met een vlonder aan het terras"></textarea></label>
+          </div></form>
+        </div>
+        <div class="pn" data-pn="6" hidden>
+          <h3 tabindex="-1">Klopt alles?</h3>
+          <dl class="rvw" id="rvw"></dl>
+        </div>
+        <div class="pn ok" data-pn="7" hidden>
+          <div class="ok__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 tabindex="-1">Je aanvraag is binnen.</h3>
+          <dl class="rvw" id="okr"></dl>
+          <p class="nx" id="okn"></p>
+          <button type="button" class="btn" id="again">Nog een aanvraag</button>
+          <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+        </div>
+      </div>
+      <ul class="chosen" id="chosen" aria-label="Jouw keuzes"></ul>
+      <div class="oq__foot" id="oqFoot">
+        <button type="button" class="back" id="qb" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button>
+        <p class="hint" id="qh" aria-live="polite"></p>
+        <button type="button" class="btn" id="qnx" disabled><span>Volgende</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="ctinfo">
+      <ul class="addr" data-rv>
         <li><span>Adres</span><span>Naalstraat 19, 2570 Duffel</span></li>
         <li><span>Bellen</span><span><a class="ul" href="tel:+32494710127">+32 494 71 01 27</a></span></li>
         <li><span>Mailen</span><span><a class="ul" href="mailto:info@plantarbor.be">info@plantarbor.be</a></span></li>
-        <li><span>Offerte</span><span>Persoonlijk, op maat en gratis</span></li>
       </ul>
-      <div class="towns" data-rv><h3>We werken in</h3><ul><li>Duffel</li><li>Lier</li><li>Mechelen</li><li>Kontich</li><li>Sint-Katelijne-Waver</li><li>Lint</li><li>Berlaar</li><li>Waarloos</li><li>Rumst</li><li>Koningshooikt</li><li>Walem</li><li>Putte</li><li>Kessel</li><li>Bonheiden</li><li>en daarbuiten</li></ul></div>
+      <div class="towns" data-rv><h3>We werken in</h3><ul><li>Duffel</li><li>Lier</li><li>Mechelen</li><li>Kontich</li><li>Sint-Katelijne-Waver</li><li>Lint</li><li>Berlaar</li><li>Waarloos</li><li>Rumst</li><li>Koningshooikt</li><li>Walem</li><li>Putte</li><li>Kessel</li><li>Bonheiden</li></ul></div>
     </div>
-    <form class="form" id="f" novalidate data-wa="32494710127" data-mail="info@plantarbor.be" data-subject="Vraag voor een offerte" data-intro="Dag Jonathan en Ruben, ik heb een vraag voor Plantarbor." data-rv>
-      <h3>Vraag je gratis offerte</h3>
-      <p>Vul kort in wat je zoekt. Je bericht staat meteen klaar in WhatsApp, wij komen bij je terug.</p>
-      <fieldset class="field" data-l="Waarvoor"><legend>Waarvoor</legend><div class="chips">
-        <label class="chip"><input type="checkbox" value="Zwemvijver"><span>Zwemvijver</span></label>
-        <label class="chip"><input type="checkbox" value="Tuinaanleg"><span>Tuinaanleg</span></label>
-        <label class="chip"><input type="checkbox" value="Terras of oprit"><span>Terras of oprit</span></label>
-        <label class="chip"><input type="checkbox" value="Boomverzorging"><span>Boomverzorging</span></label>
-        <label class="chip"><input type="checkbox" value="Onderhoud"><span>Onderhoud</span></label>
-      </div></fieldset>
-      <div class="grid2">
-        <label class="field"><span>Je naam</span><input type="text" required autocomplete="name" data-l="Naam"><em class="err">Vul even je naam in.</em></label>
-        <label class="field"><span>Gemeente</span><input type="text" data-l="Gemeente"></label>
-      </div>
-      <label class="field"><span>Je vraag</span><textarea data-l="Vraag" placeholder="Bijvoorbeeld: we denken aan een zwemvijver in een tuin van ongeveer 20 op 30 meter"></textarea></label>
-      <div class="send"><button class="btn" type="submit">Zet klaar in WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="ul" id="mailme" href="mailto:info@plantarbor.be">Liever mailen</a></div>
-    </form>
   </div>
 </section>
 </main>
@@ -532,7 +662,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.04em}
   </div>
 </footer>
 
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32494710127">Bellen</a><a class="go" href="#contact">Gratis offerte</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32494710127">Bellen</a><a class="go" href="#contact">Offerte vragen</a></nav>
 
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
@@ -646,6 +776,52 @@ ready(()=>{
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus()}})});
   addEventListener('resize',()=>place(tabs.find(t=>t.getAttribute('aria-selected')==='true')));
   requestAnimationFrame(()=>place(tabs[0]));if(document.fonts)document.fonts.ready.then(()=>place(tabs.find(t=>t.getAttribute('aria-selected')==='true')));
+})();
+
+/* offerte-keuzehulp */
+(function(){
+  const $=id=>document.getElementById(id);const oq=$('oq');if(!oq)return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PC={'2570':'Duffel','2500':'Lier of Koningshooikt','2800':'Mechelen','2550':'Kontich of Waarloos','2860':'Sint-Katelijne-Waver','2547':'Lint','2590':'Berlaar','2840':'Rumst of Walem','2580':'Putte','2560':'Kessel','2820':'Bonheiden'};
+  const S={step:1,p:new Set(),tuin:null,boom:null,tijd:null,plan:null,pc:''};
+  const onlyBoom=()=>S.p.size===1&&S.p.has('Boomverzorging');
+  const hasBoom=()=>S.p.has('Boomverzorging');
+  $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const k=b.dataset.p;S.p.has(k)?S.p.delete(k):S.p.add(k);b.setAttribute('aria-pressed',S.p.has(k));sync()});
+  oq.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.g]=b.textContent;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sync()}));
+  const pc=$('pc'),pcm=$('pcm');
+  pc.addEventListener('input',()=>{pc.value=pc.value.replace(/\D/g,'').slice(0,4);S.pc=pc.value;
+    if(S.pc.length===4){const t=PC[S.pc];pcm.hidden=false;pcm.classList.toggle('in',!!t);
+      pcm.innerHTML=t?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+t+' ligt in onze buurt.':'Iets verder dan waar we meestal werken, maar vraag het gerust.'}else pcm.hidden=true;sync()});
+  const F={n:$('qn'),t:$('qt'),e:$('qe'),o:$('qo')};
+  const V={n:()=>F.n.value.trim().length>1,t:()=>F.t.value.replace(/\D/g,'').length>=9,e:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.e.value.trim())};
+  ['n','t','e'].forEach(k=>{F[k].addEventListener('input',()=>{if(V[k]())F[k].parentElement.classList.remove('bad');sync()});F[k].addEventListener('blur',()=>F[k].parentElement.classList.toggle('bad',!V[k]()&&F[k].value!==''))});
+  const size=()=>[onlyBoom()?null:S.tuin,hasBoom()?S.boom:null].filter(Boolean).join(', ');
+  const ready=n=>n===1?S.p.size>0:n===2?(onlyBoom()||S.tuin)&&(!hasBoom()||S.boom):n===3?S.tijd&&S.plan:n===4?S.pc.length===4:n===5?V.n()&&V.t()&&V.e():true;
+  const why={1:'Kies eerst waar we je mee kunnen helpen.',2:'Kies eerst een ruwe maat.',3:'Kies wanneer je wil starten en of je al een plan hebt.',4:'Vul je postcode in.',5:'Vul je naam, gsm en e-mail in.'};
+  const lbl={1:'Volgende',2:'Volgende',3:'Volgende',4:'Volgende',5:'Bekijk je aanvraag',6:'Verstuur je aanvraag'};
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const place=()=>S.pc+(PC[S.pc]?' '+PC[S.pc]:'');
+  const sync=()=>{const ok=ready(S.step);$('qnx').disabled=!ok;$('qh').textContent=ok||S.step>5?'':why[S.step];
+    const c=[];if(S.p.size&&S.step>1)c.push(['Project',[...S.p].join(', ')]);if(size()&&S.step>2)c.push(['Omvang',size()]);if(S.tijd&&S.step>3)c.push(['Start',S.tijd]);if(S.pc.length===4&&S.step>4)c.push(['Waar',place()]);
+    $('chosen').innerHTML=S.step>=6?'':c.map(x=>'<li><b>'+x[0]+'</b>'+esc(x[1])+'</li>').join('');
+    oq.querySelectorAll('.oq__bar button').forEach(b=>{const n=+b.dataset.go,done=n<S.step||S.step>=6;b.classList.toggle('done',done);b.classList.toggle('now',n===S.step);b.disabled=!(done&&S.step<7);
+      n===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})};
+  const rows=ed=>{const r=[['Project',[...S.p].join(', '),1],['Omvang',size(),2],['Start',S.tijd,3],['Plan',S.plan,3],['Waar',place(),4],['Naam',F.n.value.trim(),5],['Gsm',F.t.value.trim(),5],['E-mail',F.e.value.trim(),5]];
+    if(F.o.value.trim())r.push(['Over je tuin',F.o.value.trim(),5]);return r.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>'+(ed?'<button type="button" data-go="'+x[2]+'">Wijzig</button>':'')+'</div>').join('')};
+  const go=(n,focus=true)=>{S.step=n;
+    if(n===2){$('gTuin').hidden=onlyBoom();$('gBoom').hidden=!hasBoom()}
+    if(n===6)$('rvw').innerHTML=rows(true);
+    if(n===7){$('okr').innerHTML=rows(false);$('okn').textContent='Bedankt! We nemen zo snel mogelijk contact met je op om je project te bespreken. Een kopie van je aanvraag staat in je mailbox op '+F.e.value.trim()+'.'}
+    oq.querySelectorAll('.pn').forEach(p=>{const on=+p.dataset.pn===n;p.hidden=!on;p.classList.remove('enter');if(on&&!still){void p.offsetWidth;p.classList.add('enter')}});
+    $('qb').hidden=n===1||n===7;$('oqFoot').hidden=n===7;$('qnx').querySelector('span').textContent=lbl[n]||'';sync();
+    if(focus){const h=oq.querySelector('[data-pn="'+n+'"] h3');h&&h.focus({preventScroll:true});const r=oq.getBoundingClientRect();
+      if(r.top<0||r.top>innerHeight*.5){const y=scrollY+r.top-90;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:still?'auto':'smooth'})}}};
+  $('qnx').onclick=()=>{if(ready(S.step))go(S.step+1)};$('qb').onclick=()=>go(S.step-1);
+  oq.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b||b.disabled)return;go(+b.dataset.go)});
+  $('again').onclick=()=>{S.p.clear();S.tuin=S.boom=S.tijd=S.plan=null;S.pc='';pc.value='';pcm.hidden=true;Object.values(F).forEach(f=>f.value='');
+    oq.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));go(1)};
+  const mb=document.querySelector('.mbar');if(mb&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>mb.classList.toggle('off',e.isIntersecting))).observe(oq);
+  go(1,false);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
