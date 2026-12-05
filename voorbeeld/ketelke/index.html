@@ -10,7 +10,7 @@
 <meta property="og:title" content="Het Ketelke: (h)eerlijk eten in Bocholt">
 <meta property="og:image" content="https://digital-impression.be/voorbeeld/ketelke/shot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230c3b31%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23d4ab62%27%3EK%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/zaal.webp" as="image">
+<link rel="preload" href="img/hoek.webp" as="image">
 <style>
 @font-face{font-family:'Bitter';font-weight:400 800;font-style:normal;font-display:swap;src:url(fonts/bitter-400-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Karla';font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/karla-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -192,20 +192,26 @@ h1,h2,h3{letter-spacing:-.025em}
 .menu{display:flex;align-items:center;gap:28px;font-size:15.5px;font-weight:600}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px;white-space:nowrap}
 
-/* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;background:var(--deep);color:var(--cream);overflow:hidden}
-.hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.1);transition:transform 2.8s var(--ease)}
-.hero.in .hero__img img,html:not(.js) .hero__img img{transform:none}
-.hero__veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,42,34,.95) 0,rgba(7,42,34,.7) 30%,rgba(7,42,34,0) 62%),linear-gradient(90deg,rgba(7,42,34,.75) 0,rgba(7,42,34,0) 55%),linear-gradient(180deg,rgba(7,42,34,.55) 0,rgba(7,42,34,0) 140px)}
-.hero__in{position:relative;padding-top:calc(var(--nav,88px) + 40px);padding-bottom:clamp(44px,7vh,84px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px 60px;align-items:end}
+/* hero: groen vlak met ronde rand naast de lichte zaal */
+.top{color:var(--cream)}
+.top.is-scrolled{color:var(--cream)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(100svh,940px);background:var(--deep);color:var(--cream);overflow:hidden;isolation:isolate}
+.hero__txt{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav,88px) + 30px) clamp(24px,3vw,48px) clamp(44px,6vh,72px) max(var(--pad),calc((100vw - var(--wrap))/2));background:var(--green)}
+.hero__txt::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:calc(-1*clamp(60px,9vw,150px));width:clamp(120px,18vw,300px);background:var(--green);border-radius:0 50% 50% 0/0 50% 50% 0}
+.hero__img{position:relative;overflow:hidden}
+.hero__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.js .hero__img img{transform:scale(1.12);transition:transform 2.6s var(--ease) .1s}
+.js .hero.in .hero__img img{transform:none}
+.js .hero__txt::after{transform:scaleX(.2);transform-origin:left;transition:transform 1.4s var(--ease) .1s}
+.js .hero.in .hero__txt::after{transform:none}
 .hero .lbl{color:var(--gold)}
-.hero h1{font-size:clamp(46px,6.2vw,100px);line-height:.98;margin-top:22px;font-weight:800}
+.hero h1{font-size:min(5vw,84px);line-height:.98;margin-top:22px;font-weight:800}
+.hero h1 .ln>span{white-space:nowrap}
 .hero h1 .ln:last-child span{color:var(--gold)}
-.hero p{font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.6;color:rgba(244,238,227,.86)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero p{font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.6;color:rgba(244,238,227,.84);margin-top:24px;max-width:27em}
+.hero__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .hero .btn--ghost{--fg:var(--cream);border-color:rgba(244,238,227,.4)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:24px;text-decoration:none;font-size:14px}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;text-decoration:none;font-size:14px;align-self:flex-start}
 .gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .gl svg{width:18px;height:18px}
 .gl b{font-weight:700;font-size:16px}
@@ -289,23 +295,101 @@ html:not(.js) .dpanel{display:block;margin-bottom:40px}
 .ev__ctl .dragbar{flex:1;color:var(--rust)}
 .ev .navbtn{--navbtn-ink:#fff}
 
-/* reserveren */
+/* reserveren: tafel in vier stappen */
 .rs{background:var(--deep);color:var(--cream)}
 .rs .lbl{color:var(--gold)}
 .rs .lead{color:rgba(244,238,227,.78)}
-.rs__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,100px);align-items:start}
-.rules{margin-top:36px;display:grid;gap:10px}
-.rules li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:18px 20px;border-radius:10px;background:rgba(244,238,227,.06);font-size:16px}
-.rules li b{font:700 18px/1.3 var(--display);color:var(--gold)}
-.rs__side{background:var(--cream);color:var(--ink);border-radius:14px;padding:clamp(26px,3.5vw,44px)}
-.rs__side h3{font-size:26px}
-.hours{margin-top:16px}
-.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(12,59,49,.12);font-size:16px}
-.hours li.today{font-weight:700;color:var(--rust)}
-.rs__side .btn{width:100%;margin-top:24px}
-.rs__c{margin-top:22px;font-size:15.5px}
-.rs__c li{padding:6px 0}
-.rs__x{margin-top:30px;font-size:15.5px;color:rgba(244,238,227,.75);max-width:34em}
+.rs__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,5vw,90px);align-items:start}
+.hours{margin-top:34px;max-width:380px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(244,238,227,.12);font-size:16px}
+.hours li.today{font-weight:700;color:var(--gold)}
+.rs__c{margin-top:26px;font-size:15.5px;line-height:1.8;color:rgba(244,238,227,.8)}
+.rs__x{margin-top:22px;font-size:15px;color:rgba(244,238,227,.66);max-width:30em}
+.rv{background:var(--cream);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 60px 110px -60px rgba(0,0,0,.8)}
+.rv__pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;background:var(--cream2)}
+.rv__pills button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:60px;padding:8px 14px;border-radius:12px;text-align:left;transition:background-color .3s var(--ease),color .3s,box-shadow .3s}
+.rv__pills small{font:700 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.rv__pills b{font:700 16px/1.15 var(--display);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rv__pills button[aria-current=step]{background:#fff;box-shadow:0 8px 20px -12px rgba(12,59,49,.4)}
+.rv__pills button[aria-current=step] b{color:var(--green)}
+.rv__pills button.done b{color:var(--ink)}
+.rv__pills button:disabled{cursor:default;opacity:.6}
+@media (hover:hover){.rv__pills button.done:not(:disabled):hover{background:rgba(255,255,255,.6)}}
+.rv__body{padding:clamp(22px,3vw,42px)}
+.rq[hidden]{display:none}
+.js .rq.enter{animation:rIn .3s var(--ease) both}
+@keyframes rIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rq h3{font-size:clamp(26px,2.4vw,36px);line-height:1.08;color:var(--green)}
+.rq .sub{margin-top:8px;color:var(--ink2);font-size:15.5px}
+.ppl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:22px}
+.ppl button{aspect-ratio:1;min-height:48px;border-radius:12px;background:#fff;border:1.5px solid rgba(12,59,49,.14);font:700 20px/1 var(--display);transition:background-color .25s,border-color .25s,color .25s,transform .15s}
+@media (hover:hover){.ppl button:hover{border-color:var(--green)}}
+.ppl button:active{transform:scale(.95)}
+.ppl button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.grpx{margin-top:20px;padding:18px 20px;border-radius:12px;background:#fff}
+.grpx[hidden]{display:none}
+.grpx label{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600}
+.grpx input{width:110px;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(12,59,49,.2);background:var(--cream)}
+.grpx p{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.rcal{max-width:480px;margin-top:20px}
+.rcal__h{display:flex;align-items:center;justify-content:space-between}
+.rcal__h b{font:700 21px/1 var(--display);text-transform:capitalize;color:var(--green)}
+.rcal__h div{display:flex;gap:6px}
+.rcal__h button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(12,59,49,.2)}
+.rcal__h button svg{width:18px;height:18px}
+.rcal__h button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.rcal__h button:not(:disabled):hover{border-color:var(--green);background:#fff}}
+.rw,.rd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.rw{margin-top:16px;font:700 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.rd{margin-top:10px}
+.rd button{position:relative;aspect-ratio:1;min-height:44px;border-radius:10px;background:#fff;font-weight:700;font-size:16px;border:1.5px solid transparent;transition:background-color .25s,border-color .25s,color .25s}
+@media (hover:hover){.rd button:not(:disabled):hover{border-color:var(--green)}}
+.rd button:disabled{background:transparent;color:#b2b6ae;font-weight:400;cursor:default}
+.rd button.today::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--rust)}
+.rd button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.rd button[aria-pressed=true]::after{background:var(--gold)}
+.rcal__n{margin-top:12px;font-size:14px;color:var(--ink2)}
+.rslots{display:grid;gap:20px;margin-top:20px}
+.rslots h4{font:700 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.rslots h4 span{text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px}
+.rslots .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.rslots button{min-height:48px;border-radius:10px;background:#fff;border:1.5px solid rgba(12,59,49,.14);font:700 17px/1 var(--display);transition:background-color .25s,border-color .25s,color .25s}
+@media (hover:hover){.rslots button:hover{border-color:var(--green)}}
+.rslots button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.rv .field>span{font-size:12px;letter-spacing:.14em;color:var(--ink2);opacity:1}
+.rv .field input,.rv .field textarea{border:1.5px solid rgba(12,59,49,.12)}
+.rv .grid2{gap:0 14px}
+.ropts{display:flex;flex-wrap:wrap;gap:8px}
+.ro{position:relative}
+.ro input{position:absolute;opacity:0;width:1px;height:1px}
+.ro span{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(12,59,49,.18);background:#fff;font-size:15px;cursor:pointer;transition:background-color .3s var(--ease),border-color .3s,color .3s}
+@media (hover:hover){.ro:hover span{border-color:var(--green)}}
+.ro input:checked+span{background:var(--green);border-color:var(--green);color:var(--cream);font-weight:600}
+.ro input:focus-visible+span{outline:2px solid var(--rust);outline-offset:2px}
+.rfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid rgba(12,59,49,.12)}
+.rfoot[hidden]{display:none}
+.rfoot .back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;font-weight:600;color:var(--ink2)}
+.rfoot .back svg{width:18px;height:18px}
+.rfoot .back[hidden]{display:inline-flex;visibility:hidden}
+.rfoot .go{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.rfoot .why{font-size:14px;color:var(--ink2)}
+.rfoot .btn[aria-disabled=true]{--bg:#d6d9d2;--fg:#6f776f;border-color:#d6d9d2;cursor:not-allowed;box-shadow:none}
+.rfoot .btn[aria-disabled=true]::before{display:none}
+.rrec{margin:20px 0 0;border-radius:12px;background:#fff;padding:4px 18px}
+.rrec div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid rgba(12,59,49,.08);font-size:15.5px}
+.rrec div:last-child{border:0}
+.rrec dt{color:var(--ink2)}.rrec dd{margin:0;font-weight:600}
+.rok[hidden]{display:none}
+.rok .tick{width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center}
+.rok .tick svg{width:28px;height:28px}
+.js .rok.enter .tick{animation:rPop .5s var(--ease) both}
+@keyframes rPop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.rok h3{margin-top:20px;font-size:clamp(28px,2.6vw,38px);line-height:1.05;color:var(--green)}
+.rok>p{margin-top:12px;color:var(--ink2);max-width:34em}
+.rok .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.rok .btn[hidden]{display:none}
+.rok .btn--ghost{--fg:var(--green);border-color:rgba(12,59,49,.3)}
+.rok .demo{margin-top:18px;font-size:13px;color:#8b918a}
 
 /* voet */
 .foot{background:#051f19;color:rgba(244,238,227,.78);padding:clamp(72px,9vw,110px) 0 40px}
@@ -317,18 +401,29 @@ html:not(.js) .dpanel{display:block;margin-bottom:40px}
 
 @media (max-width:1100px){
   .menu .hide-m{display:none}
-  .hero__in{grid-template-columns:1fr;max-width:none}
-  .hero__side{max-width:560px}
+  .hero h1{font-size:min(4.4vw,84px)}
 }
 @media (max-width:860px){
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 18px;font-size:14px}
-  .hero{flex-direction:column;align-items:stretch;min-height:0}
-  .hero__in{order:0;padding-top:calc(var(--nav,88px) + 22px);padding-bottom:34px}
-  .hero__img{order:1;position:relative;inset:auto;aspect-ratio:4/3}
-  .hero__veil{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero__txt{padding:calc(var(--nav,88px) + 22px) var(--pad) 44px;border-radius:0 0 32px 32px}
+  .hero__txt::after{display:none}
+  .hero__img{aspect-ratio:4/3.2;margin-top:-32px}
   .hero h1{font-size:clamp(30px,9.4vw,52px)}
   .wk__grid,.kt__head,.zk__grid,.rs__grid{grid-template-columns:1fr}
+  .rv__pills{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px}
+  .rv__pills button{padding:8px 10px;min-height:56px}
+  .rv__pills b{font-size:14px}
+  .ppl{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rrec div{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14.5px}
+  .rfoot{flex-direction:column-reverse;align-items:stretch}
+  .rfoot .go{flex-direction:column-reverse;align-items:stretch;margin-left:0;gap:10px}
+  .rfoot .go .btn{width:100%}
+  .rfoot .why{text-align:center}
+  .rfoot .back{align-self:flex-start}
+  .rfoot .back[hidden]{display:none}
+  .rslots .row{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wk__pic{position:relative;top:auto;aspect-ratio:4/3}
   .nights{grid-template-columns:1fr}
   .rules li{grid-template-columns:1fr;gap:4px}
@@ -340,6 +435,10 @@ html:not(.js) .dpanel{display:block;margin-bottom:40px}
   .brand svg{width:32px}
   .menu .btn{padding:0 14px;font-size:13.5px}
   .day{font-size:14.5px;padding:12px 4px}
+  .rv__pills small{font-size:10px;letter-spacing:.08em}
+  .rv__pills b{font-size:13px}
+  .rd{gap:3px}
+  .grpx label{flex-direction:column;align-items:flex-start}
   .hero .lbl{font-size:11px;letter-spacing:.12em}
 }
 </style>
@@ -354,26 +453,21 @@ html:not(.js) .dpanel{display:block;margin-bottom:40px}
     <a class="brand" href="#top" aria-label="Het Ketelke, naar boven"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 10h24v11a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10z"/><path d="M8 13H4M32 13h4M6 10h28M17 7a3 3 0 0 1 6 0"/></svg><span><b>Het Ketelke</b><small>Bocholt</small></span></a>
     <nav class="menu" aria-label="Hoofdmenu">
       <a class="ul" href="#week">Deze week</a><a class="ul" href="#kaart">De kaart</a><a class="ul hide-m" href="#zaak">De zaak</a><a class="ul hide-m" href="#ervaringen">Ervaringen</a>
-      <a class="btn" href="https://www.hetketelke.be/reserveren" target="_blank" rel="noopener">Reserveer</a>
+      <a class="btn" href="#reserveren">Reserveer</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__img"><img src="img/zaal.webp" alt="De zaal van Het Ketelke met een plafond vol hangend groen, roestrode stoelen en gedekte tafels" width="1920" height="1280" fetchpriority="high"></figure>
-  <div class="hero__veil" aria-hidden="true"></div>
-  <div class="wrap hero__in">
-    <div>
-      <span class="lbl" data-in style="--d:0">Restaurant in Bocholt</span>
-      <h1><span class="ln"><span>Vlaamse kost in</span></span><span class="ln"><span>een nieuw jasje.</span></span></h1>
-    </div>
-    <div class="hero__side"><div data-in style="--d:3">
-      <p>Dagverse groenten, vlees van de slager uit de buurt en mosselen rechtstreeks uit Yerseke. Open van donderdag tot en met zondag.</p>
-      <div class="hero__btns"><a class="btn" href="https://www.hetketelke.be/reserveren" target="_blank" rel="noopener">Reserveer een tafel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#kaart">Bekijk de kaart</a></div>
-      <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJl36uwsXUwEcRVJ58QRj6nFM" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,7</b><span class="st" aria-hidden="true">★★★★★</span><small>481 reviews op Google</small></span></a>
-    </div></div>
+  <div class="hero__txt">
+    <span class="lbl" data-in>Restaurant in Bocholt</span>
+    <h1><span class="ln"><span>Vlaamse kost in</span></span><span class="ln"><span>een nieuw jasje</span></span></h1>
+    <p data-in style="--d:3">Dagverse groenten, vlees van de slager uit de buurt en mosselen uit Yerseke. Open van donderdag tot en met zondag.</p>
+    <div class="hero__btns" data-in style="--d:4"><a class="btn" href="#reserveren">Reserveer een tafel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#kaart">Bekijk de kaart</a></div>
+    <a class="gl" data-in style="--d:5" href="https://www.google.com/maps/place/?q=place_id:ChIJl36uwsXUwEcRVJ58QRj6nFM" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>4,7</b><span class="st" aria-hidden="true">★★★★★</span><small>481 reviews op Google</small></span></a>
   </div>
+  <figure class="hero__img"><img src="img/hoek.webp" alt="De zaal van Het Ketelke met een plafond vol hangend groen, roestrode stoelen en lichte ramen achteraan" width="1920" height="1280" fetchpriority="high"></figure>
 </section>
 
 <section class="sec wk" id="week">
@@ -381,7 +475,7 @@ html:not(.js) .dpanel{display:block;margin-bottom:40px}
     <span class="lbl" data-rv>Deze week bij Het Ketelke</span>
     <h2 class="h2"><span class="ln"><span>Van donderdag</span></span><span class="ln"><span>tot en met zondag.</span></span></h2>
     <div class="wk__grid">
-      <figure class="wk__pic" data-clip><img src="img/hoek.webp" alt="Ronde tafels met roestrode stoelen onder het groene plafond, met de lichte ramen achteraan" loading="lazy" width="1600" height="1067" data-par="0.05"></figure>
+      <figure class="wk__pic" data-clip><img src="img/zaal.webp" alt="De zaal met het plantenplafond, een roze bank en gedekte tafels" loading="lazy" width="1920" height="1280" data-par="0.05"></figure>
       <div>
         <div class="days" role="tablist" aria-label="Kies een dag" data-rv>
           <button class="day" role="tab" aria-selected="true" data-d="d1">Donderdag<small>specials</small></button>
@@ -521,29 +615,71 @@ html:not(.js) .dpanel{display:block;margin-bottom:40px}
   <div class="wrap rs__grid">
     <div>
       <span class="lbl" data-rv>Reserveren</span>
-      <h2 class="h2"><span class="ln"><span>Schuif aan,</span></span><span class="ln"><span>we zien je graag.</span></span></h2>
-      <p class="lead" data-rv>Met hoeveel kom je? Zo reserveer je het vlotst:</p>
-      <ul class="rules" data-st>
-        <li><b>Tot 8 personen</b><span>Online, via onze reservatiepagina. Speciale wensen of allergieën zet je er meteen bij.</span></li>
-        <li><b>Vanaf 9</b><span>Stuur ons een mailtje naar <a class="ul" href="mailto:heerlijk@hetketelke.be">heerlijk@hetketelke.be</a>.</span></li>
-        <li><b>Vanaf 13</b><span>Kies uit een drie- of viergangen keuzemenu met vlees, vis en vegetarisch, of we stellen samen een menu op maat samen.</span></li>
-      </ul>
-      <p class="rs__x" data-rv>Kerstlunch op 25 december en een feestelijk zesgangenmenu op oudejaarsavond: reserveer op tijd. Iemand verwennen? Een cadeaubon ligt voor je klaar in de zaak.</p>
-    </div>
-    <div class="rs__side" data-rv>
-      <h3>Openingsuren</h3>
-      <ul class="hours">
+      <h2 class="h2"><span class="ln"><span>Schuif aan,</span></span><span class="ln"><span>we zien je graag</span></span></h2>
+      <p class="lead" data-rv>Kies met hoeveel je komt, de dag en het uur. Allergieën of speciale wensen zet je er meteen bij.</p>
+      <ul class="hours" data-st>
         <li data-day="4"><span>Donderdag</span><span>17u tot 22u</span></li>
         <li data-day="5"><span>Vrijdag</span><span>17u tot 22u</span></li>
         <li data-day="6"><span>Zaterdag</span><span>17u tot 22u</span></li>
         <li data-day="7"><span>Zondag</span><span>11u30 tot 22u</span></li>
       </ul>
-      <a class="btn" href="https://www.hetketelke.be/reserveren" target="_blank" rel="noopener">Reserveer online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <ul class="rs__c">
-        <li><a class="ul" href="https://www.google.com/maps/place/?q=place_id:ChIJl36uwsXUwEcRVJ58QRj6nFM" target="_blank" rel="noopener">Hamonterweg 185, 3950 Bocholt</a></li>
-        <li><a class="ul" href="tel:+32470801732">0470 80 17 32</a></li>
-        <li><a class="ul" href="https://www.hetketelke.be/h-eerlijk-geven" target="_blank" rel="noopener">Cadeaubon bestellen</a></li>
-      </ul>
+      <p class="rs__c" data-rv>Hamonterweg 185, 3950 Bocholt<br><a class="ul" href="tel:+32470801732">0470 80 17 32</a> · <a class="ul" href="mailto:heerlijk@hetketelke.be">heerlijk@hetketelke.be</a></p>
+      <p class="rs__x" data-rv>Iemand verwennen? Een cadeaubon ligt voor je klaar in de zaak.</p>
+    </div>
+    <div class="rv" id="rv" data-rv>
+      <nav class="rv__pills" aria-label="Stappen">
+        <button type="button" data-go="0" aria-current="step"><small>Personen</small><b data-v="0">Kies</b></button>
+        <button type="button" data-go="1" disabled><small>Dag</small><b data-v="1">Kies</b></button>
+        <button type="button" data-go="2" disabled><small>Uur</small><b data-v="2">Kies</b></button>
+        <button type="button" data-go="3" disabled><small>Gegevens</small><b data-v="3">Invullen</b></button>
+      </nav>
+      <div class="rv__body">
+        <div class="rq" data-p="0">
+          <h3>Met hoeveel kom je?</h3>
+          <div class="ppl" id="ppl"><button type="button" data-n="1" aria-pressed="false" aria-label="1 persoon">1</button><button type="button" data-n="2" aria-pressed="false" aria-label="2 personen">2</button><button type="button" data-n="3" aria-pressed="false" aria-label="3 personen">3</button><button type="button" data-n="4" aria-pressed="false" aria-label="4 personen">4</button><button type="button" data-n="5" aria-pressed="false" aria-label="5 personen">5</button><button type="button" data-n="6" aria-pressed="false" aria-label="6 personen">6</button><button type="button" data-n="7" aria-pressed="false" aria-label="7 personen">7</button><button type="button" data-n="8" aria-pressed="false" aria-label="8 personen">8</button><button type="button" data-n="9" aria-pressed="false" aria-label="9 of meer personen">9+</button></div>
+          <div class="grpx" id="grpx" hidden>
+            <label for="gn">Hoeveel personen precies?<input type="number" id="gn" min="9" max="80" inputmode="numeric" placeholder="9"></label>
+            <p id="gnp">Vanaf 9 personen bekijken we je reservatie eerst zelf. Vanaf 13 personen kies je uit een drie- of viergangen keuzemenu met vlees, vis en vegetarisch, of we stellen samen een menu op maat samen.</p>
+          </div>
+        </div>
+        <div class="rq" data-p="1" hidden>
+          <h3>Welke dag?</h3>
+          <div class="rcal">
+            <div class="rcal__h"><b id="rm" aria-live="polite"></b><div><button type="button" id="rp" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="rn" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+            <div class="rw" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+            <div class="rd" id="rdg"></div>
+            <p class="rcal__n">Van maandag tot en met woensdag zijn we dicht.</p>
+          </div>
+        </div>
+        <div class="rq" data-p="2" hidden>
+          <h3 id="ruh">Hoe laat?</h3>
+          <div class="rslots" id="rsl"></div>
+        </div>
+        <fieldset class="rq" data-p="3" hidden>
+          <legend class="sr">Je gegevens</legend>
+          <h3>Op welke naam?</h3>
+          <div class="grid2">
+            <label class="field"><span>Je naam</span><input type="text" id="rnaam" autocomplete="name" required></label>
+            <label class="field"><span>Je gsm</span><input type="tel" id="rgsm" autocomplete="tel" inputmode="tel" required></label>
+          </div>
+          <label class="field"><span>Je e-mail</span><input type="email" id="rmail" autocomplete="email" inputmode="email" required></label>
+          <div class="field"><span>Iets te vieren of nodig?</span><div class="ropts"><label class="ro"><input type="checkbox" name="extra" value="Een verjaardag"><span>Een verjaardag</span></label><label class="ro"><input type="checkbox" name="extra" value="Een kinderstoel"><span>Een kinderstoel</span></label><label class="ro"><input type="checkbox" name="extra" value="Terras als het mooi weer is"><span>Terras als het mooi weer is</span></label></div></div>
+          <label class="field"><span>Allergieën of speciale wensen</span><textarea id="ropm" placeholder="Bijvoorbeeld een notenallergie, of dat jullie graag aan het raam zitten"></textarea></label>
+          <dl class="rrec" id="rrec"></dl>
+        </fieldset>
+        <div class="rok" id="rok" hidden tabindex="-1">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 id="rokh">Gelukt, je tafel staat genoteerd</h3>
+          <dl class="rrec" id="rokr"></dl>
+          <p id="rokp">Je krijgt een bevestiging per mail. Kan je toch niet komen? Bel of mail ons dan even.</p>
+          <div class="acts"><button type="button" class="btn" id="rics">In mijn agenda zetten</button><button type="button" class="btn btn--ghost" id="ragain">Nog een tafel reserveren</button></div>
+          <p class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p>
+        </div>
+        <div class="rfoot" id="rfoot">
+          <button type="button" class="back" id="rback" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Terug</button>
+          <div class="go"><span class="why" id="rwhy" aria-live="polite"></span><button type="button" class="btn" id="rnext" aria-disabled="true" aria-describedby="rwhy">Volgende <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -553,13 +689,13 @@ html:not(.js) .dpanel{display:block;margin-bottom:40px}
   <div class="wrap">
     <div class="foot__top">
       <div><a class="brand" href="#top" style="color:var(--cream)"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="color:var(--gold)"><path d="M8 10h24v11a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10z"/><path d="M8 13H4M32 13h4M6 10h28M17 7a3 3 0 0 1 6 0"/></svg><span><b>Het Ketelke</b><small>Bocholt</small></span></a><p>Een typisch Belgische keuken, (h)eerlijk en vers. Open van donderdag tot en met zondag.</p></div>
-      <div><h4>Adres</h4><ul><li>Hamonterweg 185</li><li>3950 Bocholt</li><li><a class="ul" href="https://www.hetketelke.be/reserveren" target="_blank" rel="noopener">Reserveren</a></li></ul></div>
+      <div><h4>Adres</h4><ul><li>Hamonterweg 185</li><li>3950 Bocholt</li><li><a class="ul" href="#reserveren">Reserveren</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a class="ul" href="tel:+32470801732">0470 80 17 32</a></li><li><a class="ul" href="mailto:heerlijk@hetketelke.be">heerlijk@hetketelke.be</a></li><li><a class="ul" href="https://www.instagram.com/hetketelke" target="_blank" rel="noopener">Instagram</a> · <a class="ul" href="https://www.facebook.com/hetketelke" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="foot__bottom"><span>© 2026 Het Ketelke · Foto's van Het Ketelke</span><span>Voorbeeldsite door Digital Impression</span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32470801732">Bellen</a><a class="go" href="https://www.hetketelke.be/reserveren" target="_blank" rel="noopener">Reserveer</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32470801732">Bellen</a><a class="go" href="#reserveren">Reserveer</a></nav>
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 
@@ -670,6 +806,85 @@ ready(()=>{
   const pick=(t,f)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
     document.querySelectorAll('.dpanel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.d));if(f)t.focus()};
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)})});
+})();
+
+(function(){
+  const $=id=>document.getElementById(id);
+  const rv=$('rv');if(!rv)return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const M=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const D=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  const Ds=['zo','ma','di','wo','do','vr','za'];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const hm=m=>Math.floor(m/60)+'.'+String(m%60).padStart(2,'0');
+  const rng=(a,b)=>{const r=[];for(let m=a;m<=b;m+=30)r.push(m);return r};
+  /* uren: do 17 tot 22, vr en za met twee shiften, zo 11u30 tot 22 */
+  const G=d=>{const w=d.getDay();
+    if(w===4)return[['Avond','',rng(1020,1230)]];
+    if(w===5||w===6)return[['Eerste shift','je tafel is twee uur van jou',rng(1020,1110)],['Tweede shift','de hele avond',rng(1140,1230)]];
+    if(w===0)return[['Middag','',rng(690,840)],['Namiddag en avond','',rng(870,1230)]];
+    return[]};
+  const today=new Date();today.setHours(0,0,0,0);const last=new Date(today);last.setDate(last.getDate()+60);
+  const pills=[...rv.querySelectorAll('.rv__pills button')],next=$('rnext'),back=$('rback'),why=$('rwhy'),ok=$('rok'),foot=$('rfoot'),ps=[...rv.querySelectorAll('.rq')];
+  let cur=0,n=0,day=null,t=null,view=new Date(today.getFullYear(),today.getMonth(),1);
+  const slotsOf=d=>{const g=G(d);if(d.getTime()!==today.getTime())return g;const now=new Date(),min=now.getHours()*60+now.getMinutes()+60;return g.map(x=>[x[0],x[1],x[2].filter(m=>m>=min)]).filter(x=>x[2].length)};
+  const ppl=()=>n===9?(parseInt($('gn').value)||0):n;
+  const grp=()=>ppl()>=9;
+  const dayTxt=d=>D[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()];
+  const need=i=>{if(i===0){if(!n)return'Kies met hoeveel je komt';if(n===9&&ppl()<9)return'Vul het aantal personen in';return''}
+    if(i===1)return day?'':'Kies een dag';if(i===2)return t!=null?'':'Kies een uur';
+    if(i===3){if(!$('rnaam').value.trim())return'Vul je naam in';if(!$('rgsm').value.trim())return'Vul je gsm in';if(!/.+@.+\..+/.test($('rmail').value.trim()))return'Vul je e-mail in';return''}return''};
+  const extra=()=>[...rv.querySelectorAll('input[name=extra]:checked')].map(i=>i.value);
+  const rows=()=>{const r=[];if(n)r.push(['Personen',ppl()?String(ppl()):'9 of meer']);if(day)r.push(['Dag',dayTxt(day)]);if(t!=null)r.push(['Uur',hm(t)]);
+    if(extra().length)r.push(['Graag',extra().join(', ')]);const o=$('ropm').value.trim();if(o)r.push(['Wensen',o]);return r};
+  const dl=r=>r.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
+  const upd=()=>{const v=[n?(ppl()?ppl()+' pers.':'9 of meer'):'Kies',day?Ds[day.getDay()]+' '+day.getDate()+' '+M[day.getMonth()].slice(0,3)+'.':'Kies',t!=null?hm(t):'Kies',$('rnaam').value.trim()||'Invullen'];
+    rv.querySelectorAll('[data-v]').forEach(x=>x.textContent=v[+x.dataset.v]);
+    $('grpx').hidden=n!==9;
+    const m=need(cur);why.textContent=m;next.setAttribute('aria-disabled',m?'true':'false');
+    next.firstChild.textContent=cur===3?(grp()?'Verstuur je aanvraag ':'Bevestig je reservatie '):'Volgende ';
+    pills.forEach((b,i)=>{b.disabled=i>cur&&[...Array(i).keys()].some(j=>need(j));b.classList.toggle('done',i<cur)});
+    if(cur===3)$('rrec').innerHTML=dl(rows())};
+  const enter=el=>{el.classList.remove('enter');void el.offsetWidth;if(!still)el.classList.add('enter')};
+  const go=(i,f)=>{cur=i;ps.forEach((p,j)=>p.hidden=j!==i);enter(ps[i]);
+    pills.forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    back.hidden=i===0;if(i===1)cal();if(i===2)sl();upd();
+    if(f){const h=ps[i].querySelector('h3');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});
+      const r=rv.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)(window.__lenis?window.__lenis.scrollTo(rv,{offset:-90}):rv.scrollIntoView({behavior:still?'auto':'smooth'}))}};
+  $('ppl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.n;
+    $('ppl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();
+    if(n===9){$('gn').focus();return}setTimeout(()=>{if(cur===0)go(1,true)},260)});
+  const cal=()=>{const y=view.getFullYear(),m=view.getMonth();$('rm').textContent=M[m]+' '+y;
+    $('rp').disabled=y===today.getFullYear()&&m===today.getMonth();$('rn').disabled=new Date(y,m+1,1)>last;
+    const f=(new Date(y,m,1).getDay()+6)%7,c=new Date(y,m+1,0).getDate();let h='';for(let i=0;i<f;i++)h+='<span></span>';
+    for(let d=1;d<=c;d++){const dt=new Date(y,m,d),off=dt<today||dt>last||!slotsOf(dt).length,on=day&&dt.getTime()===day.getTime();
+      h+='<button type="button" data-d="'+d+'"'+(off?' disabled':'')+' aria-pressed="'+!!on+'"'+(dt.getTime()===today.getTime()?' class="today"':'')+' aria-label="'+dayTxt(dt)+(off?', gesloten':'')+'">'+d+'</button>'}
+    $('rdg').innerHTML=h};
+  $('rdg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);t=null;cal();upd();setTimeout(()=>{if(cur===1)go(2,true)},260)});
+  $('rp').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()});
+  $('rn').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()});
+  const sl=()=>{if(!day)return;$('ruh').textContent='Hoe laat op '+dayTxt(day)+'?';
+    $('rsl').innerHTML=slotsOf(day).map(g=>'<div><h4>'+g[0]+(g[1]?'<span>'+g[1]+'</span>':'')+'</h4><div class="row">'+g[2].map(m=>'<button type="button" data-t="'+m+'" aria-pressed="'+(t===m)+'">'+hm(m)+'</button>').join('')+'</div></div>').join('')};
+  $('rsl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=+b.dataset.t;sl();upd();setTimeout(()=>{if(cur===2)go(3,true)},260)});
+  rv.addEventListener('input',upd);rv.addEventListener('change',upd);
+  pills.forEach((b,i)=>b.addEventListener('click',()=>{if(!b.disabled&&i!==cur)go(i,true)}));
+  back.addEventListener('click',()=>{if(cur>0)go(cur-1,true)});
+  next.addEventListener('click',()=>{const m=need(cur);
+    if(m){why.textContent=m;if(!still&&why.animate)why.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:260});
+      if(cur===0&&n===9)$('gn').focus();if(cur===3){const f=['rnaam','rgsm','rmail'].map($).find(x=>!x.value.trim());if(f)f.focus()}return}
+    if(cur<3){go(cur+1,true);return}
+    const g=grp();
+    $('rokh').textContent=g?'Je aanvraag is binnen':'Gelukt, je tafel staat genoteerd';
+    $('rokp').textContent=g?'Voor een groep bekijken we je reservatie eerst zelf. We laten je zo snel mogelijk weten of het lukt, en sturen je de keuzemenu\'s als jullie met 13 of meer zijn.':'Je krijgt een bevestiging per mail. Kan je toch niet komen? Bel of mail ons dan even.';
+    $('rics').hidden=g;
+    $('rokr').innerHTML=dl([['Naam',$('rnaam').value.trim()]].concat(rows()));
+    ps.forEach(p=>p.hidden=true);foot.hidden=true;pills.forEach(b=>{b.classList.add('done');b.removeAttribute('aria-current');b.disabled=true});
+    ok.hidden=false;enter(ok);ok.focus({preventScroll:true})});
+  $('rics').addEventListener('click',()=>{const p=x=>String(x).padStart(2,'0'),ds=day.getFullYear()+p(day.getMonth()+1)+p(day.getDate()),f=m=>ds+'T'+p(Math.floor(m/60))+p(m%60)+'00';
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Het Ketelke//NL','BEGIN:VEVENT','UID:'+Date.now()+'@ketelke','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;TZID=Europe/Brussels:'+f(t),'DTEND;TZID=Europe/Brussels:'+f(t+120),'SUMMARY:Tafel bij Het Ketelke ('+ppl()+' pers.)','LOCATION:Hamonterweg 185\\, 3950 Bocholt','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='reservatie-ketelke.ics';document.body.appendChild(a);a.click();a.remove()});
+  $('ragain').addEventListener('click',()=>{n=0;day=null;t=null;$('ppl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));rv.querySelectorAll('input[name=extra]').forEach(i=>i.checked=false);$('ropm').value='';ok.hidden=true;foot.hidden=false;go(0,true)});
+  go(0,false);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
