@@ -171,7 +171,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 :root{--plum:#2b1328;--plum2:#3d1c38;--fuchsia:#d1246b;--rose:#f37aa8;--blush:#f8e6ea;--cream:#fff8f5;--ink:#26131f;--ink2:#6a5560;--glow:#f6c98a;
   --display:'Brygada 1918',Georgia,serif;--text:'Karla',system-ui,sans-serif;--dw:600;
   --btn-bg:var(--fuchsia);--btn-fg:#fff;--btn-hover:#e33a80;--focus:var(--fuchsia);--r-btn:999px;
-  --hdr-bg:rgba(43,19,40,.86);--hdr-ink:#fff8f5;--hdr-line:rgba(255,255,255,.06);--mbar-bg:#2b1328;--mbar-go:#25d366;--mbar-go-ink:#1a0c18;
+  --hdr-bg:rgba(43,19,40,.86);--hdr-ink:#fff8f5;--hdr-line:rgba(255,255,255,.06);--mbar-bg:#2b1328;--mbar-go:var(--fuchsia);--mbar-go-ink:#fff;
   --inp-bg:#fff;--inp-line:rgba(38,19,31,.16);--chip-on:var(--fuchsia);--chip-on-ink:#fff;--wrap:1300px}
 body{background:var(--cream);color:var(--ink);font:400 17.5px/1.62 var(--text)}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.02}
@@ -186,7 +186,12 @@ dd{margin:0}
 .btn svg{width:18px;height:18px}
 
 /* kop */
-.top{color:#fff8f5}
+.top{color:var(--plum)}
+.top.is-scrolled{color:#fff8f5}
+.brand small{white-space:nowrap}
+.menu .btn{white-space:nowrap}
+.menu .ts{display:none}
+@media (max-width:560px){.menu .tl{display:none}.menu .ts{display:inline}.hero .lbl{letter-spacing:.08em}}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{text-decoration:none;line-height:1}
 .brand b{display:block;font:700 28px/1 var(--display);letter-spacing:-.02em}
@@ -195,64 +200,147 @@ dd{margin:0}
 .menu{display:flex;align-items:center;gap:30px;font-size:15.5px;font-weight:600}
 .menu .btn{min-height:46px;padding:0 22px;font-size:15px}
 
-/* hero: pruim met warm licht, de praktijk rechts */
-.hero{display:grid;grid-template-columns:5fr 6fr;min-height:100vh;min-height:100svh;background:var(--plum);color:#fff8f5;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;left:-10%;bottom:-30%;width:70%;height:90%;background:radial-gradient(closest-side,rgba(246,201,138,.18),rgba(246,201,138,0));pointer-events:none}
-.hero__txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav,88px) + 30px) clamp(28px,4.5vw,72px) 60px max(var(--pad),calc((100vw - 1300px)/2))}
-.hero .lbl{color:var(--rose)}
-.hero h1{font-size:clamp(30px,5.2vw,86px);margin-top:26px;font-weight:600}
+/* hero: licht, Mariana aan het werk in een bladvorm met een pruimen vlak erachter */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 100% 0%,rgba(243,122,168,.16) 0,rgba(243,122,168,0) 70%),var(--cream);color:var(--ink)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,96px);align-items:center;min-height:100vh;min-height:100svh;max-height:1000px;padding-top:calc(var(--nav,88px) + 16px);padding-bottom:clamp(28px,5vh,56px)}
+.hero .lbl{color:var(--fuchsia)}
+.hero h1{font-size:clamp(36px,3.9vw,62px);margin-top:24px;font-weight:600;color:var(--plum)}
 .hero h1 .ln>span{white-space:nowrap}
-.hero h1 em{font-style:normal;color:var(--rose)}
-.hero p{margin-top:26px;max-width:27em;font-size:clamp(17px,1.25vw,19px);color:rgba(255,248,245,.82)}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero .btn--ghost{--fg:#fff8f5;border-color:rgba(255,248,245,.38)}
-.gl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;text-decoration:none;font-size:14.5px;color:rgba(255,248,245,.82)}
-.gl .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.hero h1 em{font-style:normal;color:var(--fuchsia)}
+.hero p{margin-top:24px;max-width:26em;font-size:clamp(17px,1.25vw,19px);color:var(--ink2)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn--ghost{--fg:var(--plum);border-color:rgba(43,19,40,.3)}
+.gl{display:inline-flex;align-items:center;gap:12px;margin-top:26px;text-decoration:none;font-size:14.5px;color:var(--ink2)}
+.gl .g{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(43,19,40,.45)}
 .gl svg{width:18px;height:18px}
-.gl b{color:#fff;font-size:16px}
-.gl .st{color:var(--glow);letter-spacing:.06em}
-.hero__pic{position:relative;margin:0;overflow:hidden;border-bottom-left-radius:clamp(60px,9vw,160px)}
-.hero__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
-.js .hero__pic{clip-path:inset(0 0 0 100%);transition:clip-path 1.6s var(--ease-io) .1s}
-.js .hero.in .hero__pic{clip-path:inset(0 0 0 0)}
-.js .hero__pic img{transform:scale(1.14);transition:transform 2.6s var(--ease) .1s}
-.js .hero.in .hero__pic img{transform:none}
-.hero__pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,19,40,.55) 0,rgba(43,19,40,0) 22%)}
+.gl b{color:var(--ink);font-size:16px}
+.gl .st{color:#e2a23c;letter-spacing:.06em}
+.hero__pic{position:relative;min-width:0;padding:0 0 clamp(26px,3vw,44px) clamp(26px,3vw,44px)}
+.hero__slab{position:absolute;left:0;bottom:0;width:72%;height:78%;border-radius:200px 24px 200px 24px;background:linear-gradient(150deg,var(--plum2),var(--plum))}
+.js .hero__slab{transform:translate(-30px,30px);opacity:0;transition:transform 1.4s var(--ease) .5s,opacity 1s var(--ease) .5s}
+.js .hero.in .hero__slab{transform:none;opacity:1}
+.hero__frame{position:relative;aspect-ratio:1.18/1;max-height:calc(100svh - var(--nav,88px) - 110px);width:100%;overflow:hidden;border-radius:220px 28px 220px 28px;box-shadow:0 50px 100px -50px rgba(43,19,40,.6)}
+.hero__frame img{width:100%;height:100%;object-fit:cover;object-position:46% 40%}
+.js .hero__frame img{transform:scale(1.12);transition:transform 2.6s var(--ease)}
+.js .hero.in .hero__frame img{transform:none}
 
-/* massages en prijzen */
+/* afspraak maken */
+.mk{background:var(--cream)}
 .mk .lbl{color:var(--fuchsia)}
 .mk__head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
 .mk__head p{color:var(--ink2);max-width:30em}
-.mk__grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(24px,3vw,48px);margin-top:clamp(48px,5vw,72px);align-items:start}
-.menu2{display:grid;gap:4px;position:sticky;top:100px}
-.menu2 button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:left;padding:15px 18px;border-radius:14px;transition:background .35s var(--ease),color .35s,padding .5s var(--ease)}
-.menu2 button b{font:600 clamp(18px,1.4vw,21px)/1.2 var(--display);letter-spacing:-.01em}
-.menu2 button span{font-size:14.5px;color:var(--ink2);white-space:nowrap}
-@media (hover:hover){.menu2 button:hover{background:var(--blush)}}
-.menu2 button[aria-selected=true]{background:var(--plum);color:#fff8f5;padding-left:24px}
-.menu2 button[aria-selected=true] span{color:var(--rose)}
-.menu2 button:focus-visible{outline:2px solid var(--fuchsia);outline-offset:2px}
-.menu2 .sp{margin-top:8px;border:1.5px dashed rgba(209,36,107,.45)}
-.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -60px rgba(43,19,40,.55)}
-.card__pic{position:relative;aspect-ratio:16/9;background:var(--blush)}
-.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
-.card__pic img.on{opacity:1;transform:none}
-.card__body{padding:clamp(24px,3vw,44px)}
-.card h3{font-size:clamp(30px,3vw,46px);font-weight:600}
-.card .desc{margin-top:12px;color:var(--ink2);max-width:36em}
-.dur{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.bk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3vw,44px);margin-top:clamp(44px,5vw,70px);align-items:start}
+.bk [hidden]{display:none!important}
+.bk__main{min-width:0;background:#fff;border-radius:28px;padding:clamp(20px,3vw,44px);box-shadow:0 50px 90px -60px rgba(43,19,40,.5)}
+.bk__steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border-radius:999px;background:var(--blush)}
+.bk__steps button{width:100%;min-height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 14.5px/1 var(--text);color:var(--ink2);transition:background-color .35s var(--ease),color .3s}
+.bk__steps i{font:700 13px/1 var(--display);font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor}
+.bk__steps button.ok{color:var(--plum)}
+.bk__steps button.ok i{background:var(--plum);border-color:var(--plum);color:#fff}
+.bk__steps button[aria-current=step]{background:var(--plum);color:#fff8f5}
+.bk__steps button[aria-current=step] i{background:var(--fuchsia);border-color:var(--fuchsia);color:#fff}
+.bk__steps button:disabled{cursor:default}
+@media (hover:hover){.bk__steps button:not(:disabled):not([aria-current]):hover{background:rgba(255,255,255,.7)}}
+.bk__panes{margin-top:28px}
+.bk__pane{border:0;margin:0;padding:0;min-width:0}
+.bk__pane.enter{animation:bkIn .28s cubic-bezier(.22,1,.36,1) both}
+.bk__pane.back{animation:bkBack .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes bkIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes bkBack{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.bk__q{display:block;padding:0;font:600 clamp(26px,2.4vw,36px)/1.05 var(--display);letter-spacing:-.02em;color:var(--plum)}
+.bk__hint{margin-top:8px;color:var(--ink2);font-size:15.5px}
+.bk__sub{display:block;margin:26px 0 12px;font:700 12.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.mrow{position:relative;display:block;cursor:pointer}
+.mrow input{position:absolute;opacity:0;width:1px;height:1px}
+.mrow>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:56px;padding:14px 16px;border-radius:14px;background:var(--blush);transition:background-color .35s var(--ease),color .3s,transform .2s var(--ease)}
+.mrow b{font:600 18px/1.2 var(--display)}
+.mrow small{font-size:14px;color:var(--ink2);white-space:nowrap}
+.mrow:hover>span{background:#f4d6de}
+.mrow input:checked+span{background:var(--plum);color:#fff8f5}
+.mrow input:checked+span small{color:var(--rose)}
+.mrow input:focus-visible+span{outline:2px solid var(--fuchsia);outline-offset:2px}
+.mrow.sp>span{background:#fff;border:1.5px dashed rgba(209,36,107,.45)}
+.mrow.sp input:checked+span{background:var(--fuchsia);border-color:var(--fuchsia)}
+.mrow.sp input:checked+span small{color:#fff}
+.dur{display:flex;flex-wrap:wrap;gap:10px}
 .dur label{position:relative;cursor:pointer}
-.dur input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.dur span{display:grid;gap:4px;padding:14px 18px;border-radius:16px;border:1.5px solid rgba(38,19,31,.14);min-width:150px;transition:border-color .3s,background .3s,transform .2s var(--ease)}
-.dur span b{font:700 26px/1 var(--display)}
+.dur input{position:absolute;opacity:0;width:1px;height:1px}
+.dur span{display:grid;gap:4px;padding:14px 18px;border-radius:16px;border:1.5px solid rgba(38,19,31,.14);min-width:150px;transition:border-color .3s,background-color .3s,transform .2s var(--ease)}
+.dur span b{font:700 24px/1 var(--display)}
 .dur span small{font-size:14px;color:var(--ink2)}
+.dur label:hover span{border-color:rgba(38,19,31,.4)}
 .dur input:checked+span{border-color:var(--fuchsia);background:#fdeef3}
 .dur input:focus-visible+span{outline:2px solid var(--fuchsia);outline-offset:2px}
-.dur input:active+span{transform:scale(.98)}
-.card__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(38,19,31,.1)}
-.card__foot small{color:var(--ink2);font-size:14.5px;max-width:24em}
+.dur label:active span{transform:scale(.98)}
+.pk2{position:relative;display:block;cursor:pointer}
+.pk2 input{position:absolute;opacity:0;width:1px;height:1px}
+.pk2>span{display:flex;align-items:center;justify-content:center;min-height:50px;min-width:88px;padding:0 16px;border-radius:999px;background:var(--blush);font:700 16px/1 var(--text);transition:background-color .3s var(--ease),color .3s,transform .2s var(--ease)}
+.pk2:hover>span{background:#f4d6de}
+.pk2 input:checked+span{background:var(--plum);color:#fff8f5}
+.pk2 input:focus-visible+span{outline:2px solid var(--fuchsia);outline-offset:3px}
+.pk2:active>span{transform:scale(.96)}
+/* kalender */
+.cal{max-width:500px;margin-top:20px}
+.cal__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cal__top b{font:600 22px/1 var(--display);color:var(--plum);text-transform:capitalize}
+.cal__top div{display:flex;gap:6px}
+.cal__top button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blush);transition:background-color .3s,opacity .3s}
+.cal__top button:hover:not(:disabled){background:#f4d6de}
+.cal__top button:disabled{opacity:.35;cursor:not-allowed}
+.cal__top svg{width:18px;height:18px}
+.cal__wd,.cal__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal__wd{margin-top:16px}
+.cal__wd span{text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:6px 0}
+.cal__grid button{position:relative;height:48px;border-radius:12px;background:var(--blush);font:700 16px/1 var(--text);color:var(--ink);transition:background-color .25s,color .25s,transform .2s var(--ease)}
+.cal__grid button:hover:not(:disabled){background:#f4d6de}
+.cal__grid button:disabled{background:transparent;color:rgba(38,19,31,.3);cursor:not-allowed}
+.cal__grid button.today::after{content:"";position:absolute;left:50%;bottom:7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--fuchsia)}
+.cal__grid button[aria-pressed=true],.cal__grid button[aria-pressed=true]:hover{background:var(--plum);color:#fff8f5}
+.cal__grid button[aria-pressed=true]::after{background:var(--rose)}
+.cal__grid button:active:not(:disabled){transform:scale(.94)}
+.cal__key{margin-top:14px;font-size:14px;color:var(--ink2)}
+.slotg{margin-top:20px}
+.slotg h4{font:700 12.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
+.slotr{display:flex;flex-wrap:wrap;gap:8px}
+.bk .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.bk .field{margin-top:18px}
+.bk .field input,.bk .field textarea{background:#fffdfc}
+.recap{margin-top:22px;padding:16px 18px;border-radius:16px;background:var(--blush);font-size:15.5px;line-height:1.55}
+.recap b{display:block;font:700 12.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.bk__nav{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(38,19,31,.1)}
+.bk__why{flex:1;font-size:14.5px;color:var(--ink2);text-align:right}
+.bk__nav .btn--ghost{--fg:var(--plum);border-color:rgba(43,19,40,.25)}
+.bk__nav .btn[aria-disabled=true]{opacity:.38;cursor:not-allowed}
+.bk__nav .btn[aria-disabled=true]:hover::before{transform:translateY(102%)}
+.bk__done .ok{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--fuchsia);color:#fff}
+.bk__done .ok svg{width:30px;height:30px}
+.bk__done h3{font-size:clamp(30px,3vw,44px);line-height:1.04;margin-top:22px;color:var(--plum);font-weight:600}
+.ovl{display:grid;grid-template-columns:auto 1fr;gap:0 28px;margin-top:22px;max-width:580px;border-top:1px solid rgba(38,19,31,.14)}
+.ovl dt,.ovl dd{margin:0;padding:12px 0;border-bottom:1px solid rgba(38,19,31,.1);font-size:16px}
+.ovl dt{font:700 12.5px/1.9 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.ovl dd{font-weight:700}
+.bk__done p{margin-top:18px;color:var(--ink2);max-width:34em}
+.bk__done .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.bk__done .btn--ghost{--fg:var(--plum);border-color:rgba(43,19,40,.25)}
+.bk__done small.demo{display:block;margin-top:20px;font-size:13px;color:var(--ink2)}
+/* kaart rechts */
+.card{position:sticky;top:100px;background:var(--plum);color:#fff8f5;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -60px rgba(43,19,40,.55)}
+.card__pic{position:relative;aspect-ratio:16/10.5;background:var(--plum2)}
+.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.card__pic img.on{opacity:1;transform:none}
+.card__body{padding:clamp(22px,2.4vw,34px)}
+.card h3{font-size:clamp(26px,2.4vw,36px);font-weight:600}
+.card .desc{margin-top:10px;color:rgba(255,248,245,.75);font-size:16px}
+.card__p{display:flex;align-items:baseline;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,248,245,.14)}
+.card__p b{font:700 clamp(44px,4vw,60px)/.9 var(--display);color:var(--glow)}
+.card__p small{font-size:14.5px;color:rgba(255,248,245,.65)}
+.card ul{margin-top:14px}
+.card li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(255,248,245,.1);font-size:15px;color:rgba(255,248,245,.75)}
+.card li b{color:#fff;font-weight:700;text-align:right}
 .extra{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;color:var(--ink2);font-size:15.5px}
 .extra b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.bk__pane.enter,.bk__pane.back{animation:none}.js .hero__frame img{transform:none}.js .hero__slab{transform:none;opacity:1}}
 
 /* massage bij kanker */
 .kk{background:var(--plum);color:#fff8f5;overflow:hidden}
@@ -286,8 +374,15 @@ dd{margin:0}
 .rules li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:rgba(255,255,255,.6);border-radius:16px;padding:16px;font-size:15.5px;line-height:1.45}
 .rules li i{width:34px;height:34px;border-radius:50%;background:var(--plum);color:var(--rose);display:grid;place-items:center;font:700 14px/1 var(--display);font-style:normal}
 
-/* reserveren */
+/* langskomen */
 .rs .lbl{color:var(--fuchsia)}
+.pr__side{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:0;align-items:end;border-radius:28px;overflow:hidden;background:var(--plum);color:#fff8f5}
+.pr__pic{height:100%;min-height:420px}
+.pr__pic img{width:100%;height:100%;object-fit:cover}
+.pr__q{padding:clamp(24px,3vw,44px)}
+.pr__q h3{font-size:clamp(26px,2.4vw,36px);font-weight:600}
+.pr__q p{margin-top:10px;color:rgba(255,248,245,.75)}
+.pr__q .btn{margin-top:24px}
 .rs__grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(48px,7vw,120px);align-items:start}
 .hours{margin-top:34px;display:grid;gap:8px}
 .hours div{display:flex;justify-content:space-between;gap:18px;padding:16px 20px;border-radius:14px;background:var(--blush);font-weight:600}
@@ -296,14 +391,6 @@ dd{margin:0}
 .hours p{font-size:14.5px;color:var(--ink2);margin-top:6px}
 .addr{margin-top:28px;display:grid;gap:8px;font-size:17px}
 .addr a{text-decoration:none;font-weight:600}
-.form{background:var(--plum);color:#fff8f5;border-radius:28px;padding:clamp(26px,3.2vw,48px);--inp-line:transparent}
-.form h3{font-size:clamp(28px,2.6vw,40px);font-weight:600}
-.form>p{margin-top:10px;color:rgba(255,248,245,.75);font-size:16px}
-.form .field>span,.form legend{color:#fff8f5}
-.form .chip span{border-color:rgba(255,248,245,.28)}
-.form select{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:0;background:#fff;color:var(--ink)}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
-.send small{color:rgba(255,248,245,.7);font-size:14px}
 
 /* voet */
 .foot{background:#1a0c18;color:#fff8f5;padding:90px 0 40px}
@@ -314,27 +401,50 @@ dd{margin:0}
 .foot a{color:#fff8f5}
 .foot__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,248,245,.12);font-size:13.5px;color:rgba(255,248,245,.5)}
 
+@media (max-width:1180px){.bk{grid-template-columns:1fr}.card{position:relative;top:0;display:grid;grid-template-columns:1fr 1fr}.card__pic{aspect-ratio:auto;min-height:100%}}
 @media (max-width:1100px){.menu{gap:22px}.menu .hide-m{display:none}.rules ul{grid-template-columns:1fr}.path{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:860px){
   :root{--nav:70px;--nav-s:62px}
-  .top{background:var(--plum)}
   .menu a:not(.btn){display:none}
   .menu .btn{min-height:42px;padding:0 16px;font-size:14px}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero__txt{padding:calc(var(--nav) + 40px) var(--pad) 40px}
-  .hero h1{font-size:clamp(30px,9.2vw,56px)}
-  .hero__pic{aspect-ratio:4/3.4;border-radius:0 0 0 70px}
-  .mk__head,.mk__grid,.kk__grid,.ov__grid,.rs__grid,.foot__top{grid-template-columns:1fr}
-  .menu2{position:relative;top:0;display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 4px}
-  .menu2::-webkit-scrollbar{display:none}
-  .menu2 button{flex:none;flex-direction:column;gap:4px;background:var(--blush);padding:12px 16px}
-  .menu2 button[aria-selected=true]{padding-left:16px}
-  .menu2 .sp{margin-top:0}
-  .dur span{min-width:0}
-  .card__foot .btn{width:100%}
+  .hero__grid{grid-template-columns:1fr;min-height:0;max-height:none;gap:34px;padding-top:calc(var(--nav) + 28px);padding-bottom:36px}
+  .hero h1{font-size:clamp(28px,8vw,56px)}
+  .hero .lbl{font-size:11px;letter-spacing:.13em}
+  .hero__pic{padding:0 0 18px 18px}
+  .hero__frame{border-radius:140px 22px 140px 22px;max-height:none}
+  .hero__slab{border-radius:120px 20px 120px 20px}
+  .bk{grid-template-columns:1fr}
+  .card{position:relative;top:0}
+  .card__pic{aspect-ratio:16/9}
+  .mlist{grid-template-columns:1fr}
+  .pr__side{grid-template-columns:1fr}
+  .pr__pic{min-height:0;aspect-ratio:4/3}
+  .mk__head,.kk__grid,.ov__grid,.rs__grid,.foot__top{grid-template-columns:1fr}
   .kk__pic{aspect-ratio:4/4.4;order:-1}
   .ov__pic{position:relative;top:0;aspect-ratio:4/4.2}
   .path{gap:8px}.path div{padding:14px}.path b{font-size:26px}.path span{font-size:13.5px}
+}
+@media (max-width:560px){
+  .bk__main{padding:18px 14px 22px;margin:0 -6px;border-radius:22px}
+  .bk__steps button{gap:0;font-size:12.5px}
+  .bk__steps button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .bk__steps button[aria-current=step]{gap:6px}
+  .bk__steps button[aria-current=step] span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
+  .bk__steps{grid-template-columns:auto auto auto auto}
+  .card{display:block}
+  .card__pic{aspect-ratio:16/10}
+  .dur span{min-width:0}
+  .pk2>span{min-width:72px}
+  .cal__grid button{height:44px;font-size:15px;border-radius:10px}
+  .cal__wd span{font-size:11.5px;letter-spacing:.02em}
+  .bk .grid2{grid-template-columns:1fr}
+  .bk__nav{flex-wrap:wrap;gap:10px}
+  .bk__why{order:-1;flex-basis:100%;text-align:left}
+  .bk__nav #bkNext{flex:1}
+  .bk__nav .btn{padding:0 16px;font-size:15px;white-space:nowrap}
+  .ovl{grid-template-columns:1fr}
+  .ovl dt{border-bottom:0;padding-bottom:0}
+  .ovl dd{padding-top:2px}
 }
 </style>
 </head>
@@ -348,35 +458,95 @@ dd{margin:0}
     <a class="brand" href="#top" aria-label="MMZen, naar boven"><b>MM<span>Zen</span></b><small>Massagepraktijk · Pelt</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
       <a class="ul" href="#massages">Massages en prijzen</a><a class="ul hide-m" href="#kanker">Bij kanker</a><a class="ul" href="#mariana">Over mij</a>
-      <a class="btn" href="#reserveren">Reserveer</a>
+      <a class="btn" href="#massages"><span class="tl">Maak een afspraak</span><span class="ts">Afspraak</span></a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="hero__txt">
-    <span class="lbl" data-in style="--d:0">Therapeutische massage · Pelt</span>
-    <h1><span class="ln"><span>Even helemaal</span></span><span class="ln"><span>tot <em>rust</em> komen.</span></span></h1>
-    <div data-in style="--d:4">
-      <p>Ik ben Mariana. In mijn praktijk aan huis in Pelt geef ik lichaamsmassage, hotstone, reflexologie en meer, ook 's avonds na je werk.</p>
-      <div class="hero__btns"><a class="btn" href="#massages">Kies je massage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="tel:+32468295906">Bel 0468 29 59 06</a></div>
-      <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJfSP4CN4rwUcR2Ld8Tu9rtXc" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b> <span class="st">★★★★★</span> &nbsp;53 Google-reviews</span></a>
+  <div class="wrap hero__grid">
+    <div>
+      <span class="lbl" data-in style="--d:0">Massagepraktijk aan huis · ook 's avonds</span>
+      <h1><span class="ln"><span>Massage bij Mariana,</span></span><span class="ln"><span>aan huis in <em>Pelt.</em></span></span></h1>
+      <div data-in style="--d:3">
+        <p>Lichaamsmassage, hotstone, reflexologie en massage bij kanker. Op weekavonden na je werk, op vrijdag en zaterdag ook overdag.</p>
+        <div class="hero__btns"><a class="btn" href="#massages">Maak een afspraak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#mariana">Wie is Mariana</a></div>
+        <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJfSP4CN4rwUcR2Ld8Tu9rtXc" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b> <span class="st" aria-hidden="true">★★★★★</span> &nbsp;53 reviews op Google</span></a>
+      </div>
+    </div>
+    <div class="hero__pic">
+      <span class="hero__slab" aria-hidden="true"></span>
+      <figure class="hero__frame"><img src="img/hero.webp" alt="Mariana in haar roze uniform masseert het hoofd van een klant, bij het raam van haar praktijk" width="1600" height="1067" fetchpriority="high"></figure>
     </div>
   </div>
-  <figure class="hero__pic"><img src="img/hero.webp" alt="Mariana in haar roze uniform masseert het hoofd van een klant in haar praktijk, met een orchidee en een lantaarntje op de achtergrond" width="1600" height="1067" fetchpriority="high"></figure>
 </section>
 
 <section class="sec mk" id="massages">
   <div class="wrap">
     <div class="mk__head">
-      <div><span class="lbl" data-rv>Massages en prijzen</span>
-      <h2 class="h2"><span class="ln"><span>Kies je massage,</span></span><span class="ln"><span>zie meteen de prijs.</span></span></h2></div>
-      <p data-rv>Klik een massage aan, kies hoe lang, en je aanvraag staat klaar in WhatsApp. Voor mannen en vrouwen vanaf 18 jaar.</p>
+      <div><span class="lbl" data-rv>Massages en afspraak</span>
+      <h2 class="h2"><span class="ln"><span>Kies je massage,</span></span><span class="ln"><span>dan je moment.</span></span></h2></div>
+      <p data-rv>Je ziet meteen wat het kost, en je afspraak staat meteen genoteerd. Voor mannen en vrouwen vanaf 18 jaar.</p>
     </div>
-    <div class="mk__grid">
-      <div class="menu2" role="tablist" aria-label="Massages" id="m2"></div>
-      <article class="card" data-rv>
+    <div class="bk" id="bk">
+      <div class="bk__main" data-rv>
+        <ol class="bk__steps" aria-label="Stappen">
+          <li><button type="button" data-go="0"><i>1</i><span>Massage</span></button></li>
+          <li><button type="button" data-go="1"><i>2</i><span>Dag</span></button></li>
+          <li><button type="button" data-go="2"><i>3</i><span>Uur</span></button></li>
+          <li><button type="button" data-go="3"><i>4</i><span>Gegevens</span></button></li>
+        </ol>
+        <div class="bk__panes" id="bkPanes">
+          <fieldset class="bk__pane" data-p="0">
+            <legend class="bk__q">Wat wil je laten doen?</legend>
+            <div class="mlist" id="mlist"></div>
+            <span class="bk__sub" id="lblDur">Hoe lang?</span>
+            <div class="dur" id="dur" role="radiogroup" aria-labelledby="lblDur"></div>
+          </fieldset>
+
+          <fieldset class="bk__pane" data-p="1" hidden>
+            <legend class="bk__q">Wanneer past het jou?</legend>
+            <div class="cal">
+              <div class="cal__top"><b id="calM" aria-live="polite"></b><div><button type="button" id="calPrev" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="calNext" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+              <div class="cal__wd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+              <div class="cal__grid" id="calG"></div>
+              <p class="cal__key">Op zondag is de praktijk dicht.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="bk__pane" data-p="2" hidden>
+            <legend class="bk__q">Hoe laat?</legend>
+            <p class="bk__hint" id="uurDag"></p>
+            <div id="slots"></div>
+          </fieldset>
+
+          <fieldset class="bk__pane" data-p="3" hidden>
+            <legend class="bk__q">Bijna klaar</legend>
+            <div class="grid2">
+              <label class="field"><span>Je naam</span><input type="text" id="bkNaam" autocomplete="name" required><em class="err">Vul even je naam in.</em></label>
+              <label class="field"><span>Je gsm</span><input type="tel" id="bkGsm" autocomplete="tel" inputmode="tel" required><em class="err">Vul je gsm-nummer even in.</em></label>
+              <label class="field" style="grid-column:1/-1"><span>Je e-mail</span><input type="email" id="bkMail" autocomplete="email" required><em class="err">Hier stuur ik je bevestiging naartoe.</em></label>
+            </div>
+            <label class="field"><span>Iets wat ik moet weten?</span><textarea id="bkOpm" placeholder="Bijvoorbeeld waar je pijn hebt, of dat het je eerste keer is."></textarea></label>
+            <div class="recap" id="bkRecap"></div>
+          </fieldset>
+        </div>
+        <div class="bk__nav" id="bkNav">
+          <button class="btn btn--ghost" type="button" id="bkBack" hidden>Terug</button>
+          <span class="bk__why" id="bkWhy" aria-live="polite"></span>
+          <button class="btn" type="button" id="bkNext">Verder</button>
+        </div>
+        <div class="bk__done bk__pane" id="bkDone" hidden tabindex="-1">
+          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3>Gelukt, je afspraak staat genoteerd.</h3>
+          <dl class="ovl" id="bkOv"></dl>
+          <p id="bkMailTxt"></p>
+          <div class="btns"><button class="btn" type="button" id="bkIcs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>In mijn agenda zetten</button><button class="btn btn--ghost" type="button" id="bkNew">Nog een afspraak maken</button></div>
+          <small class="demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</small>
+        </div>
+      </div>
+      <aside class="card" aria-live="polite" data-rv>
         <div class="card__pic" id="cpic">
           <img data-p="rug" src="img/rug.webp" alt="Handen masseren de rug van een klant op de massagetafel" width="1080" height="704" loading="lazy">
           <img data-p="stoel" src="img/stoel.webp" alt="Stoelmassage van achteren gezien, met een kaars en een boeddhabeeldje op het kastje" width="1020" height="700" loading="lazy">
@@ -384,16 +554,17 @@ dd{margin:0}
           <img data-p="hot" src="img/hotstone.webp" alt="Warme zwarte stenen worden op de rug gelegd" width="1600" height="1067" loading="lazy">
           <img data-p="voet" src="img/voet.webp" alt="Voetreflexologie: duimen drukken op de voetzool" width="1080" height="711" loading="lazy">
           <img data-p="hand" src="img/hand.webp" alt="Handreflexologie: Mariana masseert de handpalm van een klant" width="1080" height="711" loading="lazy">
+          <img data-p="kanker" src="img/kanker.webp" alt="Mariana legt haar handen zacht op het hoofd van een klant" width="1080" height="1582" loading="lazy">
         </div>
-        <div class="card__body" aria-live="polite">
+        <div class="card__body">
           <h3 id="ct">Lichaamsmassage</h3>
           <p class="desc" id="cd"></p>
-          <div class="dur" id="cdur" role="radiogroup" aria-label="Duur"></div>
-          <div class="card__foot"><small id="cn"></small><a class="btn btn--wa" id="cwa" href="https://wa.me/32468295906" target="_blank" rel="noopener">Vraag een afspraak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div class="card__p"><b id="cp">€ 95</b><small id="cs">90 minuten</small></div>
+          <ul id="clines"></ul>
         </div>
-      </article>
+      </aside>
     </div>
-    <div class="wrap" style="padding:0"><div class="extra" data-rv><span><b>Combi massage</b> · twee massages in 90 minuten, vraag gerust de prijs</span><span><b>Cadeaubon</b> · vanaf € 10</span></div></div>
+    <div class="extra" data-rv><span><b>Combi massage</b> · twee massages in 90 minuten, vraag gerust de prijs</span><span><b>Cadeaubon</b> · vanaf € 10</span><span><b>Annuleren</b> · tot 24 uur vooraf</span></div>
   </div>
 </section>
 
@@ -404,7 +575,7 @@ dd{margin:0}
       <h2 class="h2"><span class="ln"><span>Zachte zorg,</span></span><span class="ln"><span>in elke fase.</span></span></h2>
       <p class="lead" data-rv>Voor mensen met kanker heb ik een aparte, aangepaste massage. Van het begin van de diagnose tot de laatste fase werk ik met technieken die daarvoor bedoeld zijn.</p>
       <div class="offer" data-rv><b>€ 30</b><span><strong>60 minuten</strong>en je eerste afspraak is gratis</span></div>
-      <a class="btn" href="https://wa.me/32468295906?text=Dag%20Mariana%2C%20ik%20wil%20graag%20een%20eerste%20afspraak%20voor%20massage%20bij%20kanker." target="_blank" rel="noopener" data-rv>Plan je eerste afspraak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#massages" data-pick="kanker" data-rv>Plan je eerste afspraak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <figure class="kk__pic" data-clip><img src="img/kanker.webp" alt="Mariana legt haar handen zacht op het hoofd van een klant die op de massagetafel ligt" width="1080" height="1582" loading="lazy" data-par="0.04"></figure>
   </div>
@@ -434,11 +605,11 @@ dd{margin:0}
   </div>
 </section>
 
-<section class="sec rs" id="reserveren">
+<section class="sec rs" id="praktijk">
   <div class="wrap rs__grid">
     <div>
-      <span class="lbl" data-rv>Reserveren</span>
-      <h2 class="h2"><span class="ln"><span>Wanneer past</span></span><span class="ln"><span>het jou?</span></span></h2>
+      <span class="lbl" data-rv>Langskomen</span>
+      <h2 class="h2"><span class="ln"><span>Tot binnenkort</span></span><span class="ln"><span>in Pelt.</span></span></h2>
       <dl class="hours" data-st>
         <div data-day="1"><dt>Maandag</dt><dd>19u tot 22u</dd></div>
         <div data-day="2"><dt>Dinsdag</dt><dd>19u tot 22u</dd></div>
@@ -449,24 +620,10 @@ dd{margin:0}
       </dl>
       <div class="addr" data-rv><a class="ul" href="https://www.google.com/maps/place/?q=place_id:ChIJfSP4CN4rwUcR2Ld8Tu9rtXc" target="_blank" rel="noopener">Akkerstraat 20, 3900 Pelt</a><a class="ul" href="tel:+32468295906">0468 29 59 06</a><a class="ul" href="https://www.instagram.com/mmzen_relax_be/" target="_blank" rel="noopener">Instagram @mmzen_relax_be</a></div>
     </div>
-    <form class="form" id="f" novalidate data-wa="32468295906" data-intro="Dag Mariana, ik wil graag een afspraak maken.">
-      <h3>Vraag je afspraak aan</h3>
-      <p>Je bericht staat meteen klaar in WhatsApp. Mariana laat je weten wanneer het past.</p>
-      <label class="field"><span>Massage</span><select data-l="Massage" id="fsel"><option value="">Kies een massage</option></select></label>
-      <fieldset class="field" data-l="Liefst op"><legend>Liefst op</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" value="weekavond"><span>Een weekavond</span></label>
-          <label class="chip"><input type="checkbox" value="vrijdag"><span>Vrijdag</span></label>
-          <label class="chip"><input type="checkbox" value="zaterdag"><span>Zaterdag</span></label>
-        </div>
-      </fieldset>
-      <div class="grid2">
-        <label class="field"><span>Naam</span><input type="text" name="naam" autocomplete="name" required data-l="Naam"><em class="err">Vul even je naam in.</em></label>
-        <label class="field"><span>Telefoon</span><input type="tel" name="tel" autocomplete="tel" data-l="Telefoon"></label>
-      </div>
-      <label class="field"><span>Iets wat ik moet weten?</span><textarea name="vraag" data-l="Opmerking" placeholder="Bijvoorbeeld waar je pijn hebt, of een cadeaubon"></textarea></label>
-      <div class="send"><button class="btn btn--wa" type="submit">Verstuur via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><small>of bel 0468 29 59 06</small></div>
-    </form>
+    <div class="pr__side" data-rv>
+      <figure class="pr__pic"><img src="img/praktijk.webp" alt="Mariana masseert het been van een klant, bij het raam van haar praktijk" width="1080" height="1573" loading="lazy"></figure>
+      <div class="pr__q"><h3>Een vraag of een cadeaubon?</h3><p>Stuur me gerust een berichtje. Een cadeaubon kan vanaf € 10.</p><a class="btn btn--wa" href="https://wa.me/32468295906?text=Dag%20Mariana%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">Stuur een berichtje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
   </div>
 </section>
 </main>
@@ -482,7 +639,7 @@ dd{margin:0}
   </div>
 </footer>
 
-<nav class="mbar" aria-label="Snel contact"><a href="tel:+32468295906">Bellen</a><a class="go" href="#reserveren">Reserveer</a></nav>
+<nav class="mbar" aria-label="Snel contact"><a href="tel:+32468295906">Bellen</a><a class="go" href="#massages">Afspraak</a></nav>
 
 <script>
 (function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
@@ -590,35 +747,128 @@ ready(()=>{
 })();
 
 (function(){
+  const bk=document.getElementById('bk');if(!bk)return;
+  const $=s=>bk.querySelector(s),$$=s=>[...bk.querySelectorAll(s)];
+  /* massages, duur en prijzen van mmzen.be */
   const M=[
     {k:'lichaam',n:'Lichaamsmassage',p:'rug',d:'Therapeutische massage om spieren te ontspannen en opgebouwde spanning los te laten.',o:[[90,95,'volledig lichaam'],[60,65,'alleen de achterkant']]},
-    {k:'deep',n:'Deep tissue',p:'rug',d:'Massage van rug, schouders en nek, gericht op minder stress en diepe ontspanning.',o:[[40,45,'rug, schouders en nek']]},
-    {k:'hot',n:'Hotstone',p:'hot',d:'De warmte van de stenen brengt je lichaam in een ontspanning die je met een gewone massage niet zo makkelijk bereikt.',o:[[60,70,'alleen de achterkant'],[40,50,'alleen de rug']]},
+    {k:'deep',n:'Deep tissue',p:'rug',d:'Massage van rug, schouders en nek, voor minder stress en diepe ontspanning.',o:[[40,45,'rug, schouders en nek']]},
+    {k:'hot',n:'Hotstone',p:'hot',d:'De warmte van de stenen brengt je lichaam in een diepe ontspanning.',o:[[60,70,'alleen de achterkant'],[40,50,'alleen de rug']]},
     {k:'stoel',n:'Stoelmassage',p:'stoel',d:'Je blijft volledig gekleed en er komt geen olie aan te pas. Voor rug, nek, schouders, hoofd, armen en handen.',o:[[30,30,'volledig gekleed']]},
     {k:'chinees',n:'Chinese hoofdmassage',p:'chinees',d:'Chinese massage van hoofd, nek en schouders, om gespannen spieren los te maken.',o:[[30,30,'hoofd, nek en schouders']]},
-    {k:'voet',n:'Voetreflexologie',p:'voet',d:'Met de druk van de vingers op de reflexpunten van je voet, voor ontspanning en welzijn. Je begint met een warm voetbad.',o:[[60,65,'met warm voetbad']]},
+    {k:'voet',n:'Voetreflexologie',p:'voet',d:'Druk op de reflexpunten van je voet, voor ontspanning en welzijn. Je begint met een warm voetbad.',o:[[60,65,'met warm voetbad']]},
     {k:'hand',n:'Handreflexologie',p:'hand',d:'Een massage die drukt op de reflexpunten rond je handen.',o:[[30,30,'handen']]},
     {k:'fibro',n:'Fibromassage',p:'rug',d:'Een massagetechniek die vooral fijn kan zijn voor mensen met fibromyalgie.',o:[[60,65,'volledig lichaam'],[40,45,'achter- of voorkant']]},
-    {k:'lymfe',n:'Lymfedrainage',p:'rug',d:'Lymfedrainage met de hand.',o:[[60,65,'manueel']]}
+    {k:'lymfe',n:'Lymfedrainage',p:'rug',d:'Lymfedrainage met de hand.',o:[[60,65,'manueel']]},
+    {k:'kanker',n:'Massage bij kanker',p:'kanker',sp:1,d:'Een aangepaste, zachte massage voor mensen met kanker. Je eerste afspraak is gratis.',o:[[60,30,'eerste afspraak gratis']]}
   ];
-  const $=id=>document.getElementById(id);
-  const m2=$('m2');if(!m2)return;
-  m2.innerHTML=M.map((m,i)=>'<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'"><b>'+m.n+'</b><span>vanaf € '+Math.min(...m.o.map(x=>x[1]))+'</span></button>').join('')+'<a class="btn btn--ghost sp" href="#kanker" style="--fg:var(--ink);justify-content:space-between"><span>Massage bij kanker</span><span>€ 30</span></a>';
-  const sel=$('fsel');M.forEach(m=>m.o.forEach(o=>{const op=document.createElement('option');op.textContent=m.n+', '+o[0]+' min (€ '+o[1]+')';sel.appendChild(op)}));
-  ['Massage bij kanker, 60 min (€ 30, eerste gratis)','Combi massage','Cadeaubon'].forEach(t=>{const op=document.createElement('option');op.textContent=t;sel.appendChild(op)});
-  let cur=0;
-  const wa=()=>{const m=M[cur];const r=$('cdur').querySelector('input:checked');const o=m.o[r?+r.value:0];
-    $('cwa').href='https://wa.me/32468295906?text='+encodeURIComponent('Dag Mariana, ik wil graag een afspraak voor '+m.n.toLowerCase()+', '+o[0]+' minuten (€ '+o[1]+'). Wanneer past het?');
-    $('cn').textContent=m.n+', '+o[0]+' minuten: € '+o[1]+'. Annuleren kan tot 24 uur vooraf.'};
-  const set=i=>{cur=i;const m=M[i];
-    m2.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
-    document.querySelectorAll('#cpic img').forEach(im=>im.classList.toggle('on',im.dataset.p===m.p));
-    $('ct').textContent=m.n;$('cd').textContent=m.d;
-    $('cdur').innerHTML=m.o.map((o,j)=>'<label><input type="radio" name="dur" value="'+j+'"'+(j===0?' checked':'')+'><span><b>€ '+o[1]+'</b><small>'+o[0]+' min · '+o[2]+'</small></span></label>').join('');
-    wa()};
-  m2.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});
-  $('cdur').addEventListener('change',wa);
-  set(0);
+  /* uren van de site: ma tot do 19u tot 22u, vr 9u tot 22u, za 10u tot 17u (in minuten) */
+  const OPEN={1:[1140,1320],2:[1140,1320],3:[1140,1320],4:[1140,1320],5:[540,1320],6:[600,1020]};
+  const DAG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],
+        MAAND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const panes=$$('.bk__pane[data-p]'),stepBtns=$$('.bk__steps button'),next=$('#bkNext'),back=$('#bkBack'),why=$('#bkWhy');
+  const S={date:null,cur:0,max:0};
+  const today=new Date();today.setHours(0,0,0,0);
+  const same=(a,b)=>a&&b&&a.getTime()===b.getTime();
+  const m=()=>M.find(x=>x.k===$('[name=mas]:checked').value);
+  const o=()=>{const r=$('[name=dur]:checked');return m().o[r?+r.value:0]};
+  const uur=()=>{const r=$('[name=uur]:checked');return r?+r.value:null};
+  const hm=v=>Math.floor(v/60)+':'+(v%60<10?'0':'')+v%60;
+  const dLong=d=>DAG[d.getDay()]+' '+d.getDate()+' '+MAAND[d.getMonth()];
+  const prijs=()=>m().k==='kanker'?'€ 30, je eerste afspraak is gratis':'€ '+o()[1];
+  /* starturen: elk uur vanaf de opening, plus het laatste uur waarop je massage nog binnen de uren past */
+  const starts=d=>{const op=OPEN[d.getDay()];if(!op)return[];const last=Math.floor((op[1]-o()[0])/30)*30,r=[];
+    for(let v=op[0];v<=last;v+=60)r.push(v);if(last>=op[0]&&r[r.length-1]!==last)r.push(last);
+    if(same(d,today)){const n=new Date(),nm=n.getHours()*60+n.getMinutes();return r.filter(v=>v>nm)}return r};
+
+  $('#mlist').innerHTML=M.map((x,i)=>'<label class="mrow'+(x.sp?' sp':'')+'"><input type="radio" name="mas" value="'+x.k+'"'+(i===0?' checked':'')+'><span><b>'+x.n+'</b><small>'+(x.sp?'€ 30':'vanaf € '+Math.min(...x.o.map(y=>y[1])))+'</small></span></label>').join('');
+  const drawDur=()=>{const x=m();$('#dur').innerHTML=x.o.map((y,j)=>'<label><input type="radio" name="dur" value="'+j+'"'+(j===0?' checked':'')+'><span><b>'+(x.k==='kanker'?'€ 30':'€ '+y[1])+'</b><small>'+y[0]+' min · '+y[2]+'</small></span></label>').join('')};
+
+  let view=new Date(today.getFullYear(),today.getMonth(),1);const maxV=new Date(today.getFullYear(),today.getMonth()+3,1);
+  const calG=$('#calG');
+  const drawCal=()=>{
+    $('#calM').textContent=MAAND[view.getMonth()]+' '+view.getFullYear();
+    $('#calPrev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);$('#calNext').disabled=view>=maxV;
+    const first=(view.getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    let h='';for(let i=0;i<first;i++)h+='<span></span>';
+    for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);const off=dt<today||!starts(dt).length;
+      h+='<button type="button" data-dd="'+d+'"'+(off?' disabled':'')+(same(dt,today)?' class="today"':'')+' aria-pressed="'+(same(dt,S.date)?'true':'false')+'" aria-label="'+dLong(dt)+(same(dt,today)?', vandaag':'')+(off&&dt>=today?', niet mogelijk':'')+'">'+d+'</button>'}
+    calG.innerHTML=h};
+  calG.addEventListener('click',e=>{const b=e.target.closest('button[data-dd]');if(!b||b.disabled)return;
+    S.date=new Date(view.getFullYear(),view.getMonth(),+b.dataset.dd);
+    calG.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawSlots();upd()});
+  $('#calPrev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
+  $('#calNext').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
+  const uurTxt=()=>{if(S.date)$('#uurDag').textContent='Op '+dLong(S.date)+'. Je massage duurt '+o()[0]+' minuten'+(uur()!==null?', dus tot '+hm(uur()+o()[0]):'')+'.'};
+  const drawSlots=()=>{
+    const box=$('#slots');if(!S.date){box.innerHTML='';return}
+    const keep=uur(),st=starts(S.date);
+    const G=[['Voormiddag',st.filter(v=>v<720)],['Namiddag',st.filter(v=>v>=720&&v<1080)],['Avond',st.filter(v=>v>=1080)]].filter(g=>g[1].length);
+    box.innerHTML=G.map(g=>'<div class="slotg" role="radiogroup" aria-label="'+g[0]+'"><h4>'+g[0]+'</h4><div class="slotr">'+g[1].map(v=>'<label class="pk2"><input type="radio" name="uur" value="'+v+'"'+(v===keep?' checked':'')+'><span>'+hm(v)+'</span></label>').join('')+'</div></div>').join('');
+    uurTxt()};
+
+  const card=()=>{const x=m(),y=o();$('#ct').textContent=x.n;$('#cd').textContent=x.d;$('#cp').textContent='€ '+y[1];$('#cs').textContent=y[0]+' minuten'+(x.k==='kanker'?', eerste keer gratis':'');
+    $$('#cpic img').forEach(im=>im.classList.toggle('on',im.dataset.p===x.p));
+    const L=[];if(S.date)L.push(['Dag',dLong(S.date)]);if(uur()!==null)L.push(['Uur',hm(uur())+' tot '+hm(uur()+y[0])]);
+    $('#clines').innerHTML=L.map(l=>'<li>'+l[0]+' <b>'+l[1]+'</b></li>').join('')};
+  const ok=i=>i===1?!!S.date:i===2?uur()!==null:true;
+  const reden=i=>i===1?'Kies eerst een dag.':i===2?'Kies eerst een uur.':'';
+  const upd=()=>{card();nav()};
+  const nav=()=>{
+    const i=S.cur,ready=ok(i);back.hidden=i===0;
+    next.textContent=i===3?'Bevestig je afspraak':'Verder';
+    next.setAttribute('aria-disabled',ready?'false':'true');why.textContent=ready?'':reden(i);
+    stepBtns.forEach((b,k)=>{let can=true;for(let j=0;j<k;j++)if(!ok(j))can=false;b.disabled=!can;
+      b.classList.toggle('ok',k!==i&&k<=S.max&&ok(k)&&can);
+      if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})};
+  const zin=()=>m().n+', '+o()[0]+' minuten'+(S.date?', op '+dLong(S.date):'')+(uur()!==null?' om '+hm(uur()):'')+'. '+prijs().charAt(0).toUpperCase()+prijs().slice(1)+'.';
+  const show=(i,focus)=>{
+    const dir=i<S.cur?'back':'enter';S.cur=i;S.max=Math.max(S.max,i);
+    panes.forEach((p,k)=>{p.hidden=k!==i;p.classList.remove('enter','back');if(k===i){void p.offsetWidth;p.classList.add(dir)}});
+    if(i===2)drawSlots();
+    if(i===3)$('#bkRecap').innerHTML='<b>Even nakijken</b>'+zin();
+    upd();
+    if(focus){const mm=$('.bk__main'),r=mm.getBoundingClientRect();if(r.top<0)mm.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      const f=panes[i].querySelector('input:checked:not([disabled]),input:not([disabled]),button:not([disabled])');if(f)f.focus({preventScroll:true})}};
+  /* een andere massage of duur kan het gekozen uur of de dag ongeldig maken */
+  const recheck=()=>{if(S.date&&!starts(S.date).length)S.date=null;if(uur()!==null&&!(S.date&&starts(S.date).includes(uur())))$$('[name=uur]').forEach(x=>x.checked=false);drawCal();drawSlots()};
+  bk.addEventListener('change',e=>{
+    if(e.target.name==='mas'){drawDur();recheck()}
+    if(e.target.name==='dur')recheck();
+    if(e.target.name==='uur')uurTxt();
+    upd()});
+  const esc=v=>v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  next.addEventListener('click',()=>{
+    const i=S.cur;
+    if(!ok(i)){why.textContent=reden(i);return}
+    if(i<3){show(i+1,true);return}
+    let bad=null;[$('#bkNaam'),$('#bkGsm'),$('#bkMail')].forEach(x=>{const b=x.type==='email'?!/^\S+@\S+\.\S+$/.test(x.value.trim()):!x.value.trim();x.closest('.field').classList.toggle('bad',b);if(b&&!bad)bad=x});
+    if(bad){bad.focus();return}
+    const opm=$('#bkOpm').value.trim();
+    const ov=[['Massage',m().n+', '+o()[0]+' minuten'],['Dag',dLong(S.date)],['Uur',hm(uur())+' tot '+hm(uur()+o()[0])],['Prijs',prijs()],['Op naam van',$('#bkNaam').value.trim()]];
+    if(opm)ov.push(['Opmerking',opm]);
+    $('#bkOv').innerHTML=ov.map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+    $('#bkMailTxt').textContent='Je krijgt een bevestiging per mail op '+$('#bkMail').value.trim()+'. Kom 5 minuten op voorhand, de praktijk is op de eerste verdieping. Tot dan!';
+    ['.bk__steps','#bkPanes','#bkNav'].forEach(q=>$(q).hidden=true);
+    const d=$('#bkDone');d.hidden=false;d.classList.remove('enter');void d.offsetWidth;d.classList.add('enter');d.focus({preventScroll:true});
+    const mm=$('.bk__main'),r=mm.getBoundingClientRect();if(r.top<0)mm.scrollIntoView({behavior:'smooth',block:'start'})});
+  back.addEventListener('click',()=>{if(S.cur>0)show(S.cur-1,true)});
+  bk.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.disabled)return;show(+g.dataset.go,true)});
+  $$('#bkNaam,#bkGsm,#bkMail').forEach(x=>x.addEventListener('input',()=>x.closest('.field').classList.remove('bad')));
+  const p2=v=>(v<10?'0':'')+v;
+  $('#bkIcs').addEventListener('click',()=>{
+    const d=S.date,s=uur(),e=s+o()[0],ymd=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+    const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MMZen//Afspraak//NL','BEGIN:VEVENT','UID:'+Date.now()+'@mmzen.be','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+      'DTSTART;TZID=Europe/Brussels:'+ymd+'T'+p2(Math.floor(s/60))+p2(s%60)+'00','DTEND;TZID=Europe/Brussels:'+ymd+'T'+p2(Math.floor(e/60))+p2(e%60)+'00',
+      'SUMMARY:MMZen: '+m().n,'LOCATION:Akkerstraat 20\\, 3900 Pelt','DESCRIPTION:Kom 5 minuten op voorhand. De praktijk is op de eerste verdieping.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));l.download='mmzen-afspraak.ics';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},500)});
+  $('#bkNew').addEventListener('click',()=>{
+    S.date=null;S.max=0;$('[name=mas][value=lichaam]').checked=true;drawDur();
+    ['#bkNaam','#bkGsm','#bkMail','#bkOpm'].forEach(q=>$(q).value='');
+    $('#bkDone').hidden=true;['.bk__steps','#bkPanes','#bkNav'].forEach(q=>$(q).hidden=false);drawCal();drawSlots();show(0,true)});
+  /* knop bij massage bij kanker kiest die massage al */
+  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=$('[name=mas][value="'+a.dataset.pick+'"]');if(r){r.checked=true;drawDur();recheck();show(0,false)}}));
+  drawDur();drawCal();show(0,false);
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
@@ -769,8 +1019,8 @@ ready(()=>{
 <h2 id="di-titel" data-in style="--d:1"><span class="di-voor">Dit is slechts een voorbeeld.</span><span class="di-samen">Samen maken we er jullie nieuwe site van.</span></h2>
 <p class="di-lead" data-in style="--d:2">Ik maakte deze demo voor jullie om te tonen wat er kan. Na een kort gesprek maak ik er iets veel persoonlijkers van, helemaal naar jullie wens.</p>
 <div class="di-knoppen" data-in style="--d:3">
-<a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20MMZen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Plan een gesprek van 30 min</a>
-<a class="di-wa" href="https://wa.me/32496251445?text=Hey%20Stijn%2C%20ik%20zag%20de%20demo%20voor%20MMZen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Stuur een WhatsApp</a>
+<a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20MMZen%20massagepraktijk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Plan een gesprek van 30 min</a>
+<a class="di-wa" href="https://wa.me/32496251445?text=Hey%20Stijn%2C%20ik%20zag%20de%20demo%20voor%20MMZen%20massagepraktijk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Stuur een WhatsApp</a>
 </div>
 <p class="di-klein" data-in style="--d:4">Vrijblijvend. Ik kom langs of we bellen.</p>
 </div>
@@ -808,7 +1058,7 @@ ready(()=>{
 
 <div class="di-slot" data-in>
 <div class="di-wie"><img class="di-foto" src="https://digital-impression.be/assets/img/stijn-2.webp" alt="Stijn Vranken" width="60" height="60" loading="lazy" decoding="async"><div><b>Stijn Vranken</b><span class="di-lijn">Digital Impression, <a href="tel:+32496251445">0496 25 14 45</a></span></div></div>
-<div class="di-knoppen"><a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20MMZen" target="_blank" rel="noopener">Plan een gesprek</a></div>
+<div class="di-knoppen"><a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20MMZen%20massagepraktijk" target="_blank" rel="noopener">Plan een gesprek</a></div>
 </div>
 
 </div>
