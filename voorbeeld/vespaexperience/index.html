@@ -194,38 +194,39 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.02}
 @media (max-width:1040px){.menu a.ul{display:none}}
 @media (max-width:420px){.menu .btn{padding:0 14px;font-size:14px;min-height:42px}.brand b{font-size:16px}}
 
-/* hero: Vespa aan het graanveld */
-.hero{position:relative;height:100vh;height:100svh;min-height:640px;background:var(--petrol);color:#fff;overflow:hidden}
-.hero__pic{position:absolute;inset:0;margin:0}
-.hero__pic img{width:100%;height:100%;object-fit:cover;object-position:60% 62%}
-.js .hero__pic img{transform:scale(1.1);transition:transform 2.8s var(--ease)}
-.js .hero.in .hero__pic img{transform:none}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,40,44,.9) 0,rgba(9,40,44,.72) 32%,rgba(9,40,44,.12) 58%,rgba(9,40,44,0) 72%),linear-gradient(180deg,rgba(9,40,44,.55),rgba(9,40,44,0) 170px)}
-.hero__in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav,88px)}
-.hero .lbl{color:var(--mint)}
-.hero h1{font-size:clamp(40px,4.7vw,78px);line-height:1;margin-top:24px}
+/* hero: licht, de Vespa aan het graanveld in een groot kader met een mintvlak erachter */
+.top{color:var(--ink)}
+.top.is-scrolled{color:#fff}
+.hero{position:relative;background:var(--cream);color:var(--ink);min-height:min(100vh,920px);min-height:min(100svh,920px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;right:0;width:38%;bottom:22%;background:var(--mint);border-radius:0 0 0 48px;transform-origin:100% 0;transform:scaleY(.0001);transition:transform 1.3s var(--ease) .1s}
+.hero.in::before,html:not(.js) .hero::before{transform:none}
+.hero__in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,90px);align-items:center;width:100%;padding-top:calc(var(--nav,88px) + 10px);padding-bottom:48px}
+.hero .lbl{color:var(--poppy)}
+.hero h1{font-size:clamp(34px,3.9vw,64px);line-height:1.02;margin-top:24px}
 .hero h1 .ln>span{white-space:nowrap}
-.hero h1 em{font-style:normal;color:var(--mint)}
-.hero p.sub{font-size:clamp(17.5px,1.3vw,19.5px);line-height:1.58;color:rgba(255,255,255,.88);max-width:27em;margin-top:26px}
-.hero__price{display:flex;gap:24px;margin-top:22px;font-weight:700}
-.hero__price span{display:flex;flex-direction:column;font-size:14px;color:rgba(255,255,255,.7);font-weight:600}
-.hero__price b{font:700 24px/1.1 var(--display);color:#fff}
-.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn--ghost{--fg:#fff;border-color:rgba(255,255,255,.45)}
+.hero p.sub{font-size:clamp(17px,1.3vw,19px);line-height:1.6;color:var(--ink2);max-width:27em;margin-top:24px}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn--ghost{--fg:var(--ink);border-color:rgba(13,42,45,.28)}
 .gl{display:inline-flex;align-items:center;gap:12px;margin-top:30px;text-decoration:none;font-size:14px}
 .gl .g{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .gl svg{width:20px;height:20px}
 .gl b{font-weight:700;font-size:17px}
 .gl .st{color:#f0b43c;letter-spacing:.05em;margin-left:5px}
 .gl small{display:block;font-size:13px;opacity:.75}
-@media (max-width:1200px) and (min-width:861px){.hero::after{background:linear-gradient(90deg,rgba(9,40,44,.92) 0,rgba(9,40,44,.8) 44%,rgba(9,40,44,.15) 72%,rgba(9,40,44,0) 86%),linear-gradient(180deg,rgba(9,40,44,.55),rgba(9,40,44,0) 170px)}}
+.gl .g{box-shadow:0 4px 14px rgba(13,42,45,.12)}
+.hero__art{position:relative;padding-bottom:10%}
+.hero__main{border-radius:28px;overflow:hidden;aspect-ratio:4/3.5;max-height:calc(100svh - 210px);width:100%;background:var(--mint2)}
+.hero__main img{width:100%;height:100%;object-fit:cover;object-position:46% 60%;transform:scale(1.1);transition:transform 2.6s var(--ease)}
+.hero.in .hero__main img,html:not(.js) .hero__main img{transform:none}
+.hero__sec{position:absolute;left:-8%;bottom:0;width:34%;aspect-ratio:1;border-radius:22px;overflow:hidden;border:8px solid var(--cream);background:var(--mint2)}
+.hero__sec img{width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero::after{display:none}
-  .hero__in{order:1;padding-top:calc(var(--nav,88px) + 26px);padding-bottom:34px}
-  .hero h1{font-size:clamp(25px,7.4vw,44px)}
-  .hero__pic img{object-position:60% 85%}
-  .hero__pic{order:2;position:relative;inset:auto;aspect-ratio:4/3.3;margin:0 var(--pad) 34px;border-radius:20px;overflow:hidden}
+  .hero{min-height:0;display:block}
+  .hero::before{width:100%;top:auto;bottom:0;height:30%;border-radius:40px 40px 0 0;transform-origin:50% 100%}
+  .hero__in{grid-template-columns:1fr;padding-top:calc(var(--nav,88px) + 22px);padding-bottom:34px;gap:30px}
+  .hero h1{font-size:clamp(26px,7.6vw,44px);margin-top:18px}
+  .hero__main{aspect-ratio:4/3.3;max-height:none;border-radius:20px}
+  .hero__sec{left:auto;right:14px;width:36%;border-width:6px;border-radius:16px}
 }
 
 /* de vloot */
@@ -347,6 +348,186 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.02}
 .foot a{color:#fff}
 .foot small{display:block;margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.65}
 @media (max-width:860px){.foot__top{grid-template-columns:1fr}}
+/* bk: eigen afsprakenmodule (kleuren via --bk-*) */
+.bk-app{--bk-acc:var(--btn-bg);--bk-acc-ink:var(--btn-fg);--bk-card:#fff;--bk-bg:#fffdf9;--bk-line:rgba(0,0,0,.12);--bk-mute:rgba(0,0,0,.55);--bk-sum:#222;--bk-sum-ink:#fff;--bk-sum-mute:rgba(255,255,255,.6);--bk-hi:var(--bk-acc);--bk-r:14px;--bk-dot:var(--bk-acc);
+  background:var(--bk-bg);color:var(--ink);border-radius:var(--bk-r);box-shadow:0 60px 110px -70px rgba(0,0,0,.45),0 0 0 1px var(--bk-line);overflow:hidden;text-align:left}
+.bk-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--bk-line)}
+.bk-steps button{display:flex;align-items:center;gap:12px;min-height:64px;padding:0 clamp(14px,2vw,28px);font:600 15px/1.2 var(--text);color:var(--bk-mute);text-align:left;position:relative;transition:color .3s}
+.bk-steps button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--bk-hi);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.bk-steps i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--text);font-style:normal;border:1.5px solid var(--bk-line);transition:background-color .3s,border-color .3s,color .3s}
+.bk-steps button[aria-current=step]{color:var(--ink)}
+.bk-steps button[aria-current=step]::after{transform:none}
+.bk-steps button[aria-current=step] i{border-color:var(--bk-hi);color:var(--bk-hi)}
+.bk-steps button.done i{background:var(--bk-hi);border-color:var(--bk-hi);color:var(--bk-acc-ink)}
+.bk-steps button:disabled{cursor:default;opacity:.6}
+.bk-body{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+.bk-main{padding:clamp(22px,3.4vw,48px);min-height:560px;position:relative;min-width:0}
+.bk-pane{display:none}
+.bk-pane.on{display:block;animation:bkin .28s cubic-bezier(.22,1,.36,1)}
+.bk-pane.back{animation-name:bkinb}
+@keyframes bkin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes bkinb{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.bk-pane h3{font-size:clamp(24px,2.3vw,34px);line-height:1.1;outline:none}
+.bk-sub{margin-top:8px;color:var(--bk-mute);font-size:16px;max-width:36em}
+.bk-group{margin-top:26px}
+.bk-group>b{display:block;font:700 12.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--bk-mute);margin-bottom:10px}
+.bk-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-svc{position:relative;display:flex;flex-direction:column;gap:4px;min-height:76px;padding:15px 46px 15px 18px;border-radius:12px;border:1.5px solid var(--bk-line);background:var(--bk-card);cursor:pointer;transition:border-color .25s,box-shadow .25s,background-color .25s,transform .2s cubic-bezier(.22,1,.36,1)}
+.bk-svc input{position:absolute;opacity:0;pointer-events:none}
+.bk-svc strong{font:600 17px/1.25 var(--text)}
+.bk-svc small{font-size:14px;color:var(--bk-mute);line-height:1.4}
+.bk-svc .bk-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:4px;font-size:14px;font-weight:600}
+.bk-svc .bk-meta span:first-child{color:var(--bk-mute);font-weight:500}
+.bk-svc::after{content:"";position:absolute;top:16px;right:16px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--bk-line);background:var(--bk-card);transition:background-color .2s,border-color .2s}
+@media (hover:hover){.bk-svc:hover{border-color:color-mix(in srgb,var(--bk-hi) 55%,transparent)}}
+.bk-svc:active{transform:scale(.99)}
+.bk-svc:has(input:checked){border-color:var(--bk-hi);box-shadow:0 0 0 1.5px var(--bk-hi)}
+.bk-svc:has(input:checked)::after{background:var(--bk-hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--bk-hi)}
+.bk-svc:has(input:focus-visible){outline:2px solid var(--bk-hi);outline-offset:3px}
+.bk-svc.pic{padding:0;flex-direction:row;gap:0;overflow:hidden}
+.bk-svc.pic figure{flex:none;width:108px;min-height:120px}
+.bk-svc.pic img{width:100%;height:100%;object-fit:cover}
+.bk-svc.pic>div{display:flex;flex-direction:column;gap:4px;padding:15px 46px 15px 18px;flex:1}
+.bk-cal{margin-top:24px;max-width:480px}
+.bk-cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bk-cal-top b{font:600 20px/1 var(--display);text-transform:capitalize}
+.bk-cal-top div{display:flex;gap:6px}
+.bk-cal-top button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--bk-line);display:grid;place-items:center;transition:background-color .25s,color .25s,border-color .25s}
+.bk-cal-top svg{width:18px;height:18px}
+@media (hover:hover){.bk-cal-top button:not(:disabled):hover{background:var(--bk-hi);color:var(--bk-acc-ink);border-color:var(--bk-hi)}}
+.bk-cal-top button:disabled{opacity:.3;cursor:default}
+.bk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.bk-grid .wd{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--bk-mute);text-align:center;padding:6px 0}
+.bk-grid button{height:48px;border-radius:10px;font:600 16px/1 var(--text);position:relative;transition:background-color .2s,color .2s,transform .2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.bk-grid button:not(:disabled):not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--bk-hi) 12%,transparent)}}
+.bk-grid button:active:not(:disabled){transform:scale(.94)}
+.bk-grid button:disabled{color:color-mix(in srgb,var(--ink) 26%,transparent);font-weight:400;cursor:default}
+.bk-grid button.closed{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+.bk-grid button.today::after{content:"";position:absolute;left:50%;bottom:7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--bk-dot)}
+.bk-grid button[aria-pressed=true]{background:var(--bk-hi);color:var(--bk-acc-ink)}
+.bk-grid button[aria-pressed=true]::after{background:currentColor}
+.bk-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px;color:var(--bk-mute)}
+.bk-slots{margin-top:22px;display:grid;gap:22px}
+.bk-slots>div>b{display:block;font:700 12.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--bk-mute);margin-bottom:10px}
+.bk-slots ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.bk-slots button{width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--bk-line);background:var(--bk-card);font:600 16px/1 var(--text);font-variant-numeric:tabular-nums;transition:background-color .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.bk-slots button:hover{border-color:var(--bk-hi)}}
+.bk-slots button:active{transform:scale(.96)}
+.bk-slots button[aria-pressed=true]{background:var(--bk-hi);border-color:var(--bk-hi);color:var(--bk-acc-ink)}
+.bk-moments{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;max-width:520px}
+.bk-moments button{min-height:88px;border-radius:12px;border:1.5px solid var(--bk-line);background:var(--bk-card);text-align:left;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:border-color .25s,box-shadow .25s}
+.bk-moments b{font:600 20px/1.1 var(--display)}
+.bk-moments span{font-size:14px;color:var(--bk-mute)}
+.bk-moments button[aria-pressed=true]{border-color:var(--bk-hi);box-shadow:0 0 0 1.5px var(--bk-hi)}
+.bk-note{margin-top:18px;font-size:14.5px;color:var(--bk-mute);max-width:36em}
+.bk-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;max-width:640px}
+.bk-form .full{grid-column:1/-1}
+.bk-form label{display:block;margin-top:20px}
+.bk-form label>span{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bk-mute);margin-bottom:8px}
+.bk-form input,.bk-form textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bk-card);border:1.5px solid var(--bk-line);border-radius:12px;padding:14px 16px;transition:border-color .25s,box-shadow .25s}
+.bk-form textarea{min-height:96px;resize:vertical}
+.bk-form input:focus,.bk-form textarea:focus{outline:none;border-color:var(--bk-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--bk-hi) 16%,transparent)}
+.bk-form em{display:none;font-style:normal;font-size:14px;margin-top:6px;color:#b3261e}
+.bk-form .bad em{display:block}
+.bk-form .bad input{border-color:#b3261e}
+.bk-nav{display:flex;align-items:center;gap:14px;margin-top:32px;flex-wrap:wrap}
+.bk-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:var(--r-btn,999px);background:var(--bk-acc);color:var(--bk-acc-ink);font:700 16px/1 var(--text);border:0;cursor:pointer;transition:filter .3s,transform .2s cubic-bezier(.22,1,.36,1),opacity .3s}
+.bk-go svg{width:18px;height:18px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.bk-go:not([aria-disabled=true]):hover{filter:brightness(1.08)}.bk-go:not([aria-disabled=true]):hover svg{transform:translateX(4px)}}
+.bk-go:active{transform:scale(.97)}
+.bk-go[aria-disabled=true]{opacity:.42;cursor:not-allowed}
+.bk-go.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--bk-line)}
+.bk-why{font-size:14px;color:var(--bk-mute)}
+.bk-back{min-height:48px;padding:0 6px;font-weight:600;font-size:15px;color:var(--bk-mute);display:inline-flex;align-items:center;gap:8px}
+.bk-back svg{width:16px;height:16px}
+@media (hover:hover){.bk-back:hover{color:var(--ink)}}
+.bk-sum{background:var(--bk-sum);color:var(--bk-sum-ink);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column}
+.bk-sum h4{font:700 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--bk-sum-acc,var(--bk-sum-mute))}
+.bk-sum dl{margin:20px 0 0}
+.bk-sum dl div{padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--bk-sum-ink) 14%,transparent)}
+.bk-sum dt{font-size:12.5px;letter-spacing:.06em;color:var(--bk-sum-mute)}
+.bk-sum dd{margin:5px 0 0;font:600 17px/1.3 var(--text)}
+.bk-sum dd.empty{font-weight:400;font-size:15px;color:var(--bk-sum-mute)}
+.bk-sum-pic{margin-top:auto;padding-top:24px}
+.bk-sum-pic figure{border-radius:10px;overflow:hidden;aspect-ratio:16/10}
+.bk-sum-pic img{width:100%;height:100%;object-fit:cover}
+.bk-sum-pic p{font-size:14px;color:var(--bk-sum-mute);margin-top:12px}
+.bk-ok{max-width:580px}
+.bk-ok-i{width:60px;height:60px;border-radius:50%;background:var(--bk-hi);color:var(--bk-acc-ink);display:grid;place-items:center;animation:bkpop .5s cubic-bezier(.22,1,.36,1)}
+@keyframes bkpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.bk-ok-i svg{width:28px;height:28px}
+.bk-ok h3{margin-top:22px}
+.bk-ok dl{margin:24px 0 0;border-top:1px solid var(--bk-line)}
+.bk-ok dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--bk-line);font-size:16px}
+.bk-ok dt{color:var(--bk-mute);font-size:14px;padding-top:2px}
+.bk-ok dd{margin:0;font-weight:600}
+.bk-demo{margin-top:22px;font-size:13px;color:var(--bk-mute);opacity:.85}
+@media (max-width:1000px){.bk-body{grid-template-columns:1fr}.bk-sum{order:-1;padding:16px 22px}.bk-sum h4{display:none}.bk-sum dl{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0}.bk-sum dl div{border:0;padding:4px 0}.bk-sum dd{font-size:15px}.bk-sum-pic{display:none}.bk-main{min-height:0}.bk-sum dl div:has(dd.empty){display:none}.bk-sum:not(:has(dd:not(.empty))){display:none}}
+@media (max-width:700px){.bk-list{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .bk-steps button{flex-direction:column;justify-content:center;gap:6px;padding:10px 4px;font-size:12px;text-align:center;min-height:70px}
+  .bk-form{grid-template-columns:1fr}
+  .bk-grid button{height:44px;font-size:15px}
+  .bk-ok dl div{grid-template-columns:96px 1fr}
+  .bk-nav .bk-go{flex:1 1 100%}
+  .bk-svc.pic figure{width:92px}
+}
+@media (prefers-reduced-motion:reduce){.bk-pane.on,.bk-ok-i{animation:none}}
+.bk-pane[data-p="0"] .bk-nav{position:sticky;bottom:0;z-index:3;background:linear-gradient(to top,var(--bk-bg) 78%,color-mix(in srgb,var(--bk-bg) 0%,transparent));margin:18px calc(-1*clamp(22px,3.4vw,48px)) 0;padding:22px clamp(22px,3.4vw,48px) 18px}
+@media (max-width:860px){.bk-pane[data-p="0"] .bk-nav{bottom:72px}.bk-svc{min-height:0;padding:13px 44px 13px 16px}.bk-group{margin-top:20px}}
+/* of: offerte-keuzehulp (gebruikt bk.css) */
+.of-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.of-card{position:relative;display:flex;flex-direction:column;border-radius:12px;border:1.5px solid var(--bk-line);background:var(--bk-card);overflow:hidden;cursor:pointer;text-align:left;transition:border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.22,1,.36,1)}
+.of-card figure{aspect-ratio:4/3;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.of-card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.of-card span{display:block;overflow-wrap:break-word;padding:14px 16px 15px 16px;font:600 16.5px/1.25 var(--text)}
+.of-card small{display:block;font-weight:400;font-size:13.5px;color:var(--bk-mute);margin-top:3px}
+.of-card::after{content:"";position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);background:rgba(0,0,0,.18);transition:background-color .2s,border-color .2s}
+.of-card.np::after{top:50%;margin-top:-12px;border-color:var(--bk-line);background:var(--bk-card)}
+@media (hover:hover){.of-card:hover{border-color:color-mix(in srgb,var(--bk-hi) 55%,transparent)}.of-card:hover img{transform:scale(1.04)}}
+.of-card:active{transform:scale(.985)}
+.of-card[aria-pressed=true]{border-color:var(--bk-hi);box-shadow:0 0 0 1.5px var(--bk-hi)}
+.of-card[aria-pressed=true]::after{background:var(--bk-hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--bk-hi)}
+.of-cards.small{grid-template-columns:repeat(4,minmax(0,1fr))}
+.of-cards.small .of-card span{padding:16px 44px 16px 16px;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+.of-q{margin-top:30px}
+.of-q:first-of-type{margin-top:0}
+.of-q>b{display:block;font:600 clamp(19px,1.6vw,22px)/1.2 var(--display);margin-bottom:2px}
+.of-in{display:block;margin-top:16px;max-width:360px}
+.of-in input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bk-card);border:1.5px solid var(--bk-line);border-radius:12px;padding:14px 16px;transition:border-color .25s,box-shadow .25s}
+.of-in input:focus{outline:none;border-color:var(--bk-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--bk-hi) 16%,transparent)}
+.of-in small{display:block;margin-top:8px;font-size:14px;color:var(--bk-mute)}
+@media (max-width:860px){.of-cards,.of-cards.small{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.of-card span{padding:12px 12px 13px 13px;font-size:15px}.of-card.np span{padding-right:40px}.of-card::after{width:22px;height:22px;top:10px;right:10px}}
+
+.top:not(.is-scrolled) .brand small{color:var(--poppy)}
+/* reserveren */
+.pr .pr__grid{align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.pr .tbl{margin-top:0}
+.bk-app{--bk-acc:var(--poppy);--bk-acc-ink:#fff;--bk-hi:var(--petrol);--bk-dot:var(--poppy);--bk-bg:var(--cream);--bk-card:#fff;--bk-line:rgba(13,42,45,.14);--bk-mute:#4c5e5f;--bk-sum:var(--mint2);--bk-sum-ink:var(--ink);--bk-sum-mute:#4c5e5f;--bk-sum-acc:var(--poppy);--bk-r:26px;color:var(--ink)}
+.bk-app .bk-go:not(.ghost){background:var(--poppy)}
+.bk-app .bk-steps i,.bk-app .bk-pane h3{font-family:var(--display)}
+.bk-app .bk-pane h3{font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em}
+.vx-dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px 40px;align-items:start}
+.vx-dt .bk-moments{grid-template-columns:1fr;margin-top:10px;max-width:none}
+.vx-k{display:block;font:700 12.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--bk-mute);margin-top:30px}
+.vx-dt .vx-k{margin-top:24px}
+.bk-grid button.we:not(:disabled):not([aria-pressed=true]){color:var(--poppy)}
+.vx-cnt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--bk-line);max-width:560px}
+.vx-cnt b{font-size:17px}.vx-cnt small{display:block;font-size:14px;color:var(--bk-mute);margin-top:2px}
+.sh-qty{display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid var(--bk-line);background:#fff;flex:none}
+.sh-qty button{width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;display:grid;place-items:center;transition:background-color .2s}
+@media (hover:hover){.sh-qty button:hover{background:var(--mint2)}}
+.sh-qty output{min-width:28px;text-align:center;font:700 16px/1 var(--text)}
+.vx-box{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vx-box button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--bk-line);background:#fff;font:600 15px/1 var(--text);transition:background-color .25s,border-color .25s,color .25s}
+.vx-box button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.vx-box button:disabled{opacity:.4;cursor:not-allowed}
+.vx-tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px;padding-top:16px;border-top:2px solid var(--ink)}
+.vx-tot span{font-size:14px;color:var(--bk-mute)}
+.vx-tot b{font:700 30px/1 var(--display);letter-spacing:-.03em}
+@media (max-width:1000px){.vx-tot{margin:0 0 0 auto;padding:0;border:0}.vx-tot b{font-size:22px}.bk-sum:not(:has(dd:not(.empty))) .vx-tot{display:none}}
+@media (max-width:760px){.vx-dt{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,7 +539,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.02}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Vespa Experience, naar boven"><b>Vespa Experience</b><small>Haspengouw</small></a>
     <nav class="menu" aria-label="Hoofdmenu">
-      <a class="ul" href="#vloot">Vespa's</a><a class="ul" href="#prijzen">Prijzen</a><a class="ul" href="#picknick">Picknick</a><a class="ul" href="#oldtimers">Oldtimers</a>
+      <a class="ul" href="#vloot">Vespa's</a><a class="ul" href="#reserveren">Prijzen</a><a class="ul" href="#picknick">Picknick</a><a class="ul" href="#oldtimers">Oldtimers</a>
       <a class="btn" href="#reserveren">Reserveer</a>
     </nav>
   </div>
@@ -366,15 +547,19 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.02}
 
 <main id="main">
 <section class="hero" id="top">
-  <figure class="hero__pic"><img src="img/veld.webp" alt="Een grijze Vespa met topkoffer aan een gemaaid graanveld met strobalen in de avondzon" width="1920" height="1440" fetchpriority="high"></figure>
   <div class="wrap hero__in">
-    <span class="lbl" data-in style="--d:0">Vespaverhuur in Heers</span>
-    <h1><span class="ln"><span>Haspengouw</span></span><span class="ln"><span>op een <em>Vespa.</em></span></span></h1>
-    <div data-in style="--d:3">
-      <p class="sub">Bloesems in de lente, graanvelden in de zomer, kleur in de herfst. Je krijgt een volgetankte Vespa, helmen en een gps vol mooie routes mee.</p>
-      <div class="hero__price"><span>4 uur rijden<b>v.a. € 55</b></span><span>8 uur rijden<b>v.a. € 70</b></span></div>
-      <div class="hero__btns"><a class="btn" href="#reserveren">Reserveer je rit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#prijzen">Bereken je prijs</a></div>
-      <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJb30oELcdwUcRfNTl5oiDKCk" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>135 reviews op Google</small></span></a>
+    <div>
+      <span class="lbl" data-in style="--d:0">Vespaverhuur in Heers</span>
+      <h1><span class="ln"><span>Vespa's huren</span></span><span class="ln"><span>in Haspengouw</span></span></h1>
+      <div data-in style="--d:3">
+        <p class="sub">Een volgetankte Vespa, helmen en een gps vol routes langs bloesems, boomgaarden en graanvelden.</p>
+        <div class="hero__btns"><a class="btn" href="#reserveren">Reserveer je rit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#vloot">Bekijk de Vespa's</a></div>
+        <a class="gl" href="https://www.google.com/maps/place/?q=place_id:ChIJb30oELcdwUcRfNTl5oiDKCk" target="_blank" rel="noopener"><span class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span><b>5,0</b><span class="st" aria-hidden="true">★★★★★</span><small>135 reviews op Google</small></span></a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <figure class="hero__main"><img src="img/veld.webp" alt="Een Vespa met topkoffer aan een gemaaid graanveld met strobalen in de avondzon" width="1920" height="1440" fetchpriority="high"></figure>
+      <figure class="hero__sec" data-in style="--d:5"><img src="img/wit.webp" alt="Een witte Vespa met bruin zadel op een betonweg tussen de fruitbomen" width="1000" height="1042"></figure>
     </div>
   </div>
 </section>
@@ -398,32 +583,23 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.02}
   </div>
 </section>
 
-<section class="sec pr dk" id="prijzen">
-  <div class="wrap pr__grid">
-    <div>
-      <span class="lbl" data-rv>Prijzen</span>
-      <h2 class="h2"><span class="ln"><span>Wat kost</span></span><span class="ln"><span>jouw rit?</span></span></h2>
-      <div class="tbl" data-rv>
+<section class="sec pr dk" id="reserveren">
+  <div class="wrap">
+    <div class="pr__grid">
+      <div>
+        <span class="lbl" data-rv>Prijzen en reserveren</span>
+        <h2 class="h2"><span class="ln"><span>Reserveer</span></span><span class="ln"><span>je rit.</span></span></h2>
+        <p class="lead" data-rv>Kies je rit, een dag en met hoeveel je komt. Je ziet meteen wat het kost, alles incl. btw.</p>
+      </div>
+      <div><div class="tbl" data-rv>
         <div><span>Per Vespa</span><span>Ma tot vr</span><span>Weekend</span></div>
         <div><span><b>4 uur</b><small>10 tot 14 of 15 tot 19 uur</small></span><span>€ 55</span><span>€ 65</span></div>
         <div><span><b>8 uur</b><small>10 tot 18 uur</small></span><span>€ 70</span><span>€ 80</span></div>
         <div><span><b>Zonsondergang</b><small>17 tot 21 of 18 tot 22 uur, juni tot augustus</small></span><span>€ 60</span><span>€ 70</span></div>
       </div>
-      <p class="pr__note" data-rv>Prijzen incl. btw. Weekend geldt ook op feestdagen. Vertrekuren zijn bespreekbaar. Kinderen van 3 tot 8 jaar rijden mee op een kinderzitje: reserveer dat tijdig.</p>
-    </div>
-    <div class="calc" data-rv aria-live="polite">
-      <h3>Reken je rit uit</h3>
-      <div class="cgrp"><span>Wanneer</span><div class="seg" id="sd"><button type="button" aria-pressed="true" data-v="w">Ma tot vr</button><button type="button" aria-pressed="false" data-v="z">Weekend of feestdag</button></div></div>
-      <div class="cgrp"><span>Hoe lang</span><div class="seg" id="sf"><button type="button" aria-pressed="true" data-v="4">4 uur</button><button type="button" aria-pressed="false" data-v="8">8 uur</button><button type="button" aria-pressed="false" data-v="s">Zonsondergang</button></div></div>
-      <div class="cgrp">
-        <div class="cnt"><div><b>Vespa's</b><small>Eén bestuurder per Vespa</small></div><div class="step"><button type="button" data-c="v" data-d="-1" aria-label="Eén Vespa minder">&minus;</button><output id="ov">2</output><button type="button" data-c="v" data-d="1" aria-label="Eén Vespa meer">+</button></div></div>
-        <div class="cnt"><div><b>Passagiers achterop</b><small>€ 10 per passagier</small></div><div class="step"><button type="button" data-c="p" data-d="-1" aria-label="Eén passagier minder">&minus;</button><output id="op">0</output><button type="button" data-c="p" data-d="1" aria-label="Eén passagier meer">+</button></div></div>
-        <div class="cnt"><div><b>Topkoffers</b><small>€ 5 per stuk</small></div><div class="step"><button type="button" data-c="k" data-d="-1" aria-label="Eén topkoffer minder">&minus;</button><output id="ok">0</output><button type="button" data-c="k" data-d="1" aria-label="Eén topkoffer meer">+</button></div></div>
       </div>
-      <div class="cgrp"><span>Picknickbox voor iedereen</span><div class="seg" id="sb"><button type="button" aria-pressed="true" data-v="0">Geen</button><button type="button" aria-pressed="false" data-v="15">Basic</button><button type="button" aria-pressed="false" data-v="18">Explorer</button><button type="button" aria-pressed="false" data-v="22">Vespa</button></div></div>
-      <div class="tot"><span id="tnote">Waarborg apart: € 250 cash</span><b id="tt">€ 110</b></div>
-      <a class="btn" href="#reserveren" id="tbtn">Vraag deze rit aan</a>
     </div>
+    <div class="bk-app" id="bk" data-rv></div>
   </div>
 </section>
 
@@ -463,10 +639,10 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.02}
   </div>
 </section>
 
-<section class="sec rs dk" id="reserveren">
+<section class="sec rs dk" id="groepen">
   <div class="wrap rs__grid">
     <div>
-      <span class="lbl" data-rv>Groepen en reserveren</span>
+      <span class="lbl" data-rv>Groepen</span>
       <h2 class="h2"><span class="ln"><span>Met z'n allen</span></span><span class="ln"><span>de baan op.</span></span></h2>
       <p class="lead" data-rv>Een teambuilding of vrijgezellenfeest? We stippelen de route uit, met de beste stopjes voor een drankje of een hapje. Een cadeaubon voor een Vespa- of oldtimerrit kan ook.</p>
       <figure class="rs__pic" data-clip><img src="img/vloot.webp" alt="De hele vloot Vespa's in alle kleuren netjes op een rij op de oprit" width="1600" height="1200" loading="lazy"></figure>
@@ -476,22 +652,18 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.02}
       </div>
       <div class="info" data-rv><a class="ul" href="tel:+32496501637" style="justify-self:start">0496 50 16 37</a><a class="ul" href="mailto:info@vespa-experience.be" style="justify-self:start">info@vespa-experience.be</a><span>Himpedelstraat 26, 3870 Opheers (Heers). Elke dag, op afspraak.</span></div>
     </div>
-    <form class="form" id="f" novalidate data-wa="32496501637" data-intro="Dag, ik wil graag een rit reserveren via de website." data-rv>
-      <h3>Vraag je rit aan</h3>
-      <p>Je aanvraag staat meteen klaar in WhatsApp. Last minute in het drukke seizoen? Bel dan even.</p>
-      <label class="field"><span>Je naam</span><input type="text" name="naam" autocomplete="name" required data-l="Naam"><em class="err">Vul je naam even in.</em></label>
-      <fieldset class="field" data-l="Wat"><legend>Ik wil huren</legend><div class="chips">
-        <label class="chip"><input type="radio" name="wat" value="Vespa's" checked><span>Vespa's</span></label>
-        <label class="chip"><input type="radio" name="wat" value="de Volvo Amazon"><span>Volvo Amazon</span></label>
-        <label class="chip"><input type="radio" name="wat" value="het T2-busje"><span>T2-busje</span></label>
+    <form class="form" id="f" novalidate data-wa="32496501637" data-intro="Dag, ik heb een vraag via de website." data-rv>
+      <h3>Een groep of een vraag?</h3>
+      <p>Vertel kort wat je zoekt, dan stippelen we het samen uit. Je bericht staat klaar in WhatsApp.</p>
+      <fieldset class="field" data-l="Over"><legend>Waarover</legend><div class="chips">
+        <label class="chip"><input type="radio" name="wat" value="een teambuilding" checked><span>Teambuilding</span></label>
+        <label class="chip"><input type="radio" name="wat" value="een vrijgezellenfeest"><span>Vrijgezellen</span></label>
         <label class="chip"><input type="radio" name="wat" value="een cadeaubon"><span>Cadeaubon</span></label>
+        <label class="chip"><input type="radio" name="wat" value="iets anders"><span>Iets anders</span></label>
       </div></fieldset>
-      <div class="grid2">
-        <label class="field"><span>Datum</span><input type="text" name="datum" placeholder="Bijvoorbeeld: zaterdag 14 juni" data-l="Datum"></label>
-        <label class="field"><span>Met hoeveel</span><input type="number" name="pers" min="1" max="40" inputmode="numeric" data-l="Personen"></label>
-      </div>
-      <label class="field"><span>Nog iets</span><textarea name="vraag" rows="3" id="fq" placeholder="Picknickbox, kinderzitje, topkoffer, een groep" data-l="Opmerking"></textarea></label>
-      <button class="btn" type="submit">Verstuur via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <label class="field"><span>Je naam</span><input type="text" name="naam" autocomplete="name" required data-l="Naam"><em class="err">Vul je naam even in.</em></label>
+      <label class="field"><span>Je vraag</span><textarea name="vraag" rows="3" placeholder="Bijvoorbeeld: met 12 collega's in mei, met een stop bij Hoeve de Heusch" data-l="Vraag"></textarea></label>
+      <button class="btn" type="submit">Stuur je vraag via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <small class="fine">Of bel <a class="ul" href="tel:+32496501637">0496 50 16 37</a></small>
     </form>
   </div>
@@ -616,23 +788,100 @@ ready(()=>{
 });
 })();
 
+/* reserveren: eigen systeem voor Vespa's en oldtimers */
 (function(){
-  const st={d:'w',f:'4',v:2,p:0,k:0,b:0};
-  const P={w:{'4':55,'8':70,s:60},z:{'4':65,'8':80,s:70}};
-  const lbl={'4':'4 uur','8':'8 uur',s:'zonsondergangrit'};
-  const eur=v=>'€ '+(Math.round(v*100)/100).toString().replace('.',',');
-  const calc=()=>{st.p=Math.min(st.p,st.v);st.k=Math.min(st.k,st.v);
-    ['v','p','k'].forEach(c=>document.getElementById('o'+c).textContent=st[c]);
-    const t=st.v*P[st.d][st.f]+st.p*10+st.k*5+(st.v+st.p)*st.b;
-    document.getElementById('tt').textContent=eur(t);
-    document.getElementById('tnote').textContent='Waarborg apart: € '+(st.v>=5?500:250)+' cash';
-    const q=document.getElementById('fq');
-    if(q&&st.used&&!q.dataset.touched)q.value=st.v+' Vespa'+(st.v>1?"'s":'')+', '+lbl[st.f]+(st.d==='z'?' in het weekend':' op een weekdag')+(st.p?', '+st.p+' passagier'+(st.p>1?'s':''):'')+(st.k?', '+st.k+' topkoffer'+(st.k>1?'s':''):'')+(st.b?', picknickbox voor iedereen':'')+'. Richtprijs '+eur(t)+'.'};
-  const seg=(id,key)=>{const bs=[...document.querySelectorAll('#'+id+' button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));st.used=1;st[key]=key==='b'?+b.dataset.v:b.dataset.v;calc()}))};
-  seg('sd','d');seg('sf','f');seg('sb','b');
-  document.querySelectorAll('.calc .step button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;st.used=1;st[c]=Math.max(c==='v'?1:0,Math.min(20,st[c]+ +b.dataset.d));calc()}));
-  const q=document.getElementById('fq');if(q)q.addEventListener('input',()=>q.dataset.touched=1);
-  calc();
+const root=document.getElementById('bk');if(!root)return;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>'€ '+(Number.isInteger(n)?n:n.toFixed(2).replace('.',','));
+const arr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const bck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+const K={v4:{n:'Vespa, 4 uur',v:1,img:'img/rood.webp',p:[55,65],s:'€ 55 per Vespa, weekend € 65',slots:[[600,840],[900,1140]]},
+ v8:{n:'Vespa, 8 uur',v:1,img:'img/blauw.webp',p:[70,80],s:'€ 70 per Vespa, weekend € 80',slots:[[600,1080]]},
+ vz:{n:'Zonsondergangrit',v:1,img:'img/veld.webp',p:[60,70],s:'€ 60 per Vespa, weekend € 70. Juni tot augustus',slots:[[1020,1260],[1080,1320]],sum:true},
+ volvo:{n:'Volvo Amazon',v:0,max:5,s:'5 zitplaatsen. Halve dag € 180, hele dag € 275',slots:[[540,780,180],[840,1080,180],[600,1080,275]]},
+ t2:{n:'Volkswagen T2-busje',v:0,max:8,s:'7 à 8 zitplaatsen. Halve dag € 190, hele dag € 285',slots:[[540,780,190],[840,1080,190],[600,1080,285]]}};
+const BOX=[[0,'Geen'],[15,'Basic'],[18,'Explorer'],[22,'Vespa']];
+const HOL=['2026-12-25','2027-01-01','2027-03-29','2027-05-01','2027-05-06','2027-05-17','2027-07-21','2027-08-15','2027-11-01','2027-11-11','2027-12-25'];
+const st={k:null,day:null,slot:null,v:1,p:0,t:0,n:2,box:0};let cur=0;
+const p2=n=>String(n).padStart(2,'0');const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const hhmm=m=>Math.floor(m/60)+'.'+p2(m%60);
+const we=d=>d&&(d.getDay()===0||d.getDay()===6||HOL.includes(key(d)));
+const dfmt=d=>d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long'});
+const today=new Date();today.setHours(0,0,0,0);const last=new Date(today);last.setDate(last.getDate()+300);
+const open=d=>{if(d<today||d>last)return false;if(st.k==='vz'){const m=d.getMonth();if(m<5||m>7)return false}if(+d===+today&&today.getHours&&new Date().getHours()>=16)return false;return true};
+const boxOk=()=>{if(!st.day)return true;const t=new Date(today);t.setDate(t.getDate()+3);return st.day>=t};
+const persons=()=>K[st.k]&&K[st.k].v?st.v+st.p:st.n;
+const price=()=>{if(!st.k)return 0;const k=K[st.k];let t=0;
+  if(k.v){t=st.v*k.p[we(st.day)?1:0]+st.p*10+st.t*5}else if(st.slot!=null)t=k.slots[st.slot][2];
+  if(st.box&&boxOk())t+=persons()*st.box;return t};
+let h='<nav class="bk-steps" aria-label="Stappen">'+['Rit','Dag','Met hoeveel','Gegevens'].map((s,i)=>'<button type="button" data-go="'+i+'"'+(i?' disabled':' aria-current="step"')+'><i>'+(i+1)+'</i>'+s+'</button>').join('')+'</nav><div class="bk-body"><div class="bk-main">';
+h+='<div class="bk-pane on" data-p="0"><h3>Wat wil je huren?</h3><div class="of-q" style="margin-top:20px"><b>Een Vespa</b><div class="of-cards">'+['v4','v8','vz'].map(k=>'<button type="button" class="of-card" data-k="'+k+'" aria-pressed="false"><figure><img src="'+K[k].img+'" alt="" loading="lazy"></figure><span>'+esc(K[k].n)+'<small>'+esc(K[k].s)+'</small></span></button>').join('')+'</div></div>'+
+ '<div class="of-q" style="margin-top:28px"><b>Of een oldtimer</b><div class="of-cards small" style="grid-template-columns:1fr 1fr">'+['volvo','t2'].map(k=>'<button type="button" class="of-card np" data-k="'+k+'" aria-pressed="false"><span>'+esc(K[k].n)+'<small>'+esc(K[k].s)+'</small></span></button>').join('')+'</div></div>'+
+ '<div class="bk-nav"><button type="button" class="bk-go" data-next aria-disabled="true">Kies een dag '+arr+'</button><span class="bk-why" aria-live="polite"></span></div></div>';
+h+='<div class="bk-pane" data-p="1"><h3>Wanneer kom je rijden?</h3><p class="bk-sub" data-s1></p><div class="vx-dt"><div class="bk-cal"><div class="bk-cal-top"><b aria-live="polite"></b><div><button type="button" data-m="-1" aria-label="Vorige maand">'+bck+'</button><button type="button" data-m="1" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="bk-grid"></div></div><div class="vx-slots"><b class="vx-k">Welk moment?</b><div class="bk-moments" data-slots></div><p class="bk-note" data-we></p></div></div>'+
+ '<div class="bk-nav"><button type="button" class="bk-back" data-prev>'+bck+'Terug</button><button type="button" class="bk-go" data-next aria-disabled="true">Verder '+arr+'</button><span class="bk-why" aria-live="polite"></span></div></div>';
+h+='<div class="bk-pane" data-p="2"><h3>Met hoeveel zijn jullie?</h3><div data-cnt></div><b class="vx-k" style="margin-top:26px">Picknickbox voor iedereen</b><div class="tg vx-box">'+BOX.map(([v,t])=>'<button type="button" data-box="'+v+'" aria-pressed="'+(v===0)+'">'+t+(v?' · € '+v+' p.p.':'')+'</button>').join('')+'</div><p class="bk-note" data-boxn></p>'+
+ '<div class="bk-nav"><button type="button" class="bk-back" data-prev>'+bck+'Terug</button><button type="button" class="bk-go" data-next>Naar je gegevens '+arr+'</button></div></div>';
+h+='<form class="bk-pane" data-p="3" novalidate><h3>Op wiens naam mag het?</h3><p class="bk-sub">Breng bij het ophalen je rijbewijs mee.</p><div class="bk-form"><label class="full"><span>Naam</span><input name="nm" autocomplete="name"><em>Vul je naam in.</em></label><label><span>Gsm</span><input name="ph" type="tel" inputmode="tel" autocomplete="tel"><em>Vul je gsm-nummer in.</em></label><label><span>E-mail</span><input name="em" type="email" autocomplete="email"><em>Vul een geldig mailadres in.</em></label><label class="full"><span>Nog iets dat we moeten weten? (mag leeg blijven)</span><textarea name="rm" placeholder="Bijvoorbeeld een kinderzitje, of een vrijgezellenfeest"></textarea></label></div>'+
+ '<div class="bk-nav"><button type="button" class="bk-back" data-prev>'+bck+'Terug</button><button type="submit" class="bk-go">Reserveer deze rit '+arr+'</button></div></form>';
+h+='<div class="bk-pane bk-ok" data-p="4"><span class="bk-ok-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Gelukt, je rit staat genoteerd.</h3><p class="bk-sub" data-ok></p><dl></dl><div class="bk-nav"><button type="button" class="bk-go" data-ics>In mijn agenda zetten</button><button type="button" class="bk-go ghost" data-again>Nog een rit reserveren</button></div><p class="bk-demo">Dit is een demonstratie: er werd niets echt geboekt of verstuurd.</p></div>';
+h+='</div><aside class="bk-sum" aria-label="Jouw rit"><h4>Jouw rit</h4><dl>'+['Rit','Dag','Uur','Met'].map((s,i)=>'<div><dt>'+s+'</dt><dd data-s="'+i+'" class="empty">Nog niet gekozen</dd></div>').join('')+'</dl><div class="vx-tot"><span>Totaal, incl. btw</span><b data-tot>€ 0</b></div><div class="bk-sum-pic"><p>Ophalen in de Himpedelstraat 26, Opheers. Helmen, volle tank, gps en BA-verzekering zijn inbegrepen.</p></div></aside></div>';
+root.innerHTML=h;
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];const panes=$$('.bk-pane'),tabs=$$('.bk-steps button');
+const ready=i=>i===0?!!st.k:i===1?!!(st.day&&st.slot!=null):true;
+const why=['Kies eerst wat je wil huren.','Kies een dag en een moment.'];
+const slotTxt=()=>{const s=K[st.k].slots[st.slot];return hhmm(s[0])+' tot '+hhmm(s[1])+' uur'};
+const withTxt=()=>K[st.k].v?(st.v+' Vespa'+(st.v>1?"'s":'')+(st.p?', '+st.p+' passagier'+(st.p>1?'s':''):'')+(st.t?', '+st.t+' topkoffer'+(st.t>1?'s':''):'')):(st.n+' personen');
+const sum=()=>{const v=[st.k&&K[st.k].n,st.day&&dfmt(st.day)+(we(st.day)?' (weekendprijs)':''),st.slot!=null&&slotTxt(),st.k&&cur>=2&&withTxt()];
+  v.forEach((x,i)=>{const e=$('[data-s="'+i+'"]');e.textContent=x||'Nog niet gekozen';e.classList.toggle('empty',!x)});$('[data-tot]').textContent=eur(price());
+  panes.forEach((p,i)=>{const b=p.querySelector('[data-next]');if(!b||i>1)return;const ok=ready(i);b.setAttribute('aria-disabled',ok?'false':'true');p.querySelector('.bk-why').textContent=ok?'':why[i]});
+  tabs.forEach((t,i)=>{let ok=true;for(let k=0;k<i;k++)if(!ready(k))ok=false;t.disabled=cur===4||!ok||i===cur;t.classList.toggle('done',i<cur||cur===4)})};
+const go=i=>{const back=i<cur;cur=i;panes.forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('back',k===i&&back)});tabs.forEach((t,k)=>k===i?t.setAttribute('aria-current','step'):t.removeAttribute('aria-current'));
+  if(i===2)drawCnt();sum();const r=root.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5){if(window.__lenis)window.__lenis.scrollTo(root,{offset:-90});else root.scrollIntoView({behavior:'smooth'})}
+  const t=panes[i].querySelector('h3');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{if(!t.disabled)go(i)}));
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(ready(cur))go(cur+1);else{const w=panes[cur].querySelector('.bk-why');w&&w.animate&&w.animate([{transform:'translateX(0)'},{transform:'translateX(5px)'},{transform:'translateX(-4px)'},{transform:'none'}],{duration:280})}}));
+$$('[data-prev]').forEach(b=>b.addEventListener('click',()=>go(cur-1)));
+$$('[data-k]').forEach(b=>b.addEventListener('click',()=>{st.k=b.dataset.k;st.slot=K[st.k].slots.length===1?0:null;if(st.day&&!open(st.day))st.day=null;
+  $$('[data-k]').forEach(y=>y.setAttribute('aria-pressed',String(y===b)));
+  if(st.k==='vz'&&!st.day){const d=new Date(today.getFullYear()+(today.getMonth()>7?1:0),5,1);view=d<today?new Date(today.getFullYear(),today.getMonth(),1):d}
+  if(!K[st.k].v)st.n=Math.min(st.n,K[st.k].max);draw();drawSlots();sum()}));
+let view=new Date(today.getFullYear(),today.getMonth(),1);const grid=$('.bk-grid');
+const draw=()=>{grid.innerHTML=['ma','di','wo','do','vr','za','zo'].map(w=>'<span class="wd" aria-hidden="true">'+w+'</span>').join('');$('.bk-cal-top b').textContent=view.toLocaleDateString('nl-BE',{month:'long',year:'numeric'});
+  $('[data-s1]').textContent=st.k==='vz'?'De zonsondergangrit kan van juni tot augustus.':'Je kan elke dag rijden. In het weekend en op feestdagen geldt de weekendprijs.';
+  const off=(view.getDay()+6)%7;for(let i=0;i<off;i++)grid.appendChild(document.createElement('span'));
+  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);const b=document.createElement('button');b.type='button';b.textContent=d;const ok=open(dt);
+    b.setAttribute('aria-label',dfmt(dt)+(we(dt)?', weekendprijs':''));b.setAttribute('aria-pressed',String(!!(st.day&&+st.day===+dt)));if(+dt===+today)b.classList.add('today');if(we(dt))b.classList.add('we');
+    if(!ok){b.disabled=true;if(dt>=today)b.classList.add('closed')}else b.addEventListener('click',()=>{st.day=dt;draw();drawSlots();sum();const f=grid.querySelector('[aria-pressed=true]');f&&f.focus()});grid.appendChild(b)}
+  $('[data-m="-1"]').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);$('[data-m="1"]').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last};
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+ +b.dataset.m,1);draw()}));
+const drawSlots=()=>{const box=$('[data-slots]');box.innerHTML='';if(!st.k)return;const k=K[st.k];
+  k.slots.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(st.slot===i));
+    const lab=k.v?(st.k==='v4'?(i?'Namiddag':'Rond de middag'):st.k==='vz'?(i?'Late rit':'Vroege rit'):'Hele dag'):(s[2]===k.slots[2][2]?'Hele dag':(i?'Halve dag, namiddag':'Halve dag, voormiddag'));
+    b.innerHTML='<b>'+hhmm(s[0])+' tot '+hhmm(s[1])+'</b><span>'+lab+(k.v?'':' · € '+s[2])+'</span>';b.addEventListener('click',()=>{st.slot=i;drawSlots();sum()});box.appendChild(b)});
+  $('[data-we]').textContent=st.day?(k.v?(we(st.day)?'Weekendprijs: € '+k.p[1]+' per Vespa.':'Weekdagprijs: € '+k.p[0]+' per Vespa.'):'Brandstof is niet inbegrepen.'):''};
+const cnt=(id,lab,sub,min,max)=>'<div class="vx-cnt"><div><b>'+lab+'</b><small>'+sub+'</small></div><span class="sh-qty"><button type="button" data-c="'+id+'" data-d="-1" aria-label="'+lab+': één minder">−</button><output>'+st[id]+'</output><button type="button" data-c="'+id+'" data-d="1" aria-label="'+lab+': één meer">+</button></span></div>';
+const lim={v:[1,20],p:[0,()=>st.v],t:[0,()=>st.v],n:[1,()=>K[st.k].max]};
+const drawCnt=()=>{const k=K[st.k];$('[data-cnt]').innerHTML=k.v?cnt('v',"Vespa's",'Eén bestuurder per Vespa, met rijbewijs B of AM')+cnt('p','Passagiers achterop','€ 10 per passagier, vanaf 18 jaar')+cnt('t','Topkoffers','€ 5 per stuk'):cnt('n','Personen',k.max+' zitplaatsen');
+  $$('[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c,[a,z]=lim[c];const mx=typeof z==='function'?z():z;st[c]=Math.max(a,Math.min(mx,st[c]+ +b.dataset.d));st.p=Math.min(st.p,st.v);st.t=Math.min(st.t,st.v);drawCnt();sum();const f=$('[data-c="'+c+'"][data-d="'+b.dataset.d+'"]');f&&f.focus()}));
+  const ok=boxOk();$$('[data-box]').forEach(b=>{b.disabled=!ok&&b.dataset.box!=='0'});if(!ok){st.box=0;$$('[data-box]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.box==='0')))}
+  $('[data-boxn]').textContent=ok?'Een box bestel je minstens 3 dagen op voorhand. De picknicktas met borden, bestek en dekentje krijg je er gratis bij.':'Een picknickbox bestel je minstens 3 dagen op voorhand. Voor deze dag lukt dat niet meer.'};
+$$('[data-box]').forEach(b=>b.addEventListener('click',()=>{st.box=+b.dataset.box;$$('[data-box]').forEach(y=>y.setAttribute('aria-pressed',String(y===b)));sum()}));
+const f=panes[3];const fld=n=>f.querySelector('[name='+n+']');f.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.closest('label').classList.remove('bad')));
+const chk=(n,ok)=>{fld(n).closest('label').classList.toggle('bad',!ok);return ok};
+f.addEventListener('submit',e=>{e.preventDefault();const a=chk('nm',fld('nm').value.trim().length>1),b=chk('ph',fld('ph').value.replace(/\D/g,'').length>=9),c=chk('em',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fld('em').value.trim()));
+  if(!(a&&b&&c)){f.querySelector('.bad input').focus();return}
+  const k=K[st.k];const rows=[['Rit',k.n],['Dag',dfmt(st.day)],['Uur',slotTxt()],['Met',withTxt()]];if(st.box&&boxOk())rows.push(['Picknickbox',BOX.find(x=>x[0]===st.box)[1]+' voor '+persons()+' personen']);
+  rows.push(['Totaal',eur(price())+', incl. btw']);if(k.v)rows.push(['Waarborg','€ '+(st.v>=5?500:250)+' cash bij het ophalen']);rows.push(['Naam',fld('nm').value.trim()],['Gsm',fld('ph').value.trim()]);if(fld('rm').value.trim())rows.push(['Opmerking',fld('rm').value.trim()]);
+  const dl=$('.bk-ok dl');dl.innerHTML='';rows.forEach(([x,y])=>{const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=x;v.textContent=y;d.append(t,v);dl.appendChild(d)});
+  $('[data-ok]').textContent='Bedankt, '+fld('nm').value.trim().split(/\s+/)[0]+'. Je krijgt een bevestiging per mail op '+fld('em').value.trim()+'. Tot in Opheers.';go(4)});
+$('[data-ics]').addEventListener('click',()=>{const s=K[st.k].slots[st.slot],d=st.day,ds=m=>key(d).replace(/-/g,'')+'T'+p2(Math.floor(m/60))+p2(m%60)+'00';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vespa Experience//Rit//NL','BEGIN:VEVENT','UID:'+Date.now()+'@vespa','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+ds(s[0]),'DTEND:'+ds(s[1]),'SUMMARY:'+K[st.k].n+' bij Vespa Experience','LOCATION:Himpedelstraat 26\\, 3870 Opheers','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rit-vespa-experience.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+$('[data-again]').addEventListener('click',()=>{Object.assign(st,{k:null,day:null,slot:null,v:1,p:0,t:0,n:2,box:0});$$('[data-k]').forEach(y=>y.setAttribute('aria-pressed','false'));$$('[data-box]').forEach(y=>y.setAttribute('aria-pressed',String(y.dataset.box==='0')));f.reset();view=new Date(today.getFullYear(),today.getMonth(),1);draw();drawSlots();go(0)});
+document.querySelectorAll('[data-bk]').forEach(a=>a.addEventListener('click',()=>{if(cur===4)return;const b=root.querySelector('[data-k="'+a.dataset.bk+'"]');if(b)b.click();if(cur!==0)go(0)}));
+draw();sum();
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
@@ -783,8 +1032,8 @@ ready(()=>{
 <h2 id="di-titel" data-in style="--d:1"><span class="di-voor">Dit is slechts een voorbeeld.</span><span class="di-samen">Samen maken we er jullie nieuwe site van.</span></h2>
 <p class="di-lead" data-in style="--d:2">Ik maakte deze demo voor jullie om te tonen wat er kan. Na een kort gesprek maak ik er iets veel persoonlijkers van, helemaal naar jullie wens.</p>
 <div class="di-knoppen" data-in style="--d:3">
-<a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20Vespa%20Experience" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Plan een gesprek van 30 min</a>
-<a class="di-wa" href="https://wa.me/32496251445?text=Hey%20Stijn%2C%20ik%20zag%20de%20demo%20voor%20Vespa%20Experience" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Stuur een WhatsApp</a>
+<a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20Vespa%20Experience%20verhuur" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Plan een gesprek van 30 min</a>
+<a class="di-wa" href="https://wa.me/32496251445?text=Hey%20Stijn%2C%20ik%20zag%20de%20demo%20voor%20Vespa%20Experience%20verhuur" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Stuur een WhatsApp</a>
 </div>
 <p class="di-klein" data-in style="--d:4">Vrijblijvend. Ik kom langs of we bellen.</p>
 </div>
@@ -822,7 +1071,7 @@ ready(()=>{
 
 <div class="di-slot" data-in>
 <div class="di-wie"><img class="di-foto" src="https://digital-impression.be/assets/img/stijn-2.webp" alt="Stijn Vranken" width="60" height="60" loading="lazy" decoding="async"><div><b>Stijn Vranken</b><span class="di-lijn">Digital Impression, <a href="tel:+32496251445">0496 25 14 45</a></span></div></div>
-<div class="di-knoppen"><a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20Vespa%20Experience" target="_blank" rel="noopener">Plan een gesprek</a></div>
+<div class="di-knoppen"><a class="di-cal" href="https://cal.com/digitalimpression/kennismaking?notes=Ik%20zag%20de%20demo%20voor%20Vespa%20Experience%20verhuur" target="_blank" rel="noopener">Plan een gesprek</a></div>
 </div>
 
 </div>
