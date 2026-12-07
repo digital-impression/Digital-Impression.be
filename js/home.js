@@ -115,6 +115,16 @@
     setTimeout(function () { show(0, true); }, RM ? 0 : 600);
   })();
 
+  /* HERO: wand volgt de muis lichtjes, en staat stil als hij uit beeld is */
+  var heroEl = $('.hero'), wallM = $('#wallM');
+  if (heroEl && wallM) {
+    if (FINE && !RM) heroEl.addEventListener('mousemove', function (e) {
+      var x = e.clientX / window.innerWidth - .5, y = e.clientY / window.innerHeight - .5;
+      wallM.style.transform = 'translate(' + (-x * 36).toFixed(1) + 'px,' + (-y * 24).toFixed(1) + 'px)';
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { heroEl.classList.toggle('is-off', !en[0].isIntersecting); }).observe(heroEl);
+  }
+
   /* reveal bij scrollen, met kleine vertraging per groep */
   var rv = $$('[data-rv]');
   if ('IntersectionObserver' in window && !RM) {
@@ -242,6 +252,9 @@
     gsap.registerPlugin(ST);
 
     // hero: zachte parallax bij wegscrollen
+    gsap.to('.hero__in', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 25%', scrub: true } });
+    gsap.to('.wall', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
     // werk: horizontaal schuiven op grote schermen
     var mm = gsap.matchMedia();
     mm.add('(min-width: 1025px)', function () {
