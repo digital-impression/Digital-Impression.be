@@ -70,68 +70,49 @@
     if (history.replaceState) history.replaceState(null, '', href);
   });
 
-  /* HERO: vier scènes */
-  var stage = $('#stage');
-  if (stage) (function () {
-    var scenes = $$('.scn', stage), tabs = $$('.tab', stage), toast = $('#toast');
-    var DUR = 7000, cur = -1, tTimers = [], visible = true, hover = false;
-    var T = [
-      { ic: 'cal', b: 'Nieuwe afspraak', s: 'via uw website' },
-      { ic: 'tel', b: 'Inkomende oproep', s: 'via uw advertentie in Google' },
-      { ic: 'heart', b: 'Nieuw bericht', s: 'via Instagram' },
-      { ic: 'chk', b: 'Uw nieuwe huisstijl', s: 'klaar voor gebruik' }
-    ];
-    var Q = ['kapper in de buurt', 'bakker open op zondag', 'loodgieter dringend', 'restaurant met terras'], qi = 0;
-    stage.style.setProperty('--dur', DUR + 'ms');
-    $$('.tab', stage).forEach(function (t) { t.style.setProperty('--dur', DUR + 'ms'); });
-    function later(fn, ms) { tTimers.push(setTimeout(fn, ms)); }
-    function clear() { tTimers.forEach(clearTimeout); tTimers = []; }
-    function type() {
+  /* HERO: vier panelen, één per dienst */
+  var pansEl = $('#pans');
+  if (pansEl) (function () {
+    var pans = $$('.pan', pansEl), DUR = 7000, cur = 0, visible = true, hover = false;
+    var Q = ['kapper in de buurt', 'bakker open op zondag', 'loodgieter dringend', 'restaurant met terras'], qi = 0, tT = [];
+    pansEl.style.setProperty('--dur', DUR + 'ms');
+    function type(on) {
       var q = $('#gsQ'); if (!q) return;
-      var txt = Q[qi++ % Q.length], i = 0; q.textContent = '';
-      (function step() { if (i <= txt.length) { q.textContent = txt.slice(0, i++); later(step, 55 + Math.random() * 45); } })();
+      tT.forEach(clearTimeout); tT = [];
+      var txt = Q[qi++ % Q.length];
+      if (!on || RM) { q.textContent = txt; return; }
+      var i = 0; q.textContent = '';
+      (function step() { if (i <= txt.length) { q.textContent = txt.slice(0, i++); tT.push(setTimeout(step, 55 + Math.random() * 45)); } })();
     }
-    function show(n) {
-      if (n === cur) return;
-      clear();
-      scenes.forEach(function (s, i) {
-        s.classList.remove('is-on');
-        if (i === n) { void s.offsetWidth; s.classList.add('is-on'); }
+    function show(n, first) {
+      pans.forEach(function (p, i) {
+        var on = i === n, scn = $('.scn', p), hit = $('.pan__hit', p), bar = $('.pan__bar i', p);
+        p.classList.toggle('is-on', on);
+        hit.setAttribute('aria-selected', on ? 'true' : 'false'); hit.tabIndex = on ? 0 : -1;
+        if (on) {
+          scn.classList.remove('is-rest', 'is-on'); void scn.offsetWidth; scn.classList.add('is-on');
+          bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+        } else if (!first || i !== cur) { scn.classList.remove('is-on'); scn.classList.add('is-rest'); }
       });
-      tabs.forEach(function (t, i) {
-        t.classList.toggle('is-on', i === n);
-        t.classList.toggle('is-done', i < n);
-        t.setAttribute('aria-selected', i === n ? 'true' : 'false');
-        var bar = t.querySelector('.tab__bar i'); if (i === n && bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-      });
+      if (pans[n].classList.contains('pan--ads')) setTimeout(function () { type(true); }, 600); else type(false);
       cur = n;
-      toast.classList.remove('is-on');
-      var t = T[n];
-      later(function () {
-        toast.querySelector('use').setAttribute('href', '#' + t.ic);
-        toast.querySelector('b').textContent = t.b;
-        toast.querySelector('small').textContent = t.s;
-        toast.classList.add('is-on');
-      }, n === 0 ? 3000 : n === 1 ? 3300 : 2700);
-      if (n === 1) later(type, 600);
     }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(i); });
-      var bar = t.querySelector('.tab__bar i');
-      bar.addEventListener('animationend', function () { if (i === cur) show((cur + 1) % scenes.length); });
+    pans.forEach(function (p, i) {
+      $('.pan__hit', p).addEventListener('click', function () { show(i); });
+      $('.pan__bar i', p).addEventListener('animationend', function () { if (i === cur) show((cur + 1) % pans.length); });
     });
-    function syncPause() { stage.classList.toggle('is-paused', !visible || hover); }
-    stage.addEventListener('mouseenter', function () { hover = true; syncPause(); });
-    stage.addEventListener('mouseleave', function () { hover = false; syncPause(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; syncPause(); }, { threshold: .15 }).observe(stage);
-    d.addEventListener('visibilitychange', function () { visible = !d.hidden; syncPause(); });
-    // pijltjestoetsen op de tabs
-    $('.tabs', stage).addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var n = (cur + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length; show(n); tabs[n].focus();
+    pansEl.addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].indexOf(e.key) < 0 || !e.target.classList.contains('pan__hit')) return;
+      e.preventDefault();
+      var n = (cur + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + pans.length) % pans.length;
+      show(n); $('.pan__hit', pans[n]).focus();
     });
-    setTimeout(function () { show(0); }, RM ? 0 : 700);
-
+    function sync() { pansEl.classList.toggle('is-paused', !visible || hover); }
+    if (FINE) { pansEl.addEventListener('mouseenter', function () { hover = true; sync(); }); pansEl.addEventListener('mouseleave', function () { hover = false; sync(); }); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { threshold: .2 }).observe(pansEl);
+    d.addEventListener('visibilitychange', function () { visible = !d.hidden; sync(); });
+    type(false);
+    setTimeout(function () { show(0, true); }, RM ? 0 : 600);
   })();
 
   /* reveal bij scrollen, met kleine vertraging per groep */
@@ -144,14 +125,36 @@
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('is-in'); });
 
-  /* ontzorging: rij per rij omzetten */
-  var swaps = $$('.sw');
-  if ('IntersectionObserver' in window && !RM) {
-    var sio = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-x'); sio.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -28% 0px', threshold: .6 });
-    swaps.forEach(function (el) { sio.observe(el); });
-  } else swaps.forEach(function (el) { el.classList.add('is-x'); });
+  /* ontzorging: het gesprek speelt af als het in beeld komt */
+  var chat = $('#chat');
+  if (chat) (function () {
+    var list = $('#chatList'), msgs = $$('.msg', list), typing = $('.typing', list), started = false;
+    function flip(fn) {
+      var h0 = list.offsetHeight; fn(); var dh = list.offsetHeight - h0;
+      if (RM || !dh) return;
+      list.style.transition = 'none'; list.style.transform = 'translateY(' + dh + 'px)'; void list.offsetHeight;
+      list.style.transition = 'transform .55s cubic-bezier(.22,.8,.24,1)'; list.style.transform = '';
+    }
+    function showMsg(m) { flip(function () { m.classList.add('is-show'); }); requestAnimationFrame(function () { m.classList.add('is-in'); }); }
+    function run() {
+      if (started) return; started = true;
+      if (RM) { msgs.forEach(function (m) { m.classList.add('is-show', 'is-in'); }); return; }
+      var t = 300;
+      msgs.forEach(function (m) {
+        var di = m.classList.contains('msg--di');
+        if (di) {
+          setTimeout(function () { flip(function () { typing.classList.add('is-on'); }); }, t);
+          t += 1300;
+          setTimeout(function () { flip(function () { typing.classList.remove('is-on'); }); showMsg(m); }, t);
+        } else setTimeout(function () { showMsg(m); }, t);
+        t += di ? 1200 : 1000;
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { run(); cio.disconnect(); } }, { threshold: .45 });
+      cio.observe(chat);
+    } else run();
+  })();
 
   /* spotlight */
   if (FINE) d.addEventListener('pointermove', function (e) {
@@ -239,19 +242,6 @@
     gsap.registerPlugin(ST);
 
     // hero: zachte parallax bij wegscrollen
-    var mmh = gsap.matchMedia();
-    mmh.add('(min-width: 1025px)', function () {
-      var tilt = $('#stageTilt');
-      gsap.fromTo(tilt, { rotationX: 24, scale: .9, transformPerspective: 2400 }, {
-        rotationX: 0, scale: 1, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * .6); }, scrub: .7,
-          onUpdate: function (st) { if (st.progress > .995) tilt.style.transform = 'none'; } }
-      });
-      gsap.to('.hero__h .ln--1', { xPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.hero__h .ln--2', { xPercent: 5, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      return function () { gsap.set(tilt, { clearProps: 'all' }); };
-    });
-
     // werk: horizontaal schuiven op grote schermen
     var mm = gsap.matchMedia();
     mm.add('(min-width: 1025px)', function () {
