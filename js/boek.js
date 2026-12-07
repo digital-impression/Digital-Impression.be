@@ -200,6 +200,8 @@
     var notes = [];
     if (over.length) notes.push('Waarover: ' + over.join(', '));
     if (tel) notes.push('Telefoon: ' + tel);
+    var vs = window.DI && window.DI.voorstelOn && window.DI.voorstel;
+    if (vs && vs.text) notes.unshift('Voorstel van de site: ' + vs.text + ' (eenmalig € ' + vs.once.toLocaleString('nl-BE') + ', per maand € ' + vs.month.toLocaleString('nl-BE', { maximumFractionDigits: 2 }) + ', excl. btw)');
     notes.push('Geboekt via digital-impression.be');
 
     var body = {

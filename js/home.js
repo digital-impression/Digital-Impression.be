@@ -65,8 +65,6 @@
     closeMenu();
     var go = a.getAttribute('data-go');
     if (go) setMode(go === 'voorbeeld' ? 1 : 0, true);
-    var pt = a.getAttribute('data-ptab');
-    if (pt !== null) setPrice(+pt, false);
     if (href === '#afspraak' || href === '#aanvraag') el = $('#starten');
     goTo(el);
     if (history.replaceState) history.replaceState(null, '', href);
@@ -187,33 +185,6 @@
     b.addEventListener('mouseleave', function () { b.style.transform = ''; });
   });
 
-  /* PRIJZEN: tabbladen */
-  var ptabs = $$('.ptab'), ppanes = $$('.pp__p'), pind = $('.ptabs__ind'), pp = $('#pp'), pcur = 0;
-  function placeInd(ind, btn, wrap) {
-    if (!ind || !btn) return;
-    var wr = wrap.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    ind.style.width = br.width + 'px';
-    ind.style.transform = 'translateX(' + (br.left - wr.left) + 'px)';
-    ind.style.setProperty('--it', (br.top - wr.top) + 'px');
-  }
-  function setPrice(n, focus) {
-    if (n === pcur && !focus) { placeInd(pind, ptabs[n], ptabs[0].parentNode); return; }
-    var h0 = pp.offsetHeight;
-    ptabs.forEach(function (t, i) { var on = i === n; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-    ppanes.forEach(function (p, i) { p.hidden = i !== n; p.classList.toggle('is-on', i === n); });
-    placeInd(pind, ptabs[n], ptabs[0].parentNode);
-    if (!RM) {
-      var h1 = pp.offsetHeight; pp.style.height = h0 + 'px'; void pp.offsetHeight; pp.style.height = h1 + 'px';
-      setTimeout(function () { pp.style.height = ''; }, 650);
-    }
-    pcur = n; if (focus) ptabs[n].focus();
-  }
-  ptabs.forEach(function (t, i) { t.addEventListener('click', function () { setPrice(i); }); });
-  if (ptabs.length) ptabs[0].parentNode.addEventListener('keydown', function (e) {
-    var k = e.key; if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
-    e.preventDefault(); setPrice((pcur + (k === 'ArrowRight' ? 1 : -1) + ptabs.length) % ptabs.length, true);
-  });
-
   /* STARTEN: gesprek of voorbeeld */
   var modes = $$('.mode__b'), panes = $$('.pane'), modeWrap = $('.mode'), panesWrap = $('#panes'), mcur = 0;
   function setMode(n, quiet) {
@@ -317,12 +288,10 @@
 
   function boot() {
     initScroll(); initGsap();
-    placeInd(pind, ptabs[pcur], ptabs[0] && ptabs[0].parentNode);
     // binnenkomen via #afspraak of #aanvraag
     var h = location.hash;
     if (h === '#aanvraag') setMode(1, true);
     if (h === '#afspraak' || h === '#aanvraag') setTimeout(function () { goTo('#starten'); }, 300);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
-  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { placeInd(pind, ptabs[pcur], ptabs[0].parentNode); }, 120); });
 })();
