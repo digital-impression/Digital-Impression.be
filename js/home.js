@@ -70,117 +70,39 @@
     if (history.replaceState) history.replaceState(null, '', href);
   });
 
-  /* HERO: vier panelen, één per dienst */
-  var pansEl = $('#pans');
-  if (pansEl) (function () {
-    var pans = $$('.pan', pansEl), DUR = 7000, cur = 0, visible = true, hover = false;
-    var Q = ['kapper in de buurt', 'bakker open op zondag', 'loodgieter dringend', 'restaurant met terras'], qi = 0, tT = [];
-    pansEl.style.setProperty('--dur', DUR + 'ms');
-    function type(on) {
-      var q = $('#gsQ'); if (!q) return;
-      tT.forEach(clearTimeout); tT = [];
-      var txt = Q[qi++ % Q.length];
-      if (!on || RM) { q.textContent = txt; return; }
-      var i = 0; q.textContent = '';
-      (function step() { if (i <= txt.length) { q.textContent = txt.slice(0, i++); tT.push(setTimeout(step, 55 + Math.random() * 45)); } })();
-    }
-    function show(n, first) {
-      pans.forEach(function (p, i) {
-        var on = i === n, scn = $('.scn', p), hit = $('.pan__hit', p), bar = $('.pan__bar i', p);
-        p.classList.toggle('is-on', on);
-        hit.setAttribute('aria-selected', on ? 'true' : 'false'); hit.tabIndex = on ? 0 : -1;
-        if (on) {
-          scn.classList.remove('is-rest', 'is-on'); void scn.offsetWidth; scn.classList.add('is-on');
-          bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
-        } else if (!first || i !== cur) { scn.classList.remove('is-on'); scn.classList.add('is-rest'); }
-      });
-      if (pans[n].classList.contains('pan--ads')) setTimeout(function () { type(true); }, 600); else type(false);
-      cur = n;
-    }
-    pans.forEach(function (p, i) {
-      $('.pan__hit', p).addEventListener('click', function () { show(i); });
-      $('.pan__bar i', p).addEventListener('animationend', function () { if (i === cur) show((cur + 1) % pans.length); });
-    });
-    pansEl.addEventListener('keydown', function (e) {
-      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].indexOf(e.key) < 0 || !e.target.classList.contains('pan__hit')) return;
-      e.preventDefault();
-      var n = (cur + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + pans.length) % pans.length;
-      show(n); $('.pan__hit', pans[n]).focus();
-    });
-    function sync() { pansEl.classList.toggle('is-paused', !visible || hover); }
-    if (FINE) { pansEl.addEventListener('mouseenter', function () { hover = true; sync(); }); pansEl.addEventListener('mouseleave', function () { hover = false; sync(); }); }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { threshold: .2 }).observe(pansEl);
-    d.addEventListener('visibilitychange', function () { visible = !d.hidden; sync(); });
-    type(false);
-    setTimeout(function () { show(0, true); }, RM ? 0 : 600);
-  })();
-
   /* HERO: wand volgt de muis lichtjes, en staat stil als hij uit beeld is */
   var heroEl = $('.hero'), wallM = $('#wallM');
   if (heroEl && wallM) {
     if (FINE && !RM) heroEl.addEventListener('mousemove', function (e) {
       var x = e.clientX / window.innerWidth - .5, y = e.clientY / window.innerHeight - .5;
-      wallM.style.transform = 'translate(' + (-x * 36).toFixed(1) + 'px,' + (-y * 24).toFixed(1) + 'px)';
+      wallM.style.transform = 'translate(' + (-x * 24).toFixed(1) + 'px,' + (-y * 16).toFixed(1) + 'px)';
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { heroEl.classList.toggle('is-off', !en[0].isIntersecting); }).observe(heroEl);
+    var wp = $('#wallPause');
+    if (wp) wp.addEventListener('click', function () {
+      var on = wp.getAttribute('aria-pressed') !== 'true';
+      wp.setAttribute('aria-pressed', String(on));
+      wp.setAttribute('aria-label', on ? 'Beweging achtergrond hervatten' : 'Beweging achtergrond pauzeren');
+      heroEl.classList.toggle('is-still', on);
+    });
   }
 
-  /* reveal bij scrollen, met kleine vertraging per groep */
-  var rv = $$('[data-rv]');
-  if ('IntersectionObserver' in window && !RM) {
-    var io = new IntersectionObserver(function (en) {
-      var batch = en.filter(function (x) { return x.isIntersecting; });
-      batch.forEach(function (x, i) { x.target.style.setProperty('--d', (i * 0.08) + 's'); x.target.classList.add('is-in'); io.unobserve(x.target); });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
-    rv.forEach(function (el) { io.observe(el); });
-  } else rv.forEach(function (el) { el.classList.add('is-in'); });
-
-  /* ontzorging: het gesprek speelt af als het in beeld komt */
-  var chat = $('#chat');
-  if (chat) (function () {
-    var list = $('#chatList'), msgs = $$('.msg', list), typing = $('.typing', list), started = false;
-    function flip(fn) {
-      var h0 = list.offsetHeight; fn(); var dh = list.offsetHeight - h0;
-      if (RM || !dh) return;
-      list.style.transition = 'none'; list.style.transform = 'translateY(' + dh + 'px)'; void list.offsetHeight;
-      list.style.transition = 'transform .55s cubic-bezier(.22,.8,.24,1)'; list.style.transform = '';
-    }
-    function showMsg(m) { flip(function () { m.classList.add('is-show'); }); requestAnimationFrame(function () { m.classList.add('is-in'); }); }
-    function run() {
-      if (started) return; started = true;
-      if (RM) { msgs.forEach(function (m) { m.classList.add('is-show', 'is-in'); }); return; }
-      var t = 300;
-      msgs.forEach(function (m) {
-        var di = m.classList.contains('msg--di');
-        if (di) {
-          setTimeout(function () { flip(function () { typing.classList.add('is-on'); }); }, t);
-          t += 1300;
-          setTimeout(function () { flip(function () { typing.classList.remove('is-on'); }); showMsg(m); }, t);
-        } else setTimeout(function () { showMsg(m); }, t);
-        t += di ? 1200 : 1000;
-      });
+  /* ontzorging: de stap in het midden van het scherm is actief, het beeld volgt */
+  var pc = $('#pc');
+  if (pc) (function () {
+    var steps = $$('.pc__s', pc), ims = $$('.pc__im', pc), cur = 0;
+    function set(n) {
+      if (n === cur) return; cur = n;
+      steps.forEach(function (s, i) { s.classList.toggle('is-on', i === n); });
+      ims.forEach(function (im, i) { im.classList.toggle('is-on', i === n); });
     }
     if ('IntersectionObserver' in window) {
-      var cio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { run(); cio.disconnect(); } }, { threshold: .45 });
-      cio.observe(chat);
-    } else run();
+      var io2 = new IntersectionObserver(function (en) {
+        en.forEach(function (x) { if (x.isIntersecting) set(+x.target.getAttribute('data-i')); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      steps.forEach(function (st) { io2.observe(st); });
+    }
   })();
-
-  /* spotlight */
-  if (FINE) d.addEventListener('pointermove', function (e) {
-    var c = e.target.closest && e.target.closest('.spot'); if (!c) return;
-    var r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, { passive: true });
-
-  /* magnetische knoppen */
-  if (FINE && !RM) $$('.mag').forEach(function (b) {
-    b.addEventListener('mousemove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .28).toFixed(1) + 'px)';
-    });
-    b.addEventListener('mouseleave', function () { b.style.transform = ''; });
-  });
 
   /* STARTEN: gesprek of voorbeeld */
   var modes = $$('.mode__b'), panes = $$('.pane'), modeWrap = $('.mode'), panesWrap = $('#panes'), mcur = 0;
@@ -252,22 +174,6 @@
     gsap.registerPlugin(ST);
 
     // hero: zachte parallax bij wegscrollen
-    gsap.to('.hero__in', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 25%', scrub: true } });
-    gsap.to('.wall', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-    // werk: horizontaal schuiven op grote schermen
-    var mm = gsap.matchMedia();
-    mm.add('(min-width: 1025px)', function () {
-      var work = $('.work'), track = $('#workTrack');
-      work.classList.add('is-pinned');
-      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle($('.work__vp')).paddingLeft) + 40); };
-      var tw = gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: work, start: 'top top', end: function () { return '+=' + dist(); }, pin: '.work__pin', scrub: .6, invalidateOnRefresh: true, anticipatePin: 1 } });
-      gsap.utils.toArray('.wk').forEach(function (wk) {
-        gsap.fromTo(wk.querySelector('img'), { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: wk, containerAnimation: tw, start: 'left right', end: 'center center', scrub: true } });
-      });
-      return function () { work.classList.remove('is-pinned'); gsap.set(track, { x: 0 }); };
-    });
-
     window.addEventListener('load', function () { ST.refresh(); });
   }
 
