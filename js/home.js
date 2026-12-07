@@ -98,15 +98,16 @@
       var r = care.getBoundingClientRect(), total = care.offsetHeight - window.innerHeight;
       var p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
       care.style.setProperty('--p', p.toFixed(4));
-      care.style.setProperty('--a', seg(p, .18, .52).toFixed(4));
-      care.style.setProperty('--b', seg(p, .64, .86).toFixed(4));
-      setStep(p < .3 ? 0 : p < .62 ? 1 : 2);
+      care.style.setProperty('--a', seg(p, .12, .38).toFixed(4));
+      care.style.setProperty('--b', seg(p, .48, .64).toFixed(4));
+      care.style.setProperty('--c', seg(p, .74, .9).toFixed(4));
+      setStep(p < .22 ? 0 : p < .46 ? 1 : p < .7 ? 2 : 3);
     }
     function onScroll2() { if (!raf2) raf2 = requestAnimationFrame(update); }
     function mode() {
       var live = mq.matches && !RM;
       care.classList.toggle('is-live', live);
-      if (!live) { care.style.setProperty('--a', '1'); care.style.setProperty('--b', '1'); care.style.setProperty('--p', '1'); steps.forEach(function (st) { st.classList.add('is-on'); }); cur = -1; }
+      if (!live) { care.style.setProperty('--a', '1'); care.style.setProperty('--b', '1'); care.style.setProperty('--c', '1'); care.style.setProperty('--p', '1'); steps.forEach(function (st) { st.classList.add('is-on'); }); cur = -1; }
       else { steps.forEach(function (st) { st.classList.remove('is-on'); }); cur = -1; update(); }
     }
     window.addEventListener('scroll', onScroll2, { passive: true });
