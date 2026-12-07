@@ -10,11 +10,10 @@
 <link rel="preload" href="epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Epilogue";font-style:normal;font-weight:100 900;font-display:swap;src:url(epilogue-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(hanken-grotesk-latin-wght-normal.woff2) format("woff2")}
 :root{
   --wine:#5f0d29;--wine-2:#7a1336;--rasp:#b3164c;--blush:#fde4e1;--blush-2:#f8cfcb;--cream:#fff7f1;--coral:#ff7a3d;--coral-2:#ffb48f;--leaf:#1f5c3a;
   --text:#2a0f19;--muted:#7a5a63;--line:rgba(42,15,25,.12);
-  --font-display:"Epilogue",system-ui,sans-serif;--font-text:"Hanken Grotesk",system-ui,sans-serif;
+  --font-display:"Epilogue",system-ui,sans-serif;--font-text:"Epilogue",system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);--r:26px;--pad:clamp(64px,8vw,100px);
   --p-bg:#4a0920;--p-ink:#ffe9e4;
 }
@@ -158,6 +157,7 @@ h2 .c{color:var(--rasp)}
 .pc.big{grid-column:span 2;grid-row:span 2}
 .pc.big .meta b{font-size:26px}
 .pc.tall{grid-row:span 2}.pc.wide{grid-column:span 2}
+.pc.orch{background:var(--blush-2);justify-content:space-between}.orch-t{padding:22px 20px 0;display:block}.orch-t b{display:block;font:800 clamp(26px,2.6vw,36px)/1 var(--font-display);letter-spacing:-.045em;color:var(--wine);margin:14px 0 6px}.orch-t>span:last-child{color:var(--muted);font-size:15px}
 .pc.bon{background:var(--wine);color:#fff;justify-content:space-between;padding:26px}
 .pc.bon .meta{padding:0}
 .pc.bon .meta small{color:rgba(255,255,255,.7)}
@@ -390,7 +390,7 @@ h2 .c{color:var(--rasp)}
       <button type="button" class="pc tall" data-p="veld" data-rv><span class="im"><img src="veld.webp" width="900" height="1200" alt="Pastel veldboeket met dahlia, rozen en pluimen" loading="lazy"></span><span class="meta"><span><b>Veldboeket</b><small>vanaf €&nbsp;29,50</small></span><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
       <button type="button" class="pc tall" data-p="klassiek" data-rv><span class="im"><img src="klassiek.webp" width="900" height="1200" alt="Wit-groen boeket met rozen en eucalyptus" loading="lazy"></span><span class="meta"><span><b>Klassiek boeket</b><small>vanaf €&nbsp;29,50</small></span><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
       <button type="button" class="pc" data-p="fles" data-rv><span class="im"><img src="fles.webp" width="900" height="1034" alt="Fles bubbels versierd met verse bloemen" loading="lazy"></span><span class="meta"><span><b>Versierde fles</b><small>vanaf €&nbsp;44,50</small></span><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
-      <button type="button" class="pc" data-p="orchidee" data-rv><span class="im"><img src="orchidee.webp" width="900" height="1200" alt="Witte orchidee in een pot" loading="lazy" style="object-position:50% 30%"></span><span class="meta"><span><b>Orchidee</b><small>vanaf €&nbsp;17,95, zonder pot</small></span><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
+      <button type="button" class="pc orch" data-p="orchidee" data-rv><span class="orch-t"><span class="ribbon" style="position:static;display:inline-block">Plant</span><b>Witte orchidee</b><span>S, M, L of XL</span></span><span class="meta"><span><b>Orchidee</b><small>vanaf €&nbsp;17,95, zonder pot</small></span><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
       <button type="button" class="pc bon wide" data-p="bon" data-rv><span class="big-n">€&nbsp;25 tot €&nbsp;500<span>Cadeaubon</span></span><span class="meta"><span><small>Twijfel je over de bloemen? Geef een bon en laat hen zelf kiezen.</small></span><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
     </div>
     <p class="note-ex">De foto's zijn voorbeelden uit de winkel. Elk boeket wordt vers gemaakt, dus het jouwe is nooit precies hetzelfde.</p>
@@ -556,7 +556,7 @@ h2 .c{color:var(--rasp)}
     veld:{n:'Veldboeket',img:'veld.webp',groups:[{k:'Kleur',o:[['Wit-groen'],['Pastel'],['Kleurig']]},{k:'Grootte',price:1,o:SIZE_B}],cards:CARD_STD},
     klassiek:{n:'Klassiek boeket',img:'klassiek.webp',groups:[{k:'Kleur',o:[['Kleurig'],['Pastel'],['Wit-groen']]},{k:'Grootte',price:1,o:SIZE_B}],cards:CARD_STD},
     fles:{n:'Versierde fles',img:'fles.webp',groups:[{k:'Fles',price:1,o:[['Rode wijn',44.5],['Rosé wijn',44.5],['Witte wijn',44.5],['Champagne',89.5]]}],cards:CARD_STD},
-    orchidee:{n:'Orchidee',img:'orchidee.webp',sub:'Wit, prijs zonder pot',groups:[{k:'Grootte',price:1,o:[['S',17.95],['M',26.95],['L',32.5],['XL',69.5]]}],cards:CARD_STD},
+    orchidee:{n:'Orchidee',img:'veld.webp',sub:'Wit, prijs zonder pot',groups:[{k:'Grootte',price:1,o:[['S',17.95],['M',26.95],['L',32.5],['XL',69.5]]}],cards:CARD_STD},
     bon:{n:'Cadeaubon',img:'veld.webp',groups:[{k:'Waarde',price:1,o:[25,30,40,50,75,100,150,200,250,300,400,500].map(function(v){return ['€ '+v,v]})}],cards:[['Geen kaartje',0]]}
   };
   function eur(x){return '€ '+(Math.round(x*100)%100?x.toFixed(2).replace('.',','):Math.round(x))}
@@ -564,7 +564,7 @@ h2 .c{color:var(--rasp)}
   var cfg=d.getElementById('cfg'),veil=d.getElementById('veil'),drawer=d.getElementById('drawer'),lastFocus=null;
   function openCfg(key){cur=key;var p=P[key];sel={};lastFocus=d.activeElement;
     d.getElementById('cfgT').textContent=p.n;var im=d.getElementById('cfgImg');im.src=p.img;im.alt='';
-    d.getElementById('cfgImg').parentNode.style.display=key==='bon'?'none':'';cfg.style.gridTemplateColumns=key==='bon'?'1fr':'';
+    var noImg=key==='bon'||key==='orchidee';d.getElementById('cfgImg').parentNode.style.display=noImg?'none':'';cfg.style.gridTemplateColumns=noImg?'1fr':'';
     var lo=Math.min.apply(null,p.groups.filter(function(g){return g.price})[0].o.map(function(o){return o[1]}));
     d.getElementById('cfgFrom').textContent=(p.sub?p.sub+' · ':'')+'vanaf '+eur(lo);
     var box=d.getElementById('cfgOpts');box.innerHTML='';
