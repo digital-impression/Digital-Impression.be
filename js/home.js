@@ -144,30 +144,14 @@
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('is-in'); });
 
-  /* ontzorging: woord voor woord oplichten */
-  var words = $('[data-words]');
-  function splitWords(el) {
-    var out = [];
-    (function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = d.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (w) {
-            if (!w) return;
-            if (/^\s+$/.test(w)) { frag.appendChild(d.createTextNode(w)); return; }
-            var s = d.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s); out.push(s);
-          });
-          n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && !n.classList.contains('gold')) walk(n);
-        else if (n.nodeType === 1) out.push(n);
-      });
-    })(el);
-    return out;
-  }
-  var wordEls = words ? splitWords(words) : [];
-
-  /* doorstreepte lijst */
-  var strikes = $$('.strike li');
+  /* ontzorging: rij per rij omzetten */
+  var swaps = $$('.sw');
+  if ('IntersectionObserver' in window && !RM) {
+    var sio = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-x'); sio.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -28% 0px', threshold: .6 });
+    swaps.forEach(function (el) { sio.observe(el); });
+  } else swaps.forEach(function (el) { el.classList.add('is-x'); });
 
   /* spotlight */
   if (FINE) d.addEventListener('pointermove', function (e) {
@@ -251,24 +235,22 @@
   /* GSAP: scrollgedreven stukken */
   function initGsap() {
     var gsap = window.gsap, ST = window.ScrollTrigger;
-    if (!gsap || !ST || RM) {
-      wordEls.forEach(function (w) { w.classList.add('on'); });
-      strikes.forEach(function (li) { li.classList.add('is-x'); });
-      return;
-    }
+    if (!gsap || !ST || RM) return;
     gsap.registerPlugin(ST);
 
-    if (wordEls.length) ST.create({
-      trigger: words, start: 'top 80%', end: 'bottom 45%', scrub: true,
-      onUpdate: function (s) { var n = Math.round(s.progress * wordEls.length); wordEls.forEach(function (w, i) { w.classList.toggle('on', i < n); }); }
-    });
-    strikes.forEach(function (li, i) {
-      ST.create({ trigger: li, start: 'top 78%', onEnter: function () { setTimeout(function () { li.classList.add('is-x'); }, i * 90); } });
-    });
-
     // hero: zachte parallax bij wegscrollen
-    gsap.to('.hero__txt', { yPercent: -14, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.stage', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    var mmh = gsap.matchMedia();
+    mmh.add('(min-width: 1025px)', function () {
+      var tilt = $('#stageTilt');
+      gsap.fromTo(tilt, { rotationX: 24, scale: .9, transformPerspective: 2400 }, {
+        rotationX: 0, scale: 1, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * .6); }, scrub: .7,
+          onUpdate: function (st) { if (st.progress > .995) tilt.style.transform = 'none'; } }
+      });
+      gsap.to('.hero__h .ln--1', { xPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to('.hero__h .ln--2', { xPercent: 5, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      return function () { gsap.set(tilt, { clearProps: 'all' }); };
+    });
 
     // werk: horizontaal schuiven op grote schermen
     var mm = gsap.matchMedia();
