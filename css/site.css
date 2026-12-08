@@ -1975,33 +1975,44 @@ html.ready .ldr { opacity: 0; visibility: hidden; pointer-events: none; }
 
 /* ============ ontzorgsectie: open blok, geen kaartje ============ */
 .is-live .feel__space { display: flex; align-items: center; justify-content: center; }
-.dib { display: grid; justify-items: center; text-align: center; }
+.dib { width: min(760px, 100%); }
 .is-live .dib { opacity: 0; pointer-events: none; }
 .is-s1 .dib { pointer-events: auto; }
-.dib__mark { font: 500 clamp(2.7rem, 4.8vw, 4.4rem)/1.05 var(--serif); letter-spacing: .004em; color: #F4EFE2; text-shadow: 0 2px 26px rgba(0, 0, 0, .45); }
-.dib__rule { width: 74px; height: 1px; margin: clamp(18px, 2.6vh, 26px) 0 clamp(26px, 3.6vh, 36px); background: linear-gradient(90deg, transparent, rgba(230, 199, 126, .95), transparent); }
-.dib__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 20px; }
-.dib__btn { display: inline-flex; align-items: center; gap: 14px; height: 62px; padding: 0 32px; border-radius: 999px;
-  font: 500 1.3rem/1 var(--serif); letter-spacing: .02em; color: var(--gold-pale);
-  background: rgba(201, 162, 74, .07); box-shadow: inset 0 0 0 1px rgba(220, 191, 115, .55), 0 18px 40px -24px rgba(0, 0, 0, .8);
-  transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease); }
-.dib__btn .ar { width: 19px; height: 19px; color: var(--gold); stroke-width: 2; transition: transform .35s var(--ease), color .35s var(--ease); }
-.dib__btn:hover { background: var(--gg); color: #221A08; transform: translateY(-2px); box-shadow: 0 18px 44px -16px rgba(201, 162, 74, .75); }
-.dib__btn:hover .ar { color: #221A08; transform: translateX(5px); }
+.dib__links { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
+.dib__opt { position: relative; display: grid; gap: 7px; justify-items: start; text-align: left; padding: clamp(24px, 3vh, 34px) clamp(24px, 2.4vw, 34px);
+  border-radius: 22px; background: linear-gradient(165deg, rgba(243, 238, 227, .055), rgba(243, 238, 227, .015));
+  box-shadow: inset 0 0 0 1px rgba(220, 191, 115, .32), 0 26px 60px -34px rgba(0, 0, 0, .9);
+  transition: box-shadow .4s var(--ease), transform .4s var(--ease), background .4s var(--ease); }
+.dib__k { font: 500 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.dib__t { font: 500 clamp(1.8rem, 2.6vw, 2.5rem)/1.05 var(--serif); color: #F4EFE2; }
+.dib__d { font: 400 14px/1.5 var(--sans); color: var(--c64); }
+.dib__go { position: absolute; right: clamp(20px, 1.8vw, 28px); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  color: var(--gold); box-shadow: inset 0 0 0 1px rgba(220, 191, 115, .45); transition: background .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease); }
+.dib__go .ar { width: 19px; height: 19px; stroke-width: 2; transition: transform .4s var(--ease); }
+.dib__opt:hover { transform: translateY(-4px); background: linear-gradient(165deg, rgba(201, 162, 74, .12), rgba(243, 238, 227, .02));
+  box-shadow: inset 0 0 0 1px rgba(220, 191, 115, .65), 0 26px 64px -26px rgba(201, 162, 74, .45); }
+.dib__opt:hover .dib__go { background: var(--gg); color: #221A08; box-shadow: none; }
+.dib__opt:hover .dib__go .ar { transform: translateX(3px); }
+.dib__opt { padding-right: clamp(84px, 7vw, 104px); }
 @media (max-width: 900px), (max-height: 559px) {
   html:not(.is-live) #feelSpace { display: flex; justify-content: center; }
-  .dib__btn { height: 56px; padding: 0 26px; font-size: 1.15rem; }
+  .dib__links { grid-template-columns: 1fr; }
+  .dib__t { font-size: 1.7rem; }
 }
 
 /* ============ google ads: prijs met schuif ============ */
 .gsl__intro { max-width: 52ch; margin: 0 auto; text-align: center; color: var(--c64); line-height: 1.7; }
 .gsl { width: min(640px, 100%); margin: 28px auto 0; padding: clamp(22px, 3vw, 32px) clamp(22px, 3.2vw, 36px); border-radius: 22px;
   background: linear-gradient(165deg, rgba(243, 238, 227, .05), rgba(243, 238, 227, .015)); box-shadow: inset 0 0 0 1px var(--hl2); }
+.gsl__hero { display: grid; justify-items: center; gap: 10px; padding-bottom: 20px; margin-bottom: 6px; border-bottom: 1px solid var(--hl); text-align: center; }
+.gsl__hk { font: 500 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.gsl__hero b { font: 500 clamp(2.4rem, 3.4vw, 3.1rem)/1 var(--serif); color: #F4EFE2; font-variant-numeric: lining-nums; white-space: nowrap; }
+.gsl__hero b small { font: 400 13px/1 var(--sans); color: var(--c64); margin-left: 8px; letter-spacing: .01em; }
 .gsl__rows { display: grid; }
-.gsl__row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--hl); }
-.gsl__row:first-child { padding-top: 0; }
-.gsl__row span { color: var(--c64); font-size: 14.5px; text-align: left; }
-.gsl__row b { font: 500 clamp(1.3rem, 1.8vw, 1.55rem)/1 var(--serif); color: #F4F1EA; white-space: nowrap; font-variant-numeric: lining-nums; }
+.gsl__row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--hl); }
+.gsl__row:last-child { border-bottom: 0; padding-bottom: 4px; }
+.gsl__row span { color: var(--c64); font-size: 14px; text-align: left; }
+.gsl__row b { font: 500 1.2rem/1 var(--serif); color: rgba(244, 241, 234, .82); white-space: nowrap; font-variant-numeric: lining-nums; }
 .gsl__row b small { font: 400 12px/1 var(--sans); color: var(--c46); margin-left: 5px; }
 .gsl__range { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 22px 0 6px; background: none; cursor: pointer; --p: 20%; }
 .gsl__range::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--gold) var(--p), rgba(243, 238, 227, .16) var(--p)); }
