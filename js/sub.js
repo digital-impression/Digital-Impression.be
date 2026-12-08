@@ -72,11 +72,27 @@
     upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   });
 
-  /* ---------- de vijf stappen lichten op zodra ze in beeld komen ---------- */
+  /* ---------- de vijf stappen lopen mee met het scrollen ---------- */
   $$('.flow').forEach((fl) => {
-    if (!('IntersectionObserver' in window) || reduce) { fl.classList.add('is-go'); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fl.classList.add('is-go'); io.disconnect(); } }), { threshold: 0.3 });
-    io.observe(fl);
+    const items = $$('.flow__i', fl), last = Math.max(1, items.length - 1);
+    if (reduce) { fl.classList.add('is-go'); return; }
+    fl.classList.add('is-scrub');
+    const wide = matchMedia('(min-width: 1001px)');
+    let cur = 0, tgt = 0, raf = 0;
+    const measure = () => {
+      const r = fl.getBoundingClientRect(), vh = innerHeight;
+      tgt = clamp((vh * 0.84 - r.top) / (vh * 0.44));
+      if (!wide.matches) items.forEach((it) => { if (it.getBoundingClientRect().top < vh * 0.86) it.classList.add('is-on'); });
+    };
+    const tick = () => {
+      cur += (tgt - cur) * 0.11;
+      if (Math.abs(tgt - cur) < 0.0015) cur = tgt;
+      fl.style.setProperty('--fp', cur.toFixed(4));
+      if (wide.matches) items.forEach((it, i) => it.classList.toggle('is-on', cur > 0.03 && cur >= i / last - 0.015));
+      raf = cur !== tgt ? requestAnimationFrame(tick) : 0;
+    };
+    const go = () => { measure(); if (!raf) raf = requestAnimationFrame(tick); };
+    go(); addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
   });
 
   /* ---------- usp-rijen: één tegelijk open ---------- */
