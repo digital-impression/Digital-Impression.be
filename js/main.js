@@ -442,7 +442,14 @@
     const sec = $('#prijzen'); if (sec) sec.dataset.tab = i;
     segB.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
     if (focus) segB[i].focus();
-    if (cta) cta.dataset.want = i ? 'Voorbeeldcampagne' : 'Voorbeeldwebsite';
+    if (cta) {
+      /* webdesign: eerst een voorbeeld zien. google ads: prijs op maat, dus eerst praten */
+      cta.dataset.want = i ? 'Voorbeeldcampagne' : 'Voorbeeldwebsite';
+      cta.querySelector('span').textContent = i ? 'Plan een gesprek' : 'Gratis voorbeeld';
+      cta.setAttribute('href', i ? 'https://cal.com/digitalimpression/kennismaking' : '#aanvraag');
+      if (i) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
+      const sure = cta.parentElement.querySelector('.sure'); if (sure) sure.textContent = i ? 'Vrijblijvend.' : 'Geen voorschot.';
+    }
     const swap = () => {
       cur.classList.remove('is-on', 'is-leave', 'is-enter');
       next.classList.add('is-on', 'is-enter');
