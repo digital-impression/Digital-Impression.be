@@ -23,9 +23,12 @@
 <link rel="stylesheet" href="css/site.css">
 <script>
 document.documentElement.classList.add('js');
-setTimeout(function(){document.documentElement.classList.add('ready')},5200);
-/* loader: weg zodra alles er is, minstens 1 tel in beeld, nooit langer dan 3,8 s */
-(function(){var d=!1,t0=Date.now();function go(){if(d)return;d=!0;var w=Math.max(0,1050-(Date.now()-t0));setTimeout(function(){document.documentElement.classList.add('is-loaded')},w)}window.addEventListener('load',go);setTimeout(go,3800)}());
+setTimeout(function(){document.documentElement.classList.add('ready')},6000);
+/* loader: wacht op fonts en beelden, blijft minstens 1,3 s in beeld, nooit langer dan 3,2 s */
+(function(){var d=!1,t0=Date.now();
+function fire(){if(d)return;d=!0;var w=Math.max(0,1300-(Date.now()-t0));setTimeout(function(){document.documentElement.classList.add('is-loaded')},w)}
+function go(){if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fire,fire)}else{fire()}}
+window.addEventListener('load',go);setTimeout(fire,3200)}());
 </script>
 </head>
 <body>

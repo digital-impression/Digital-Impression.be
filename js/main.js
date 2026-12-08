@@ -85,10 +85,17 @@
         return [c, { x: e, y: f, rotation: Math.atan2(b, a) * 180 / Math.PI, scale: Math.hypot(a, b) }];
       }));
       const T = (c) => (css ? css.get(c) : A(c));
+      const intro_status = $('.status.hero__fade', hero), intro_rest_f = [$('.fan__note', hero), $('.hero__cta', hero)].filter(Boolean);
       G.set(cards, { x: 0, y: 18, rotation: 0, scale: 0.96 });
       G.set(rest, { opacity: 0 });
+      if (intro_status) G.set(intro_status, { opacity: 0, y: 10 });
+      if (intro_rest_f.length) G.set(intro_rest_f, { opacity: 0, y: 12 });
       root.classList.add('ready');
-      const tl = G.timeline({ delay: 0.2, onComplete: () => { G.set(cards, { clearProps: liveNow() ? 'opacity' : 'transform,translate,rotate,opacity' }); res(); } });
+      const tl = G.timeline({ delay: 0.2, onComplete: () => {
+        G.set(cards, { clearProps: liveNow() ? 'opacity' : 'transform,translate,rotate,opacity' });
+        G.set([intro_status, ...intro_rest_f].filter(Boolean), { clearProps: 'all' });
+        res();
+      } });
       /* scrolt iemand al tijdens de intro, dan springt de intro meteen naar het einde zodat de scrollanimatie klaarstaat */
       const skip = (e) => {
         if (e && e.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'End', 'Home', ' '].includes(e.key)) return;
@@ -96,12 +103,14 @@
         ['wheel', 'touchstart', 'keydown', 'scroll'].forEach((t) => window.removeEventListener(t, skip));
       };
       ['wheel', 'touchstart', 'keydown', 'scroll'].forEach((t) => window.addEventListener(t, skip, { passive: true }));
-      { const t = T(lead); tl.to(lead, { x: t.x, y: t.y, rotation: t.rotation, scale: css ? t.scale : 1.06, duration: 0.9, ease: 'power3.out' }, 0); }
+      if (intro_status) tl.to(intro_status, { opacity: 1, y: 0, duration: 0.7, ease: 'sine.out' }, 0.1);
+      { const t = T(lead); tl.to(lead, { x: t.x, y: t.y, rotation: t.rotation, scale: css ? t.scale : 1.06, duration: 0.85, ease: 'power3.out' }, 0.5); }
       rest.sort((a, b) => order(a) - order(b)).forEach((c, i) => {
         const t = T(c);
-        tl.to(c, { opacity: 1, duration: 0.3, ease: 'none' }, 0.95 + i * 0.07);
-        tl.to(c, { x: t.x, y: t.y, rotation: t.rotation, scale: t.scale, duration: 1.4, ease: 'expo.out' }, 0.95 + i * 0.07);
+        tl.to(c, { opacity: 1, duration: 0.3, ease: 'none' }, 1.05 + i * 0.08);
+        tl.to(c, { x: t.x, y: t.y, rotation: t.rotation, scale: t.scale, duration: 1.3, ease: 'expo.out' }, 1.05 + i * 0.08);
       });
+      if (intro_rest_f.length) tl.to(intro_rest_f, { opacity: 1, y: 0, duration: 0.8, ease: 'sine.out', stagger: 0.12 }, 1.55);
       };
       /* de intro begint pas zodra de loader weg is: alles staat dan al klaar, dus geen haperingen */
       if (root.classList.contains('is-loaded')) begin();
@@ -254,7 +263,7 @@
       const cw = lead.offsetWidth || 260, ch = lead.offsetHeight || cw * 0.625;
       const M = { dx: spr.left + spr.width / 2 - fr.left, dy: spr.top + spr.height / 2 - fr.top };
       /* in sectie 1 wordt de waaier één scherm: Credo groeit, de andere twee schuiven erachter weg */
-      const sS = Math.min((spr.height - 6) / ch, (stage.offsetWidth * 0.46) / cw);
+      const sS = Math.min((spr.height - 6) / ch, (stage.offsetWidth * 0.5) / cw);
       const B = (c) => { const k = +c.dataset.pos; return k === 0 ? { x: M.dx, y: M.dy, rotation: 0, scale: sS, opacity: 1 } : { x: M.dx + k * cw * 0.16, y: M.dy + 10, rotation: k * 3, scale: sS * 0.86, opacity: 0 }; };
 
       /* scrollposities: de reis stopt in de ontzorgsectie */
@@ -284,8 +293,8 @@
       cards.forEach((c) => tl.fromTo(c,
         { x: A(c).x, y: A(c).y, rotation: A(c).rotation, scale: A(c).scale, opacity: 1 },
         { x: B(c).x, y: B(c).y, rotation: B(c).rotation, scale: B(c).scale, opacity: B(c).opacity, duration: jt(1.6), ease: 'power2.inOut' }, jt(0.25 + order(c) * 0.05)));
-      tl.fromTo(hA, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(0.9), ease: 'sine.out' }, jt(1.0));
-      tl.fromTo(wA, { opacity: 0.18 }, { opacity: 1, duration: jt(0.4), stagger: jt(0.22) }, jt(1.4));
+      tl.fromTo(hA, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(0.9), ease: 'sine.out' }, jt(0.7));
+      tl.fromTo(wA, { opacity: 0.18 }, { opacity: 1, duration: jt(0.4), stagger: jt(0.22) }, jt(1.2));
       /* het scherm draait om: Digital Impression, met de twee diensten op de kaart */
       tl.set(lead, { transformPerspective: 1400 }, jt(1.7));
       tl.fromTo(lead, { rotationY: 0 }, { rotationY: 180, duration: jt(0.8), ease: 'power2.inOut' }, jt(1.9));

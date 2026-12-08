@@ -738,7 +738,7 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
 .plans--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 .plan__per { align-self: flex-end; margin: 0 0 8px 8px; font: 400 12px/1 var(--sans); letter-spacing: 0; color: var(--c46); }
 .plan__p--t { font-size: clamp(2.2rem, 3vw, 2.9rem); line-height: 1; }
-.plan__l { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--c82); }
+.plan__l { list-style: none; margin: 18px 0 0; padding: 0; display: grid; justify-items: start; gap: 8px; font-size: 13.5px; color: var(--c82); }
 .plan__l li { display: inline-flex; align-items: center; gap: 8px; }
 .plan__l li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: .8; }
 .plans--2 .plan__d { margin-top: 12px; }
@@ -1570,8 +1570,8 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
 .lv__sweep.is-go { animation: lvsweep 1.15s cubic-bezier(.7, 0, .2, 1) forwards; }
 @keyframes lvsweep { 0% { left: 112%; opacity: 1; } 85% { opacity: 1; } 100% { left: -40%; opacity: 0; } }
 /* sectie 1: nog meer lucht rond het scherm */
-.is-live .feel__space { height: calc(var(--ch) * 1.62 + 4px); margin: clamp(30px, 5.4vh, 56px) 0; }
-@media (max-height: 800px) and (min-width: 901px) { .is-live .feel__space { height: calc(var(--ch) * 1.38 + 4px); margin: 22px 0; } }
+.is-live .feel__space { height: clamp(300px, 47vh, 480px); margin: clamp(24px, 4.4vh, 48px) 0; }
+@media (max-height: 800px) and (min-width: 901px) { .is-live .feel__space { height: clamp(280px, 45vh, 420px); margin: 18px 0; } }
 /* de gsm staat vóór de laptop */
 .dv__lap { position: relative; z-index: 1; }
 .dv__ph { z-index: 6; }
@@ -1959,3 +1959,9 @@ html.is-loaded .ldr, html:not(.js) .ldr { opacity: 0; visibility: hidden; pointe
 /* ============ prijzen: na de lancering als rustige tekst ============ */
 .aft2__t { max-width: 58ch; margin: 14px auto 0; font-size: 15px; line-height: 1.75; color: var(--c64); text-align: center; text-wrap: balance; }
 .aft2__t b { font-weight: 500; color: #F4F1EA; }
+
+
+/* laadsequentie: titel komt strak en snel op zodra de loader weg is */
+.js.ready [data-mask="load"] .wi { transition-duration: .95s; transition-delay: calc(var(--i) * 60ms + 200ms); }
+/* loader verdwijnt ook als alleen de ready-failsafe afging */
+html.ready .ldr { opacity: 0; visibility: hidden; pointer-events: none; }
