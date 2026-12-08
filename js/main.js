@@ -295,12 +295,9 @@
         { x: B(c).x, y: B(c).y, rotation: B(c).rotation, scale: B(c).scale, opacity: B(c).opacity, duration: jt(1.6), ease: 'power2.inOut' }, jt(0.25 + order(c) * 0.05)));
       tl.fromTo(hA, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(0.9), ease: 'sine.out' }, jt(0.7));
       tl.fromTo(wA, { opacity: 0.18 }, { opacity: 1, duration: jt(0.4), stagger: jt(0.22) }, jt(1.2));
-      /* terwijl de kaart groeit, vervaagt de site al naar de Digital Impression-kaart */
-      const face = lead.querySelector('.card__in'), bk = lead.querySelector('.card__back');
-      tl.fromTo(face, { opacity: 1 }, { opacity: 0, duration: jt(1.0), ease: 'sine.inOut' }, jt(0.9));
-      tl.fromTo(bk, { opacity: 0 }, { opacity: 1, duration: jt(1.0), ease: 'sine.inOut' }, jt(1.05));
-      const shineF = lead.querySelector('.card__shine');
-      if (shineF) tl.fromTo(shineF, { xPercent: -160 }, { xPercent: 160, duration: jt(1.1), ease: 'sine.inOut' }, jt(2.3));
+      /* de waaier vervaagt terwijl hij groeit; Digital Impression met de twee knoppen komt ervoor in de plaats */
+      tl.to(lead, { opacity: 0, duration: jt(0.9), ease: 'sine.inOut' }, jt(1.0));
+      tl.fromTo('#diBlock', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: jt(0.9), ease: 'sine.out' }, jt(1.2));
       /* de gloed dooft rustig uit tegen het einde van de sectie */
       tl.to('.fan__aura', { opacity: 0, duration: 0.14 * vh }, p(E) - 0.16 * vh);
       tl.to({}, { duration: 0 }, p(E));
@@ -316,7 +313,7 @@
       typo.style.paddingBottom = '';
       deck.dataset.run = '1';
       lead.dataset.live = '0';
-      G.set(['.fan__aura', ...cards, ...cards.map(lit), ...cards.map(inner), lead.querySelector('.card__back'), fan, hA, lapF, devBase, devCap, phn, ...bz, '.hero__fade', '#hero .h1', '#fxA', '#fxB'], { clearProps: 'all' });
+      G.set(['.fan__aura', ...cards, ...cards.map(lit), ...cards.map(inner), '#diBlock', fan, hA, lapF, devBase, devCap, phn, ...bz, '.hero__fade', '#hero .h1', '#fxA', '#fxB'], { clearProps: 'all' });
     };
     make();
     /* Webdesign komt gewoon met een fade binnen; de laptop speelt zodra hij in beeld staat */
@@ -344,17 +341,14 @@
     light(wA, hA);
     /* het scherm in de ontzorgsectie komt binnen met Digital Impression op de achterkant en draait dan om naar de sites */
     root.classList.add('is-solo');
-    const ms = $('.mscr'), shine = ms && $('.card__shine', ms);
+    const ms = $('#diBlock');
     let st = null;
     if (ms) {
-      ms.dataset.front = '0';
-      const t2 = G.timeline({ scrollTrigger: { trigger: ms, start: 'top 96%', end: 'center 56%', scrub: 0.8 } });
-      t2.fromTo(ms, { opacity: 0, scale: 0.92, y: 44 }, { opacity: 1, scale: 0.96, y: 16, duration: 0.42, ease: 'none' }, 0)
-        .fromTo(shine, { xPercent: -160 }, { xPercent: 160, duration: 0.5, ease: 'sine.inOut' }, 0.1)
-        .to(ms, { scale: 1, y: 0, duration: 0.58, ease: 'power2.inOut' }, 0.42);
+      const t2 = G.timeline({ scrollTrigger: { trigger: ms, start: 'top 94%', end: 'center 58%', scrub: 0.8 } });
+      t2.fromTo(ms, { opacity: 0, scale: 0.95, y: 40 }, { opacity: 1, scale: 1, y: 0, ease: 'none' }, 0);
       st = t2;
     }
-    return () => { root.classList.remove('is-solo'); if (st) { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); G.set(ms, { clearProps: 'all' }); ms.dataset.front = '0'; } G.set([...wA], { clearProps: 'all' }); };
+    return () => { root.classList.remove('is-solo'); if (st) { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); G.set(ms, { clearProps: 'all' }); } G.set([...wA], { clearProps: 'all' }); };
   };
 
 
