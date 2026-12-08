@@ -122,7 +122,7 @@
   /* ---------- Lenis ---------- */
   let lenis = null;
   if (hasG && !reduce && window.Lenis && window.matchMedia('(pointer: fine)').matches) {
-    lenis = new window.Lenis({ lerp: 0.12, wheelMultiplier: 1 });
+    lenis = new window.Lenis({ lerp: 0.16, wheelMultiplier: 1 });
     window.__lenis = lenis;
     lenis.on('scroll', ST.update);
     G.ticker.add((t) => lenis.raf(t * 1000));
@@ -271,7 +271,7 @@
       tl = G.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
-          start: J0, end: E + 0.02 * vh, scrub: 1.1,
+          start: J0, end: E + 0.02 * vh, scrub: 0.75,
           onUpdate: (self) => {
             const y = self.scroll();
             hero.style.pointerEvents = y > J0 + 0.04 * LJ ? 'none' : '';

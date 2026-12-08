@@ -60,19 +60,23 @@
     setInterval(() => { if (!document.hidden) show(); }, 4800);
   });
 
-  /* ---------- tijdlijn groeit mee, de procesbalk erboven loopt mee op ---------- */
+  /* ---------- tijdlijn groeit mee met het scrollen ---------- */
   $$('[data-steps]').forEach((box) => {
     const fill = $('.steps__fill', box), steps = $$('.step', box);
-    const rail = $$('.trk--steps span');
     const upd = () => {
       const r = box.getBoundingClientRect(), mid = innerHeight * 0.6;
       const p = clamp((mid - r.top) / r.height);
       fill.style.transform = `scaleY(${p.toFixed(4)})`;
-      let on = 0;
-      steps.forEach((s) => { const n = $('.step__n', s).getBoundingClientRect(); const hit = n.top + n.height / 2 < mid; s.classList.toggle('is-on', hit); if (hit) on++; });
-      rail.forEach((sp, i) => sp.classList.toggle('is-on', i < on));
+      steps.forEach((s) => { const n = $('.step__n', s).getBoundingClientRect(); s.classList.toggle('is-on', n.top + n.height / 2 < mid); });
     };
     upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  });
+
+  /* ---------- de vijf stappen lichten op zodra ze in beeld komen ---------- */
+  $$('.flow').forEach((fl) => {
+    if (!('IntersectionObserver' in window) || reduce) { fl.classList.add('is-go'); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fl.classList.add('is-go'); io.disconnect(); } }), { threshold: 0.3 });
+    io.observe(fl);
   });
 
   /* ---------- usp-rijen: één tegelijk open ---------- */

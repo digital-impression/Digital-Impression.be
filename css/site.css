@@ -91,8 +91,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 @keyframes blink { 50% { opacity: 0; } }
 
 /* ---------- nav ---------- */
-.nav { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h); transition: background .4s, box-shadow .4s, backdrop-filter .4s; }
-.nav.is-s { background: rgba(9, 17, 42, .66); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 1px 0 var(--hl); }
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h); transition: background .4s, box-shadow .4s; }
+.nav.is-s { background: rgba(9, 17, 42, .82); -webkit-backdrop-filter: blur(9px) saturate(1.25); backdrop-filter: blur(9px) saturate(1.25); box-shadow: 0 1px 0 var(--hl); }
 .nav__in { height: 100%; display: flex; align-items: center; gap: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 11px; margin-right: auto; }
 .logo__w { white-space: nowrap; font: 500 21px/1 var(--serif); letter-spacing: -.005em; color: #F6F1E6; }
@@ -1597,7 +1597,7 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
   transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
   background: radial-gradient(80% 90% at 50% 0%, rgba(201, 162, 74, .22), transparent 60%), linear-gradient(160deg, var(--bg2), var(--bg1));
   box-shadow: inset 0 0 0 1px rgba(201, 162, 74, .35), 0 30px 70px -30px rgba(0, 0, 0, .9); container-type: inline-size; }
-.card__mark { font: 500 7.6cqw/1 var(--serif); letter-spacing: -.01em; color: #F4F1EA; white-space: nowrap; margin: auto; display: inline-flex; align-items: center; gap: 3cqw; }
+.card__mark { font: 500 8.6cqw/1 var(--serif); letter-spacing: -.01em; color: #F4F1EA; white-space: nowrap; margin: auto; display: inline-flex; align-items: center; gap: 3cqw; }
 .card__mark::before, .card__mark::after { content: ""; width: 6.5cqw; height: 1px; background: linear-gradient(90deg, transparent, rgba(230, 199, 126, .8)); }
 .card__mark::after { transform: scaleX(-1); }
 /* "Eenmalige opstartkost": rustig, zonder balk */
@@ -1609,19 +1609,12 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
 .is-flow .card { will-change: auto; }
 /* achterkant: beter leesbaar, met een glans die meeloopt met het scrollen */
 .card__back { overflow: hidden; }
-/* de twee diensten op de kaart zelf: links en rechts, met een hairline ertussen */
-.bsv { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: stretch; gap: 0 6cqw; padding: 0 6.5cqw 4.6cqw; }
-.bsv__sep { background: linear-gradient(180deg, transparent, rgba(201, 162, 74, .38) 30%, rgba(201, 162, 74, .38) 70%, transparent); }
-.bsv__i { display: flex; flex-direction: column; align-items: flex-start; gap: 1.9cqw; padding-top: 3cqw; border-top: 1px solid rgba(201, 162, 74, .22); text-decoration: none; text-align: left; pointer-events: none; }
+/* op de kaart staan enkel de merknaam en de twee diensten, links en rechts van een hairline */
+.bsv { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: stretch; margin: 0 7cqw; border-top: 1px solid rgba(201, 162, 74, .24); }
+.bsv__sep { background: linear-gradient(180deg, transparent, rgba(201, 162, 74, .4) 28%, rgba(201, 162, 74, .4) 72%, transparent); }
+.bsv__i { display: grid; place-items: center; padding: 7cqw 2cqw 7.6cqw; font: 500 6cqw/1 var(--serif); letter-spacing: -.008em; color: #F2EDE2; text-decoration: none; pointer-events: none; transition: color .4s var(--ease); }
 .is-s1 .bsv__i, html:not(.is-live) .bsv__i { pointer-events: auto; }
-.bsv__k { font: 500 2.3cqw/1 var(--sans); letter-spacing: .24em; color: var(--gold); opacity: .85; }
-.bsv__i b { font: 500 5.6cqw/1.08 var(--serif); letter-spacing: -.01em; color: #F6F1E6; transition: color .35s var(--ease); }
-.bsv__d { font: 500 2.4cqw/1.35 var(--sans); letter-spacing: .17em; text-transform: uppercase; color: var(--c64); }
-.bsv__go { margin-top: auto; display: inline-flex; align-items: center; gap: 1.8cqw; padding-top: 3.2cqw; font: 500 2.5cqw/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-pale); opacity: .8; transition: opacity .35s var(--ease); }
-.bsv__go .ar { width: 3.8cqw; height: 3.8cqw; color: var(--gold); stroke-width: 2; flex: none; transition: transform .45s var(--ease); }
-.bsv__i:hover .bsv__go { opacity: 1; }
-.bsv__i:hover .bsv__go .ar { transform: translateX(4px); }
-.bsv__i:hover b { color: var(--gold-pale); }
+.bsv__i:hover { color: var(--gold-pale); }
 .card__shine { position: absolute; top: -30%; bottom: -30%; left: 0; width: 70%; pointer-events: none; transform: translateX(-160%) rotate(18deg);
   background: linear-gradient(90deg, transparent 0%, rgba(255, 236, 190, .05) 30%, rgba(255, 244, 214, .38) 50%, rgba(255, 236, 190, .05) 70%, transparent 100%); mix-blend-mode: screen; }
 /* "Zij gingen u voor": klein en rustig, net onder de waaier */
@@ -1968,3 +1961,9 @@ html.ready .ldr { opacity: 0; visibility: hidden; pointer-events: none; }
 
 /* footer: juridische links */
 .foot__legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+
+/* scroll-prestaties: vaste lagen voor wat de scrub beweegt */
+.is-live .fan { will-change: transform; }
+.is-live #fxA, .is-live #fxB, .is-live .fan__aura { will-change: opacity; }
+.is-live .hero__h, .is-live .hero__fade { will-change: transform, opacity; }
