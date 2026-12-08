@@ -132,8 +132,8 @@
 
   /* ---------- 01 tot 03: één doorlopend object ---------- */
   const journey = $('#journey'), stage = $('#stage'), feel = $('#gevoel'), space = $('#feelSpace');
-  const wA = $$('.feel__h--a .w', feel), wB = $$('.feel__h--b .w', feel);
-  const hA = $('.feel__h--a', feel), hR = $('.feel__r', feel), svc = $('.svc2', feel);
+  const wA = $$('.feel__h--a .w', feel);
+  const hA = $('.feel__h--a', feel);
   const deck = $('#deck'), deckIn = $('.dv__scr', deck), lapF = $('.dv__lap', deck), devBase = $('.dv__base', deck), devCap = $('.dv__cap', deck), phn = $('.dv__ph', deck), phones = [phn];
   const buzz = $('#buzz'), bz = buzz ? $$('.bz', buzz) : [];
   const card = (n) => cards.find((c) => ($('img', c).getAttribute('src') || '').includes(n));
@@ -308,7 +308,7 @@
             root.classList.toggle('is-flow', y > E - 4);
             deck.dataset.run = y > YL + 0.09 * vh ? '1' : '0';
             /* het scherm speelt zodra het uit de waaier gegroeid is, tot het op de laptop landt */
-            lead.dataset.live = y > J0 + jt(1.6) && y < YL + 0.18 * vh ? '1' : '0';
+            lead.dataset.live = y > E + 0.58 * (YL - E) && y < YL + 0.18 * vh ? '1' : '0';
             root.classList.toggle('is-s1', y > J0 + jt(1.2));
           },
         },
@@ -327,9 +327,12 @@
         { x: A(c).x, y: A(c).y, rotation: A(c).rotation, scale: A(c).scale, opacity: 1 },
         { x: B(c).x, y: B(c).y, rotation: B(c).rotation, scale: B(c).scale, opacity: B(c).opacity, duration: jt(2.2), ease: 'power2.inOut' }, jt(0.3 + order(c) * 0.06)));
       tl.fromTo(hA, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(1.2), ease: 'sine.out' }, jt(1.5));
-      tl.fromTo(hR, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(1.2), ease: 'sine.out' }, jt(1.8));
       tl.fromTo(wA, { opacity: 0.18 }, { opacity: 1, duration: jt(0.45), stagger: jt(0.3) }, jt(2.3));
-      tl.fromTo(svc, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: jt(0.6), ease: 'sine.out' }, jt(2.3));
+      /* het scherm draait om: Digital Impression, met de twee diensten op de kaart */
+      tl.set(lead, { transformPerspective: 1400 }, jt(2.5));
+      tl.fromTo(lead, { rotationY: 0 }, { rotationY: 180, duration: jt(0.9), ease: 'power2.inOut' }, jt(2.7));
+      const shineF = lead.querySelector('.card__shine');
+      if (shineF) tl.fromTo(shineF, { xPercent: -160 }, { xPercent: 160, duration: jt(1.2), ease: 'sine.inOut' }, jt(3.6));
       /* meldingen komen binnen terwijl de tweede zin oplicht */
       bz.forEach((el, k) => {
         const from = k ? 22 : -22;
@@ -349,9 +352,8 @@
       tl.fromTo(fan, { y: 0 }, { y: TY, duration: Lt, ease: 'none' }, p(E));
       cards.forEach((c) => tl.to(c, { scale: sF, duration: Tb - Ta - 0.06 * vh, ease: 'power1.inOut' }, Ta + 0.06 * vh));
       /* deksel dicht: kantelt naar achter rond de onderrand */
-      /* in de witruimte draait het scherm meteen om, toont even Digital Impression en draait dan terug naar de site */
+      /* de kaart reist met Digital Impression naar voren en draait vlak voor de landing terug naar de site */
       tl.set(lead, { transformPerspective: 1400 }, p(E));
-      tl.fromTo(lead, { rotationY: 0 }, { rotationY: 180, duration: 0.2 * Lt, ease: 'power2.inOut' }, p(E) + 0.02 * Lt);
       tl.to(lead, { rotationY: 360, duration: 0.2 * Lt, ease: 'power2.inOut' }, p(E) + 0.62 * Lt);
       tl.set(lead, { rotationY: 0, transformPerspective: 0 }, p(E) + 0.84 * Lt);
       /* terwijl Digital Impression in beeld staat, glijdt er een glans over */
@@ -360,8 +362,6 @@
       /* verkeer: van zodra de waaier dichtklapt tot hij landt, stroomt er bezoek naar de site */
       /* geen bezoekers in de hero zelf: ze komen pas zodra de kop is weggescrold */
       trafficAt = (y) => 0.75 * clamp((S2 - y) / (0.14 * vh)) * clamp((y - (J0 + jt(1.4))) / (0.12 * vh)); soloFrom = J0 + jt(1.2);
-      /* de tekst blijft staan; alleen wat onder de stapel door zou schuiven, vervaagt zacht */
-      tl.to([hR], { opacity: 0, y: -8, duration: 0.12 * vh, ease: "sine.inOut" }, p(E) - 0.1 * vh);
       /* 2d. de echte laptop neemt over; de gsm schuift ervoor */
       /* het scherm ligt exact op het laptopscherm; daarna bouwt de laptop zich eromheen */
       tl.fromTo(lapF, { opacity: 0 }, { opacity: 1, duration: 0.06 * vh, ease: 'sine.inOut' }, Tb);
@@ -381,7 +381,7 @@
       typo.style.paddingBottom = '';
       deck.dataset.run = '1';
       lead.dataset.live = '0';
-      G.set(['.fan__aura', ...cards, ...cards.map(lit), ...cards.map(inner), fan, hA, hR, svc, lapF, devBase, devCap, phn, ...bz, '.hero__fade', '#hero .h1', '#fxA', '#fxB'], { clearProps: 'all' });
+      G.set(['.fan__aura', ...cards, ...cards.map(lit), ...cards.map(inner), fan, hA, lapF, devBase, devCap, phn, ...bz, '.hero__fade', '#hero .h1', '#fxA', '#fxB'], { clearProps: 'all' });
     };
     make();
     let rt = 0;
@@ -403,21 +403,19 @@
   const buildSolo = () => {
     const light = (words, trig) => G.fromTo(words, { opacity: 0.18 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: trig, start: 'top 86%', end: 'bottom 52%', scrub: 0.6 } });
     light(wA, hA);
-    [svc].forEach((el) => G.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.1, ease: 'sine.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
     /* het scherm in de ontzorgsectie komt binnen met Digital Impression op de achterkant en draait dan om naar de sites */
     root.classList.add('is-solo');
     const ms = $('.mscr'), shine = ms && $('.card__shine', ms);
     let st = null;
     if (ms) {
       ms.dataset.front = '0';
-      const t2 = G.timeline({ scrollTrigger: { trigger: ms, start: 'top 96%', end: 'center 56%', scrub: 0.8,
-        onUpdate: (self) => { ms.dataset.front = self.progress > 0.92 ? '1' : '0'; } } });
+      const t2 = G.timeline({ scrollTrigger: { trigger: ms, start: 'top 96%', end: 'center 56%', scrub: 0.8 } });
       t2.fromTo(ms, { rotationY: 180, scale: 0.86, y: 40, transformPerspective: 1100 }, { rotationY: 180, scale: 0.94, y: 16, duration: 0.42, ease: 'none' }, 0)
         .fromTo(shine, { xPercent: -160 }, { xPercent: 160, duration: 0.42, ease: 'sine.inOut' }, 0)
-        .to(ms, { rotationY: 360, scale: 1, y: 0, duration: 0.58, ease: 'power2.inOut' }, 0.42);
+        .to(ms, { rotationY: 180, scale: 1, y: 0, duration: 0.58, ease: 'power2.inOut' }, 0.42);
       st = t2;
     }
-    return () => { root.classList.remove('is-solo'); if (st) { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); G.set(ms, { clearProps: 'all' }); ms.dataset.front = '0'; } G.set([svc, ...wA, ...wB], { clearProps: 'all' }); };
+    return () => { root.classList.remove('is-solo'); if (st) { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); G.set(ms, { clearProps: 'all' }); ms.dataset.front = '0'; } G.set([...wA], { clearProps: 'all' }); };
   };
 
 

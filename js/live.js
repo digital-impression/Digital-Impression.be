@@ -55,14 +55,10 @@
     loop(f, () => lead.dataset.live === '1' && root.classList.contains('is-live'), () => root.classList.contains('is-flow'));
   }
 
-  /* gsm en tablet: een eigen scherm in de ontzorgsectie, met Digital Impression op de achterkant */
+  /* gsm en tablet: dezelfde Digital Impression-kaart met de twee diensten in de ontzorgsectie */
   const space = document.getElementById('feelSpace');
   if (space) {
-    space.innerHTML = '<span class="mscr"><span class="mscr__in"></span><span class="card__back"><span class="card__mark">Digital Impression</span><span class="card__tag">Webdesign · Google Ads</span><span class="card__shine"></span></span></span>';
-    const scr = space.querySelector('.mscr');
-    const f = fader(space.querySelector('.mscr__in'));
-    let seen = false;
-    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; }), { threshold: 0.6 }).observe(scr);
-    loop(f, () => seen && !root.classList.contains('is-live') && scr.dataset.front === '1');
+    const back = lead && lead.querySelector('.card__back');
+    space.innerHTML = '<span class="mscr">' + (back ? back.outerHTML : '') + '</span>';
   }
 })();
