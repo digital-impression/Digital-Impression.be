@@ -12,195 +12,299 @@
 <style>
 :root{
   --navy:#0C1B2E;
-  --navy-2:#13263D;
-  --inkt:#1C2B3A;
+  --navy-2:#122641;
+  --navy-3:#16304F;
+  --inkt:#1A2938;
   --geel:#F7B32B;
-  --geel-donker:#E09E12;
+  --geel-d:#DD9D14;
+  --geel-licht:#FDF3DD;
+  --groen:#3FC98C;
   --wit:#FFFFFF;
-  --doek:#F5F6F4;
-  --doek-2:#ECEEEA;
-  --grijs:#5B6B7B;
-  --lijn:#E2E6E1;
-  --r:22px;
+  --doek:#F4F5F2;
+  --grijs:#5C6B7A;
+  --lijn:#E3E6E0;
   --ease:cubic-bezier(.22,.8,.3,1);
-  --schaduw:0 20px 50px -24px rgba(12,27,46,.22);
+  --schaduw:0 22px 54px -26px rgba(12,27,46,.25);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:400 16.5px/1.65 'Inter',system-ui,sans-serif;color:var(--inkt);background:var(--doek);-webkit-font-smoothing:antialiased}
+body{font:400 16.5px/1.65 'Inter',system-ui,sans-serif;color:var(--inkt);background:var(--doek);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
+button{font:inherit;cursor:pointer}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.08;color:var(--navy);letter-spacing:-.015em}
 .demo{background:var(--navy);color:#DCE4EE;text-align:center;font-size:13.5px;padding:9px 16px;position:relative;z-index:60}
 .demo a{color:var(--geel);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .wrap{width:min(1180px,92vw);margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--geel-d)}
+.kicker::before{content:"";width:26px;height:2px;background:var(--geel);border-radius:2px}
+section{padding:100px 0}
+.sec-kop h2{font-size:clamp(30px,3.6vw,44px);margin-top:16px}
+.sec-kop p{margin-top:16px;color:var(--grijs);font-size:17px;max-width:56ch}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s;border:0}
+.knop svg{width:17px;height:17px}
+.knop-geel{background:var(--geel);color:var(--navy);box-shadow:0 14px 34px -14px rgba(247,179,43,.55)}
+.knop-geel:hover{background:#FFC24B;transform:translateY(-2px)}
+.knop-licht{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.knop-licht:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.knop-ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--lijn)}
+.knop-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
 
 /* ===== Nav ===== */
 .nav{position:absolute;top:37px;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s}
-.nav.vast{position:fixed;top:0;background:rgba(12,27,46,.92);backdrop-filter:blur(12px);box-shadow:0 8px 30px -16px rgba(0,0,0,.4)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em}
-.logo svg{width:30px;height:30px}
-.logo b{font-weight:700}
-.logo span{color:var(--geel)}
-.nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+.nav.vast{position:fixed;top:0;background:rgba(12,27,46,.93);backdrop-filter:blur(12px);box-shadow:0 8px 30px -16px rgba(0,0,0,.4)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
+.logo svg{width:34px;height:34px;flex:none}
+.logo-naam{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1}
+.logo-naam span{color:var(--geel)}
+.logo-sub{display:block;font:600 8.5px/1 'Inter',sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.65);margin-top:4px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
 .nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
 .nav-links a:hover{color:#fff}
 .nav-cta{background:var(--geel);color:var(--navy)!important;font-weight:600;padding:11px 22px;border-radius:999px;transition:transform .2s,background .2s}
 .nav-cta:hover{background:#FFC24B;transform:translateY(-1px)}
-.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger{display:none;background:none;border:0;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .burger i{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.3s}
 .menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-open .burger i:nth-child(2){opacity:0}
 .menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ===== Hero ===== */
-.hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:0}
 .hero-bg{position:absolute;inset:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,20,34,.93) 0%,rgba(9,20,34,.78) 36%,rgba(9,20,34,.42) 68%,rgba(9,20,34,.55) 100%)}
-.hero-in{position:relative;z-index:2;padding:150px 0 110px}
-.kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.kicker::before{content:"";width:26px;height:2px;background:var(--geel);border-radius:2px}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,20,34,.94) 0%,rgba(9,20,34,.8) 36%,rgba(9,20,34,.42) 68%,rgba(9,20,34,.56) 100%)}
+.hero-in{position:relative;z-index:2;padding:160px 0 120px}
 .hero .kicker{color:var(--geel)}
-.hero h1{font-size:clamp(40px,5.6vw,68px);color:#fff;margin:20px 0 22px;max-width:13ch}
-.hero p{max-width:54ch;font-size:clamp(16.5px,1.4vw,19px);color:rgba(255,255,255,.88)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:#fff;margin:20px 0 22px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--geel)}
+.hero-p{max-width:54ch;font-size:clamp(16.5px,1.4vw,19px);color:rgba(255,255,255,.88)}
 .hero-knoppen{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.knop{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s;cursor:pointer;border:0}
-.knop svg{width:17px;height:17px}
-.knop-geel{background:var(--geel);color:var(--navy);box-shadow:0 14px 34px -14px rgba(247,179,43,.55)}
-.knop-geel:hover{background:#FFC24B;transform:translateY(-2px)}
-.knop-licht{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);backdrop-filter:blur(6px)}
-.knop-licht:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
 .hero-trust{margin-top:30px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:rgba(255,255,255,.78)}
 .hero-trust svg{width:17px;height:17px;color:var(--geel);flex:none}
-.hero-kaart{position:absolute;right:4vw;bottom:64px;z-index:3;width:300px;background:rgba(14,28,47,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
-.hero-kaart h3{color:#fff;font-size:14px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.hero-kaart h3 i{width:8px;height:8px;border-radius:50%;background:#49D18A;box-shadow:0 0 0 4px rgba(73,209,138,.2)}
-.hero-kaart ul{list-style:none;margin-top:14px;display:grid;gap:11px}
-.hero-kaart li{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:rgba(255,255,255,.85);border-bottom:1px dashed rgba(255,255,255,.12);padding-bottom:10px}
-.hero-kaart li:last-child{border:0;padding-bottom:0}
-.hero-kaart li b{color:var(--geel);font-weight:600;white-space:nowrap}
-
-/* ===== Secties algemeen ===== */
-section{padding:96px 0}
-.sec-kop{max-width:640px;margin-bottom:54px}
-.sec-kop .kicker{color:var(--geel-donker)}
-.sec-kop h2{font-size:clamp(30px,3.6vw,44px);margin-top:16px}
-.sec-kop p{margin-top:16px;color:var(--grijs);font-size:17px}
+.hero-kaart{position:absolute;right:4vw;bottom:70px;z-index:3;width:308px;background:rgba(13,26,44,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.hero-kaart h3{color:#fff;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.hero-kaart h3 i{width:8px;height:8px;border-radius:50%;background:var(--groen);box-shadow:0 0 0 4px rgba(63,201,140,.2);animation:pols 2.4s infinite}
+@keyframes pols{0%,100%{box-shadow:0 0 0 3px rgba(63,201,140,.25)}50%{box-shadow:0 0 0 7px rgba(63,201,140,.06)}}
+.hero-kaart ul{list-style:none;margin-top:14px;display:grid}
+.hero-kaart li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:rgba(255,255,255,.85);border-bottom:1px dashed rgba(255,255,255,.12);padding:9px 0;transition:opacity .45s,transform .45s}
+.hero-kaart li.wissel{opacity:0;transform:translateY(6px)}
+.hero-kaart li:last-child{border:0}
+.hero-kaart li b{font-weight:600;white-space:nowrap;font-size:12.5px;padding:3px 9px;border-radius:999px}
+.hk-ok{color:#7FE7B6;background:rgba(63,201,140,.14)}
+.hk-plan{color:var(--geel);background:rgba(247,179,43,.14)}
 
 /* ===== Over ===== */
 .over{background:var(--wit)}
 .over-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.over-tekst .kicker{color:var(--geel-donker)}
 .over-tekst h2{font-size:clamp(30px,3.4vw,42px);margin:16px 0 20px}
 .over-tekst p{color:var(--grijs);margin-bottom:16px}
 .over-tekst p b{color:var(--inkt);font-weight:600}
 .over-cijfers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
 .cijfer{background:var(--doek);border-radius:18px;padding:20px 18px}
-.cijfer b{display:block;font-family:'Space Grotesk',sans-serif;font-size:27px;color:var(--navy);line-height:1}
+.cijfer b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--navy);line-height:1.05}
 .cijfer span{display:block;margin-top:7px;font-size:13.5px;color:var(--grijs);line-height:1.4}
 .over-beeld{position:relative}
-.over-beeld .groot{border-radius:26px;box-shadow:var(--schaduw);aspect-ratio:4/4.4;object-fit:cover;width:100%}
-.over-beeld .klein{position:absolute;left:-46px;bottom:-34px;width:218px;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:6px solid var(--wit);box-shadow:0 24px 50px -18px rgba(12,27,46,.35)}
+.over-beeld>img{border-radius:26px;box-shadow:var(--schaduw);aspect-ratio:4/4.5;object-fit:cover;object-position:center 76%;width:100%}
+.anouar-kaart{position:absolute;left:-52px;bottom:40px;width:316px;background:var(--navy);color:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 26px 54px -18px rgba(12,27,46,.5);opacity:0;transform:translateX(-26px);transition:opacity .9s var(--ease) .15s,transform .9s var(--ease) .15s}
+.anouar-kaart.zichtbaar{opacity:1;transform:none}
+.anouar-kaart p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.88)}
+.anouar-kaart p::before{content:"“";font-family:'Space Grotesk',sans-serif;font-size:34px;color:var(--geel);display:block;line-height:.6;margin-bottom:8px}
+.anouar-wie{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.anouar-wie i{width:44px;height:44px;border-radius:50%;background:var(--geel);color:var(--navy);display:grid;place-items:center;font:700 19px 'Space Grotesk',sans-serif;font-style:normal;flex:none}
+.anouar-wie b{display:block;font-family:'Space Grotesk',sans-serif;font-size:15.5px}
+.anouar-wie span{font-size:13px;color:rgba(255,255,255,.65)}
 
-/* ===== Diensten ===== */
-.diensten{background:var(--doek)}
-.d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.d-kaart{background:var(--wit);border-radius:var(--r);padding:30px 28px;border:1px solid var(--lijn);transition:transform .3s var(--ease),box-shadow .3s}
-.d-kaart:hover{transform:translateY(-5px);box-shadow:var(--schaduw)}
-.d-icoon{width:52px;height:52px;border-radius:15px;background:#FDF3DD;display:grid;place-items:center;margin-bottom:20px}
-.d-icoon svg{width:25px;height:25px;color:var(--geel-donker)}
-.d-kaart h3{font-size:19.5px;margin-bottom:10px}
-.d-kaart p{font-size:15px;color:var(--grijs)}
+/* ===== Diensten (interactieve lijst) ===== */
+.diensten{background:var(--doek);overflow:hidden}
+.d-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start;margin-top:48px}
+.d-lijst{display:grid;gap:4px}
+.d-item{background:none;border:0;border-top:1px solid var(--lijn);text-align:left;padding:18px 14px 18px 6px;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:14px;border-radius:12px;transition:background .25s}
+.d-item:last-of-type{border-bottom:1px solid var(--lijn)}
+.d-item .nr{font:600 13px 'Space Grotesk',sans-serif;color:#9AA7B4;transition:color .25s}
+.d-item .tt{font:600 18.5px 'Space Grotesk',sans-serif;color:var(--navy);letter-spacing:-.01em}
+.d-item .pijl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--navy);background:transparent;transition:background .25s,transform .25s}
+.d-item .pijl svg{width:14px;height:14px}
+.d-item:hover{background:#EDEFE9}
+.d-item.aan{background:var(--wit);box-shadow:var(--schaduw)}
+.d-item.aan .nr{color:var(--geel-d)}
+.d-item.aan .pijl{background:var(--geel);transform:rotate(45deg)}
+.d-uitleg{grid-column:1/-1;max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.d-item.aan .d-uitleg{max-height:260px}
+.d-uitleg-in{padding:2px 14px 6px 54px}
+.d-uitleg p{font-size:15px;color:var(--grijs);margin-bottom:10px}
+.d-uitleg ul{list-style:none;display:grid;gap:7px}
+.d-uitleg li{display:flex;gap:9px;font-size:14.5px;color:var(--inkt)}
+.d-uitleg li svg{width:16px;height:16px;color:var(--geel-d);flex:none;margin-top:3px}
+.d-beeld{position:sticky;top:110px}
+.d-beeld-houder{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/4.3;box-shadow:var(--schaduw);background:var(--navy)}
+.d-paneel{position:absolute;inset:0;opacity:0;transition:opacity .55s var(--ease)}
+.d-paneel.aan{opacity:1}
+.d-paneel img{width:100%;height:100%;object-fit:cover}
+.d-paneel .ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:34px;background:linear-gradient(150deg,var(--navy-2),var(--navy))}
+.ui-kaart{width:100%;max-width:330px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
+.ui-kaart h4{font:600 13px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.ui-kaart h4 em{font-style:normal;color:var(--geel);font-size:11.5px;letter-spacing:.06em}
+.ui-stap{display:flex;gap:12px;align-items:flex-start;padding:9px 0;color:rgba(255,255,255,.85);font-size:14px;border-bottom:1px dashed rgba(255,255,255,.1)}
+.ui-stap:last-child{border:0}
+.ui-stap i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal}
+.ui-stap i svg{width:12px;height:12px}
+.ui-ok i{background:rgba(63,201,140,.16);color:#7FE7B6}
+.ui-bezig i{background:rgba(247,179,43,.16);color:var(--geel)}
+.ui-wacht{opacity:.5}
+.ui-wacht i{background:rgba(255,255,255,.08);color:rgba(255,255,255,.5)}
+.ui-staaf{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:6px}
+.ui-staaf i{flex:1;border-radius:7px 7px 3px 3px;background:rgba(255,255,255,.14);position:relative}
+.ui-staaf i.g{background:var(--geel)}
+.ui-staaf i span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.55)}
+.ui-noot{margin-top:34px;font-size:13px;color:rgba(255,255,255,.6)}
+.d-tag{position:absolute;left:22px;bottom:22px;background:rgba(13,26,44,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:9px 18px;font:600 13.5px 'Space Grotesk',sans-serif;letter-spacing:.02em}
 
-/* ===== Aanpak ===== */
+/* ===== Elektrisch ===== */
+.ev{position:relative;color:#fff;overflow:hidden;background:linear-gradient(145deg,#0A1626 0%,#10233B 55%,#0C1B2E 100%);transition:background 1s}
+.ev::before{content:"";position:absolute;right:-140px;top:-140px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(247,179,43,.15),transparent 65%);transition:background 1s}
+.ev.groen::before{background:radial-gradient(circle,rgba(63,201,140,.16),transparent 65%)}
+.ev-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ev .kicker{color:var(--geel)}
+.ev.groen .kicker{color:var(--groen)}
+.ev h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin:16px 0 18px}
+.ev p{color:rgba(255,255,255,.85);font-size:16.5px}
+.ev-punten{list-style:none;margin:26px 0 0;display:grid;gap:13px}
+.ev-punten li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:rgba(255,255,255,.9)}
+.ev-punten svg{width:20px;height:20px;color:var(--geel);flex:none;margin-top:2px;transition:color .6s}
+.ev.groen .ev-punten svg{color:var(--groen)}
+.ev-schakel{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px;margin-bottom:26px}
+.ev-schakel button{border:0;background:transparent;color:rgba(255,255,255,.65);font-weight:600;font-size:14.5px;padding:10px 22px;border-radius:999px;transition:background .3s,color .3s}
+.ev-schakel button.aan{background:var(--geel);color:var(--navy)}
+.ev.groen .ev-schakel button.aan{background:var(--groen);color:#07271A}
+.ev-kaart{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:30px;backdrop-filter:blur(8px)}
+.ev-kaart h3{color:#fff;font-size:20px;display:flex;align-items:center;gap:11px}
+.ev-kaart h3 i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(247,179,43,.15);color:var(--geel);font-style:normal;transition:background .6s,color .6s}
+.ev.groen .ev-kaart h3 i{background:rgba(63,201,140,.15);color:var(--groen)}
+.ev-kaart h3 i svg{width:19px;height:19px}
+.ev-rij{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:15px}
+.ev-rij:last-of-type{border:0}
+.ev-rij span{color:rgba(255,255,255,.72)}
+.ev-rij b{font-family:'Space Grotesk',sans-serif;font-size:16.5px;color:#fff;text-align:right}
+.ev-rij b.min{color:#FF8E7A}
+.ev-rij b.plus{color:#7FE7B6}
+.ev-voet{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.5)}
+.ev-cta{margin-top:30px}
+
+/* ===== Werkwijze ===== */
 .aanpak{background:var(--wit)}
-.aanpak-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
-.stappen{display:grid;gap:0;counter-reset:stap}
-.stap{position:relative;padding:0 0 34px 66px}
-.stap::before{counter-increment:stap;content:counter(stap,decimal-leading-zero);position:absolute;left:0;top:-2px;width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--geel);font:600 15px/46px 'Space Grotesk',sans-serif;text-align:center}
-.stap::after{content:"";position:absolute;left:22.5px;top:50px;bottom:8px;width:2px;background:var(--lijn)}
+.aanpak-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center}
+.stappen{position:relative;display:grid;margin-top:44px}
+.stappen::before{content:"";position:absolute;left:22px;top:10px;bottom:26px;width:2px;background:var(--lijn)}
+.stappen::after{content:"";position:absolute;left:22px;top:10px;width:2px;height:calc((100% - 36px) * var(--vul,0));background:var(--geel);transition:height .2s linear}
+.stap{position:relative;padding:0 0 36px 68px}
 .stap:last-child{padding-bottom:0}
-.stap:last-child::after{display:none}
+.stap i{position:absolute;left:0;top:-2px;width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--geel);font:600 15px/46px 'Space Grotesk',sans-serif;font-style:normal;text-align:center;z-index:2;transition:background .4s,color .4s,box-shadow .4s}
+.stap.om i{background:var(--geel);color:var(--navy);box-shadow:0 10px 24px -10px rgba(247,179,43,.6)}
 .stap h3{font-size:19.5px;margin-bottom:7px}
 .stap p{font-size:15.3px;color:var(--grijs);max-width:46ch}
 .aanpak-beeld{position:relative}
 .aanpak-beeld img{border-radius:26px;aspect-ratio:4/4.6;object-fit:cover;width:100%;box-shadow:var(--schaduw)}
 .aanpak-note{position:absolute;left:26px;bottom:26px;right:26px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-radius:16px;padding:16px 18px;display:flex;gap:13px;align-items:center;box-shadow:0 18px 40px -16px rgba(12,27,46,.3)}
-.aanpak-note svg{width:24px;height:24px;color:var(--geel-donker);flex:none}
+.aanpak-note svg{width:24px;height:24px;color:var(--geel-d);flex:none}
 .aanpak-note p{font-size:14px;line-height:1.5;color:var(--inkt)}
-
-/* ===== Elektrisch ===== */
-.ev{position:relative;color:#fff;overflow:hidden;padding:110px 0;background:linear-gradient(145deg,#0A1626 0%,#10233B 55%,#0C1B2E 100%)}
-.ev::before{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(247,179,43,.14),transparent 65%)}
-.ev-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
-.ev-in{max-width:620px}
-.ev-beeld{position:relative}
-.ev-beeld img{border-radius:26px;aspect-ratio:4/4.8;object-fit:cover;object-position:center 78%;width:100%;box-shadow:0 34px 70px -24px rgba(0,0,0,.65)}
-.ev-badge{position:absolute;left:24px;bottom:24px;background:rgba(14,28,47,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center}
-.ev-badge svg{width:22px;height:22px;color:var(--geel);flex:none}
-.ev-badge b{display:block;font:600 15px 'Space Grotesk',sans-serif;color:#fff}
-.ev-badge span{font-size:13px;color:rgba(255,255,255,.7)}
-.ev .kicker{color:var(--geel)}
-.ev h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin:16px 0 18px}
-.ev p{color:rgba(255,255,255,.85);font-size:17px}
-.ev-punten{list-style:none;margin:28px 0 36px;display:grid;gap:13px}
-.ev-punten li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:rgba(255,255,255,.9)}
-.ev-punten svg{width:20px;height:20px;color:var(--geel);flex:none;margin-top:2px}
 
 /* ===== FAQ ===== */
 .faq{background:var(--doek)}
 .faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.faq-zij h2{font-size:clamp(30px,3.4vw,42px);margin-top:16px}
+.faq-zij>p{color:var(--grijs);margin:16px 0 26px}
+.faq-foto{border-radius:20px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:18px;box-shadow:var(--schaduw)}
 .faq-lijst{display:grid;gap:13px}
 .faq details{background:var(--wit);border:1px solid var(--lijn);border-radius:17px;overflow:hidden;transition:box-shadow .3s}
 .faq details[open]{box-shadow:var(--schaduw)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 22px;font-weight:600;font-size:16px;color:var(--navy);font-family:'Space Grotesk',sans-serif}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--doek);display:grid;place-items:center;transition:transform .3s;color:var(--navy)}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--doek);display:grid;place-items:center;transition:transform .3s,background .3s;color:var(--navy)}
 .faq details[open] summary i{transform:rotate(45deg);background:var(--geel)}
 .faq summary i svg{width:13px;height:13px}
 .faq-antw{padding:0 22px 20px;font-size:15.3px;color:var(--grijs)}
-.faq-zij p{color:var(--grijs);margin:16px 0 26px}
-.faq-foto{border-radius:20px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:18px;box-shadow:var(--schaduw)}
-.faq-kaartje{background:var(--navy);border-radius:var(--r);padding:28px;color:#fff;display:flex;gap:18px;align-items:center}
-.faq-mono{width:64px;height:64px;border-radius:50%;flex:none;background:var(--geel);color:var(--navy);display:grid;place-items:center;font:700 26px 'Space Grotesk',sans-serif}
-.faq-kaartje b{font-family:'Space Grotesk',sans-serif;font-size:17px}
-.faq-kaartje div span{display:block;font-size:14px;color:rgba(255,255,255,.75);margin-top:3px}
 
-/* ===== Contact ===== */
-.contact{background:var(--wit)}
-.c-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
-.c-info h2{font-size:clamp(30px,3.4vw,42px);margin:16px 0 18px}
-.c-info>p{color:var(--grijs);margin-bottom:28px}
-.c-blok{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--lijn)}
-.c-blok:last-of-type{border-bottom:1px solid var(--lijn)}
-.c-blok .ic{width:44px;height:44px;border-radius:13px;background:#FDF3DD;display:grid;place-items:center;flex:none}
-.c-blok .ic svg{width:21px;height:21px;color:var(--geel-donker)}
-.c-blok b{display:block;font-family:'Space Grotesk',sans-serif;font-size:16px;color:var(--navy)}
-.c-blok span,.c-blok a{font-size:14.5px;color:var(--grijs);text-decoration:none}
-.c-blok a:hover{color:var(--navy)}
-.route{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:600;color:var(--geel-donker)!important;font-size:14px!important}
+/* ===== Vlootscan ===== */
+.scan{background:var(--navy);color:#fff}
+.scan .kicker{color:var(--geel)}
+.scan h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin-top:16px}
+.scan-intro{margin-top:16px;color:rgba(255,255,255,.78);font-size:17px;max-width:56ch}
+.scan-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;margin-top:52px;align-items:start}
+.c-blok{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.c-blok:last-of-type{border-bottom:1px solid rgba(255,255,255,.12)}
+.c-blok .ic{width:44px;height:44px;border-radius:13px;background:rgba(247,179,43,.13);display:grid;place-items:center;flex:none}
+.c-blok .ic svg{width:21px;height:21px;color:var(--geel)}
+.c-blok b{display:block;font-family:'Space Grotesk',sans-serif;font-size:16px;color:#fff}
+.c-blok span{font-size:14.5px;color:rgba(255,255,255,.68)}
+.route{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:600;color:var(--geel)!important;font-size:14px!important;text-decoration:none}
 .route svg{width:14px;height:14px}
-.c-form{background:var(--doek);border-radius:26px;padding:38px;border:1px solid var(--lijn)}
-.c-form h3{font-size:21px;margin-bottom:6px}
-.c-form>p{font-size:14.5px;color:var(--grijs);margin-bottom:24px}
-.veld{margin-bottom:16px}
+/* planner */
+.planner{background:var(--wit);color:var(--inkt);border-radius:26px;padding:34px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.p-stappen{display:flex;gap:8px;margin-bottom:26px}
+.p-stappen i{flex:1;height:5px;border-radius:99px;background:var(--lijn);font-style:normal;position:relative;transition:background .4s}
+.p-stappen i.om{background:var(--geel)}
+.p-kop{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px}
+.p-kop h3{font-size:21px}
+.p-kop span{font:600 13px 'Space Grotesk',sans-serif;color:#97A3B0;white-space:nowrap}
+.p-sub{font-size:14.5px;color:var(--grijs);margin-bottom:20px}
+.p-scherm{min-height:300px}
+.keuze-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.keuze{border:1.5px solid var(--lijn);background:var(--doek);border-radius:15px;padding:16px 10px;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.keuze b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--navy)}
+.keuze span{display:block;font-size:12.5px;color:var(--grijs);margin-top:3px}
+.keuze:hover{transform:translateY(-2px)}
+.keuze.aan{border-color:var(--geel);background:var(--geel-licht)}
+.p-label{font:600 13.5px 'Inter',sans-serif;color:var(--navy);margin:18px 0 10px;display:block}
+.chip-rij{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--lijn);background:var(--wit);border-radius:999px;padding:9px 17px;font-size:14px;font-weight:500;color:var(--inkt);transition:border-color .2s,background .2s}
+.chip.aan{border-color:var(--geel);background:var(--geel-licht);font-weight:600}
+.chip.aan::before{content:"✓ ";color:var(--geel-d);font-weight:700}
+/* kalender */
+.kal{border:1.5px solid var(--lijn);border-radius:16px;overflow:hidden}
+.kal-kop{display:flex;justify-content:space-between;align-items:center;background:var(--doek);padding:11px 14px}
+.kal-kop b{font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--navy);text-transform:capitalize}
+.kal-kop button{border:0;background:var(--wit);width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kal-kop button:disabled{opacity:.35;cursor:default}
+.kal-kop button svg{width:14px;height:14px}
+.kal-rooster{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px}
+.kal-dagnaam{text-align:center;font:600 11.5px 'Inter',sans-serif;color:#97A3B0;padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
+.kal-dag{border:0;background:transparent;border-radius:10px;padding:9px 0;font-size:14px;color:var(--inkt);font-weight:500}
+.kal-dag:hover:not(:disabled){background:var(--doek)}
+.kal-dag:disabled{color:#C4CCD4;cursor:default}
+.kal-dag.aan{background:var(--geel);color:var(--navy);font-weight:700}
+.dagdeel-rij{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dagdeel-rij .chip{text-align:center;border-radius:13px;padding:12px}
+/* velden */
+.v-rij{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.veld{margin-bottom:14px}
 .veld label{display:block;font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:7px}
-.veld input,.veld select,.veld textarea{width:100%;border:1.5px solid var(--lijn);border-radius:13px;background:var(--wit);padding:13px 15px;font:400 15px 'Inter',sans-serif;color:var(--inkt);transition:border-color .2s;-webkit-appearance:none;appearance:none}
-.veld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235B6B7B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
-.veld textarea{min-height:110px;resize:vertical}
-.veld :is(input,select,textarea):focus{outline:none;border-color:var(--geel)}
-.v-rij{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.c-form .knop{width:100%;justify-content:center}
-.form-dank{display:none;text-align:center;padding:30px 10px}
-.form-dank svg{width:46px;height:46px;color:var(--geel-donker);margin:0 auto 14px}
-.form-dank b{font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--navy);display:block;margin-bottom:6px}
-.form-dank p{font-size:15px;color:var(--grijs)}
+.veld input{width:100%;border:1.5px solid var(--lijn);border-radius:13px;background:var(--wit);padding:13px 15px;font:400 15px 'Inter',sans-serif;color:var(--inkt);transition:border-color .2s}
+.veld input:focus{outline:none;border-color:var(--geel)}
+.veld .fout{border-color:#E2654F}
+/* overzicht + bevestiging */
+.ov{border:1.5px solid var(--lijn);border-radius:16px;padding:6px 18px;background:var(--doek)}
+.ov-rij{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--lijn);font-size:14.5px}
+.ov-rij:last-child{border:0}
+.ov-rij span{color:var(--grijs)}
+.ov-rij b{color:var(--navy);text-align:right;font-weight:600}
+.p-voeten{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:24px}
+.p-terug{border:0;background:none;color:var(--grijs);font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
+.p-terug svg{width:15px;height:15px}
+.p-terug:hover{color:var(--navy)}
+.klaar{text-align:center;padding:26px 6px}
+.klaar .vink{width:64px;height:64px;border-radius:50%;background:var(--geel-licht);display:grid;place-items:center;margin:0 auto 18px}
+.klaar .vink svg{width:30px;height:30px;color:var(--geel-d)}
+.klaar h3{font-size:23px;margin-bottom:8px}
+.klaar p{font-size:15px;color:var(--grijs);max-width:44ch;margin:0 auto 6px}
+.klaar .nr{display:inline-block;margin:12px 0 18px;background:var(--doek);border:1.5px dashed var(--lijn);border-radius:12px;padding:9px 18px;font:600 15px 'Space Grotesk',sans-serif;color:var(--navy)}
+.klaar-knoppen{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.p-noot{margin-top:16px;font-size:12.5px;color:#97A3B0;text-align:center}
 
 /* ===== Footer ===== */
-footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
+footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
 .f-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
 .f-logo{color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px}
 .f-logo span{color:var(--geel)}
@@ -213,35 +317,38 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
 /* ===== Reveal ===== */
 [data-in]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 [data-in].zichtbaar{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){[data-in]{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){[data-in]{opacity:1;transform:none;transition:none}.anouar-kaart{opacity:1;transform:none;transition:none}}
 
 /* ===== Responsief ===== */
 @media (max-width:1060px){
   .hero-kaart{display:none}
-  .d-grid{grid-template-columns:1fr 1fr}
-  .over-grid,.aanpak-grid,.faq-grid,.c-grid,.ev-grid{grid-template-columns:1fr;gap:50px}
-  .ev-beeld{max-width:560px}
-  .ev-beeld img{aspect-ratio:16/11;object-position:center 70%}
+  .over-grid,.aanpak-grid,.faq-grid,.ev-grid,.d-grid,.scan-grid{grid-template-columns:1fr;gap:50px}
   .over-beeld,.aanpak-beeld{order:2}
-  .over-beeld .klein{left:18px;bottom:-26px}
-  .over-beeld .groot{aspect-ratio:16/11}
+  .over-beeld>img{aspect-ratio:16/11}
   .aanpak-beeld img{aspect-ratio:16/11}
+  .anouar-kaart{left:18px;right:18px;width:auto;bottom:-24px}
+  .over-beeld{margin-bottom:34px}
+  .d-beeld{position:static;max-width:560px}
+  .d-beeld-houder{aspect-ratio:4/3.4}
 }
 @media (max-width:900px){
-  .nav-links{position:fixed;inset:0;background:rgba(10,21,36,.97);backdrop-filter:blur(10px);flex-direction:column;justify-content:center;gap:30px;transform:translateY(-102%);transition:transform .45s var(--ease)}
-  .menu-open .nav-links{transform:none}
+  .nav-links{position:fixed;top:0;left:0;right:0;height:100vh;background:#0A1524;flex-direction:column;justify-content:center;gap:30px;transform:translateY(-102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+  .menu-open .nav-links{transform:none;visibility:visible;transition:transform .45s var(--ease)}
   .nav-links a{font-size:21px}
   .burger{display:flex;position:relative;z-index:70}
 }
 @media (max-width:760px){
-  section{padding:72px 0}
-  .hero-in{padding:130px 0 90px}
-  .d-grid{grid-template-columns:1fr}
+  section{padding:74px 0}
+  .hero-in{padding:135px 0 95px}
+  .keuze-grid{grid-template-columns:1fr 1fr}
   .v-rij{grid-template-columns:1fr}
-  .c-form{padding:28px 22px}
+  .planner{padding:26px 20px}
   .over-cijfers{grid-template-columns:1fr 1fr}
   .over-cijfers .cijfer:first-child{grid-column:1/-1}
-  .over-beeld .klein{width:146px;border-width:4px;left:14px;bottom:-20px}
+  .d-uitleg-in{padding-left:6px}
+  .p-voeten{flex-direction:column-reverse;align-items:stretch}
+  .p-voeten .knop{width:100%}
+  .p-terug{justify-content:center;padding:8px}
 }
 </style>
 </head>
@@ -252,15 +359,15 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Movero">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#F7B32B"/><path d="M9 21.5V12.2c0-.9 1.1-1.3 1.7-.7l4.6 4.9c.4.4 1 .4 1.4 0l4.6-4.9c.6-.6 1.7-.2 1.7.7v9.3" stroke="#0C1B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <b>Movero<span>.</span></b>
+      <span><span class="logo-naam">Movero<span>.</span></span><span class="logo-sub">Fleet management solutions</span></span>
     </a>
     <nav>
       <ul class="nav-links" id="menu">
         <li><a href="#over">Over Movero</a></li>
-        <li><a href="#diensten">Wat we doen</a></li>
+        <li><a href="#diensten">Wat we overnemen</a></li>
         <li><a href="#aanpak">Onze aanpak</a></li>
         <li><a href="#faq">Vragen</a></li>
-        <li><a class="nav-cta" href="#contact">Plan een kennismaking</a></li>
+        <li><a class="nav-cta" href="#vlootscan">Plan de vlootscan</a></li>
       </ul>
     </nav>
     <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
@@ -268,25 +375,21 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
 </header>
 
 <!-- ===== 1. Hero ===== -->
-<section class="hero" id="top" style="padding:0">
+<section class="hero" id="top">
   <div class="hero-bg"><img src="img/hero.webp" alt="Wagenpark van bovenaf" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <span class="kicker">Fleet management · Mechelen</span>
-    <h1>Wagens moeten rijden. De rest is voor ons.</h1>
-    <p>Movero beheert de bedrijfswagens van ondernemingen in heel België. Contracten, onderhoud, schade, boetes en rapportering: één vast aanspreekpunt volgt alles op, zodat uw mensen gewoon de baan op kunnen.</p>
+    <h1>Wagens moeten rijden. <em>De rest is voor ons.</em></h1>
+    <p class="hero-p">Movero beheert de bedrijfswagens van ondernemingen in heel België. Contracten, onderhoud, schade, boetes en rapportering: één vast aanspreekpunt volgt alles op, zodat uw mensen gewoon de baan op kunnen.</p>
     <div class="hero-knoppen">
-      <a class="knop knop-geel" href="#contact">Plan een kennismaking<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="knop knop-licht" href="#aanpak">Zo pakken we dat aan</a>
+      <a class="knop knop-geel" href="#vlootscan">Plan de gratis vlootscan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="knop knop-licht" href="#diensten">Wat we overnemen</a>
     </div>
     <div class="hero-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>Van 5 tot 250 wagens, altijd met één vast aanspreekpunt</div>
   </div>
   <aside class="hero-kaart" aria-hidden="true">
     <h3><i></i>Vlootoverzicht</h3>
-    <ul>
-      <li>Keuring lichte vracht<b>ingepland</b></li>
-      <li>Schadedossier 1-TGH-204<b>afgerond</b></li>
-      <li>Leasecontract vervalt over 90 d.<b>offertes klaar</b></li>
-    </ul>
+    <ul id="hk-lijst"></ul>
   </aside>
 </section>
 
@@ -305,8 +408,11 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
       </div>
     </div>
     <div class="over-beeld" data-in>
-      <img class="groot" src="img/vloot.webp" alt="Bestelwagens van een bedrijfsvloot">
-      <img class="klein" src="img/sleutels.webp" alt="Overhandiging van autosleutels" loading="lazy">
+      <img src="img/vloot.webp" alt="Bestelwagens van een bedrijfsvloot">
+      <div class="anouar-kaart" id="anouarkaart">
+        <p>Elke zaakvoerder die ik spreek, zegt hetzelfde: die wagens kosten me meer tijd dan ze mogen. Geef ze aan mij, dan hoort u er alleen nog het goede nieuws over.</p>
+        <div class="anouar-wie"><i>A</i><div><b>Anouar Oulad Ali</b><span>Oprichter van Movero</span></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -315,67 +421,176 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
 <section class="diensten" id="diensten">
   <div class="wrap">
     <div class="sec-kop" data-in>
-      <span class="kicker">Wat we doen</span>
+      <span class="kicker">Wat we overnemen</span>
       <h2>Alles wat bij een wagenpark komt kijken.</h2>
-      <p>U kiest zelf wat u uit handen geeft. De meeste klanten beginnen met één pijnpunt en laten Movero na een paar maanden het volledige beheer doen.</p>
+      <p>U kiest zelf wat u uit handen geeft. De meeste klanten beginnen met één pijnpunt en laten Movero na een paar maanden het volledige beheer doen. Klik door de zes domeinen.</p>
     </div>
     <div class="d-grid">
-      <div class="d-kaart" data-in>
-        <div class="d-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></div>
-        <h3>Contracten en leasing</h3>
-        <p>Looptijden bewaken, offertes vergelijken en mee onderhandelen bij bestelling en inlevering. Geen stilzwijgende verlengingen meer.</p>
+      <div class="d-lijst" id="dlijst" data-in>
+        <button class="d-item aan" data-d="0">
+          <span class="nr">01</span><span class="tt">Contracten en leasing</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-uitleg"><span class="d-uitleg-in">
+            <p>Geen stilzwijgende verlengingen meer en geen contract dat zomaar doorloopt.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Elke looptijd bewaakt, 90 dagen vooraf liggen er offertes klaar</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Offertes van meerdere maatschappijen naast elkaar</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Wij onderhandelen mee bij bestelling en inlevering</li>
+            </ul>
+          </span></span>
+        </button>
+        <button class="d-item" data-d="1">
+          <span class="nr">02</span><span class="tt">Onderhoud en banden</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-uitleg"><span class="d-uitleg-in">
+            <p>Beurten, keuringen en bandenwissels ingepland rond uw planning, niet omgekeerd.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Chauffeurs krijgen gewoon een datum en een adres</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Keuringen nooit meer te laat, dus geen boetes of stilstand</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Facturen van garages nagekeken voor ze betaald worden</li>
+            </ul>
+          </span></span>
+        </button>
+        <button class="d-item" data-d="2">
+          <span class="nr">03</span><span class="tt">Schade en verzekering</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-uitleg"><span class="d-uitleg-in">
+            <p>Van aangifte tot herstelling en vervangwagen: wij volgen elk dossier tot het rond is.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Eén telefoon na een ongeval, wij doen de rest</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Vervangwagen geregeld, uw mensen blijven rijden</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Wij bewaken wat de verzekeraar effectief terugbetaalt</li>
+            </ul>
+          </span></span>
+        </button>
+        <button class="d-item" data-d="3">
+          <span class="nr">04</span><span class="tt">Tank- en laadkaarten</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-uitleg"><span class="d-uitleg-in">
+            <p>Eén overzicht van alle kaarten en het verbruik per wagen en per bestuurder.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Uitschieters in verbruik vallen meteen op</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Laadpassen voor onderweg, op kantoor en thuis</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Dubbele of foute aanrekeningen worden teruggevorderd</li>
+            </ul>
+          </span></span>
+        </button>
+        <button class="d-item" data-d="4">
+          <span class="nr">05</span><span class="tt">Boetes en documenten</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-uitleg"><span class="d-uitleg-in">
+            <p>Boetes correct en op tijd afgehandeld, documenten altijd in orde.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Boetes binnen de termijn doorbelast aan de juiste bestuurder</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Inschrijvingen, groene kaarten en keuringsbewijzen op orde</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>In- en uitdiensttredingen van bestuurders meteen verwerkt</li>
+            </ul>
+          </span></span>
+        </button>
+        <button class="d-item" data-d="5">
+          <span class="nr">06</span><span class="tt">Rapportering en kosten</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-uitleg"><span class="d-uitleg-in">
+            <p>Elk kwartaal een rapport dat u in vijf minuten leest en meteen kan gebruiken.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Wat uw vloot echt kost, per wagen en per bestuurder</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Concrete voorstellen om te besparen, met bedragen erbij</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cijfers klaar voor uw boekhouder en de loonadministratie</li>
+            </ul>
+          </span></span>
+        </button>
       </div>
-      <div class="d-kaart" data-in style="transition-delay:.07s">
-        <div class="d-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14.5 12 12 9.5z"/></svg></div>
-        <h3>Onderhoud en banden</h3>
-        <p>Beurten, keuringen en bandenwissels worden ingepland rond uw planning, niet omgekeerd. Chauffeurs krijgen gewoon een datum en een adres.</p>
-      </div>
-      <div class="d-kaart" data-in style="transition-delay:.14s">
-        <div class="d-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg></div>
-        <h3>Schade en verzekering</h3>
-        <p>Van aangifte tot herstelling en vervangwagen: wij volgen elk dossier op tot het rond is, en bewaken wat de verzekeraar terugbetaalt.</p>
-      </div>
-      <div class="d-kaart" data-in>
-        <div class="d-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
-        <h3>Tank- en laadkaarten</h3>
-        <p>Eén overzicht van alle kaarten en het verbruik per wagen. Uitschieters vallen meteen op, en u betaalt nergens dubbel.</p>
-      </div>
-      <div class="d-kaart" data-in style="transition-delay:.07s">
-        <div class="d-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H8l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></div>
-        <h3>Boetes en documenten</h3>
-        <p>Boetes correct en op tijd afgehandeld, inschrijvingen en verzekeringsbewijzen altijd in orde. Niets blijft rondslingeren.</p>
-      </div>
-      <div class="d-kaart" data-in style="transition-delay:.14s">
-        <div class="d-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></div>
-        <h3>Rapportering en kosten</h3>
-        <p>Elk kwartaal een helder rapport: wat uw vloot echt kost, per wagen en per bestuurder, met concrete voorstellen om te besparen.</p>
+      <div class="d-beeld" data-in>
+        <div class="d-beeld-houder" id="dbeeld">
+          <div class="d-paneel aan"><img src="img/sleutels.webp" alt="Sleuteloverdracht bij een nieuwe bedrijfswagen" loading="lazy"><span class="d-tag">Nieuwe wagen, geregeld voor hij nodig is</span></div>
+          <div class="d-paneel"><img src="img/keuring.webp" alt="Onderhoud van een bestelwagen in de werkplaats" loading="lazy"><span class="d-tag">Keuring ingepland, chauffeur verwittigd</span></div>
+          <div class="d-paneel"><span class="ui">
+            <span class="ui-kaart">
+              <h4>Dossier 1-TGH-204<em>in behandeling</em></h4>
+              <span class="ui-stap ui-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Aangifte bij de verzekeraar</span>
+              <span class="ui-stap ui-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Vervangwagen geleverd</span>
+              <span class="ui-stap ui-bezig"><i>●</i>Herstelling bij de carrossier</span>
+              <span class="ui-stap ui-wacht"><i>○</i>Terugbetaling nakijken</span>
+            </span>
+          </span><span class="d-tag">U belt één keer, wij volgen het dossier</span></div>
+          <div class="d-paneel"><img src="img/laden.webp" alt="Elektrische bedrijfswagen aan de laadpaal" loading="lazy"><span class="d-tag">Tanken en laden op één overzicht</span></div>
+          <div class="d-paneel"><span class="ui">
+            <span class="ui-kaart">
+              <h4>Documenten<em>alles in orde</em></h4>
+              <span class="ui-stap ui-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Boete AB-204: doorbelast aan bestuurder</span>
+              <span class="ui-stap ui-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Groene kaarten vernieuwd voor 2027</span>
+              <span class="ui-stap ui-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Nieuwe bestuurder: documenten verwerkt</span>
+              <span class="ui-stap ui-bezig"><i>●</i>Keuringsbewijs lichte vracht: aangevraagd</span>
+            </span>
+          </span><span class="d-tag">Niets blijft rondslingeren</span></div>
+          <div class="d-paneel"><span class="ui">
+            <span class="ui-kaart">
+              <h4>Kwartaalrapport<em>Q4 2026</em></h4>
+              <span class="ui-staaf"><i style="height:58%"><span>Q1</span></i><i style="height:66%"><span>Q2</span></i><i style="height:62%"><span>Q3</span></i><i class="g" style="height:46%"><span>Q4</span></i></span>
+              <span class="ui-noot">Kost per wagen, per maand. De gele staaf is na de bandenafspraak die Movero heronderhandelde.</span>
+            </span>
+          </span><span class="d-tag">Cijfers waar u iets mee kan</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 4. Aanpak ===== -->
+<!-- ===== 4. Elektrisch ===== -->
+<section class="ev" id="elektrisch">
+  <div class="wrap ev-grid">
+    <div data-in>
+      <span class="kicker">Vooruitkijken</span>
+      <h2>Klaar voor de elektrische omslag?</h2>
+      <p>Nieuwe bedrijfswagens met verbrandingsmotor zijn in België fiscaal niet meer interessant. Movero rekent uit wat dat voor uw vloot betekent, zonder verkooppraatje van een merk of leasingmaatschappij.</p>
+      <ul class="ev-punten">
+        <li data-in><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Welke wagens u wanneer het best vervangt, en welke nog even mogen blijven</li>
+        <li data-in style="transition-delay:.07s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Laadoplossingen op kantoor en bij uw medewerkers thuis, met correcte terugbetaling</li>
+        <li data-in style="transition-delay:.14s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Een eerlijke kostenvergelijking per model, fiscale aftrek inbegrepen</li>
+      </ul>
+      <div class="ev-cta"><a class="knop knop-geel" id="evknop" href="#vlootscan">Vraag de doorrekening<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div data-in>
+      <div class="ev-schakel" role="tablist" aria-label="Vergelijk diesel en elektrisch">
+        <button class="aan" id="ev-nu" type="button">Diesel vandaag</button>
+        <button id="ev-straks" type="button">Elektrisch straks</button>
+      </div>
+      <div class="ev-kaart" id="evkaart">
+        <h3><i id="ev-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h13l3 4h2v3h-2.5M3 12v7h2.5M3 12l2-5h9l3 5M7.5 19a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm9 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/></svg></i><span id="ev-titel">Dezelfde wagen, op diesel</span></h3>
+        <div id="ev-rijen">
+          <div class="ev-rij"><span>Fiscale aftrek bij aankoop vanaf 2026</span><b class="min">0%</b></div>
+          <div class="ev-rij"><span>CO2-bijdrage per maand</span><b class="min">stijgt elk jaar</b></div>
+          <div class="ev-rij"><span>Brandstofkost per 100 km</span><b>de volle pomp-prijs</b></div>
+          <div class="ev-rij"><span>Voordeel alle aard voor uw medewerker</span><b class="min">hoger</b></div>
+        </div>
+        <p class="ev-voet" id="ev-voet">Vuistregels voor nieuwe personenwagens, ter illustratie. De doorrekening gebeurt per wagen, op uw echte cijfers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. Aanpak ===== -->
 <section class="aanpak" id="aanpak">
   <div class="wrap aanpak-grid">
     <div>
-      <div class="sec-kop" data-in style="margin-bottom:40px">
+      <div class="sec-kop" data-in>
         <span class="kicker">Onze aanpak</span>
         <h2>In vier stappen uit uw hoofd.</h2>
       </div>
-      <div class="stappen">
-        <div class="stap" data-in>
-          <h3>Doorlichting</h3>
+      <div class="stappen" id="stappen">
+        <div class="stap"><i>01</i>
+          <h3>Vlootscan</h3>
           <p>We nemen uw huidige vloot onder de loep: contracten, kosten, verbruik en wat er de komende jaren op u afkomt.</p>
         </div>
-        <div class="stap" data-in>
+        <div class="stap"><i>02</i>
           <h3>Plan op maat</h3>
           <p>U krijgt een concreet voorstel: wat Movero overneemt, wat dat kost en waar u meteen op bespaart.</p>
         </div>
-        <div class="stap" data-in>
+        <div class="stap"><i>03</i>
           <h3>Overdracht</h3>
           <p>Wij nemen de dossiers over. Leasingmaatschappijen, garages en verzekeraars hebben vanaf dan nog één nummer nodig: het onze.</p>
         </div>
-        <div class="stap" data-in>
+        <div class="stap"><i>04</i>
           <h3>Opvolging</h3>
           <p>U ontvangt vaste rapporten en hoort meteen van ons als er iets te beslissen valt. Al de rest is geregeld voor u er aan denkt.</p>
         </div>
@@ -391,47 +606,19 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
   </div>
 </section>
 
-<!-- ===== 5. Elektrisch ===== -->
-<section class="ev" id="elektrisch">
-  <div class="wrap ev-grid">
-    <div class="ev-in">
-      <span class="kicker">Vooruitkijken</span>
-      <h2>Klaar voor de elektrische omslag?</h2>
-      <p>Nieuwe bedrijfswagens zijn in België fiscaal alleen nog interessant als ze elektrisch zijn. Movero rekent uit wat dat voor uw vloot betekent, zonder verkooppraatje van een merk of leasingmaatschappij.</p>
-      <ul class="ev-punten">
-        <li data-in><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Welke wagens u wanneer het best vervangt, en welke nog even mogen blijven</li>
-        <li data-in style="transition-delay:.07s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Laadoplossingen op kantoor en bij uw medewerkers thuis, met correcte terugbetaling</li>
-        <li data-in style="transition-delay:.14s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Een eerlijke kostenvergelijking per model, fiscale aftrek inbegrepen</li>
-      </ul>
-      <a class="knop knop-geel" href="#contact">Vraag de doorrekening<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="ev-beeld" data-in>
-      <img src="img/laden.webp" alt="Elektrische bedrijfswagen aan de laadpaal" loading="lazy">
-      <div class="ev-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
-        <div><b>Vloot vergroenen?</b><span>Wij rekenen het voor u uit.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== 6. FAQ ===== -->
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
     <div class="faq-zij" data-in>
       <span class="kicker">Goed om te weten</span>
-      <h2 style="font-size:clamp(30px,3.4vw,42px);margin-top:16px">Vragen die we vaak horen.</h2>
+      <h2>Vragen die we vaak horen.</h2>
       <p>Staat uw vraag er niet tussen? Bel gerust, dan overlopen we het samen. Een eerste gesprek is altijd vrijblijvend.</p>
       <img class="faq-foto" src="img/onderhoud.webp" alt="Onderhoud van een bedrijfswagen wordt opgevolgd" loading="lazy">
-      <div class="faq-kaartje">
-        <span class="faq-mono" aria-hidden="true">A</span>
-        <div><b>Anouar Oulad Ali</b><span>Oprichter van Movero. Uw vloot, zijn dagelijkse werk.</span></div>
-      </div>
     </div>
     <div class="faq-lijst">
-      <details data-in>
+      <details data-in open>
         <summary>Vanaf hoeveel wagens loont dit?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary>
-        <div class="faq-antw">Sneller dan u denkt. Vanaf een vijftal wagens kruipt er elke week tijd in opvolging en administratie. Ook met een kleinere vloot is een doorlichting vaak al de moeite waard.</div>
+        <div class="faq-antw">Sneller dan u denkt. Vanaf een vijftal wagens kruipt er elke week tijd in opvolging en administratie. Ook met een kleinere vloot is de vlootscan vaak al de moeite waard.</div>
       </details>
       <details data-in>
         <summary>Moeten we veranderen van leasingmaatschappij of garage?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary>
@@ -439,7 +626,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
       </details>
       <details data-in>
         <summary>Wat kost het beheer?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary>
-        <div class="faq-antw">Dat hangt af van de grootte van uw vloot en van wat u uit handen geeft. Na de doorlichting krijgt u een vaste maandprijs. Geen kleine lettertjes, geen verrassingen achteraf.</div>
+        <div class="faq-antw">Dat hangt af van de grootte van uw vloot en van wat u uit handen geeft. Na de vlootscan krijgt u een vaste maandprijs. Geen kleine lettertjes, geen verrassingen achteraf.</div>
       </details>
       <details data-in>
         <summary>Blijven wij eigenaar van de contracten?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary>
@@ -447,59 +634,129 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
       </details>
       <details data-in>
         <summary>Hoe snel kunnen we starten?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary>
-        <div class="faq-antw">Na het kennismakingsgesprek plannen we de doorlichting binnen de twee weken. De overdracht zelf verloopt daarna stap voor stap, zonder dat uw chauffeurs er iets van merken.</div>
+        <div class="faq-antw">Na het kennismakingsgesprek plannen we de vlootscan binnen de twee weken. De overdracht zelf verloopt daarna stap voor stap, zonder dat uw chauffeurs er iets van merken.</div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ===== 7. Contact ===== -->
-<section class="contact" id="contact">
-  <div class="wrap c-grid">
-    <div class="c-info" data-in>
-      <span class="kicker">Contact</span>
-      <h2>Praat eens met Movero.</h2>
-      <p>Vertel kort hoe uw vloot eruitziet, dan hoort u snel wat Movero daarin kan betekenen. Liever meteen een afspraak? Dat kan bij u op kantoor of in Mechelen.</p>
-      <div class="c-blok">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div><b>Thuisbasis</b><span>Kadodderstraat 170, 2800 Mechelen</span><br>
-        <a class="route" href="https://www.google.com/maps/dir/?api=1&destination=Kadodderstraat+170+2800+Mechelen" target="_blank" rel="noopener">Route via Google Maps<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-      </div>
-      <div class="c-blok">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></div>
-        <div><b>Werkgebied</b><span>Heel België, met Mechelen als uitvalsbasis</span></div>
-      </div>
-      <div class="c-blok">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <div><b>Reactietijd</b><span>Op werkdagen antwoord binnen de 24 uur</span></div>
-      </div>
+<!-- ===== 7. Vlootscan ===== -->
+<section class="scan" id="vlootscan">
+  <div class="wrap">
+    <div data-in>
+      <span class="kicker">Plan de vlootscan</span>
+      <h2>Vertel ons over uw vloot.</h2>
+      <p class="scan-intro">Vier korte stappen, en u heeft een kennismaking met Anouar in uw agenda. Vrijblijvend en gratis: u weet daarna precies wat uw wagenpark kost en wat Movero daarvan kan overnemen.</p>
     </div>
-    <div class="c-form" data-in>
-      <form id="vorm" novalidate>
-        <h3>Vraag uw doorlichting aan</h3>
-        <p>Vrijblijvend en zonder kleine lettertjes. U hoort binnen een werkdag iets terug.</p>
-        <div class="v-rij">
-          <div class="veld"><label for="f-naam">Uw naam</label><input id="f-naam" name="naam" type="text" autocomplete="name" placeholder="Jan Peeters"></div>
-          <div class="veld"><label for="f-bedrijf">Bedrijf</label><input id="f-bedrijf" name="bedrijf" type="text" autocomplete="organization" placeholder="Peeters Technieken bv"></div>
+    <div class="scan-grid">
+      <div data-in>
+        <div class="c-blok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b>Thuisbasis</b><span>Kadodderstraat 170, 2800 Mechelen</span><br>
+          <a class="route" href="https://www.google.com/maps/dir/?api=1&destination=Kadodderstraat+170+2800+Mechelen" target="_blank" rel="noopener">Route via Google Maps<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
         </div>
-        <div class="v-rij">
-          <div class="veld"><label for="f-mail">E-mailadres</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="jan@bedrijf.be"></div>
-          <div class="veld"><label for="f-aantal">Aantal wagens</label>
-            <select id="f-aantal" name="aantal">
-              <option>1 tot 5</option>
-              <option selected>5 tot 15</option>
-              <option>15 tot 50</option>
-              <option>Meer dan 50</option>
-            </select>
+        <div class="c-blok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></div>
+          <div><b>Werkgebied</b><span>Heel België. De kennismaking kan bij u op kantoor, in Mechelen of telefonisch.</span></div>
+        </div>
+        <div class="c-blok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div><b>Reactietijd</b><span>Op werkdagen bevestigt Anouar uw aanvraag binnen de 24 uur.</span></div>
+        </div>
+      </div>
+      <div class="planner" data-in id="planner">
+        <div class="p-stappen" aria-hidden="true"><i class="om"></i><i></i><i></i><i></i></div>
+
+        <div class="p-scherm" data-stap="1">
+          <div class="p-kop"><h3>Uw vloot vandaag</h3><span>Stap 1 van 4</span></div>
+          <p class="p-sub">Een ruwe inschatting volstaat, de details komen tijdens de scan.</p>
+          <span class="p-label">Hoeveel wagens telt uw vloot?</span>
+          <div class="keuze-grid" id="k-aantal">
+            <button class="keuze" data-w="1 tot 5"><b>1-5</b><span>wagens</span></button>
+            <button class="keuze aan" data-w="5 tot 15"><b>5-15</b><span>wagens</span></button>
+            <button class="keuze" data-w="15 tot 50"><b>15-50</b><span>wagens</span></button>
+            <button class="keuze" data-w="meer dan 50"><b>50+</b><span>wagens</span></button>
+          </div>
+          <span class="p-label">Wat rijdt er vooral rond?</span>
+          <div class="chip-rij" id="k-soort">
+            <button class="chip aan">Personenwagens</button>
+            <button class="chip">Bestelwagens</button>
+            <button class="chip">Lichte vracht</button>
+            <button class="chip">Al elektrisch</button>
           </div>
         </div>
-        <div class="veld"><label for="f-bericht">Waar knelt het vandaag?</label><textarea id="f-bericht" name="bericht" placeholder="Bv. de administratie slorpt te veel tijd op, of we twijfelen over de overstap naar elektrisch."></textarea></div>
-        <button class="knop knop-geel" type="submit">Verstuur mijn aanvraag<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </form>
-      <div class="form-dank" id="dank">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
-        <b>Goed ontvangen!</b>
-        <p>Bedankt voor uw bericht. Anouar neemt binnen een werkdag contact met u op.</p>
+
+        <div class="p-scherm" data-stap="2" hidden>
+          <div class="p-kop"><h3>Waar knelt het?</h3><span>Stap 2 van 4</span></div>
+          <p class="p-sub">Duid aan wat u het liefst uit handen geeft. Meerdere keuzes mogen.</p>
+          <div class="chip-rij" id="k-pijn">
+            <button class="chip">Contracten en leasing</button>
+            <button class="chip">Onderhoud en banden</button>
+            <button class="chip">Schade en verzekering</button>
+            <button class="chip">Tank- en laadkaarten</button>
+            <button class="chip">Boetes en documenten</button>
+            <button class="chip">Rapportering en kosten</button>
+            <button class="chip">De elektrische omslag</button>
+            <button class="chip">Eigenlijk alles</button>
+          </div>
+        </div>
+
+        <div class="p-scherm" data-stap="3" hidden>
+          <div class="p-kop"><h3>Kies een moment</h3><span>Stap 3 van 4</span></div>
+          <p class="p-sub">Anouar bevestigt het exacte uur binnen de 24 uur.</p>
+          <div class="kal" id="kal">
+            <div class="kal-kop">
+              <button type="button" id="kal-vorige" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <b id="kal-maand"></b>
+              <button type="button" id="kal-volgende" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="kal-rooster" id="kal-rooster"></div>
+          </div>
+          <span class="p-label">Dagdeel</span>
+          <div class="dagdeel-rij" id="k-dagdeel">
+            <button class="chip aan">Voormiddag</button>
+            <button class="chip">Namiddag</button>
+          </div>
+          <span class="p-label">Waar spreken we af?</span>
+          <div class="chip-rij" id="k-waar">
+            <button class="chip aan">Bij ons op kantoor</button>
+            <button class="chip">In Mechelen</button>
+            <button class="chip">Telefonisch</button>
+          </div>
+        </div>
+
+        <div class="p-scherm" data-stap="4" hidden>
+          <div class="p-kop"><h3>Uw gegevens</h3><span>Stap 4 van 4</span></div>
+          <p class="p-sub">Zo weet Anouar wie hij mag terugbellen.</p>
+          <div class="v-rij">
+            <div class="veld"><label for="g-naam">Uw naam</label><input id="g-naam" type="text" autocomplete="name" placeholder="Jan Peeters"></div>
+            <div class="veld"><label for="g-bedrijf">Bedrijf</label><input id="g-bedrijf" type="text" autocomplete="organization" placeholder="Peeters Technieken bv"></div>
+          </div>
+          <div class="v-rij">
+            <div class="veld"><label for="g-mail">E-mailadres</label><input id="g-mail" type="email" autocomplete="email" placeholder="jan@bedrijf.be"></div>
+            <div class="veld"><label for="g-tel">Telefoon</label><input id="g-tel" type="tel" autocomplete="tel" placeholder="0470 12 34 56"></div>
+          </div>
+          <div class="ov" id="overzicht"></div>
+        </div>
+
+        <div class="p-scherm" data-stap="5" hidden>
+          <div class="klaar">
+            <div class="vink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div>
+            <h3>Uw vlootscan is aangevraagd!</h3>
+            <p id="klaar-tekst">Anouar bevestigt het exacte uur binnen de 24 uur.</p>
+            <div class="nr" id="klaar-nr"></div>
+            <div class="klaar-knoppen">
+              <button class="knop knop-geel" id="ics-knop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Zet in mijn agenda</button>
+              <button class="knop knop-ghost" id="opnieuw-knop" type="button">Nog een aanvraag maken</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-voeten" id="p-voeten">
+          <button class="p-terug" id="p-terug" type="button" style="visibility:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Terug</button>
+          <button class="knop knop-geel" id="p-verder" type="button">Volgende stap<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="p-noot" id="p-noot">Vrijblijvend. U zit nergens aan vast en uw gegevens worden met niemand gedeeld.</p>
       </div>
     </div>
   </div>
@@ -514,9 +771,9 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
       </div>
       <ul class="f-links">
         <li><a href="#over">Over Movero</a></li>
-        <li><a href="#diensten">Wat we doen</a></li>
+        <li><a href="#diensten">Wat we overnemen</a></li>
         <li><a href="#aanpak">Onze aanpak</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#vlootscan">Plan de vlootscan</a></li>
       </ul>
     </div>
     <div class="f-onder">
@@ -528,17 +785,220 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:46px 0 36px}
 
 <script>
 (function(){
+/* nav */
 var nav=document.getElementById('nav');
 addEventListener('scroll',function(){nav.classList.toggle('vast',scrollY>60)},{passive:true});
 var burger=document.getElementById('burger');
 burger.addEventListener('click',function(){document.body.classList.toggle('menu-open')});
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
+
+/* reveal */
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('zichtbaar');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('[data-in]').forEach(function(el){io.observe(el)});
-}else{document.querySelectorAll('[data-in]').forEach(function(el){el.classList.add('zichtbaar')})}
-var vorm=document.getElementById('vorm');
-vorm.addEventListener('submit',function(e){e.preventDefault();vorm.style.display='none';document.getElementById('dank').style.display='block'});
+  var ak=document.getElementById('anouarkaart');
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ak.classList.add('zichtbaar')}})},{threshold:.4}).observe(ak);
+}else{document.querySelectorAll('[data-in],#anouarkaart').forEach(function(el){el.classList.add('zichtbaar')})}
+
+/* hero vlootkaart: rouleert rustig */
+var hkData=[
+  ['Keuring lichte vracht','ingepland','hk-plan'],
+  ['Schadedossier 1-TGH-204','afgerond','hk-ok'],
+  ['Leasecontract · 90 dagen','offertes klaar','hk-ok'],
+  ['Bandenwissel ploeg Oost','gepland vr.','hk-plan'],
+  ['Laadpas nieuwe collega','geactiveerd','hk-ok'],
+  ['Kwartaalrapport Q4','onderweg','hk-plan']
+];
+var hkLijst=document.getElementById('hk-lijst'),hkStart=0;
+function hkToon(){
+  hkLijst.innerHTML='';
+  for(var i=0;i<3;i++){
+    var d=hkData[(hkStart+i)%hkData.length];
+    var li=document.createElement('li');
+    li.innerHTML='<span>'+d[0]+'</span><b class="'+d[2]+'">'+d[1]+'</b>';
+    hkLijst.appendChild(li);
+  }
+}
+hkToon();
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){setInterval(function(){
+  var ls=hkLijst.children;for(var i=0;i<ls.length;i++)ls[i].classList.add('wissel');
+  setTimeout(function(){hkStart=(hkStart+1)%hkData.length;hkToon()},460);
+},3800);}
+
+/* diensten */
+var dItems=document.querySelectorAll('.d-item'),dPanelen=document.querySelectorAll('.d-paneel');
+dItems.forEach(function(btn){btn.addEventListener('click',function(){
+  var n=+btn.dataset.d;
+  dItems.forEach(function(b){b.classList.toggle('aan',b===btn)});
+  dPanelen.forEach(function(p,i){p.classList.toggle('aan',i===n)});
+})});
+
+/* ev schakelaar */
+var ev=document.querySelector('.ev'),evNu=document.getElementById('ev-nu'),evStraks=document.getElementById('ev-straks');
+var evTitel=document.getElementById('ev-titel'),evRijen=document.getElementById('ev-rijen'),evIcoon=document.getElementById('ev-icoon');
+var evAuto=evIcoon.innerHTML;
+var evBliksem='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>';
+function evZet(straks){
+  ev.classList.toggle('groen',straks);
+  evNu.classList.toggle('aan',!straks);
+  evStraks.classList.toggle('aan',straks);
+  evIcoon.innerHTML=straks?evBliksem:evAuto;
+  evTitel.textContent=straks?'Dezelfde wagen, elektrisch':'Dezelfde wagen, op diesel';
+  evRijen.innerHTML=straks?
+    '<div class="ev-rij"><span>Fiscale aftrek bij aankoop in 2026</span><b class="plus">tot 100%</b></div>'+
+    '<div class="ev-rij"><span>CO2-bijdrage per maand</span><b class="plus">het wettelijke minimum</b></div>'+
+    '<div class="ev-rij"><span>Laadkost per 100 km</span><b>een fractie, zeker thuis of op kantoor</b></div>'+
+    '<div class="ev-rij"><span>Voordeel alle aard voor uw medewerker</span><b class="plus">lager</b></div>':
+    '<div class="ev-rij"><span>Fiscale aftrek bij aankoop vanaf 2026</span><b class="min">0%</b></div>'+
+    '<div class="ev-rij"><span>CO2-bijdrage per maand</span><b class="min">stijgt elk jaar</b></div>'+
+    '<div class="ev-rij"><span>Brandstofkost per 100 km</span><b>de volle pomp-prijs</b></div>'+
+    '<div class="ev-rij"><span>Voordeel alle aard voor uw medewerker</span><b class="min">hoger</b></div>';
+}
+evNu.addEventListener('click',function(){evZet(false)});
+evStraks.addEventListener('click',function(){evZet(true)});
+
+/* werkwijze: lijn loopt vol */
+var stappen=document.getElementById('stappen');
+function lijn(){
+  var r=stappen.getBoundingClientRect();
+  var vul=Math.min(1,Math.max(0,(innerHeight*.72-r.top)/r.height));
+  stappen.style.setProperty('--vul',vul.toFixed(3));
+  var kids=stappen.querySelectorAll('.stap');
+  kids.forEach(function(s,i){
+    s.classList.toggle('om',vul>=(i+0.5)/kids.length);
+  });
+}
+addEventListener('scroll',lijn,{passive:true});addEventListener('resize',lijn);lijn();
+
+/* ===== planner ===== */
+var stap=1,
+  keuzes={aantal:'5 tot 15',soort:['Personenwagens'],pijn:[],datum:null,dagdeel:'Voormiddag',waar:'Bij ons op kantoor'},
+  maanden=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],
+  dagen=['ma','di','wo','do','vr','za','zo'];
+function enkel(groepId,attr,cb){
+  var g=document.getElementById(groepId);
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    g.querySelectorAll('button').forEach(function(x){x.classList.toggle('aan',x===b)});
+    cb(attr==='w'?b.dataset.w:b.textContent);
+  });
+}
+function meer(groepId,lijst){
+  var g=document.getElementById(groepId);
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    b.classList.toggle('aan');
+    var t=b.textContent.replace(/^✓\s*/,'');
+    var i=lijst.indexOf(t);
+    if(b.classList.contains('aan')&&i<0)lijst.push(t);
+    if(!b.classList.contains('aan')&&i>=0)lijst.splice(i,1);
+  });
+}
+enkel('k-aantal','w',function(v){keuzes.aantal=v});
+meer('k-soort',keuzes.soort);
+meer('k-pijn',keuzes.pijn);
+enkel('k-dagdeel','t',function(v){keuzes.dagdeel=v});
+enkel('k-waar','t',function(v){keuzes.waar=v});
+
+/* kalender */
+var vandaag=new Date();vandaag.setHours(0,0,0,0);
+var kalJaar=vandaag.getFullYear(),kalMaand=vandaag.getMonth();
+var maxDatum=new Date(vandaag);maxDatum.setDate(maxDatum.getDate()+60);
+var dicht=['2026-12-25','2027-01-01'];
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function kalTeken(){
+  document.getElementById('kal-maand').textContent=maanden[kalMaand]+' '+kalJaar;
+  var r=document.getElementById('kal-rooster');r.innerHTML='';
+  dagen.forEach(function(d){var s=document.createElement('span');s.className='kal-dagnaam';s.textContent=d;r.appendChild(s)});
+  var eerste=new Date(kalJaar,kalMaand,1),start=(eerste.getDay()+6)%7;
+  for(var i=0;i<start;i++){r.appendChild(document.createElement('span'))}
+  var laatste=new Date(kalJaar,kalMaand+1,0).getDate();
+  for(var d=1;d<=laatste;d++){
+    var dat=new Date(kalJaar,kalMaand,d),b=document.createElement('button');
+    b.type='button';b.className='kal-dag';b.textContent=d;
+    var wk=(dat.getDay()+6)%7;
+    var uit=dat<=vandaag||dat>maxDatum||wk>4||dicht.indexOf(iso(dat))>=0;
+    if(uit){b.disabled=true}else{
+      b.dataset.iso=iso(dat);
+      if(keuzes.datum===b.dataset.iso)b.classList.add('aan');
+      b.addEventListener('click',function(){
+        keuzes.datum=this.dataset.iso;
+        r.querySelectorAll('.kal-dag').forEach(function(x){x.classList.remove('aan')});
+        this.classList.add('aan');
+      });
+    }
+    r.appendChild(b);
+  }
+  var vorigeKan=new Date(kalJaar,kalMaand,1)>new Date(vandaag.getFullYear(),vandaag.getMonth(),1);
+  document.getElementById('kal-vorige').disabled=!vorigeKan;
+  var volgendeKan=new Date(kalJaar,kalMaand+1,1)<=maxDatum;
+  document.getElementById('kal-volgende').disabled=!volgendeKan;
+}
+document.getElementById('kal-vorige').addEventListener('click',function(){kalMaand--;if(kalMaand<0){kalMaand=11;kalJaar--}kalTeken()});
+document.getElementById('kal-volgende').addEventListener('click',function(){kalMaand++;if(kalMaand>11){kalMaand=0;kalJaar++}kalTeken()});
+kalTeken();
+
+/* stappen van de planner */
+var schermen=document.querySelectorAll('.p-scherm'),balkjes=document.querySelectorAll('.p-stappen i');
+var verder=document.getElementById('p-verder'),terug=document.getElementById('p-terug'),voeten=document.getElementById('p-voeten'),noot=document.getElementById('p-noot');
+function datumMooi(isoS){
+  if(!isoS)return'';
+  var p=isoS.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
+  var namen=['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+  return namen[(d.getDay()+6)%7]+' '+d.getDate()+' '+maanden[d.getMonth()];
+}
+function toon(){
+  schermen.forEach(function(s){s.hidden=+s.dataset.stap!==stap});
+  balkjes.forEach(function(b,i){b.classList.toggle('om',i<Math.min(stap,4))});
+  terug.style.visibility=stap>1&&stap<5?'visible':'hidden';
+  voeten.style.display=stap===5?'none':'flex';
+  noot.style.display=stap===5?'none':'block';
+  verder.innerHTML=stap===4?'Bevestig de aanvraag<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>':'Volgende stap<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  if(stap===4)vulOverzicht();
+}
+function vulOverzicht(){
+  var o=document.getElementById('overzicht');
+  o.innerHTML=
+    '<div class="ov-rij"><span>Vloot</span><b>'+keuzes.aantal+' wagens · '+(keuzes.soort.length?keuzes.soort.join(', '):'nog te bekijken')+'</b></div>'+
+    '<div class="ov-rij"><span>Uit handen</span><b>'+(keuzes.pijn.length?keuzes.pijn.join(', '):'bespreken we samen')+'</b></div>'+
+    '<div class="ov-rij"><span>Kennismaking</span><b>'+datumMooi(keuzes.datum)+' · '+keuzes.dagdeel.toLowerCase()+' · '+keuzes.waar.toLowerCase()+'</b></div>';
+}
+verder.addEventListener('click',function(){
+  if(stap===3&&!keuzes.datum){document.getElementById('kal').style.borderColor='#E2654F';setTimeout(function(){document.getElementById('kal').style.borderColor=''},1400);return}
+  if(stap===4){
+    var naam=document.getElementById('g-naam'),mail=document.getElementById('g-mail'),ok=true;
+    [naam,mail].forEach(function(v){
+      var leeg=!v.value.trim()||(v===mail&&v.value.indexOf('@')<0);
+      v.classList.toggle('fout',leeg);if(leeg)ok=false;
+    });
+    if(!ok)return;
+    document.getElementById('klaar-nr').textContent='Aanvraag MOV-'+String(Math.floor(1000+Math.random()*9000));
+    document.getElementById('klaar-tekst').textContent='Bedankt '+naam.value.trim().split(' ')[0]+'! Anouar bevestigt het exacte uur van '+datumMooi(keuzes.datum)+' binnen de 24 uur.';
+    stap=5;toon();
+    document.getElementById('planner').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  stap++;toon();
+});
+terug.addEventListener('click',function(){if(stap>1){stap--;toon()}});
+document.getElementById('opnieuw-knop').addEventListener('click',function(){
+  stap=1;keuzes.pijn=[];keuzes.datum=null;
+  document.querySelectorAll('#k-pijn .chip').forEach(function(c){c.classList.remove('aan')});
+  kalTeken();toon();
+});
+document.getElementById('ics-knop').addEventListener('click',function(){
+  if(!keuzes.datum)return;
+  var p=keuzes.datum.split('-'),dd=p[0]+p[1]+p[2];
+  var begin=keuzes.dagdeel==='Voormiddag'?'T090000':'T140000';
+  var eind=keuzes.dagdeel==='Voormiddag'?'T100000':'T150000';
+  var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Movero//Vlootscan//NL\r\nBEGIN:VEVENT\r\nUID:'+Date.now()+'@movero\r\nDTSTAMP:'+dd+'T080000\r\nDTSTART:'+dd+begin+'\r\nDTEND:'+dd+eind+'\r\nSUMMARY:Kennismaking Movero (vlootscan)\r\nDESCRIPTION:'+keuzes.waar+'. Anouar bevestigt het exacte uur.\r\nLOCATION:'+(keuzes.waar==='In Mechelen'?'Kadodderstraat 170\\, 2800 Mechelen':keuzes.waar)+'\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  var a=document.createElement('a');
+  a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+  a.download='movero-vlootscan.ics';
+  document.body.appendChild(a);a.click();a.remove();
+});
+toon();
 })();
 </script>
 <style>
