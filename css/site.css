@@ -747,7 +747,7 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
   .plans--2 { grid-template-columns: 1fr; max-width: 440px; }
   .deck__in { width: 56%; }
 }
-.is-live .journey { height: 300vh; }
+.is-live .journey { height: 220vh; }
 .srch__ad { z-index: 2; }
 .srch__r { position: relative; }
 .typo { overflow-x: clip; }
@@ -1570,8 +1570,8 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
 .lv__sweep.is-go { animation: lvsweep 1.15s cubic-bezier(.7, 0, .2, 1) forwards; }
 @keyframes lvsweep { 0% { left: 112%; opacity: 1; } 85% { opacity: 1; } 100% { left: -40%; opacity: 0; } }
 /* sectie 1: nog meer lucht rond het scherm */
-.is-live .feel__space { height: calc(var(--ch) * 1.5 + 4px); margin: clamp(34px, 6vh, 64px) 0; }
-@media (max-height: 800px) and (min-width: 901px) { .is-live .feel__space { height: calc(var(--ch) * 1.28 + 4px); margin: 26px 0; } }
+.is-live .feel__space { height: calc(var(--ch) * 1.62 + 4px); margin: clamp(30px, 5.4vh, 56px) 0; }
+@media (max-height: 800px) and (min-width: 901px) { .is-live .feel__space { height: calc(var(--ch) * 1.38 + 4px); margin: 22px 0; } }
 /* de gsm staat vóór de laptop */
 .dv__lap { position: relative; z-index: 1; }
 .dv__ph { z-index: 6; }
@@ -1609,16 +1609,19 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
 .is-flow .card { will-change: auto; }
 /* achterkant: beter leesbaar, met een glans die meeloopt met het scrollen */
 .card__back { overflow: hidden; }
-/* de twee diensten op de kaart zelf */
-.bsv { display: grid; padding: 0 6.5cqw 1.2cqw; }
-.bsv__i { display: flex; align-items: center; justify-content: space-between; gap: 4cqw; padding: 3.9cqw 0; border-top: 1px solid rgba(201, 162, 74, .26); text-decoration: none; pointer-events: none; }
+/* de twee diensten op de kaart zelf: links en rechts, met een hairline ertussen */
+.bsv { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: stretch; gap: 0 6cqw; padding: 0 6.5cqw 4.6cqw; }
+.bsv__sep { background: linear-gradient(180deg, transparent, rgba(201, 162, 74, .38) 30%, rgba(201, 162, 74, .38) 70%, transparent); }
+.bsv__i { display: flex; flex-direction: column; align-items: flex-start; gap: 1.9cqw; padding-top: 3cqw; border-top: 1px solid rgba(201, 162, 74, .22); text-decoration: none; text-align: left; pointer-events: none; }
 .is-s1 .bsv__i, html:not(.is-live) .bsv__i { pointer-events: auto; }
-.bsv__tx { display: grid; gap: 1.7cqw; text-align: left; }
-.bsv__tx b { font: 500 5.4cqw/1.1 var(--serif); letter-spacing: -.01em; color: #F6F1E6; transition: color .35s var(--ease); }
-.bsv__tx span { font: 500 2.6cqw/1.2 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--c64); }
-.bsv__i .ar { width: 4.8cqw; height: 4.8cqw; color: var(--gold); stroke-width: 2; opacity: .65; flex: none; transition: transform .45s var(--ease), opacity .45s var(--ease); }
-.bsv__i:hover .ar { transform: translateX(4px); opacity: 1; }
-.bsv__i:hover .bsv__tx b { color: var(--gold-pale); }
+.bsv__k { font: 500 2.3cqw/1 var(--sans); letter-spacing: .24em; color: var(--gold); opacity: .85; }
+.bsv__i b { font: 500 5.6cqw/1.08 var(--serif); letter-spacing: -.01em; color: #F6F1E6; transition: color .35s var(--ease); }
+.bsv__d { font: 500 2.4cqw/1.35 var(--sans); letter-spacing: .17em; text-transform: uppercase; color: var(--c64); }
+.bsv__go { margin-top: auto; display: inline-flex; align-items: center; gap: 1.8cqw; padding-top: 3.2cqw; font: 500 2.5cqw/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-pale); opacity: .8; transition: opacity .35s var(--ease); }
+.bsv__go .ar { width: 3.8cqw; height: 3.8cqw; color: var(--gold); stroke-width: 2; flex: none; transition: transform .45s var(--ease); }
+.bsv__i:hover .bsv__go { opacity: 1; }
+.bsv__i:hover .bsv__go .ar { transform: translateX(4px); }
+.bsv__i:hover b { color: var(--gold-pale); }
 .card__shine { position: absolute; top: -30%; bottom: -30%; left: 0; width: 70%; pointer-events: none; transform: translateX(-160%) rotate(18deg);
   background: linear-gradient(90deg, transparent 0%, rgba(255, 236, 190, .05) 30%, rgba(255, 244, 214, .38) 50%, rgba(255, 236, 190, .05) 70%, transparent 100%); mix-blend-mode: screen; }
 /* "Zij gingen u voor": klein en rustig, net onder de waaier */
@@ -1940,3 +1943,19 @@ html.is-live:not(.is-built) .feel { opacity: 0 !important; visibility: hidden; }
 .case figcaption span { font-size: 13.5px; color: var(--c46); }
 @media (max-width: 1060px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cases { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
+
+
+/* ============ loader: Digital Impression, tot alles er is ============ */
+.ldr { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 20px;
+  background: radial-gradient(90% 70% at 50% 30%, #11214A, #0B1633); transition: opacity .6s var(--ease), visibility .6s; }
+.ldr__w { font: 500 clamp(1.7rem, 3.4vw, 2.5rem)/1 var(--serif); letter-spacing: -.01em; color: #F4F1EA; opacity: 0; translate: 0 8px; animation: ldrin 1s var(--ease) .12s forwards; }
+.ldr__ln { width: clamp(150px, 22vw, 230px); height: 1px; background: rgba(243, 238, 227, .14); overflow: hidden; border-radius: 1px; }
+.ldr__ln i { display: block; height: 100%; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: translateX(-100%); animation: ldrbar 1.15s ease-in-out .2s infinite; }
+html.is-loaded .ldr, html:not(.js) .ldr { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes ldrin { to { opacity: 1; translate: 0 0; } }
+@keyframes ldrbar { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .ldr__w { animation-duration: .01s; } .ldr__ln i { animation: none; transform: none; } }
+
+/* ============ prijzen: na de lancering als rustige tekst ============ */
+.aft2__t { max-width: 58ch; margin: 14px auto 0; font-size: 15px; line-height: 1.75; color: var(--c64); text-align: center; text-wrap: balance; }
+.aft2__t b { font-weight: 500; color: #F4F1EA; }

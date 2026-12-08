@@ -72,6 +72,9 @@
   const startIntro = () => {
     if (!hasG || reduce || window.scrollY > 40) { root.classList.add('ready'); return; }
     introDone = new Promise((res) => {
+      let begun = false;
+      const begin = () => {
+      if (begun) return; begun = true;
       const rest = cards.filter((c) => c !== lead);
       root.classList.add('ready');
       /* buiten desktop eindigt de intro exact op de stand uit de CSS, zodat er na afloop niets verspringt */
@@ -85,7 +88,7 @@
       G.set(cards, { x: 0, y: 18, rotation: 0, scale: 0.96 });
       G.set(rest, { opacity: 0 });
       root.classList.add('ready');
-      const tl = G.timeline({ delay: 0.75, onComplete: () => { G.set(cards, { clearProps: liveNow() ? 'opacity' : 'transform,translate,rotate,opacity' }); res(); } });
+      const tl = G.timeline({ delay: 0.2, onComplete: () => { G.set(cards, { clearProps: liveNow() ? 'opacity' : 'transform,translate,rotate,opacity' }); res(); } });
       /* scrolt iemand al tijdens de intro, dan springt de intro meteen naar het einde zodat de scrollanimatie klaarstaat */
       const skip = (e) => {
         if (e && e.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'End', 'Home', ' '].includes(e.key)) return;
@@ -99,6 +102,10 @@
         tl.to(c, { opacity: 1, duration: 0.3, ease: 'none' }, 0.95 + i * 0.07);
         tl.to(c, { x: t.x, y: t.y, rotation: t.rotation, scale: t.scale, duration: 1.4, ease: 'expo.out' }, 0.95 + i * 0.07);
       });
+      };
+      /* de intro begint pas zodra de loader weg is: alles staat dan al klaar, dus geen haperingen */
+      if (root.classList.contains('is-loaded')) begin();
+      else { const iv = setInterval(() => { if (root.classList.contains('is-loaded')) { clearInterval(iv); begin(); } }, 50); setTimeout(() => { clearInterval(iv); begin(); }, 4200); }
     });
   };
   if (!hasG) root.classList.add('no-g');
@@ -247,130 +254,48 @@
       const cw = lead.offsetWidth || 260, ch = lead.offsetHeight || cw * 0.625;
       const M = { dx: spr.left + spr.width / 2 - fr.left, dy: spr.top + spr.height / 2 - fr.top };
       /* in sectie 1 wordt de waaier één scherm: Credo groeit, de andere twee schuiven erachter weg */
-      const sS = Math.min((spr.height - 6) / ch, (stage.offsetWidth * 0.4) / cw);
+      const sS = Math.min((spr.height - 6) / ch, (stage.offsetWidth * 0.46) / cw);
       const B = (c) => { const k = +c.dataset.pos; return k === 0 ? { x: M.dx, y: M.dy, rotation: 0, scale: sS, opacity: 1 } : { x: M.dx + k * cw * 0.16, y: M.dy + 10, rotation: k * 3, scale: sS * 0.86, opacity: 0 }; };
 
-      /* de plek in Webdesign: rechts, verticaal in het midden van de sectie */
-      const slot = centerOf(deckIn), colW = deck.getBoundingClientRect().width;
-      const sF = deckIn.getBoundingClientRect().width / cw, cwF = sF * cw;
-      const TX = slot.x - fanX - M.dx, TY = slot.y - fanY - M.dy;
-      /* dichte stapel en open waaier, ten opzichte van het midden van de stapel */
-      const closed = (c) => { const k = +c.dataset.pos; return { x: M.dx + k * 4, y: M.dy + Math.abs(k) * 3, rotation: k * 1.5 }; };
-      /* open waaier in Webdesign: diagonaal, zodat hij ook in de hoogte vult */
-      const open = (c) => { const k = +c.dataset.pos; return { x: M.dx + k * 0.4 * cwF, y: M.dy + k * 0.42 * cwF * 0.625, rotation: k * 3.5, scale: sF * (k ? 1 : 1.06) }; };
-
-      /* meldingen en advertentie rond de waaier in sectie 1 (podiumcoördinaten) */
-      const cx = spr.left - sr.left + spr.width / 2, cy = spr.top - sr.top + spr.height / 2;
-      const hw = cw * 1.1 * 0.62 + cw * 0.53, sw = stage.offsetWidth;
-      const place = (el, side, dy) => {
-        const w = el.offsetWidth || 250, h = el.offsetHeight || 64;
-        let x = side < 0 ? cx - hw - 26 - w : cx + hw + 26;
-        x = Math.max(18, Math.min(sw - w - 18, x));
-        G.set(el, { left: x, top: cy + dy * ch - h / 2 });
-      };
-      if (bz.length >= 2) {
-        /* de meldingen liggen half over de buitenste kaarten, zoals op een vergrendelscherm */
-        const pl = (el, side, dy) => { const w = el.offsetWidth || 330, h = el.offsetHeight || 80; let x = side < 0 ? cx - hw - 34 - w : cx + hw + 34; x = Math.max(18, Math.min(sw - w - 18, x)); G.set(el, { left: x, top: cy + dy * ch - h / 2 }); };
-        pl(bz[0], -1, 0.42); pl(bz[1], 1, -0.42);
-        /* lichtlijnen: van de sites naar de meldingen. De site brengt de oproep en de boeking binnen. */
-        const ns = 'http://www.w3.org/2000/svg';
-        let svgL = $('.bz__lines', buzz);
-        if (!svgL) { svgL = document.createElementNS(ns, 'svg'); svgL.setAttribute('class', 'bz__lines'); buzz.prepend(svgL); }
-        svgL.setAttribute('viewBox', '0 0 ' + sw + ' ' + stage.offsetHeight); svgL.innerHTML = '';
-        const rectOf = (el) => ({ x: parseFloat(el.style.left), y: parseFloat(el.style.top), w: el.offsetWidth, h: el.offsetHeight });
-        const t0 = rectOf(bz[0]), t1 = rectOf(bz[1]);
-        const lines = [
-          { a: [cx - cw * 0.35, cy + ch * 0.05], b: [t0.x + t0.w * 0.62, t0.y] },
-          { a: [cx + cw * 0.35, cy - ch * 0.05], b: [t1.x + t1.w * 0.38, t1.y + t1.h] },
-        ];
-        lines.forEach((l, k) => {
-          const [ax, ay] = l.a, [bx, by] = l.b, mx = (ax + bx) / 2;
-          const d = 'M' + ax + ',' + ay + ' C' + mx + ',' + ay + ' ' + mx + ',' + by + ' ' + bx + ',' + by;
-          svgL.insertAdjacentHTML('beforeend', '<g class="bz__lg" data-k="' + k + '"><path class="bz__ln" d="' + d + '"/><path class="bz__lf" d="' + d + '"/><circle class="bz__ld" r="3.2"><animateMotion dur="2.2s" repeatCount="indefinite" path="' + d + '"/></circle></g>');
-        });
-      }
-
-      /* scrollposities */
-      const LJ = E - J0, Tj = 6.2, jt = (t) => (t / Tj) * LJ, p = (y) => y - J0;
-      /* alles staat op zijn plek op het moment dat het midden van Webdesign in het midden van het scherm komt */
-      const secMid = docTop(typo) + typo.offsetHeight / 2;
-      const S4 = Math.max(secMid - 0.5 * vh + 0.1 * vh, E + 0.5 * vh);
-      const S3 = S4 - 0.08 * vh, S2 = S3 - 0.12 * vh;
-      /* het scherm landt op de laptop wanneer die net onder het midden van het scherm staat */
-      const YL = Math.max(E + 0.5 * vh, slot.y - 0.55 * vh), SE = Math.max(S4, YL + 0.3 * vh);
+      /* scrollposities: de reis stopt in de ontzorgsectie */
+      const LJ = E - J0, Tj = 4.2, jt = (t) => (t / Tj) * LJ, p = (y) => y - J0;
       tl = G.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
-          start: J0, end: SE + 0.02 * vh, scrub: 1.1,
+          start: J0, end: E + 0.02 * vh, scrub: 1.1,
           onUpdate: (self) => {
             const y = self.scroll();
             hero.style.pointerEvents = y > J0 + 0.04 * LJ ? 'none' : '';
             root.classList.toggle('is-flow', y > E - 4);
-            deck.dataset.run = y > YL + 0.09 * vh ? '1' : '0';
-            /* het scherm speelt zodra het uit de waaier gegroeid is, tot het op de laptop landt */
-            lead.dataset.live = y > E + 0.58 * (YL - E) && y < YL + 0.18 * vh ? '1' : '0';
-            root.classList.toggle('is-s1', y > J0 + jt(1.2));
+            root.classList.toggle('is-s1', y > J0 + jt(0.9));
           },
         },
       });
       tl.set(cCredo, { zIndex: 20 }, 0).set(cCar, { zIndex: 18 }, 0).set(cFadim, { zIndex: 17 }, 0);
 
-      /* 1. hero naar sectie 1 */
+      /* 1. hero naar sectie 1: alles komt een stuk sneller dan vroeger */
       const fades = $$('.hero__fade', hero), h1 = $('.h1', hero);
-      tl.fromTo(fades, { y: 0, opacity: 1 }, { y: -14, opacity: 0, duration: jt(1.1), ease: 'sine.inOut' }, jt(0));
-      tl.fromTo(h1, { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: jt(1.5), ease: 'sine.inOut' }, jt(0.1));
-      tl.fromTo('#fxA', { opacity: 1 }, { opacity: 0.45, duration: jt(3) }, jt(0.3));
-      tl.fromTo('#fxB', { opacity: 0 }, { opacity: 0.3, duration: jt(3) }, jt(1.4));
+      tl.fromTo(fades, { y: 0, opacity: 1 }, { y: -14, opacity: 0, duration: jt(0.9), ease: 'sine.inOut' }, jt(0));
+      tl.fromTo(h1, { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: jt(1.2), ease: 'sine.inOut' }, jt(0.1));
+      tl.fromTo('#fxA', { opacity: 1 }, { opacity: 0.45, duration: jt(2) }, jt(0.2));
+      tl.fromTo('#fxB', { opacity: 0 }, { opacity: 0.3, duration: jt(2) }, jt(1));
       /* in sectie 1 zakt het licht rond de waaier naar een zachte gloed */
-      tl.fromTo('.fan__aura', { opacity: 1 }, { opacity: 0.38, duration: jt(2), ease: 'sine.inOut' }, jt(0.4));
+      tl.fromTo('.fan__aura', { opacity: 1 }, { opacity: 0.38, duration: jt(1.4), ease: 'sine.inOut' }, jt(0.3));
       cards.forEach((c) => tl.fromTo(c,
         { x: A(c).x, y: A(c).y, rotation: A(c).rotation, scale: A(c).scale, opacity: 1 },
-        { x: B(c).x, y: B(c).y, rotation: B(c).rotation, scale: B(c).scale, opacity: B(c).opacity, duration: jt(2.2), ease: 'power2.inOut' }, jt(0.3 + order(c) * 0.06)));
-      tl.fromTo(hA, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(1.2), ease: 'sine.out' }, jt(1.5));
-      tl.fromTo(wA, { opacity: 0.18 }, { opacity: 1, duration: jt(0.45), stagger: jt(0.3) }, jt(2.3));
+        { x: B(c).x, y: B(c).y, rotation: B(c).rotation, scale: B(c).scale, opacity: B(c).opacity, duration: jt(1.6), ease: 'power2.inOut' }, jt(0.25 + order(c) * 0.05)));
+      tl.fromTo(hA, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(0.9), ease: 'sine.out' }, jt(1.0));
+      tl.fromTo(wA, { opacity: 0.18 }, { opacity: 1, duration: jt(0.4), stagger: jt(0.22) }, jt(1.4));
       /* het scherm draait om: Digital Impression, met de twee diensten op de kaart */
-      tl.set(lead, { transformPerspective: 1400 }, jt(2.5));
-      tl.fromTo(lead, { rotationY: 0 }, { rotationY: 180, duration: jt(0.9), ease: 'power2.inOut' }, jt(2.7));
+      tl.set(lead, { transformPerspective: 1400 }, jt(1.7));
+      tl.fromTo(lead, { rotationY: 0 }, { rotationY: 180, duration: jt(0.8), ease: 'power2.inOut' }, jt(1.9));
       const shineF = lead.querySelector('.card__shine');
-      if (shineF) tl.fromTo(shineF, { xPercent: -160 }, { xPercent: 160, duration: jt(1.2), ease: 'sine.inOut' }, jt(3.6));
-      /* meldingen komen binnen terwijl de tweede zin oplicht */
-      bz.forEach((el, k) => {
-        const from = k ? 22 : -22;
-        tl.fromTo(el, { opacity: 0, x: from, y: 8, scale: 0.96 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: jt(0.7), ease: 'power2.out' }, jt(3.3 + k * 0.6));
-        const lg = $('.bz__lg[data-k="' + k + '"]', buzz);
-        if (lg) { tl.fromTo(lg, { opacity: 0 }, { opacity: 1, duration: jt(0.5) }, jt(3.0 + k * 0.6)); tl.to(lg, { opacity: 0, duration: 0.12 * vh }, p(E) - 0.06 * vh); }
-      });
-      /* en gaan weer weg voor de waaier dichtklapt: alleen de waaier reist mee */
-      bz.forEach((el, k) => tl.to(el, { opacity: 0, y: -10, duration: 0.16 * vh, ease: 'sine.inOut' }, p(E) - 0.04 * vh + k * 0.02 * vh));
-
-      /* 2a. toeklappen: na de pin vouwt de waaier dicht terwijl de pagina doorscrolt */
-      cards.forEach((c) => tl.to(c, { ...closed(c), duration: 0.3 * vh, ease: 'power2.inOut' }, p(E) - 0.02 * vh));
-      /* 2b. reizen: het scherm gaat naar de plek van de laptop, klapt onderweg dicht als een deksel
-         en klapt daar weer open. Daarna neemt de echte laptop het over. */
-      const Ta = p(E) + 0.02 * vh, Tb = p(YL), Lt = Tb - p(E);
-      tl.fromTo(fan, { x: 0 }, { x: TX, duration: Tb - Ta, ease: 'power1.inOut' }, Ta);
-      tl.fromTo(fan, { y: 0 }, { y: TY, duration: Lt, ease: 'none' }, p(E));
-      cards.forEach((c) => tl.to(c, { scale: sF, duration: Tb - Ta - 0.06 * vh, ease: 'power1.inOut' }, Ta + 0.06 * vh));
-      /* deksel dicht: kantelt naar achter rond de onderrand */
-      /* de kaart reist met Digital Impression naar voren en draait vlak voor de landing terug naar de site */
-      tl.set(lead, { transformPerspective: 1400 }, p(E));
-      tl.to(lead, { rotationY: 360, duration: 0.2 * Lt, ease: 'power2.inOut' }, p(E) + 0.62 * Lt);
-      tl.set(lead, { rotationY: 0, transformPerspective: 0 }, p(E) + 0.84 * Lt);
-      /* terwijl Digital Impression in beeld staat, glijdt er een glans over */
-      const shine = lead.querySelector('.card__shine');
-      if (shine) tl.fromTo(shine, { xPercent: -160 }, { xPercent: 160, duration: 0.36 * Lt, ease: 'sine.inOut' }, p(E) + 0.24 * Lt);
-      /* verkeer: van zodra de waaier dichtklapt tot hij landt, stroomt er bezoek naar de site */
-      /* geen bezoekers in de hero zelf: ze komen pas zodra de kop is weggescrold */
-      trafficAt = (y) => 0.75 * clamp((S2 - y) / (0.14 * vh)) * clamp((y - (J0 + jt(1.4))) / (0.12 * vh)); soloFrom = J0 + jt(1.2);
-      /* 2d. de echte laptop neemt over; de gsm schuift ervoor */
-      /* het scherm ligt exact op het laptopscherm; daarna bouwt de laptop zich eromheen */
-      tl.fromTo(lapF, { opacity: 0 }, { opacity: 1, duration: 0.06 * vh, ease: 'sine.inOut' }, Tb);
-      tl.fromTo(devBase, { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 0.12 * vh, ease: 'power2.out' }, Tb + 0.03 * vh);
-      tl.to(cards, { opacity: 0, duration: 0.03 * vh, ease: 'none' }, Tb + 0.06 * vh);
-      tl.to('.fan__aura', { opacity: 0, duration: 0.16 * vh }, p(E) - 0.04 * vh);
-      tl.fromTo(phn, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.2 * vh, ease: 'power3.out' }, Tb + 0.08 * vh);
-      tl.fromTo(devCap, { opacity: 0 }, { opacity: 1, duration: 0.1 * vh }, Tb + 0.15 * vh);
-      tl.to({}, { duration: 0 }, p(SE + 0.02 * vh));
+      if (shineF) tl.fromTo(shineF, { xPercent: -160 }, { xPercent: 160, duration: jt(1.1), ease: 'sine.inOut' }, jt(2.8));
+      /* de gloed dooft rustig uit tegen het einde van de sectie */
+      tl.to('.fan__aura', { opacity: 0, duration: 0.14 * vh }, p(E) - 0.16 * vh);
+      tl.to({}, { duration: 0 }, p(E));
+      /* bezoekers komen af op de kaart zolang de sectie in beeld staat, niet in de hero */
+      trafficAt = (y) => 0.75 * clamp((E - 0.08 * vh - y) / (0.14 * vh)) * clamp((y - (J0 + jt(1.0))) / (0.12 * vh)); soloFrom = J0 + jt(0.9);
       root.classList.add('is-built');
     };
 
@@ -384,6 +309,9 @@
       G.set(['.fan__aura', ...cards, ...cards.map(lit), ...cards.map(inner), fan, hA, lapF, devBase, devCap, phn, ...bz, '.hero__fade', '#hero .h1', '#fxA', '#fxB'], { clearProps: 'all' });
     };
     make();
+    /* Webdesign komt gewoon met een fade binnen; de laptop speelt zodra hij in beeld staat */
+    deck.dataset.run = '1';
+    const deckST = G.fromTo(deck, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', scrollTrigger: { trigger: deck, start: 'top 84%' } });
     let rt = 0;
     const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { kill(); make(); ST.refresh(); }, 260); };
     window.addEventListener('resize', onResize);
@@ -395,6 +323,7 @@
       kill();
       root.classList.remove('is-live', 'is-flow');
       trafficAt = () => 0; G.ticker.remove(draw); cv.remove(); window.removeEventListener('resize', size);
+      if (deckST) { deckST.scrollTrigger && deckST.scrollTrigger.kill(); deckST.kill(); G.set(deck, { clearProps: 'all' }); }
       hero.style.pointerEvents = '';
     };
   };
