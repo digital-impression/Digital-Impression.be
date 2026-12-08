@@ -60,16 +60,29 @@
     setInterval(() => { if (!document.hidden) show(); }, 4800);
   });
 
-  /* ---------- tijdlijn groeit mee ---------- */
+  /* ---------- tijdlijn groeit mee, de procesbalk erboven loopt mee op ---------- */
   $$('[data-steps]').forEach((box) => {
     const fill = $('.steps__fill', box), steps = $$('.step', box);
+    const rail = $$('.trk--steps span');
     const upd = () => {
       const r = box.getBoundingClientRect(), mid = innerHeight * 0.6;
       const p = clamp((mid - r.top) / r.height);
       fill.style.transform = `scaleY(${p.toFixed(4)})`;
-      steps.forEach((s) => { const n = $('.step__n', s).getBoundingClientRect(); s.classList.toggle('is-on', n.top + n.height / 2 < mid); });
+      let on = 0;
+      steps.forEach((s) => { const n = $('.step__n', s).getBoundingClientRect(); const hit = n.top + n.height / 2 < mid; s.classList.toggle('is-on', hit); if (hit) on++; });
+      rail.forEach((sp, i) => sp.classList.toggle('is-on', i < on));
     };
     upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  });
+
+  /* ---------- usp-rijen: één tegelijk open ---------- */
+  $$('[data-usx]').forEach((box) => {
+    const items = $$('.usx__i', box);
+    const on = (it) => items.forEach((x) => x.classList.toggle('is-on', x === it));
+    items.forEach((it) => {
+      it.addEventListener('click', () => on(it));
+      if (fine) it.addEventListener('pointerenter', () => on(it));
+    });
   });
 
   /* ---------- bezoekers die op de site klikken ---------- */
