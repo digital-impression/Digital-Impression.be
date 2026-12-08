@@ -8,347 +8,369 @@
 <meta name="description" content="Movero neemt het beheer van uw bedrijfswagens volledig uit handen. Contracten, onderhoud, schade en rapportering: één vast aanspreekpunt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0C1B2E;
-  --navy-2:#122641;
-  --navy-3:#16304F;
-  --inkt:#1A2938;
-  --geel:#F7B32B;
-  --geel-d:#DD9D14;
-  --geel-licht:#FDF3DD;
-  --groen:#3FC98C;
+  --papier:#F7F5EF;
   --wit:#FFFFFF;
-  --doek:#F4F5F2;
-  --grijs:#5C6B7A;
-  --lijn:#E3E6E0;
+  --inkt:#101A26;
+  --inkt-2:#15202E;
+  --tekst:#3A4654;
+  --blauw:#2C5BE3;
+  --blauw-d:#1F46BC;
+  --blauw-tint:#EBF0FE;
+  --groen:#2F9E6E;
+  --groen-tint:#E3F4EC;
+  --rood:#D96A4B;
+  --lijn:#E8E4DA;
+  --r:26px;
   --ease:cubic-bezier(.22,.8,.3,1);
-  --schaduw:0 22px 54px -26px rgba(12,27,46,.25);
+  --schaduw:0 24px 55px -28px rgba(16,26,38,.22);
+  --schaduw-z:0 14px 30px -14px rgba(16,26,38,.18);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:400 16.5px/1.65 'Inter',system-ui,sans-serif;color:var(--inkt);background:var(--doek);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:400 16.5px/1.65 'Instrument Sans',system-ui,sans-serif;color:var(--tekst);background:var(--papier);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.08;color:var(--navy);letter-spacing:-.015em}
-.demo{background:var(--navy);color:#DCE4EE;text-align:center;font-size:13.5px;padding:9px 16px;position:relative;z-index:60}
-.demo a{color:var(--geel);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;color:var(--inkt);line-height:1.04;letter-spacing:-.02em}
+.demo{background:var(--inkt);color:#E6E1D5;text-align:center;font-size:13.5px;padding:9px 16px;position:relative;z-index:60}
+.demo a{color:#9DB7FF;font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .wrap{width:min(1180px,92vw);margin:0 auto}
-.kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--geel-d)}
-.kicker::before{content:"";width:26px;height:2px;background:var(--geel);border-radius:2px}
-section{padding:100px 0}
-.sec-kop h2{font-size:clamp(30px,3.6vw,44px);margin-top:16px}
-.sec-kop p{margin-top:16px;color:var(--grijs);font-size:17px;max-width:56ch}
-.knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s;border:0}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blauw)}
+.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blauw)}
+section{padding:104px 0}
+.sec-kop h2{font-size:clamp(32px,4vw,50px);margin-top:18px;font-weight:700}
+.sec-kop p{margin-top:16px;font-size:17px;max-width:56ch}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s;border:0}
 .knop svg{width:17px;height:17px}
-.knop-geel{background:var(--geel);color:var(--navy);box-shadow:0 14px 34px -14px rgba(247,179,43,.55)}
-.knop-geel:hover{background:#FFC24B;transform:translateY(-2px)}
-.knop-licht{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);backdrop-filter:blur(6px)}
-.knop-licht:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
-.knop-ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--lijn)}
-.knop-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.knop-blauw{background:var(--blauw);color:#fff;box-shadow:0 16px 34px -14px rgba(44,91,227,.55)}
+.knop-blauw:hover{background:var(--blauw-d);transform:translateY(-2px)}
+.knop-inkt{background:var(--wit);color:var(--inkt);box-shadow:inset 0 0 0 1.5px var(--lijn),var(--schaduw-z)}
+.knop-inkt:hover{box-shadow:inset 0 0 0 1.5px var(--inkt);transform:translateY(-2px)}
+.knop-wit{background:var(--wit);color:var(--blauw)}
+.knop-wit:hover{transform:translateY(-2px)}
 
 /* ===== Nav ===== */
-.nav{position:absolute;top:37px;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s}
-.nav.vast{position:fixed;top:0;background:rgba(12,27,46,.93);backdrop-filter:blur(12px);box-shadow:0 8px 30px -16px rgba(0,0,0,.4)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-.logo{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
-.logo svg{width:34px;height:34px;flex:none}
-.logo-naam{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1}
-.logo-naam span{color:var(--geel)}
-.logo-sub{display:block;font:600 8.5px/1 'Inter',sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.65);margin-top:4px;text-transform:uppercase}
-.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
-.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:#fff}
-.nav-cta{background:var(--geel);color:var(--navy)!important;font-weight:600;padding:11px 22px;border-radius:999px;transition:transform .2s,background .2s}
-.nav-cta:hover{background:#FFC24B;transform:translateY(-1px)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.86);backdrop-filter:blur(14px);transition:box-shadow .3s}
+.nav.vast{box-shadow:0 10px 30px -18px rgba(16,26,38,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{width:36px;height:36px;flex:none}
+.logo-naam{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;line-height:1;color:var(--inkt)}
+.logo-naam i{font-style:normal;color:var(--blauw)}
+.logo-sub{display:block;font:600 8.5px/1 'Instrument Sans',sans-serif;letter-spacing:.2em;color:#8B94A0;margin-top:4px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{color:var(--inkt);text-decoration:none;font-size:15px;font-weight:600;opacity:.75;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{background:var(--inkt);color:#fff!important;padding:12px 23px;border-radius:999px;opacity:1!important;transition:background .2s,transform .2s}
+.nav-cta:hover{background:var(--blauw);transform:translateY(-1px)}
 .burger{display:none;background:none;border:0;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.burger i{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.burger i{display:block;width:22px;height:2.5px;background:var(--inkt);border-radius:2px;transition:.3s}
 .menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-open .burger i:nth-child(2){opacity:0}
 .menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ===== Hero ===== */
-.hero{position:relative;min-height:94vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:0}
-.hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,20,34,.94) 0%,rgba(9,20,34,.8) 36%,rgba(9,20,34,.42) 68%,rgba(9,20,34,.56) 100%)}
-.hero-in{position:relative;z-index:2;padding:160px 0 120px}
-.hero .kicker{color:var(--geel)}
-.hero h1{font-size:clamp(40px,5.6vw,68px);color:#fff;margin:20px 0 22px;max-width:14ch}
-.hero h1 em{font-style:normal;color:var(--geel)}
-.hero-p{max-width:54ch;font-size:clamp(16.5px,1.4vw,19px);color:rgba(255,255,255,.88)}
+.hero{padding:74px 0 96px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-220px;top:-260px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(44,91,227,.09),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center;position:relative}
+.hero h1{font-size:clamp(44px,5.2vw,74px);font-weight:800;margin:22px 0 24px}
+.hero h1 em{font-style:normal;color:var(--blauw)}
+.hero-p{font-size:clamp(17px,1.35vw,19px);max-width:48ch}
 .hero-knoppen{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.hero-trust{margin-top:30px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:rgba(255,255,255,.78)}
-.hero-trust svg{width:17px;height:17px;color:var(--geel);flex:none}
-.hero-kaart{position:absolute;right:4vw;bottom:70px;z-index:3;width:308px;background:rgba(13,26,44,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
-.hero-kaart h3{color:#fff;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.hero-kaart h3 i{width:8px;height:8px;border-radius:50%;background:var(--groen);box-shadow:0 0 0 4px rgba(63,201,140,.2);animation:pols 2.4s infinite}
-@keyframes pols{0%,100%{box-shadow:0 0 0 3px rgba(63,201,140,.25)}50%{box-shadow:0 0 0 7px rgba(63,201,140,.06)}}
-.hero-kaart ul{list-style:none;margin-top:14px;display:grid}
-.hero-kaart li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:rgba(255,255,255,.85);border-bottom:1px dashed rgba(255,255,255,.12);padding:9px 0;transition:opacity .45s,transform .45s}
-.hero-kaart li.wissel{opacity:0;transform:translateY(6px)}
-.hero-kaart li:last-child{border:0}
-.hero-kaart li b{font-weight:600;white-space:nowrap;font-size:12.5px;padding:3px 9px;border-radius:999px}
-.hk-ok{color:#7FE7B6;background:rgba(63,201,140,.14)}
-.hk-plan{color:var(--geel);background:rgba(247,179,43,.14)}
+.hero-trust{margin-top:34px;display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--tekst)}
+.hero-trust .bol{display:flex}
+.hero-trust .bol i{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--papier);display:grid;place-items:center;font-style:normal;margin-left:-9px;background:var(--blauw-tint);color:var(--blauw)}
+.hero-trust .bol i:first-child{margin-left:0}
+.hero-trust .bol i svg{width:16px;height:16px}
+.hero-trust b{color:var(--inkt)}
+.hero-beeld{position:relative}
+.hero-beeld .kader{border-radius:34px;overflow:hidden;box-shadow:var(--schaduw);aspect-ratio:4/4.55;position:relative;background:var(--inkt)}
+.hero-beeld .kader img{width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.hero-beeld .kader::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,38,0) 55%,rgba(16,26,38,.38));pointer-events:none}
+.chip{position:absolute;background:var(--wit);border-radius:16px;box-shadow:0 18px 40px -16px rgba(16,26,38,.3);padding:12px 16px;display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:600;color:var(--inkt);animation:zweef 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:#8B94A0;font-size:12px;margin-top:1px}
+.chip .ci{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+.chip .ci svg{width:17px;height:17px}
+.ci-groen{background:var(--groen-tint);color:var(--groen)}
+.ci-blauw{background:var(--blauw-tint);color:var(--blauw)}
+.chip-1{top:26px;left:-44px}
+.chip-2{top:42%;right:-34px;animation-delay:1.6s}
+.chip-3{bottom:34px;left:-54px;animation-delay:3.1s}
+@keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}}
+.hero-sticker{position:absolute;top:-24px;right:22px;width:106px;height:106px;border-radius:50%;background:var(--blauw);color:#fff;display:grid;place-items:center;text-align:center;font:800 15px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:.01em;transform:rotate(8deg);box-shadow:0 18px 38px -14px rgba(44,91,227,.6);z-index:3}
+.hero-sticker small{display:block;font:600 10px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:5px;color:#CBDAFF}
+
+/* ===== Band met cijfers ===== */
+.band{background:var(--wit);border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);padding:34px 0}
+.band-in{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.band-cel{display:flex;align-items:center;gap:16px;justify-content:center}
+.band-cel b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;color:var(--inkt);line-height:1;white-space:nowrap}
+.band-cel span{font-size:14px;line-height:1.4;max-width:21ch}
 
 /* ===== Over ===== */
 .over{background:var(--wit)}
-.over-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.over-tekst h2{font-size:clamp(30px,3.4vw,42px);margin:16px 0 20px}
-.over-tekst p{color:var(--grijs);margin-bottom:16px}
-.over-tekst p b{color:var(--inkt);font-weight:600}
-.over-cijfers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.cijfer{background:var(--doek);border-radius:18px;padding:20px 18px}
-.cijfer b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--navy);line-height:1.05}
-.cijfer span{display:block;margin-top:7px;font-size:13.5px;color:var(--grijs);line-height:1.4}
+.over-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
 .over-beeld{position:relative}
-.over-beeld>img{border-radius:26px;box-shadow:var(--schaduw);aspect-ratio:4/4.5;object-fit:cover;object-position:center 76%;width:100%}
-.anouar-kaart{position:absolute;left:-52px;bottom:40px;width:316px;background:var(--navy);color:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 26px 54px -18px rgba(12,27,46,.5);opacity:0;transform:translateX(-26px);transition:opacity .9s var(--ease) .15s,transform .9s var(--ease) .15s}
+.over-beeld .groot{border-radius:30px;aspect-ratio:4/4.3;object-fit:cover;width:100%;box-shadow:var(--schaduw)}
+.anouar-kaart{position:absolute;right:-46px;bottom:36px;width:330px;background:var(--inkt);color:#fff;border-radius:22px;padding:24px 26px;box-shadow:0 28px 56px -18px rgba(16,26,38,.45);opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) .15s,transform .9s var(--ease) .15s}
 .anouar-kaart.zichtbaar{opacity:1;transform:none}
-.anouar-kaart p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.88)}
-.anouar-kaart p::before{content:"“";font-family:'Space Grotesk',sans-serif;font-size:34px;color:var(--geel);display:block;line-height:.6;margin-bottom:8px}
+.anouar-kaart p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.9)}
+.anouar-kaart p::before{content:"“";font-family:'Bricolage Grotesque',sans-serif;font-size:40px;color:var(--blauw);display:block;line-height:.5;margin-bottom:10px}
 .anouar-wie{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
-.anouar-wie i{width:44px;height:44px;border-radius:50%;background:var(--geel);color:var(--navy);display:grid;place-items:center;font:700 19px 'Space Grotesk',sans-serif;font-style:normal;flex:none}
-.anouar-wie b{display:block;font-family:'Space Grotesk',sans-serif;font-size:15.5px}
-.anouar-wie span{font-size:13px;color:rgba(255,255,255,.65)}
+.anouar-wie i{width:44px;height:44px;border-radius:50%;background:var(--blauw);color:#fff;display:grid;place-items:center;font:700 18px 'Bricolage Grotesque',sans-serif;font-style:normal;flex:none}
+.anouar-wie b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:15.5px}
+.anouar-wie span{font-size:13px;color:rgba(255,255,255,.6)}
+.over-tekst h2{font-size:clamp(32px,3.8vw,46px);margin:18px 0 20px;font-weight:700}
+.over-tekst p{margin-bottom:16px}
+.over-tekst p b{color:var(--inkt);font-weight:600}
+.over-vinkjes{list-style:none;display:grid;gap:12px;margin-top:26px}
+.over-vinkjes li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--inkt);font-weight:500}
+.over-vinkjes i{width:24px;height:24px;border-radius:50%;background:var(--blauw-tint);color:var(--blauw);display:grid;place-items:center;flex:none;margin-top:1px;font-style:normal}
+.over-vinkjes i svg{width:13px;height:13px}
 
-/* ===== Diensten (interactieve lijst) ===== */
-.diensten{background:var(--doek);overflow:hidden}
-.d-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start;margin-top:48px}
-.d-lijst{display:grid;gap:4px}
-.d-item{background:none;border:0;border-top:1px solid var(--lijn);text-align:left;padding:18px 14px 18px 6px;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:14px;border-radius:12px;transition:background .25s}
-.d-item:last-of-type{border-bottom:1px solid var(--lijn)}
-.d-item .nr{font:600 13px 'Space Grotesk',sans-serif;color:#9AA7B4;transition:color .25s}
-.d-item .tt{font:600 18.5px 'Space Grotesk',sans-serif;color:var(--navy);letter-spacing:-.01em}
-.d-item .pijl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--navy);background:transparent;transition:background .25s,transform .25s}
-.d-item .pijl svg{width:14px;height:14px}
-.d-item:hover{background:#EDEFE9}
-.d-item.aan{background:var(--wit);box-shadow:var(--schaduw)}
-.d-item.aan .nr{color:var(--geel-d)}
-.d-item.aan .pijl{background:var(--geel);transform:rotate(45deg)}
-.d-uitleg{grid-column:1/-1;max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
-.d-item.aan .d-uitleg{max-height:260px}
-.d-uitleg-in{padding:2px 14px 6px 54px}
-.d-uitleg p{font-size:15px;color:var(--grijs);margin-bottom:10px}
-.d-uitleg ul{list-style:none;display:grid;gap:7px}
-.d-uitleg li{display:flex;gap:9px;font-size:14.5px;color:var(--inkt)}
-.d-uitleg li svg{width:16px;height:16px;color:var(--geel-d);flex:none;margin-top:3px}
-.d-beeld{position:sticky;top:110px}
-.d-beeld-houder{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/4.3;box-shadow:var(--schaduw);background:var(--navy)}
+/* ===== Diensten ===== */
+.diensten{background:var(--papier);overflow:hidden}
+.d-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:58px;align-items:start;margin-top:52px}
+.d-lijst{display:grid;gap:12px}
+.d-item{background:var(--wit);border:1.5px solid var(--lijn);text-align:left;padding:0;border-radius:20px;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s}
+.d-item:hover{transform:translateY(-2px);box-shadow:var(--schaduw-z)}
+.d-item.aan{border-color:var(--blauw);box-shadow:var(--schaduw)}
+.d-kop{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:17px 18px}
+.d-kop .nr{width:44px;height:44px;border-radius:14px;background:var(--papier);display:grid;place-items:center;font:700 14px 'Bricolage Grotesque',sans-serif;color:#9AA3AE;transition:background .25s,color .25s}
+.d-item.aan .d-kop .nr{background:var(--blauw);color:#fff}
+.d-kop .tt{font:700 18px 'Bricolage Grotesque',sans-serif;color:var(--inkt);letter-spacing:-.01em}
+.d-kop .pijl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--inkt);background:var(--papier);transition:transform .3s,background .3s,color .3s}
+.d-item.aan .d-kop .pijl{background:var(--blauw-tint);color:var(--blauw);transform:rotate(45deg)}
+.d-kop .pijl svg{width:14px;height:14px}
+.d-uitleg{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.d-item.aan .d-uitleg{max-height:280px}
+.d-uitleg-in{padding:0 20px 20px 20px}
+.d-uitleg p{font-size:14.8px;margin-bottom:12px}
+.d-uitleg ul{list-style:none;display:grid;gap:8px}
+.d-uitleg li{display:flex;gap:10px;font-size:14.5px;color:var(--inkt);font-weight:500}
+.d-uitleg li svg{width:16px;height:16px;color:var(--blauw);flex:none;margin-top:3px}
+.d-beeld{position:sticky;top:104px}
+.d-beeld-houder{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/4.35;box-shadow:var(--schaduw);background:var(--inkt)}
 .d-paneel{position:absolute;inset:0;opacity:0;transition:opacity .55s var(--ease)}
 .d-paneel.aan{opacity:1}
 .d-paneel img{width:100%;height:100%;object-fit:cover}
-.d-paneel .ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:34px;background:linear-gradient(150deg,var(--navy-2),var(--navy))}
-.ui-kaart{width:100%;max-width:330px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
-.ui-kaart h4{font:600 13px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
-.ui-kaart h4 em{font-style:normal;color:var(--geel);font-size:11.5px;letter-spacing:.06em}
-.ui-stap{display:flex;gap:12px;align-items:flex-start;padding:9px 0;color:rgba(255,255,255,.85);font-size:14px;border-bottom:1px dashed rgba(255,255,255,.1)}
+.d-paneel .ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:34px;background:linear-gradient(150deg,#17253A,var(--inkt))}
+.ui-kaart{width:100%;max-width:330px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px}
+.ui-kaart h4{font:600 13px 'Instrument Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ui-kaart h4 em{font-style:normal;color:#8FB0FF;font-size:11.5px;letter-spacing:.05em;white-space:nowrap}
+.ui-stap{display:flex;gap:12px;align-items:flex-start;padding:10px 0;color:rgba(255,255,255,.88);font-size:14px;border-bottom:1px dashed rgba(255,255,255,.1)}
 .ui-stap:last-child{border:0}
-.ui-stap i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal}
+.ui-stap i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:11px}
 .ui-stap i svg{width:12px;height:12px}
-.ui-ok i{background:rgba(63,201,140,.16);color:#7FE7B6}
-.ui-bezig i{background:rgba(247,179,43,.16);color:var(--geel)}
+.ui-ok i{background:rgba(72,199,142,.18);color:#6FE3AC}
+.ui-bezig i{background:rgba(143,176,255,.18);color:#8FB0FF}
 .ui-wacht{opacity:.5}
 .ui-wacht i{background:rgba(255,255,255,.08);color:rgba(255,255,255,.5)}
-.ui-staaf{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:6px}
-.ui-staaf i{flex:1;border-radius:7px 7px 3px 3px;background:rgba(255,255,255,.14);position:relative}
-.ui-staaf i.g{background:var(--geel)}
+.ui-staaf{display:flex;align-items:flex-end;gap:10px;height:118px;margin-top:6px}
+.ui-staaf i{flex:1;border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.14);position:relative}
+.ui-staaf i.g{background:#5B86F2}
 .ui-staaf i span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.55)}
 .ui-noot{margin-top:34px;font-size:13px;color:rgba(255,255,255,.6)}
-.d-tag{position:absolute;left:22px;bottom:22px;background:rgba(13,26,44,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:9px 18px;font:600 13.5px 'Space Grotesk',sans-serif;letter-spacing:.02em}
+.d-tag{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:var(--inkt);border-radius:999px;padding:10px 18px;font:600 13.5px 'Instrument Sans',sans-serif;box-shadow:var(--schaduw-z)}
 
 /* ===== Elektrisch ===== */
-.ev{position:relative;color:#fff;overflow:hidden;background:linear-gradient(145deg,#0A1626 0%,#10233B 55%,#0C1B2E 100%);transition:background 1s}
-.ev::before{content:"";position:absolute;right:-140px;top:-140px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(247,179,43,.15),transparent 65%);transition:background 1s}
-.ev.groen::before{background:radial-gradient(circle,rgba(63,201,140,.16),transparent 65%)}
+.ev{background:var(--inkt);color:#fff;border-radius:44px;margin:0 clamp(8px,1.2vw,18px);position:relative;overflow:hidden}
+.ev::before{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(44,91,227,.22),transparent 65%);transition:background .9s}
+.ev.groen::before{background:radial-gradient(circle,rgba(47,158,110,.25),transparent 65%)}
 .ev-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.ev .kicker{color:var(--geel)}
-.ev.groen .kicker{color:var(--groen)}
-.ev h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin:16px 0 18px}
-.ev p{color:rgba(255,255,255,.85);font-size:16.5px}
+.ev .kicker{color:#8FB0FF}
+.ev .kicker::before{background:#8FB0FF}
+.ev.groen .kicker{color:#6FE3AC}
+.ev.groen .kicker::before{background:#6FE3AC}
+.ev h2{color:#fff;font-size:clamp(32px,3.8vw,46px);margin:18px 0 18px;font-weight:700}
+.ev p{color:rgba(255,255,255,.82);font-size:16.5px}
 .ev-punten{list-style:none;margin:26px 0 0;display:grid;gap:13px}
-.ev-punten li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:rgba(255,255,255,.9)}
-.ev-punten svg{width:20px;height:20px;color:var(--geel);flex:none;margin-top:2px;transition:color .6s}
-.ev.groen .ev-punten svg{color:var(--groen)}
+.ev-punten li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:rgba(255,255,255,.92)}
+.ev-punten svg{width:20px;height:20px;color:#8FB0FF;flex:none;margin-top:2px;transition:color .6s}
+.ev.groen .ev-punten svg{color:#6FE3AC}
 .ev-schakel{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px;margin-bottom:26px}
 .ev-schakel button{border:0;background:transparent;color:rgba(255,255,255,.65);font-weight:600;font-size:14.5px;padding:10px 22px;border-radius:999px;transition:background .3s,color .3s}
-.ev-schakel button.aan{background:var(--geel);color:var(--navy)}
-.ev.groen .ev-schakel button.aan{background:var(--groen);color:#07271A}
-.ev-kaart{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:30px;backdrop-filter:blur(8px)}
-.ev-kaart h3{color:#fff;font-size:20px;display:flex;align-items:center;gap:11px}
-.ev-kaart h3 i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(247,179,43,.15);color:var(--geel);font-style:normal;transition:background .6s,color .6s}
-.ev.groen .ev-kaart h3 i{background:rgba(63,201,140,.15);color:var(--groen)}
+.ev-schakel button.aan{background:#fff;color:var(--inkt)}
+.ev-kaart{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:30px;backdrop-filter:blur(8px)}
+.ev-kaart h3{color:#fff;font-size:21px;display:flex;align-items:center;gap:12px;font-weight:700}
+.ev-kaart h3 i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(143,176,255,.16);color:#8FB0FF;font-style:normal;transition:background .6s,color .6s;flex:none}
+.ev.groen .ev-kaart h3 i{background:rgba(111,227,172,.16);color:#6FE3AC}
 .ev-kaart h3 i svg{width:19px;height:19px}
 .ev-rij{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:15px}
 .ev-rij:last-of-type{border:0}
 .ev-rij span{color:rgba(255,255,255,.72)}
-.ev-rij b{font-family:'Space Grotesk',sans-serif;font-size:16.5px;color:#fff;text-align:right}
-.ev-rij b.min{color:#FF8E7A}
-.ev-rij b.plus{color:#7FE7B6}
+.ev-rij b{font-family:'Bricolage Grotesque',sans-serif;font-size:16.5px;color:#fff;text-align:right;letter-spacing:0}
+.ev-rij b.min{color:#FF9D85}
+.ev-rij b.plus{color:#6FE3AC}
 .ev-voet{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.5)}
 .ev-cta{margin-top:30px}
 
-/* ===== Werkwijze ===== */
-.aanpak{background:var(--wit)}
-.aanpak-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center}
-.stappen{position:relative;display:grid;margin-top:44px}
-.stappen::before{content:"";position:absolute;left:22px;top:10px;bottom:26px;width:2px;background:var(--lijn)}
-.stappen::after{content:"";position:absolute;left:22px;top:10px;width:2px;height:calc((100% - 36px) * var(--vul,0));background:var(--geel);transition:height .2s linear}
-.stap{position:relative;padding:0 0 36px 68px}
+/* ===== Aanpak ===== */
+.aanpak{background:var(--papier)}
+.aanpak-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:72px;align-items:center}
+.stappen{position:relative;display:grid;margin-top:46px}
+.stappen::before{content:"";position:absolute;left:25px;top:12px;bottom:28px;width:3px;border-radius:3px;background:var(--lijn)}
+.stappen::after{content:"";position:absolute;left:25px;top:12px;width:3px;border-radius:3px;height:calc((100% - 40px) * var(--vul,0));background:var(--blauw);transition:height .2s linear}
+.stap{position:relative;padding:0 0 38px 74px}
 .stap:last-child{padding-bottom:0}
-.stap i{position:absolute;left:0;top:-2px;width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--geel);font:600 15px/46px 'Space Grotesk',sans-serif;font-style:normal;text-align:center;z-index:2;transition:background .4s,color .4s,box-shadow .4s}
-.stap.om i{background:var(--geel);color:var(--navy);box-shadow:0 10px 24px -10px rgba(247,179,43,.6)}
-.stap h3{font-size:19.5px;margin-bottom:7px}
-.stap p{font-size:15.3px;color:var(--grijs);max-width:46ch}
+.stap i{position:absolute;left:0;top:-3px;width:53px;height:53px;border-radius:18px;background:var(--wit);border:1.5px solid var(--lijn);color:#9AA3AE;font:700 15px/50px 'Bricolage Grotesque',sans-serif;font-style:normal;text-align:center;z-index:2;transition:all .4s}
+.stap.om i{background:var(--blauw);border-color:var(--blauw);color:#fff;box-shadow:0 12px 26px -10px rgba(44,91,227,.55)}
+.stap h3{font-size:20px;margin-bottom:7px;font-weight:700}
+.stap p{font-size:15.3px;max-width:46ch}
 .aanpak-beeld{position:relative}
-.aanpak-beeld img{border-radius:26px;aspect-ratio:4/4.6;object-fit:cover;width:100%;box-shadow:var(--schaduw)}
-.aanpak-note{position:absolute;left:26px;bottom:26px;right:26px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-radius:16px;padding:16px 18px;display:flex;gap:13px;align-items:center;box-shadow:0 18px 40px -16px rgba(12,27,46,.3)}
-.aanpak-note svg{width:24px;height:24px;color:var(--geel-d);flex:none}
+.aanpak-beeld img{border-radius:30px;aspect-ratio:4/4.5;object-fit:cover;width:100%;box-shadow:var(--schaduw)}
+.aanpak-note{position:absolute;left:24px;bottom:24px;right:24px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:18px;padding:17px 19px;display:flex;gap:13px;align-items:center;box-shadow:0 18px 40px -16px rgba(16,26,38,.3)}
+.aanpak-note .ci{flex:none}
 .aanpak-note p{font-size:14px;line-height:1.5;color:var(--inkt)}
 
 /* ===== FAQ ===== */
-.faq{background:var(--doek)}
-.faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
-.faq-zij h2{font-size:clamp(30px,3.4vw,42px);margin-top:16px}
-.faq-zij>p{color:var(--grijs);margin:16px 0 26px}
-.faq-foto{border-radius:20px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:18px;box-shadow:var(--schaduw)}
+.faq{background:var(--wit)}
+.faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.faq-zij h2{font-size:clamp(32px,3.8vw,46px);margin-top:18px;font-weight:700}
+.faq-zij>p{margin:16px 0 26px}
+.faq-foto{border-radius:24px;aspect-ratio:16/10.5;object-fit:cover;width:100%;box-shadow:var(--schaduw)}
 .faq-lijst{display:grid;gap:13px}
-.faq details{background:var(--wit);border:1px solid var(--lijn);border-radius:17px;overflow:hidden;transition:box-shadow .3s}
-.faq details[open]{box-shadow:var(--schaduw)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 22px;font-weight:600;font-size:16px;color:var(--navy);font-family:'Space Grotesk',sans-serif}
+.faq details{background:var(--papier);border:1.5px solid var(--lijn);border-radius:19px;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.faq details[open]{box-shadow:var(--schaduw-z);border-color:#D8D2C4;background:var(--wit)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 22px;font:700 16.5px 'Bricolage Grotesque',sans-serif;color:var(--inkt);letter-spacing:-.01em}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--doek);display:grid;place-items:center;transition:transform .3s,background .3s;color:var(--navy)}
-.faq details[open] summary i{transform:rotate(45deg);background:var(--geel)}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--wit);border:1.5px solid var(--lijn);display:grid;place-items:center;transition:transform .3s,background .3s;color:var(--inkt)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--blauw);border-color:var(--blauw);color:#fff}
 .faq summary i svg{width:13px;height:13px}
-.faq-antw{padding:0 22px 20px;font-size:15.3px;color:var(--grijs)}
+.faq-antw{padding:0 22px 20px;font-size:15.3px}
 
 /* ===== Vlootscan ===== */
-.scan{background:var(--navy);color:#fff}
-.scan .kicker{color:var(--geel)}
-.scan h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin-top:16px}
-.scan-intro{margin-top:16px;color:rgba(255,255,255,.78);font-size:17px;max-width:56ch}
-.scan-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;margin-top:52px;align-items:start}
-.c-blok{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
-.c-blok:last-of-type{border-bottom:1px solid rgba(255,255,255,.12)}
-.c-blok .ic{width:44px;height:44px;border-radius:13px;background:rgba(247,179,43,.13);display:grid;place-items:center;flex:none}
-.c-blok .ic svg{width:21px;height:21px;color:var(--geel)}
-.c-blok b{display:block;font-family:'Space Grotesk',sans-serif;font-size:16px;color:#fff}
-.c-blok span{font-size:14.5px;color:rgba(255,255,255,.68)}
-.route{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:600;color:var(--geel)!important;font-size:14px!important;text-decoration:none}
+.scan{background:var(--blauw);border-radius:44px;margin:0 clamp(8px,1.2vw,18px) 18px;color:#fff;position:relative;overflow:hidden}
+.scan::before{content:"";position:absolute;left:-180px;bottom:-200px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
+.scan .kicker{color:#CBDAFF}
+.scan .kicker::before{background:#CBDAFF}
+.scan h2{color:#fff;font-size:clamp(32px,3.8vw,46px);margin-top:18px;font-weight:700}
+.scan-intro{margin-top:16px;color:rgba(255,255,255,.88);font-size:17px;max-width:54ch}
+.scan-grid{position:relative;z-index:2;display:grid;grid-template-columns:.76fr 1.24fr;gap:58px;margin-top:54px;align-items:start}
+.c-blok{display:flex;gap:16px;align-items:flex-start;padding:19px 0;border-top:1px solid rgba(255,255,255,.22)}
+.c-blok:last-of-type{border-bottom:1px solid rgba(255,255,255,.22)}
+.c-blok .ic{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.c-blok .ic svg{width:21px;height:21px;color:#fff}
+.c-blok b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16.5px;color:#fff;font-weight:700}
+.c-blok span{font-size:14.5px;color:rgba(255,255,255,.82)}
+.route{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:700;color:#fff!important;font-size:14px!important;text-decoration:underline;text-underline-offset:3px}
 .route svg{width:14px;height:14px}
-/* planner */
-.planner{background:var(--wit);color:var(--inkt);border-radius:26px;padding:34px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
-.p-stappen{display:flex;gap:8px;margin-bottom:26px}
-.p-stappen i{flex:1;height:5px;border-radius:99px;background:var(--lijn);font-style:normal;position:relative;transition:background .4s}
-.p-stappen i.om{background:var(--geel)}
+.planner{background:var(--wit);color:var(--tekst);border-radius:30px;padding:36px;box-shadow:0 44px 90px -34px rgba(9,20,45,.55)}
+.p-stappen{display:flex;gap:8px;margin-bottom:28px}
+.p-stappen i{flex:1;height:6px;border-radius:99px;background:var(--lijn);font-style:normal;transition:background .4s}
+.p-stappen i.om{background:var(--blauw)}
 .p-kop{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px}
-.p-kop h3{font-size:21px}
-.p-kop span{font:600 13px 'Space Grotesk',sans-serif;color:#97A3B0;white-space:nowrap}
-.p-sub{font-size:14.5px;color:var(--grijs);margin-bottom:20px}
+.p-kop h3{font-size:23px;font-weight:700}
+.p-kop span{font:600 13px 'Instrument Sans',sans-serif;color:#9AA3AE;white-space:nowrap}
+.p-sub{font-size:14.5px;margin-bottom:22px}
 .p-scherm{min-height:300px}
 .keuze-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.keuze{border:1.5px solid var(--lijn);background:var(--doek);border-radius:15px;padding:16px 10px;text-align:center;transition:border-color .2s,background .2s,transform .2s}
-.keuze b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--navy)}
-.keuze span{display:block;font-size:12.5px;color:var(--grijs);margin-top:3px}
+.keuze{border:1.5px solid var(--lijn);background:var(--papier);border-radius:17px;padding:17px 10px;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.keuze b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;color:var(--inkt);font-weight:700}
+.keuze span{display:block;font-size:12.5px;color:#8B94A0;margin-top:3px}
 .keuze:hover{transform:translateY(-2px)}
-.keuze.aan{border-color:var(--geel);background:var(--geel-licht)}
-.p-label{font:600 13.5px 'Inter',sans-serif;color:var(--navy);margin:18px 0 10px;display:block}
+.keuze.aan{border-color:var(--blauw);background:var(--blauw-tint)}
+.p-label{font:600 14px 'Instrument Sans',sans-serif;color:var(--inkt);margin:20px 0 10px;display:block}
 .chip-rij{display:flex;flex-wrap:wrap;gap:9px}
-.chip{border:1.5px solid var(--lijn);background:var(--wit);border-radius:999px;padding:9px 17px;font-size:14px;font-weight:500;color:var(--inkt);transition:border-color .2s,background .2s}
-.chip.aan{border-color:var(--geel);background:var(--geel-licht);font-weight:600}
-.chip.aan::before{content:"✓ ";color:var(--geel-d);font-weight:700}
-/* kalender */
-.kal{border:1.5px solid var(--lijn);border-radius:16px;overflow:hidden}
-.kal-kop{display:flex;justify-content:space-between;align-items:center;background:var(--doek);padding:11px 14px}
-.kal-kop b{font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--navy);text-transform:capitalize}
-.kal-kop button{border:0;background:var(--wit);width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kchip{border:1.5px solid var(--lijn);background:var(--wit);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;color:var(--inkt);transition:border-color .2s,background .2s}
+.kchip.aan{border-color:var(--blauw);background:var(--blauw-tint);color:var(--blauw-d)}
+.kchip.aan::before{content:"✓ ";font-weight:700}
+.kal{border:1.5px solid var(--lijn);border-radius:18px;overflow:hidden;background:var(--wit)}
+.kal-kop{display:flex;justify-content:space-between;align-items:center;background:var(--papier);padding:12px 14px}
+.kal-kop b{font-family:'Bricolage Grotesque',sans-serif;font-size:15.5px;color:var(--inkt);text-transform:capitalize;font-weight:700}
+.kal-kop button{border:0;background:var(--wit);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--inkt);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .kal-kop button:disabled{opacity:.35;cursor:default}
 .kal-kop button svg{width:14px;height:14px}
 .kal-rooster{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px}
-.kal-dagnaam{text-align:center;font:600 11.5px 'Inter',sans-serif;color:#97A3B0;padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
-.kal-dag{border:0;background:transparent;border-radius:10px;padding:9px 0;font-size:14px;color:var(--inkt);font-weight:500}
-.kal-dag:hover:not(:disabled){background:var(--doek)}
-.kal-dag:disabled{color:#C4CCD4;cursor:default}
-.kal-dag.aan{background:var(--geel);color:var(--navy);font-weight:700}
+.kal-dagnaam{text-align:center;font:700 11.5px 'Instrument Sans',sans-serif;color:#9AA3AE;padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+.kal-dag{border:0;background:transparent;border-radius:11px;padding:9px 0;font-size:14px;color:var(--inkt);font-weight:600}
+.kal-dag:hover:not(:disabled){background:var(--papier)}
+.kal-dag:disabled{color:#C9CFD6;cursor:default;font-weight:400}
+.kal-dag.aan{background:var(--blauw);color:#fff;font-weight:700}
 .dagdeel-rij{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dagdeel-rij .chip{text-align:center;border-radius:13px;padding:12px}
-/* velden */
+.dagdeel-rij .kchip{text-align:center;border-radius:14px;padding:13px}
 .v-rij{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .veld{margin-bottom:14px}
-.veld label{display:block;font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:7px}
-.veld input{width:100%;border:1.5px solid var(--lijn);border-radius:13px;background:var(--wit);padding:13px 15px;font:400 15px 'Inter',sans-serif;color:var(--inkt);transition:border-color .2s}
-.veld input:focus{outline:none;border-color:var(--geel)}
-.veld .fout{border-color:#E2654F}
-/* overzicht + bevestiging */
-.ov{border:1.5px solid var(--lijn);border-radius:16px;padding:6px 18px;background:var(--doek)}
+.veld label{display:block;font-size:13.5px;font-weight:600;color:var(--inkt);margin-bottom:7px}
+.veld input{width:100%;border:1.5px solid var(--lijn);border-radius:14px;background:var(--wit);padding:13px 15px;font:400 15px 'Instrument Sans',sans-serif;color:var(--inkt);transition:border-color .2s}
+.veld input:focus{outline:none;border-color:var(--blauw)}
+.veld .fout{border-color:var(--rood)}
+.ov{border:1.5px solid var(--lijn);border-radius:18px;padding:6px 18px;background:var(--papier)}
 .ov-rij{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--lijn);font-size:14.5px}
 .ov-rij:last-child{border:0}
-.ov-rij span{color:var(--grijs)}
-.ov-rij b{color:var(--navy);text-align:right;font-weight:600}
-.p-voeten{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:24px}
-.p-terug{border:0;background:none;color:var(--grijs);font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
+.ov-rij b{color:var(--inkt);text-align:right;font-weight:600}
+.p-voeten{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:26px}
+.p-terug{border:0;background:none;color:#8B94A0;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
 .p-terug svg{width:15px;height:15px}
-.p-terug:hover{color:var(--navy)}
+.p-terug:hover{color:var(--inkt)}
 .klaar{text-align:center;padding:26px 6px}
-.klaar .vink{width:64px;height:64px;border-radius:50%;background:var(--geel-licht);display:grid;place-items:center;margin:0 auto 18px}
-.klaar .vink svg{width:30px;height:30px;color:var(--geel-d)}
-.klaar h3{font-size:23px;margin-bottom:8px}
-.klaar p{font-size:15px;color:var(--grijs);max-width:44ch;margin:0 auto 6px}
-.klaar .nr{display:inline-block;margin:12px 0 18px;background:var(--doek);border:1.5px dashed var(--lijn);border-radius:12px;padding:9px 18px;font:600 15px 'Space Grotesk',sans-serif;color:var(--navy)}
+.klaar .vink{width:68px;height:68px;border-radius:50%;background:var(--groen-tint);display:grid;place-items:center;margin:0 auto 18px}
+.klaar .vink svg{width:32px;height:32px;color:var(--groen)}
+.klaar h3{font-size:25px;margin-bottom:8px;font-weight:700}
+.klaar p{font-size:15px;max-width:44ch;margin:0 auto 6px}
+.klaar .nr{display:inline-block;margin:12px 0 18px;background:var(--papier);border:1.5px dashed var(--lijn);border-radius:13px;padding:10px 19px;font:700 15px 'Bricolage Grotesque',sans-serif;color:var(--inkt)}
 .klaar-knoppen{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.p-noot{margin-top:16px;font-size:12.5px;color:#97A3B0;text-align:center}
+.p-noot{margin-top:16px;font-size:12.5px;color:#9AA3AE;text-align:center}
 
 /* ===== Footer ===== */
-footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
+footer{background:var(--papier);color:var(--tekst);padding:44px 0 36px}
 .f-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
-.f-logo{color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px}
-.f-logo span{color:var(--geel)}
+.f-logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:var(--inkt)}
+.f-logo span{color:var(--blauw)}
 .f-grid p{font-size:14px;margin-top:8px;max-width:34ch}
 .f-links{list-style:none;display:flex;gap:26px;flex-wrap:wrap}
-.f-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:14.5px}
-.f-links a:hover{color:#fff}
-.f-onder{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.5)}
+.f-links a{text-decoration:none;font-size:14.5px;font-weight:500}
+.f-links a:hover{color:var(--inkt)}
+.f-onder{border-top:1px solid var(--lijn);margin-top:30px;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#9AA3AE}
 
 /* ===== Reveal ===== */
 [data-in]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 [data-in].zichtbaar{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){[data-in]{opacity:1;transform:none;transition:none}.anouar-kaart{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){[data-in],.anouar-kaart{opacity:1;transform:none;transition:none}}
 
 /* ===== Responsief ===== */
 @media (max-width:1060px){
-  .hero-kaart{display:none}
-  .over-grid,.aanpak-grid,.faq-grid,.ev-grid,.d-grid,.scan-grid{grid-template-columns:1fr;gap:50px}
-  .over-beeld,.aanpak-beeld{order:2}
-  .over-beeld>img{aspect-ratio:16/11}
+  .hero-grid,.over-grid,.aanpak-grid,.faq-grid,.ev-grid,.d-grid,.scan-grid{grid-template-columns:1fr;gap:52px}
+  .hero-beeld{max-width:560px}
+  .chip-1{left:10px}
+  .chip-3{left:10px}
+  .chip-2{right:10px}
+  .hero-sticker{right:8px}
+  .over-beeld{order:2}
+  .anouar-kaart{right:14px;left:14px;width:auto;bottom:18px}
+  .aanpak-beeld{order:2;max-width:560px}
   .aanpak-beeld img{aspect-ratio:16/11}
-  .anouar-kaart{left:18px;right:18px;width:auto;bottom:-24px}
-  .over-beeld{margin-bottom:34px}
+  .over-beeld .groot{aspect-ratio:16/11;object-position:center 45%}
   .d-beeld{position:static;max-width:560px}
-  .d-beeld-houder{aspect-ratio:4/3.4}
+  .d-beeld-houder{aspect-ratio:4/3.6}
+  .band-in{grid-template-columns:1fr;gap:18px}
+  .band-cel{justify-content:flex-start}
 }
 @media (max-width:900px){
-  .nav-links{position:fixed;top:0;left:0;right:0;height:100vh;background:#0A1524;flex-direction:column;justify-content:center;gap:30px;transform:translateY(-102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+  .nav-links{position:fixed;top:0;left:0;right:0;height:100vh;background:var(--papier);flex-direction:column;justify-content:center;gap:30px;transform:translateY(-102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
   .menu-open .nav-links{transform:none;visibility:visible;transition:transform .45s var(--ease)}
-  .nav-links a{font-size:21px}
+  .nav-links a{font-size:22px}
   .burger{display:flex;position:relative;z-index:70}
 }
 @media (max-width:760px){
-  section{padding:74px 0}
-  .hero-in{padding:135px 0 95px}
+  section{padding:76px 0}
+  .hero{padding:50px 0 80px}
+  .hero h1{font-size:clamp(40px,11vw,52px)}
   .keuze-grid{grid-template-columns:1fr 1fr}
   .v-rij{grid-template-columns:1fr}
   .planner{padding:26px 20px}
-  .over-cijfers{grid-template-columns:1fr 1fr}
-  .over-cijfers .cijfer:first-child{grid-column:1/-1}
-  .d-uitleg-in{padding-left:6px}
+  .ev,.scan{border-radius:30px}
   .p-voeten{flex-direction:column-reverse;align-items:stretch}
   .p-voeten .knop{width:100%}
   .p-terug{justify-content:center;padding:8px}
+  .chip{padding:9px 12px;font-size:12.5px}
+  .chip small{font-size:11px}
+  .hero-sticker{width:88px;height:88px;font-size:11px;top:-16px}
 }
 </style>
 </head>
@@ -358,8 +380,8 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Movero">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#F7B32B"/><path d="M9 21.5V12.2c0-.9 1.1-1.3 1.7-.7l4.6 4.9c.4.4 1 .4 1.4 0l4.6-4.9c.6-.6 1.7-.2 1.7.7v9.3" stroke="#0C1B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><span class="logo-naam">Movero<span>.</span></span><span class="logo-sub">Fleet management solutions</span></span>
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="10" fill="#2C5BE3"/><path d="M10 24.5V13.4c0-1 1.2-1.5 1.9-.8l5.2 5.5c.5.5 1.3.5 1.8 0l5.2-5.5c.7-.7 1.9-.2 1.9.8v11.1" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="logo-naam">Movero<i>.</i></span><span class="logo-sub">Fleet management solutions</span></span>
     </a>
     <nav>
       <ul class="nav-links" id="menu">
@@ -376,43 +398,63 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
 
 <!-- ===== 1. Hero ===== -->
 <section class="hero" id="top">
-  <div class="hero-bg"><img src="img/hero.webp" alt="Wagenpark van bovenaf" fetchpriority="high"></div>
-  <div class="wrap hero-in">
-    <span class="kicker">Fleet management · Mechelen</span>
-    <h1>Wagens moeten rijden. <em>De rest is voor ons.</em></h1>
-    <p class="hero-p">Movero beheert de bedrijfswagens van ondernemingen in heel België. Contracten, onderhoud, schade, boetes en rapportering: één vast aanspreekpunt volgt alles op, zodat uw mensen gewoon de baan op kunnen.</p>
-    <div class="hero-knoppen">
-      <a class="knop knop-geel" href="#vlootscan">Plan de gratis vlootscan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="knop knop-licht" href="#diensten">Wat we overnemen</a>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Fleet management · Mechelen</span>
+      <h1>Wagens moeten rijden. <em>De rest is voor ons.</em></h1>
+      <p class="hero-p">Movero beheert de bedrijfswagens van ondernemingen in heel België. Contracten, onderhoud, schade en boetes: één vast aanspreekpunt volgt alles op, zodat uw mensen gewoon de baan op kunnen.</p>
+      <div class="hero-knoppen">
+        <a class="knop knop-blauw" href="#vlootscan">Plan de gratis vlootscan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="knop knop-inkt" href="#diensten">Wat we overnemen</a>
+      </div>
+      <div class="hero-trust">
+        <span class="bol" aria-hidden="true">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17h6M3 17h1m13 0a2 2 0 1 1-4 0m4 0a2 2 0 1 0-4 0M8 17a2 2 0 1 1-4 0m4 0a2 2 0 1 0-4 0m-1-5l1.5-5A2 2 0 0 1 6.4 5h7.2a2 2 0 0 1 1.9 1.4L17 11m-14 1h14l3 2v3"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9A5 5 0 0 0 17 12h-1.3A8 8 0 1 0 4 20h13a5 5 0 0 0 5-3.1z"/></svg></i>
+        </span>
+        <span>Van 5 tot 250 wagens, <b>altijd met één vast aanspreekpunt</b></span>
+      </div>
     </div>
-    <div class="hero-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>Van 5 tot 250 wagens, altijd met één vast aanspreekpunt</div>
+    <div class="hero-beeld" data-in>
+      <div class="hero-sticker" aria-hidden="true"><span>100%<br>gratis<br><small>vlootscan</small></span></div>
+      <div class="kader"><img src="img/vloot.webp" alt="Bedrijfswagens van een vloot onder een blauwe hemel" fetchpriority="high"></div>
+      <div class="chip chip-1"><span class="ci ci-groen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Keuring lichte vracht<small>ingepland, chauffeur verwittigd</small></span></div>
+      <div class="chip chip-2"><span class="ci ci-blauw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><span>Leasecontract · 90 dagen<small>offertes liggen al klaar</small></span></div>
+      <div class="chip chip-3"><span class="ci ci-groen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Schadedossier 1-TGH-204<small>hersteld en terugbetaald</small></span></div>
+    </div>
   </div>
-  <aside class="hero-kaart" aria-hidden="true">
-    <h3><i></i>Vlootoverzicht</h3>
-    <ul id="hk-lijst"></ul>
-  </aside>
 </section>
+
+<!-- band -->
+<div class="band">
+  <div class="wrap band-in">
+    <div class="band-cel" data-in><b>1</b><span>vast aanspreekpunt voor uw hele wagenpark</span></div>
+    <div class="band-cel" data-in style="transition-delay:.08s"><b>100%</b><span>onafhankelijk van merken en leasingmaatschappijen</span></div>
+    <div class="band-cel" data-in style="transition-delay:.16s"><b>Heel België</b><span>van thuisbasis Mechelen tot aan de kust</span></div>
+  </div>
+</div>
 
 <!-- ===== 2. Over ===== -->
 <section class="over" id="over">
   <div class="wrap over-grid">
+    <div class="over-beeld" data-in>
+      <img class="groot" src="img/hero.webp" alt="Wagenpark van bovenaf">
+      <div class="anouar-kaart" id="anouarkaart">
+        <p>Elke zaakvoerder die ik spreek, zegt hetzelfde: die wagens kosten me meer tijd dan ze mogen. Geef ze aan mij, dan hoort u er alleen nog het goede nieuws over.</p>
+        <div class="anouar-wie"><i>A</i><div><b>Anouar Oulad Ali</b><span>Oprichter van Movero</span></div></div>
+      </div>
+    </div>
     <div class="over-tekst" data-in>
       <span class="kicker">Aangenaam</span>
       <h2>Het vaste nummer achter uw vloot.</h2>
       <p>Movero is het bureau van <b>Anouar Oulad Ali</b>. Vanuit Mechelen beheert hij wagenparken voor ondernemingen in heel België: van een handvol bestelwagens tot een vloot die elke week groeit.</p>
       <p>Wie met Movero werkt, krijgt geen ticketnummer of callcenter. U belt rechtstreeks met de persoon die uw dossiers kent, uw leveranciers opvolgt en u alleen stoort als er echt iets te beslissen valt.</p>
-      <div class="over-cijfers">
-        <div class="cijfer" data-in><b>1</b><span>vast aanspreekpunt voor uw hele wagenpark</span></div>
-        <div class="cijfer" data-in style="transition-delay:.08s"><b>100%</b><span>onafhankelijk van merken en leasingmaatschappijen</span></div>
-        <div class="cijfer" data-in style="transition-delay:.16s"><b>Heel België</b><span>van thuisbasis Mechelen tot aan de kust</span></div>
-      </div>
-    </div>
-    <div class="over-beeld" data-in>
-      <img src="img/vloot.webp" alt="Bestelwagens van een bedrijfsvloot">
-      <div class="anouar-kaart" id="anouarkaart">
-        <p>Elke zaakvoerder die ik spreek, zegt hetzelfde: die wagens kosten me meer tijd dan ze mogen. Geef ze aan mij, dan hoort u er alleen nog het goede nieuws over.</p>
-        <div class="anouar-wie"><i>A</i><div><b>Anouar Oulad Ali</b><span>Oprichter van Movero</span></div></div>
-      </div>
+      <ul class="over-vinkjes">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>U houdt alle contracten op eigen naam, Movero beheert</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Wij verdienen niets aan merken of leasingmaatschappijen</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Op werkdagen antwoord binnen de 24 uur, ook bij schade</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -428,8 +470,8 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
     <div class="d-grid">
       <div class="d-lijst" id="dlijst" data-in>
         <button class="d-item aan" data-d="0">
-          <span class="nr">01</span><span class="tt">Contracten en leasing</span>
-          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-kop"><span class="nr">01</span><span class="tt">Contracten en leasing</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span>
           <span class="d-uitleg"><span class="d-uitleg-in">
             <p>Geen stilzwijgende verlengingen meer en geen contract dat zomaar doorloopt.</p>
             <ul>
@@ -440,8 +482,8 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           </span></span>
         </button>
         <button class="d-item" data-d="1">
-          <span class="nr">02</span><span class="tt">Onderhoud en banden</span>
-          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-kop"><span class="nr">02</span><span class="tt">Onderhoud en banden</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span>
           <span class="d-uitleg"><span class="d-uitleg-in">
             <p>Beurten, keuringen en bandenwissels ingepland rond uw planning, niet omgekeerd.</p>
             <ul>
@@ -452,8 +494,8 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           </span></span>
         </button>
         <button class="d-item" data-d="2">
-          <span class="nr">03</span><span class="tt">Schade en verzekering</span>
-          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-kop"><span class="nr">03</span><span class="tt">Schade en verzekering</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span>
           <span class="d-uitleg"><span class="d-uitleg-in">
             <p>Van aangifte tot herstelling en vervangwagen: wij volgen elk dossier tot het rond is.</p>
             <ul>
@@ -464,8 +506,8 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           </span></span>
         </button>
         <button class="d-item" data-d="3">
-          <span class="nr">04</span><span class="tt">Tank- en laadkaarten</span>
-          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-kop"><span class="nr">04</span><span class="tt">Tank- en laadkaarten</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span>
           <span class="d-uitleg"><span class="d-uitleg-in">
             <p>Eén overzicht van alle kaarten en het verbruik per wagen en per bestuurder.</p>
             <ul>
@@ -476,8 +518,8 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           </span></span>
         </button>
         <button class="d-item" data-d="4">
-          <span class="nr">05</span><span class="tt">Boetes en documenten</span>
-          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-kop"><span class="nr">05</span><span class="tt">Boetes en documenten</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span>
           <span class="d-uitleg"><span class="d-uitleg-in">
             <p>Boetes correct en op tijd afgehandeld, documenten altijd in orde.</p>
             <ul>
@@ -488,8 +530,8 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           </span></span>
         </button>
         <button class="d-item" data-d="5">
-          <span class="nr">06</span><span class="tt">Rapportering en kosten</span>
-          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="d-kop"><span class="nr">06</span><span class="tt">Rapportering en kosten</span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span>
           <span class="d-uitleg"><span class="d-uitleg-in">
             <p>Elk kwartaal een rapport dat u in vijf minuten leest en meteen kan gebruiken.</p>
             <ul>
@@ -502,7 +544,7 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
       </div>
       <div class="d-beeld" data-in>
         <div class="d-beeld-houder" id="dbeeld">
-          <div class="d-paneel aan"><img src="img/sleutels.webp" alt="Sleuteloverdracht bij een nieuwe bedrijfswagen" loading="lazy"><span class="d-tag">Nieuwe wagen, geregeld voor hij nodig is</span></div>
+          <div class="d-paneel aan"><img src="img/sleutels.webp" alt="Sleuteloverdracht van een nieuwe bedrijfswagen" loading="lazy"><span class="d-tag">Nieuwe wagen, geregeld voor hij nodig is</span></div>
           <div class="d-paneel"><img src="img/keuring.webp" alt="Onderhoud van een bestelwagen in de werkplaats" loading="lazy"><span class="d-tag">Keuring ingepland, chauffeur verwittigd</span></div>
           <div class="d-paneel"><span class="ui">
             <span class="ui-kaart">
@@ -527,7 +569,7 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
             <span class="ui-kaart">
               <h4>Kwartaalrapport<em>Q4 2026</em></h4>
               <span class="ui-staaf"><i style="height:58%"><span>Q1</span></i><i style="height:66%"><span>Q2</span></i><i style="height:62%"><span>Q3</span></i><i class="g" style="height:46%"><span>Q4</span></i></span>
-              <span class="ui-noot">Kost per wagen, per maand. De gele staaf is na de bandenafspraak die Movero heronderhandelde.</span>
+              <span class="ui-noot">Kost per wagen, per maand. De blauwe staaf is na de bandenafspraak die Movero heronderhandelde.</span>
             </span>
           </span><span class="d-tag">Cijfers waar u iets mee kan</span></div>
         </div>
@@ -548,7 +590,7 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
         <li data-in style="transition-delay:.07s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Laadoplossingen op kantoor en bij uw medewerkers thuis, met correcte terugbetaling</li>
         <li data-in style="transition-delay:.14s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Een eerlijke kostenvergelijking per model, fiscale aftrek inbegrepen</li>
       </ul>
-      <div class="ev-cta"><a class="knop knop-geel" id="evknop" href="#vlootscan">Vraag de doorrekening<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="ev-cta"><a class="knop knop-wit" href="#vlootscan">Vraag de doorrekening<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div data-in>
       <div class="ev-schakel" role="tablist" aria-label="Vergelijk diesel en elektrisch">
@@ -563,7 +605,7 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           <div class="ev-rij"><span>Brandstofkost per 100 km</span><b>de volle pomp-prijs</b></div>
           <div class="ev-rij"><span>Voordeel alle aard voor uw medewerker</span><b class="min">hoger</b></div>
         </div>
-        <p class="ev-voet" id="ev-voet">Vuistregels voor nieuwe personenwagens, ter illustratie. De doorrekening gebeurt per wagen, op uw echte cijfers.</p>
+        <p class="ev-voet">Vuistregels voor nieuwe personenwagens, ter illustratie. De doorrekening gebeurt per wagen, op uw echte cijfers.</p>
       </div>
     </div>
   </div>
@@ -597,9 +639,9 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
       </div>
     </div>
     <div class="aanpak-beeld" data-in>
-      <img src="img/overdracht.webp" alt="Overdracht van sleutels bij een bedrijfswagen" loading="lazy">
+      <img src="img/onderhoud.webp" alt="Onderhoud van een bedrijfswagen wordt opgevolgd" loading="lazy">
       <div class="aanpak-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+        <span class="ci ci-blauw" style="width:40px;height:40px;border-radius:13px;display:grid;place-items:center"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></span>
         <p><b>Geen grote omschakeling.</b> De overdracht gebeurt stap voor stap, zonder onderbreking voor uw chauffeurs.</p>
       </div>
     </div>
@@ -613,7 +655,7 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
       <span class="kicker">Goed om te weten</span>
       <h2>Vragen die we vaak horen.</h2>
       <p>Staat uw vraag er niet tussen? Bel gerust, dan overlopen we het samen. Een eerste gesprek is altijd vrijblijvend.</p>
-      <img class="faq-foto" src="img/onderhoud.webp" alt="Onderhoud van een bedrijfswagen wordt opgevolgd" loading="lazy">
+      <img class="faq-foto" src="img/overdracht.webp" alt="Kennismaking bij de overdracht van een bedrijfswagen" loading="lazy">
     </div>
     <div class="faq-lijst">
       <details data-in open>
@@ -679,10 +721,10 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           </div>
           <span class="p-label">Wat rijdt er vooral rond?</span>
           <div class="chip-rij" id="k-soort">
-            <button class="chip aan">Personenwagens</button>
-            <button class="chip">Bestelwagens</button>
-            <button class="chip">Lichte vracht</button>
-            <button class="chip">Al elektrisch</button>
+            <button class="kchip aan">Personenwagens</button>
+            <button class="kchip">Bestelwagens</button>
+            <button class="kchip">Lichte vracht</button>
+            <button class="kchip">Al elektrisch</button>
           </div>
         </div>
 
@@ -690,14 +732,14 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           <div class="p-kop"><h3>Waar knelt het?</h3><span>Stap 2 van 4</span></div>
           <p class="p-sub">Duid aan wat u het liefst uit handen geeft. Meerdere keuzes mogen.</p>
           <div class="chip-rij" id="k-pijn">
-            <button class="chip">Contracten en leasing</button>
-            <button class="chip">Onderhoud en banden</button>
-            <button class="chip">Schade en verzekering</button>
-            <button class="chip">Tank- en laadkaarten</button>
-            <button class="chip">Boetes en documenten</button>
-            <button class="chip">Rapportering en kosten</button>
-            <button class="chip">De elektrische omslag</button>
-            <button class="chip">Eigenlijk alles</button>
+            <button class="kchip">Contracten en leasing</button>
+            <button class="kchip">Onderhoud en banden</button>
+            <button class="kchip">Schade en verzekering</button>
+            <button class="kchip">Tank- en laadkaarten</button>
+            <button class="kchip">Boetes en documenten</button>
+            <button class="kchip">Rapportering en kosten</button>
+            <button class="kchip">De elektrische omslag</button>
+            <button class="kchip">Eigenlijk alles</button>
           </div>
         </div>
 
@@ -714,14 +756,14 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
           </div>
           <span class="p-label">Dagdeel</span>
           <div class="dagdeel-rij" id="k-dagdeel">
-            <button class="chip aan">Voormiddag</button>
-            <button class="chip">Namiddag</button>
+            <button class="kchip aan">Voormiddag</button>
+            <button class="kchip">Namiddag</button>
           </div>
           <span class="p-label">Waar spreken we af?</span>
           <div class="chip-rij" id="k-waar">
-            <button class="chip aan">Bij ons op kantoor</button>
-            <button class="chip">In Mechelen</button>
-            <button class="chip">Telefonisch</button>
+            <button class="kchip aan">Bij ons op kantoor</button>
+            <button class="kchip">In Mechelen</button>
+            <button class="kchip">Telefonisch</button>
           </div>
         </div>
 
@@ -746,15 +788,15 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
             <p id="klaar-tekst">Anouar bevestigt het exacte uur binnen de 24 uur.</p>
             <div class="nr" id="klaar-nr"></div>
             <div class="klaar-knoppen">
-              <button class="knop knop-geel" id="ics-knop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Zet in mijn agenda</button>
-              <button class="knop knop-ghost" id="opnieuw-knop" type="button">Nog een aanvraag maken</button>
+              <button class="knop knop-blauw" id="ics-knop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Zet in mijn agenda</button>
+              <button class="knop knop-inkt" id="opnieuw-knop" type="button">Nog een aanvraag maken</button>
             </div>
           </div>
         </div>
 
         <div class="p-voeten" id="p-voeten">
           <button class="p-terug" id="p-terug" type="button" style="visibility:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Terug</button>
-          <button class="knop knop-geel" id="p-verder" type="button">Volgende stap<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="knop knop-blauw" id="p-verder" type="button">Volgende stap<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <p class="p-noot" id="p-noot">Vrijblijvend. U zit nergens aan vast en uw gegevens worden met niemand gedeeld.</p>
       </div>
@@ -787,7 +829,7 @@ footer{background:#0A1626;color:rgba(255,255,255,.72);padding:46px 0 36px}
 (function(){
 /* nav */
 var nav=document.getElementById('nav');
-addEventListener('scroll',function(){nav.classList.toggle('vast',scrollY>60)},{passive:true});
+addEventListener('scroll',function(){nav.classList.toggle('vast',scrollY>40)},{passive:true});
 var burger=document.getElementById('burger');
 burger.addEventListener('click',function(){document.body.classList.toggle('menu-open')});
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
@@ -799,32 +841,6 @@ if('IntersectionObserver' in window){
   var ak=document.getElementById('anouarkaart');
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ak.classList.add('zichtbaar')}})},{threshold:.4}).observe(ak);
 }else{document.querySelectorAll('[data-in],#anouarkaart').forEach(function(el){el.classList.add('zichtbaar')})}
-
-/* hero vlootkaart: rouleert rustig */
-var hkData=[
-  ['Keuring lichte vracht','ingepland','hk-plan'],
-  ['Schadedossier 1-TGH-204','afgerond','hk-ok'],
-  ['Leasecontract · 90 dagen','offertes klaar','hk-ok'],
-  ['Bandenwissel ploeg Oost','gepland vr.','hk-plan'],
-  ['Laadpas nieuwe collega','geactiveerd','hk-ok'],
-  ['Kwartaalrapport Q4','onderweg','hk-plan']
-];
-var hkLijst=document.getElementById('hk-lijst'),hkStart=0;
-function hkToon(){
-  hkLijst.innerHTML='';
-  for(var i=0;i<3;i++){
-    var d=hkData[(hkStart+i)%hkData.length];
-    var li=document.createElement('li');
-    li.innerHTML='<span>'+d[0]+'</span><b class="'+d[2]+'">'+d[1]+'</b>';
-    hkLijst.appendChild(li);
-  }
-}
-hkToon();
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!rm){setInterval(function(){
-  var ls=hkLijst.children;for(var i=0;i<ls.length;i++)ls[i].classList.add('wissel');
-  setTimeout(function(){hkStart=(hkStart+1)%hkData.length;hkToon()},460);
-},3800);}
 
 /* diensten */
 var dItems=document.querySelectorAll('.d-item'),dPanelen=document.querySelectorAll('.d-paneel');
@@ -965,7 +981,7 @@ function vulOverzicht(){
     '<div class="ov-rij"><span>Kennismaking</span><b>'+datumMooi(keuzes.datum)+' · '+keuzes.dagdeel.toLowerCase()+' · '+keuzes.waar.toLowerCase()+'</b></div>';
 }
 verder.addEventListener('click',function(){
-  if(stap===3&&!keuzes.datum){document.getElementById('kal').style.borderColor='#E2654F';setTimeout(function(){document.getElementById('kal').style.borderColor=''},1400);return}
+  if(stap===3&&!keuzes.datum){document.getElementById('kal').style.borderColor='#D96A4B';setTimeout(function(){document.getElementById('kal').style.borderColor=''},1400);return}
   if(stap===4){
     var naam=document.getElementById('g-naam'),mail=document.getElementById('g-mail'),ok=true;
     [naam,mail].forEach(function(v){
@@ -984,7 +1000,7 @@ verder.addEventListener('click',function(){
 terug.addEventListener('click',function(){if(stap>1){stap--;toon()}});
 document.getElementById('opnieuw-knop').addEventListener('click',function(){
   stap=1;keuzes.pijn=[];keuzes.datum=null;
-  document.querySelectorAll('#k-pijn .chip').forEach(function(c){c.classList.remove('aan')});
+  document.querySelectorAll('#k-pijn .kchip').forEach(function(c){c.classList.remove('aan')});
   kalTeken();toon();
 });
 document.getElementById('ics-knop').addEventListener('click',function(){
