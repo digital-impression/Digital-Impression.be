@@ -358,7 +358,8 @@
       const shine = lead.querySelector('.card__shine');
       if (shine) tl.fromTo(shine, { xPercent: -160 }, { xPercent: 160, duration: 0.36 * Lt, ease: 'sine.inOut' }, p(E) + 0.24 * Lt);
       /* verkeer: van zodra de waaier dichtklapt tot hij landt, stroomt er bezoek naar de site */
-      trafficAt = (y) => 0.75 * clamp((S2 - y) / (0.14 * vh)); soloFrom = J0 + jt(1.2);
+      /* geen bezoekers in de hero zelf: ze komen pas zodra de kop is weggescrold */
+      trafficAt = (y) => 0.75 * clamp((S2 - y) / (0.14 * vh)) * clamp((y - (J0 + jt(1.4))) / (0.12 * vh)); soloFrom = J0 + jt(1.2);
       /* de tekst blijft staan; alleen wat onder de stapel door zou schuiven, vervaagt zacht */
       tl.to([hR], { opacity: 0, y: -8, duration: 0.12 * vh, ease: "sine.inOut" }, p(E) - 0.1 * vh);
       /* 2d. de echte laptop neemt over; de gsm schuift ervoor */
@@ -366,7 +367,7 @@
       tl.fromTo(lapF, { opacity: 0 }, { opacity: 1, duration: 0.06 * vh, ease: 'sine.inOut' }, Tb);
       tl.fromTo(devBase, { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 0.12 * vh, ease: 'power2.out' }, Tb + 0.03 * vh);
       tl.to(cards, { opacity: 0, duration: 0.03 * vh, ease: 'none' }, Tb + 0.06 * vh);
-      tl.to('.fan__aura', { opacity: 0, duration: 0.1 * vh }, Tb - 0.1 * vh);
+      tl.to('.fan__aura', { opacity: 0, duration: 0.16 * vh }, p(E) - 0.04 * vh);
       tl.fromTo(phn, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.2 * vh, ease: 'power3.out' }, Tb + 0.08 * vh);
       tl.fromTo(devCap, { opacity: 0 }, { opacity: 1, duration: 0.1 * vh }, Tb + 0.15 * vh);
       tl.to({}, { duration: 0 }, p(SE + 0.02 * vh));
@@ -386,7 +387,8 @@
     let rt = 0;
     const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { kill(); make(); ST.refresh(); }, 260); };
     window.addEventListener('resize', onResize);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (tl) { kill(); make(); ST.refresh(); } });
+    /* pas herbouwen als de intro klaar is, anders springt de waaier zichtbaar terug */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => introDone.then(() => { if (tl) { kill(); make(); ST.refresh(); } }));
 
     return () => {
       window.removeEventListener('resize', onResize);
