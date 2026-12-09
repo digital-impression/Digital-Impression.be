@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Together Alive vzw | Samen leven. Samenleven.</title>
+<meta name="description" content="Together Alive vzw uit Ramsel begeleidt de herplaatsing van honden en geeft geiten een blijvende thuis in Het land van Pan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,420;0,9..144,560;0,9..144,640;1,9..144,420;1,9..144,560;1,9..144,640&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F8F4EA;
+  --cream-2:#F0EADA;
+  --sage:#E7EEDD;
+  --green:#1C4A33;
+  --green-deep:#123524;
+  --green-ink:#0D291B;
+  --ink:#22312A;
+  --soft:#5C6B61;
+  --line:rgba(28,74,51,.16);
+  --card:#FFFFFF;
+  --r-lg:28px;
+  --r-md:20px;
+  --shadow:0 18px 50px -24px rgba(18,53,36,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:"Instrument Sans",system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  font-size:16.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3{font-family:"Fraunces",serif;font-weight:560;line-height:1.08;letter-spacing:-.015em;color:var(--green-ink)}
+h1 em,h2 em{font-style:italic;font-weight:560;color:var(--green)}
+.dark h2,.dark h3{color:var(--cream)}
+.dark h2 em{color:#A7C9A0}
+p{max-width:62ch}
+
+/* badges & buttons */
+.badge{display:inline-flex;align-items:center;gap:.55em;font-size:.82rem;font-weight:600;letter-spacing:.02em;color:var(--green);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5em 1.1em}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.dark .badge{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#CFE2C8}
+.dark .badge::before{background:#A7C9A0}
+.btn{display:inline-flex;align-items:center;gap:.6em;border-radius:999px;padding:.95em 1.7em;font-weight:600;font-size:.95rem;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+.btn svg{width:15px;height:15px;flex:none;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-green{background:var(--green);color:#F4F1E6;box-shadow:0 14px 30px -14px rgba(18,53,36,.55)}
+.btn-green:hover{transform:translateY(-2px);background:var(--green-deep)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--green-ink);background:transparent}
+.btn-ghost:hover{background:#fff;transform:translateY(-2px)}
+.dark .btn-ghost{border-color:rgba(255,255,255,.25);color:var(--cream)}
+.dark .btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-light{background:var(--cream);color:var(--green-ink)}
+.btn-light:hover{transform:translateY(-2px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(248,244,234,.88);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border .3s}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;gap:1.9rem;align-items:center;font-size:.93rem;font-weight:500}
+.nav-links a:not(.btn){opacity:.85;transition:opacity .2s}
+.nav-links a:not(.btn):hover{opacity:1}
+.nav .btn{padding:.7em 1.4em;font-size:.88rem}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+.burger span{display:block;width:24px;height:2px;background:var(--green-ink);margin:5px 0;border-radius:2px;transition:.3s}
+
+/* hero */
+.hero{padding:3.2rem 0 4.5rem}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.3rem);margin:1.1rem 0 1.3rem}
+.hero-lead{font-size:1.12rem;color:var(--soft);margin-bottom:2rem}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.hero-facts{display:flex;gap:2.2rem;flex-wrap:wrap}
+.hero-facts div{font-size:.86rem;color:var(--soft)}
+.hero-facts strong{display:block;font-size:.95rem;color:var(--green-ink);font-weight:600}
+.hero-visual{position:relative}
+.hero-visual>img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:62% 58%;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.float-card{position:absolute;left:-2.4rem;bottom:2.2rem;background:#fff;border-radius:var(--r-md);padding:.9rem 1.15rem;display:flex;gap:.85rem;align-items:center;box-shadow:0 20px 45px -18px rgba(18,53,36,.35);animation:floaty 6s ease-in-out infinite}
+.float-card img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.float-card p{font-size:.8rem;line-height:1.35;color:var(--soft);max-width:170px}
+.float-card strong{display:block;color:var(--green-ink);font-size:.86rem}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ticker */
+.ticker{background:var(--green-deep);color:#D9E6D2;overflow:hidden;padding:.85rem 0;font-size:.88rem;font-weight:500}
+.ticker-track{display:flex;gap:2.6rem;white-space:nowrap;width:max-content;animation:tick 36s linear infinite}
+.ticker-track span{display:flex;align-items:center;gap:2.6rem}
+.ticker-track i{font-style:normal;opacity:.45}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:6rem 0}
+.sec-head{margin-bottom:3rem}
+.sec-head h2{font-size:clamp(2rem,3.8vw,3rem);margin-top:1.1rem;max-width:16em}
+.sec-head .sub{margin-top:1rem;color:var(--soft);font-size:1.05rem}
+.dark .sec-head .sub{color:#B9C9B4}
+
+/* projecten */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.project{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .35s}
+.project:hover{transform:translateY(-6px)}
+.project img{width:100%;height:300px;object-fit:cover}
+.project .body{padding:1.8rem 2rem 2rem}
+.project h3{font-size:1.55rem;margin-bottom:.6rem}
+.project p{font-size:.95rem;color:var(--soft)}
+.project .go{margin-top:1.2rem;display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.92rem;color:var(--green)}
+.project .go svg{width:14px;height:14px;transition:transform .25s}
+.project:hover .go svg{transform:translateX(4px)}
+.project .tag{position:absolute;top:1.1rem;left:1.1rem;background:rgba(13,41,27,.65);color:#EDF2E4;backdrop-filter:blur(6px);font-size:.78rem;font-weight:600;padding:.45em 1em;border-radius:999px}
+
+/* nellie dark */
+.dark{background:var(--green-deep);color:#D5E2CE}
+.dark p{color:#B9C9B4}
+.nellie-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
+.nellie-photo{position:sticky;top:7rem}
+.nellie-photo img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:var(--r-lg)}
+.nellie-photo figcaption{font-size:.82rem;margin-top:.8rem;opacity:.65}
+.steps{display:flex;flex-direction:column;gap:1.1rem}
+.step{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:1.6rem 1.8rem;display:grid;grid-template-columns:auto 1fr;gap:1.3rem;align-items:start;transition:background .3s}
+.step:hover{background:rgba(255,255,255,.09)}
+.step .num{font-family:"Fraunces",serif;font-size:1rem;font-weight:600;color:#0D291B;background:#A7C9A0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.step h3{font-size:1.2rem;margin-bottom:.35rem}
+.step p{font-size:.93rem}
+.nellie-note{margin-top:1.6rem;font-size:.9rem;border-left:2px solid #A7C9A0;padding-left:1.1rem;opacity:.85}
+
+/* adoptie */
+.dogs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.dog{background:var(--card);border-radius:var(--r-md);overflow:hidden;box-shadow:0 12px 34px -20px rgba(18,53,36,.25);transition:transform .35s}
+.dog:hover{transform:translateY(-5px)}
+.dog img{width:100%;aspect-ratio:1/1.08;object-fit:cover}
+.dog .body{padding:1.1rem 1.3rem 1.3rem;display:flex;align-items:center;justify-content:space-between}
+.dog h3{font-size:1.25rem}
+.dog span{font-size:.82rem;color:var(--soft)}
+.adopt-cta{margin-top:2.6rem;background:var(--cream-2);border-radius:var(--r-lg);padding:2.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.adopt-cta h3{font-size:1.45rem;margin-bottom:.4rem}
+.adopt-cta p{font-size:.93rem;color:var(--soft)}
+
+/* pan */
+.pan{background:var(--sage)}
+.pan-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.pan-text .quoteline{font-family:"Fraunces",serif;font-style:italic;font-size:1.25rem;color:var(--green);margin:1.4rem 0 1.2rem}
+.pan-text p+p{margin-top:1rem}
+.pan-text p{color:#4A5A4E;font-size:.98rem}
+.goat-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.7rem}
+.goat-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4em 1em;font-size:.82rem;font-weight:500;color:var(--green-ink)}
+.pan-gallery{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:1rem}
+.pan-gallery img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)}
+.pan-gallery img:first-child{grid-row:span 2;height:100%}
+.pan-events{margin-top:2.8rem;background:#fff;border-radius:var(--r-lg);padding:1.9rem 2.3rem;display:flex;gap:2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 14px 40px -26px rgba(18,53,36,.3)}
+.pan-events h3{font-size:1.3rem;margin-bottom:.35rem}
+.pan-events p{font-size:.92rem;color:var(--soft)}
+
+/* steun */
+.help-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.5rem}
+.help-col{display:flex;flex-direction:column;gap:1.5rem}
+.help-card{background:var(--card);border-radius:var(--r-lg);padding:2.1rem 2.3rem;box-shadow:0 14px 40px -26px rgba(18,53,36,.28)}
+.help-card h3{font-size:1.45rem;margin-bottom:.7rem}
+.help-card>p{font-size:.95rem;color:var(--soft)}
+.help-card.meter{background:var(--green);color:#D5E2CE}
+.help-card.meter h3{color:var(--cream)}
+.help-card.meter>p{color:#B9C9B4}
+.price{display:flex;align-items:baseline;gap:.5rem;margin:1.2rem 0 1rem}
+.price strong{font-family:"Fraunces",serif;font-size:2.4rem;font-weight:600;color:var(--cream)}
+.price span{font-size:.9rem;color:#A7C9A0}
+.perks{list-style:none;margin:0 0 1.6rem;display:flex;flex-direction:column;gap:.55rem}
+.perks li{display:flex;gap:.7em;font-size:.92rem;align-items:start}
+.perks li::before{content:"";width:16px;height:16px;flex:none;margin-top:.22em;border-radius:50%;background:#A7C9A0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230D291B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.give-rows{margin-top:1.3rem;display:flex;flex-direction:column}
+.give-rows .row{display:flex;justify-content:space-between;gap:1.5rem;padding:.95rem 0;border-top:1px dashed var(--line);font-size:.93rem;flex-wrap:wrap}
+.give-rows .row:last-child{border-bottom:1px dashed var(--line)}
+.give-rows strong{font-weight:600;color:var(--green-ink)}
+.give-rows span{color:var(--soft)}
+.iban{font-variant-numeric:tabular-nums;background:var(--cream);border-radius:10px;padding:.15em .6em;font-weight:600;color:var(--green)}
+.book{display:grid;grid-template-columns:150px 1fr;gap:1.6rem;align-items:center}
+.book img{border-radius:14px}
+.book h3{font-size:1.25rem}
+.book p{font-size:.9rem;color:var(--soft);margin-top:.4rem}
+.quote-card{margin-top:2.6rem;background:var(--cream-2);border-radius:var(--r-lg);padding:2.5rem 2.8rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
+.quote-card img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:60% 55%}
+.quote-card blockquote{font-family:"Fraunces",serif;font-size:clamp(1.2rem,2vw,1.5rem);font-style:italic;color:var(--green-ink);line-height:1.35}
+.quote-card cite{display:block;margin-top:.7rem;font-family:"Instrument Sans",sans-serif;font-style:normal;font-size:.88rem;color:var(--soft)}
+
+/* contact */
+.contact{padding-bottom:6rem}
+.contact-card{background:var(--green-deep);border-radius:var(--r-lg);padding:4rem 3.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;color:#D5E2CE;position:relative;overflow:hidden}
+.contact-card::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(167,201,160,.22),transparent 70%)}
+.contact-card h2{color:var(--cream);font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.contact-card h2 em{color:#A7C9A0}
+.contact-card p{color:#B9C9B4;font-size:.98rem;margin-top:1rem}
+.contact-list{display:flex;flex-direction:column;gap:1rem;position:relative;z-index:1}
+.contact-list a,.contact-list div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1.05rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.95rem;transition:background .25s}
+.contact-list a:hover{background:rgba(255,255,255,.12)}
+.contact-list strong{font-weight:600;color:var(--cream)}
+.contact-list span{font-size:.85rem;color:#A7C9A0}
+
+/* footer */
+footer{background:var(--green-ink);color:#9FB49A;padding:3.5rem 0 2.2rem;font-size:.88rem}
+.foot-top{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;align-items:flex-start;padding-bottom:2.2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-top img{height:74px;width:auto;opacity:.95}
+.foot-cols{display:flex;gap:4rem;flex-wrap:wrap}
+.foot-cols h4{color:var(--cream);font-size:.92rem;font-weight:600;margin-bottom:.8rem}
+.foot-cols ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.foot-cols a:hover{color:var(--cream)}
+.foot-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;font-size:.82rem;opacity:.75}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.nellie-grid,.pan-grid,.help-grid,.contact-card{grid-template-columns:1fr}
+  .hero-grid{gap:2.6rem}
+  .hero-visual>img{aspect-ratio:4/3.4}
+  .hero{padding-top:1.6rem}
+  .nellie-photo{position:static}
+  .dogs{grid-template-columns:repeat(2,1fr)}
+  .projects{grid-template-columns:1fr}
+  .pan-grid .pan-gallery{order:2}
+  section{padding:4.5rem 0}
+}
+@media (max-width:680px){
+  .nav-links{position:fixed;inset:0;top:69px;background:var(--cream);flex-direction:column;justify-content:flex-start;padding-top:3rem;gap:1.6rem;font-size:1.15rem;transform:translateX(100%);visibility:hidden;transition:transform .35s,visibility .35s}
+  .nav-links.open{transform:none;visibility:visible}
+  .burger{display:block}
+  .dogs{grid-template-columns:1fr 1fr;gap:.9rem}
+  .dog .body{padding:.85rem 1rem 1rem;flex-direction:column;align-items:flex-start;gap:.15rem}
+  .float-card{left:.9rem;bottom:1rem}
+  .quote-card,.book{grid-template-columns:1fr}
+  .contact-card{padding:2.6rem 1.7rem}
+  .help-card{padding:1.7rem 1.5rem}
+  .pan-gallery{grid-auto-rows:130px}
+  .hero h1{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="nav-logo" href="#top" aria-label="Together Alive vzw"><img src="img/logo.webp" alt="Together Alive vzw"></a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#nellie">De Wereld van Nellie</a>
+      <a href="#adoptie">Ter adoptie</a>
+      <a href="#pan">Het land van Pan</a>
+      <a href="#helpen">Hoe kan je helpen</a>
+      <a href="#contact" class="btn btn-green">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">Erkend dierenasiel in Ramsel</span>
+      <h1>Samen leven.<br><em>Samenleven.</em></h1>
+      <p class="hero-lead">Together Alive vzw staat voor het gelijkwaardig samenleven van mensen en andere dieren. We begeleiden honden en hun gezin naar een nieuwe thuis, en geven geiten uit de industrie een plek waar ze mogen blijven.</p>
+      <div class="hero-ctas">
+        <a href="#adoptie" class="btn btn-green">Honden ter adoptie
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#pan" class="btn btn-ghost">Bezoek de geiten</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>Erkenning HK 30107948</strong>Erkend dierenasiel hond</div>
+        <div><strong>Sinds 2023</strong>Begeleide herplaatsing</div>
+        <div><strong>2230 Ramsel</strong>Vlaanderen</div>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <img src="img/tara.webp" alt="Hond Tara ligt tussen de bloemen in het hoge gras" fetchpriority="high">
+      <div class="float-card">
+        <img src="img/hagrid-ineke.webp" alt="Ineke begroet geitenbok Hagrid">
+        <p><strong>Geen dier is minder</strong>Bij ons telt elk individu even hard mee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Herplaatsing met een hondencoach <i>&#10038;</i> Goat sanctuary in Ramsel <i>&#10038;</i> Erkend dierenasiel hond <i>&#10038;</i> De hond kiest mee <i>&#10038;</i> Meter of peter vanaf 15 euro per maand <i>&#10038;</i> Kleinschalige ontmoetingen <i>&#10038;</i></span>
+    <span>Herplaatsing met een hondencoach <i>&#10038;</i> Goat sanctuary in Ramsel <i>&#10038;</i> Erkend dierenasiel hond <i>&#10038;</i> De hond kiest mee <i>&#10038;</i> Meter of peter vanaf 15 euro per maand <i>&#10038;</i> Kleinschalige ontmoetingen <i>&#10038;</i></span>
+  </div>
+</div>
+
+<section id="missie">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="badge">Wie we zijn</span>
+      <h2>Tien dierenliefhebbers, <em>twee werelden</em></h2>
+      <p class="sub">Mensen maken deel uit van een groter geheel. Ook andere dieren streven naar een goed leven. Vanuit die overtuiging bouwt ons team van tien vrijwilligers aan projecten waarin dierenwelzijn centraal staat.</p>
+    </div>
+    <div class="projects">
+      <a class="project rv" href="#nellie">
+        <span class="tag">Honden</span>
+        <img src="img/nellie-rust.webp" alt="Twee honden rusten samen in hun mand" loading="lazy">
+        <div class="body">
+          <h3>De Wereld van Nellie</h3>
+          <p>We ondersteunen honden, hun gezin en hun adoptanten tijdens de herplaatsing. Het lichamelijke en emotionele welzijn van de hond staat daarbij voorop.</p>
+          <span class="go">Ontdek hoe we herplaatsen
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="project rv" href="#pan">
+        <span class="tag">Geiten</span>
+        <img src="img/bambina.webp" alt="Geit Bambina in de weide" loading="lazy">
+        <div class="body">
+          <h3>Het land van Pan</h3>
+          <p>Een sanctuary en ontmoetingsplek voor geiten uit de vlees-, zuivel- en huisdierenindustrie. Zij wonen hier voorgoed en staan niet ter adoptie.</p>
+          <span class="go">Maak kennis met de kudde
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="nellie" class="dark">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="badge">De Wereld van Nellie</span>
+      <h2>Herplaatsen doe je <em>niet overhaast</em></h2>
+      <p class="sub">Sinds 2023 begeleiden onze professionele hondencoaches elke herplaatsing. De hond blijft meestal gewoon bij zijn gezin wonen tot er een geschikte adoptant gevonden is. Zo kiezen we niet voor snelle adopties, maar voor een gezonde toekomst.</p>
+    </div>
+    <div class="nellie-grid">
+      <figure class="nellie-photo rv">
+        <img src="img/nahele.webp" alt="Nahele rust in zijn nieuwe thuis, met een knuffelbeer naast zich">
+        <figcaption>Nahele vond via ons een nieuwe thuis.</figcaption>
+      </figure>
+      <div class="steps">
+        <div class="step rv">
+          <span class="num">01</span>
+          <div>
+            <h3>De hond</h3>
+            <p>Ontmoet geïnteresseerden uitgebreid en gaat een kijkje nemen in zijn toekomstige huis. Hij heeft inspraak in de keuze van zijn adoptant, met een hondencoach die over zijn welzijn waakt.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <span class="num">02</span>
+          <div>
+            <h3>Het gezin</h3>
+            <p>Krijgt de ruimte om te overwegen of herplaatsing echt nodig is, of de hond met wat steun thuis kan blijven. Wij helpen bij een weloverwogen besluit en bieden een luisterend oor.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <span class="num">03</span>
+          <div>
+            <h3>De adoptant</h3>
+            <p>Ontmoet de hond drie keer en mag hem een keer thuis ontvangen, zonder druk om te beslissen. Ook na de adoptie blijven we ondersteunen in die eerste, kwetsbare weken.</p>
+          </div>
+        </div>
+        <p class="nellie-note rv">In uitzonderlijke situaties zoeken we een tijdelijke, veilige plek bij een geschikt opvanggezin. De naam van het project verwijst naar het prentenboek over Nellie, de hond die niet wist hoe hond te zijn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="adoptie">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="badge">Ter adoptie</span>
+      <h2>Zij zoeken een <em>warme thuis</em></h2>
+      <p class="sub">Deze honden zijn op zoek naar een gezin dat bij hen past. Interesse? Dan nemen we eerst rustig contact op en spreken we samen een kennismaking af.</p>
+    </div>
+    <div class="dogs">
+      <div class="dog rv"><img src="img/maxine.webp" alt="Maxine" loading="lazy"><div class="body"><h3>Maxine</h3><span>Ter adoptie</span></div></div>
+      <div class="dog rv"><img src="img/jules.webp" alt="Jules" loading="lazy"><div class="body"><h3>Jules</h3><span>Ter adoptie</span></div></div>
+      <div class="dog rv"><img src="img/cody.webp" alt="Cody" loading="lazy"><div class="body"><h3>Cody</h3><span>Ter adoptie</span></div></div>
+      <div class="dog rv"><img src="img/rex.webp" alt="Rex" loading="lazy"><div class="body"><h3>Rex</h3><span>Ter adoptie</span></div></div>
+      <div class="dog rv"><img src="img/kyra.webp" alt="Kyra" loading="lazy"><div class="body"><h3>Kyra</h3><span>Ter adoptie</span></div></div>
+      <div class="dog rv"><img src="img/unoo.webp" alt="Unoo" loading="lazy"><div class="body"><h3>Unoo</h3><span>Ter adoptie</span></div></div>
+    </div>
+    <div class="adopt-cta rv">
+      <div>
+        <h3>Een klik voelen met een van hen?</h3>
+        <p>Vul de vragenlijst in, dan contacteert ons team je voor een kennismaking. Elke aanvraag bekijken we zorgvuldig.</p>
+      </div>
+      <a href="#contact" class="btn btn-green">Stel je kandidaat
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="pan" class="pan">
+  <div class="wrap">
+    <div class="pan-grid">
+      <div class="pan-gallery rv">
+        <img src="img/hagrid-ineke.webp" alt="Ineke begroet geitenbok Hagrid neus aan neus">
+        <img src="img/pepi-bambi.webp" alt="Geiten Pepina en Bambina samen in de wei" loading="lazy">
+        <img src="img/laurent.webp" alt="Geit Laurent kijkt in de camera" loading="lazy">
+      </div>
+      <div class="pan-text">
+        <span class="badge">Het land van Pan</span>
+        <p class="quoteline">Shh. Wie luistert, hoort de dieren praten.</p>
+        <p>Onze kudde bestaat vooral uit geiten die geboren werden in de vlees- en zuivelindustrie. Bokjes hebben daar weinig economische waarde, en melkgeiten die niet meer renderen wacht hetzelfde lot. Bij ons krijgen ze een leven buiten die industrie, met een welverdiend pensioen.</p>
+        <p>Andere bewoners komen uit de huisdierenindustrie, vaak als laatste van hun kudde of omdat ze als moeilijk plaatsbaar werden beschouwd. Ze wonen permanent op ons terrein en staan niet ter adoptie. Hier is geen dier minder dan een ander.</p>
+        <div class="goat-chips">
+          <span>Hagrid</span><span>Pepina</span><span>Bambina</span><span>Klaus</span><span>Empereur</span><span>Safari</span><span>Laurent</span><span>Syrtaki</span>
+        </div>
+      </div>
+    </div>
+    <div class="pan-events rv">
+      <div>
+        <h3>Kom eens luisteren</h3>
+        <p>Op kleinschalige evenementen kan je de geiten veilig ontmoeten, op een plek waar verleden en toekomst even wegvallen.</p>
+      </div>
+      <a href="#contact" class="btn btn-green">Vraag naar de ontmoetingsdagen
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="helpen">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="badge">Hoe kan je helpen</span>
+      <h2>Jouw steun, <em>hun verzorging</em></h2>
+      <p class="sub">Elke bijdrage gaat naar voeding, medische zorg, professionele begeleiding en het onderhoud van de dierenverblijven.</p>
+    </div>
+    <div class="help-grid">
+      <div class="help-col">
+        <div class="help-card meter rv">
+          <h3>Word meter of peter</h3>
+          <p>Kies een bewoner van het land van Pan als suikerkind en steun zijn dagelijkse verzorging met een maandelijkse bijdrage. Stoppen kan altijd, met een simpele mail.</p>
+          <div class="price"><strong>&euro; 15</strong><span>per maand, vrijblijvend</span></div>
+          <ul class="perks">
+            <li>Een gepersonaliseerd certificaat van je suikerkind</li>
+            <li>Regelmatig een persoonlijke update per mail</li>
+            <li>Een uitnodiging voor de meter- en peterdagen</li>
+            <li>Je naam bij de foto van je dier op de website</li>
+          </ul>
+          <a href="#contact" class="btn btn-light">Kies je suikerkind
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="help-col">
+        <div class="help-card rv">
+          <h3>Doe een gift</h3>
+          <p>Eenmalig of maandelijks, elk bedrag helpt. Zo kunnen we vooruit plannen en blijft er een noodfonds voor onverwachte medische kosten.</p>
+          <div class="give-rows">
+            <div class="row"><strong>Eenmalige donatie</strong><span>wanneer het jou past</span></div>
+            <div class="row"><strong>Maandelijkse schenking</strong><span>houvast om vooruit te plannen</span></div>
+            <div class="row"><strong>Overschrijving</strong><span class="iban">BE60 0689 1058 2170</span></div>
+          </div>
+        </div>
+        <div class="help-card rv">
+          <h3>Shop via Trooper</h3>
+          <p>Doe je online aankopen via onze Trooperpagina en een percentje gaat naar de dieren. Jij betaalt geen cent extra.</p>
+        </div>
+        <div class="help-card rv">
+          <div class="book">
+            <img src="img/boekje.webp" alt="Het prentenboek over Nellie" loading="lazy">
+            <div>
+              <h3>Het boek over Nellie</h3>
+              <p>Met de aankoop van het prentenboek over Nellie, de hond die niet wist hoe hond te zijn, steun je onze werking. Verkrijgbaar bij elke boekhandel, ook online.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-card rv">
+      <img src="img/tara-face.webp" alt="Tara, herplaatst via Together Alive">
+      <blockquote>&ldquo;Jullie uitzonderlijke en zeer professionele aanpak vraagt &eacute;cht navolging.&rdquo;
+        <cite>Dani&egrave;le, deed afstand van haar hond Tara en vond via Together Alive een nieuwe thuis voor haar</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="rv">
+        <span class="badge">Contact</span>
+        <h2 style="margin-top:1rem">Vragen? We luisteren <em>graag</em></h2>
+        <p>Mail ons voor adopties, herplaatsingen, een meter- of peterschap of gewoon een goed idee. Onze prioriteit ligt bij de verzorging van de dieren, maar we antwoorden binnen de 48 uur.</p>
+      </div>
+      <div class="contact-list rv">
+        <a href="mailto:info@togetheralive.be"><strong>info@togetheralive.be</strong><span>antwoord binnen 48 u</span></a>
+        <div><strong>2230 Ramsel</strong><span>regio Herselt</span></div>
+        <a href="https://www.instagram.com/togetheralivevzw" target="_blank" rel="noopener"><strong>Instagram</strong><span>@togetheralivevzw</span></a>
+        <a href="https://www.facebook.com/profile.php?id=61565500302881" target="_blank" rel="noopener"><strong>Facebook</strong><span>Together Alive vzw</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="img/logo-licht.webp" alt="Together Alive vzw">
+        <p style="margin-top:1rem;max-width:30ch">Samen leven. Samenleven.<br>Erkend dierenasiel hond, HK 30107948.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Ontdek</h4>
+          <ul>
+            <li><a href="#nellie">De Wereld van Nellie</a></li>
+            <li><a href="#adoptie">Ter adoptie</a></li>
+            <li><a href="#pan">Het land van Pan</a></li>
+            <li><a href="#helpen">Hoe kan je helpen</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Praktisch</h4>
+          <ul>
+            <li><a href="mailto:info@togetheralive.be">info@togetheralive.be</a></li>
+            <li>2230 Ramsel</li>
+            <li>BE60 0689 1058 2170</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Together Alive vzw</span>
+      <span>Website door <a href="https://digital-impression.be" style="text-decoration:underline">Digital Impression</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+var hdr=document.querySelector('header');
+addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>10)},{passive:true});
+var burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+burger.addEventListener('click',function(){links.classList.toggle('open')});
+links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open')})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
