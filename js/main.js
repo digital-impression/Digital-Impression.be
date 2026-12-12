@@ -75,6 +75,7 @@
       let begun = false;
       const begin = () => {
       if (begun) return; begun = true;
+      root.classList.add('has-intro');
       const rest = cards.filter((c) => c !== lead);
       root.classList.add('ready');
       /* buiten desktop eindigt de intro exact op de stand uit de CSS, zodat er na afloop niets verspringt */
@@ -85,7 +86,7 @@
         return [c, { x: e, y: f, rotation: Math.atan2(b, a) * 180 / Math.PI, scale: Math.hypot(a, b) }];
       }));
       const T = (c) => (css ? css.get(c) : A(c));
-      const intro_status = $('.status.hero__fade', hero), intro_rest_f = [$('.fan__note', hero), $('.hero__cta', hero)].filter(Boolean);
+      const intro_status = $('.status.hero__fade', hero), intro_rest_f = [$('.hero__sub', hero), $('.fan__note', hero), $('.hero__cta', hero), $('.dib', hero)].filter(Boolean);
       G.set(cards, { x: 0, y: 18, rotation: 0, scale: 0.96 });
       G.set(rest, { opacity: 0 });
       if (intro_status) G.set(intro_status, { opacity: 0, y: 10 });
@@ -146,209 +147,33 @@
     });
   });
 
-  /* ---------- 01 tot 03: één doorlopend object ---------- */
-  const journey = $('#journey'), stage = $('#stage'), feel = $('#gevoel'), space = $('#feelSpace');
-  const wA = $$('.feel__h--a .w', feel);
-  const hA = $('.feel__h--a', feel);
-  const deck = $('#deck'), deckIn = $('.dv__scr', deck), lapF = $('.dv__lap', deck), devBase = $('.dv__base', deck), devCap = $('.dv__cap', deck), phn = $('.dv__ph', deck), phones = [phn];
-  const buzz = $('#buzz'), bz = buzz ? $$('.bz', buzz) : [];
+  /* ---------- hero: één scherm, geen scrollreis meer ---------- */
+  const deck = $('#deck');
   const card = (n) => cards.find((c) => ($('img', c).getAttribute('src') || '').includes(n));
   const cCredo = card('credo'), cCar = card('carwash'), cFadim = card('fadim');
-  const lit = (c) => $('.card__lit', c);
-  const inner = (c) => $('.card__in', c);
-  const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
-  const centerOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + window.scrollY + r.height / 2, w: r.width, h: r.height }; };
 
+  /* desktop: de waaier staat open en blijft zo staan; de laptop bij Webdesign komt met een fade binnen */
   const buildLive = () => {
-    const hero = $('#hero');
-    const typo = $('#webdesign');
-    root.classList.add('is-live');
-    let tl = null;
-    let trafficAt = () => 0, soloFrom = 0;
-
-    /* ---------- verkeer: bezoekers (muis en vinger) die rustig naar de site bewegen en klikken ---------- */
-    const cv = document.createElement('canvas'); cv.className = 'traffic'; cv.setAttribute('aria-hidden', 'true');
-    document.body.prepend(cv);
-    const cx2 = cv.getContext('2d');
-    const CUR = new Path2D('M0,0 L0,14 L3.6,10.6 L6.2,16.2 L8.5,15.2 L6,9.8 L10.6,9.8 Z');
-    let dpr = 1, VW = 0, VH = 0, parts = [], acc = 0, last = 0, idle = true;
-    const col = (getComputedStyle(root).getPropertyValue('--gold') || '#A0C9FD').trim();
-    const rgb = (() => { const h = col.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map((x) => x + x).join('') : h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; })();
-    const rgba = (a) => 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a.toFixed(3) + ')';
-    const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; cv.width = VW * dpr; cv.height = VH * dpr; };
-    size(); window.addEventListener('resize', size);
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const spawn = () => {
-      const span = Math.max(lead.getBoundingClientRect().width, 200);
-      const th = Math.random() * Math.PI * 2, r0 = span * rnd(0.55, 1.05);
-      const kind = Math.random() < 0.65 ? 'cur' : 'tap';
-      /* elke bezoeker kiest een site; zodra de waaier dicht is, gaat iedereen naar Credo */
-      /* Credo boekt zelf (js/demo.js); de bezoekers gaan naar de andere twee sites */
-      const pool = window.scrollY > soloFrom ? [] : cards.filter((c) => c !== lead);
-      if (!pool.length) return;
-      /* verdeel het bezoek: de site met de minste bezoekers krijgt de volgende */
-      const load = (c) => parts.filter((q) => q.el === c).length;
-      const min = Math.min(...pool.map(load)), free = pool.filter((c) => load(c) === min);
-      const el = free[Math.floor(Math.random() * free.length)];
-      parts.push({ kind, el, th, r0, bend: rnd(-0.45, 0.45), u: rnd(0.22, 0.78), v: rnd(0.25, 0.75), t: 0, d: rnd(3.4, 5), s: rnd(1.05, 1.3), c: -1 });
+    root.classList.add('is-live', 'is-built');
+    const place = () => {
+      cards.forEach((c) => G.set(c, A(c)));
+      G.set(cCredo, { zIndex: 20 }); G.set(cCar, { zIndex: 18 }); G.set(cFadim, { zIndex: 17 });
     };
-    const draw = (time) => {
-      const dt = Math.min(0.05, last ? time - last : 0.016); last = time;
-      const I = reduce ? 0 : trafficAt(window.scrollY);
-      if (I <= 0 && !parts.length) { if (!idle) { cx2.clearRect(0, 0, cv.width, cv.height); idle = true; } return; }
-      idle = false;
-      const r = lead.getBoundingClientRect(), rects = new Map(cards.map((c) => [c, c.getBoundingClientRect()]));
-      cx2.setTransform(dpr, 0, 0, dpr, 0, 0); cx2.clearRect(0, 0, VW, VH);
-      acc += dt * 0.45 * I; while (acc >= 1) { spawn(); acc -= 1; }
-      /* elke site heeft altijd minstens één bezoeker */
-      if (I > 0.2) { const pool = window.scrollY > soloFrom ? [] : cards.filter((c) => c !== lead); pool.forEach((c) => { if (!parts.some((q) => q.el === c)) spawn(); }); }
-      parts = parts.filter((pt) => {
-        /* doel: een eigen plek op de site, die meebeweegt met de kaart */
-        const rr = rects.get(pt.el) || r;
-        const ex = rr.left + rr.width * pt.u, ey = rr.top + rr.height * pt.v;
-        const sx = ex + Math.cos(pt.th) * pt.r0, sy = ey + Math.sin(pt.th) * pt.r0 * 0.75;
-        const mx = (sx + ex) / 2 - (ey - sy) * pt.bend, my = (sy + ey) / 2 + (ex - sx) * pt.bend;
-        let x, y, a, press = 1;
-        if (pt.c < 0) {
-          pt.t += dt / pt.d;
-          const t = Math.min(1, pt.t), e = ease(t), q = 1 - e;
-          x = q * q * sx + 2 * q * e * mx + e * e * ex; y = q * q * sy + 2 * q * e * my + e * e * ey;
-          a = Math.min(1, t * 2.2) * (0.6 + 0.3 * e);
-          if (t >= 1) pt.c = 0;
-        } else {
-          /* even stil, klikken, en dan weg */
-          pt.c += dt / 1.7; if (pt.c >= 1) return false;
-          x = ex; y = ey; const c = pt.c;
-          a = 0.9 * (c < 0.65 ? 1 : 1 - (c - 0.65) / 0.35);
-          if (c > 0.12 && c < 0.32) press = 1 - 0.22 * Math.sin(((c - 0.12) / 0.2) * Math.PI);
-          if (c > 0.16 && !pt.hit) {
-            pt.hit = true;
-            /* de site reageert op de klik: een heel kleine indruk */
-            const inn = pt.el && pt.el.querySelector('.card__in');
-            if (inn && inn.animate) inn.animate([{ scale: '1', translate: '0 0' }, { scale: '0.982', translate: '0 1.5px' }, { scale: '1.004', translate: '0 0' }, { scale: '1', translate: '0 0' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.3,1)' });
-          }
-          if (c > 0.2) {
-            const k = clamp((c - 0.2) / 0.6);
-            const hl = cx2.createRadialGradient(x, y, 0, x, y, 26);
-            hl.addColorStop(0, 'rgba(255,255,255,' + (0.18 * (1 - k)).toFixed(3) + ')'); hl.addColorStop(1, 'rgba(255,255,255,0)');
-            cx2.fillStyle = hl; cx2.beginPath(); cx2.arc(x, y, 26, 0, 7); cx2.fill();
-            cx2.strokeStyle = rgba(0.6 * (1 - k)); cx2.lineWidth = 1.3;
-            cx2.beginPath(); cx2.arc(x, y, 4 + k * 13, 0, 7); cx2.stroke();
-          }
-        }
-        a *= (r.left + r.width / 2 > VW * 0.55 ? clamp((x - VW * 0.3) / (VW * 0.16), 0.15, 1) : 1);
-        if (pt.kind === 'cur') {
-          cx2.save(); cx2.translate(x, y); cx2.scale(pt.s * press, pt.s * press);
-          cx2.fillStyle = 'rgba(0,0,0,' + (a * 0.35).toFixed(3) + ')'; cx2.translate(1, 1.5); cx2.fill(CUR); cx2.translate(-1, -1.5);
-          cx2.fillStyle = rgba(a); cx2.fill(CUR);
-          cx2.lineWidth = 1; cx2.strokeStyle = 'rgba(20,10,16,' + (a * 0.55).toFixed(3) + ')'; cx2.stroke(CUR);
-          cx2.restore();
-        } else {
-          cx2.fillStyle = rgba(a * 0.2); cx2.beginPath(); cx2.arc(x, y, 9 * pt.s, 0, 7); cx2.fill();
-          cx2.fillStyle = rgba(a * 0.9); cx2.beginPath(); cx2.arc(x, y, 3.2 * pt.s * press, 0, 7); cx2.fill();
-        }
-        return true;
-      });
-    };
-    G.ticker.add(draw);
-
-    const make = () => {
-      const vh = window.innerHeight;
-      typo.style.paddingBottom = '';
-      /* oorsprong van de waaier (documentcoördinaten op het moment dat het podium loskomt) */
-      const J0 = docTop(journey), E = J0 + journey.offsetHeight - vh;
-      const sr = stage.getBoundingClientRect(), fr = fan.getBoundingClientRect(), spr = space.getBoundingClientRect();
-      const fanX = fr.left, fanY = E + (fr.top - sr.top);
-      const cw = lead.offsetWidth || 260, ch = lead.offsetHeight || cw * 0.625;
-      const M = { dx: spr.left + spr.width / 2 - fr.left, dy: spr.top + spr.height / 2 - fr.top };
-      /* in sectie 1 wordt de waaier één scherm: Credo groeit, de andere twee schuiven erachter weg */
-      const sS = Math.min((spr.height - 6) / ch, (stage.offsetWidth * 0.5) / cw);
-      const B = (c) => { const k = +c.dataset.pos; return k === 0 ? { x: M.dx, y: M.dy, rotation: 0, scale: sS, opacity: 1 } : { x: M.dx + k * cw * 0.16, y: M.dy + 10, rotation: k * 3, scale: sS * 0.86, opacity: 0 }; };
-
-      /* scrollposities: de reis stopt in de ontzorgsectie */
-      const LJ = E - J0, Tj = 4.2, jt = (t) => (t / Tj) * LJ, p = (y) => y - J0;
-      tl = G.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          start: J0, end: E + 0.02 * vh, scrub: 0.75,
-          onUpdate: (self) => {
-            const y = self.scroll();
-            hero.style.pointerEvents = y > J0 + 0.04 * LJ ? 'none' : '';
-            root.classList.toggle('is-flow', y > E - 4);
-            root.classList.toggle('is-s1', y > J0 + jt(0.9));
-          },
-        },
-      });
-      tl.set(cCredo, { zIndex: 20 }, 0).set(cCar, { zIndex: 18 }, 0).set(cFadim, { zIndex: 17 }, 0);
-
-      /* 1. hero naar sectie 1: alles komt een stuk sneller dan vroeger */
-      const fades = $$('.hero__fade', hero), h1 = $('.h1', hero);
-      tl.fromTo(fades, { y: 0, opacity: 1 }, { y: -14, opacity: 0, duration: jt(0.9), ease: 'sine.inOut' }, jt(0));
-      tl.fromTo(h1, { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: jt(1.2), ease: 'sine.inOut' }, jt(0.1));
-      tl.fromTo('#fxA', { opacity: 1 }, { opacity: 0.45, duration: jt(2) }, jt(0.2));
-      tl.fromTo('#fxB', { opacity: 0 }, { opacity: 0.3, duration: jt(2) }, jt(1));
-      /* in sectie 1 zakt het licht rond de waaier naar een zachte gloed */
-      tl.fromTo('.fan__aura', { opacity: 1 }, { opacity: 0.38, duration: jt(1.4), ease: 'sine.inOut' }, jt(0.3));
-      cards.forEach((c) => tl.fromTo(c,
-        { x: A(c).x, y: A(c).y, rotation: A(c).rotation, scale: A(c).scale, opacity: 1 },
-        { x: B(c).x, y: B(c).y, rotation: B(c).rotation, scale: B(c).scale, opacity: B(c).opacity, duration: jt(1.6), ease: 'power2.inOut' }, jt(0.25 + order(c) * 0.05)));
-      tl.fromTo(hA, { opacity: 0, y: 18, x: 0 }, { opacity: 1, y: 0, duration: jt(0.9), ease: 'sine.out' }, jt(0.7));
-      tl.fromTo(wA, { opacity: 0.18 }, { opacity: 1, duration: jt(0.4), stagger: jt(0.22) }, jt(1.2));
-      /* de waaier vervaagt terwijl hij groeit; Digital Impression met de twee knoppen komt ervoor in de plaats */
-      tl.to(lead, { opacity: 0, duration: jt(0.9), ease: 'sine.inOut' }, jt(1.0));
-      tl.fromTo('#diBlock', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: jt(0.9), ease: 'sine.out' }, jt(1.2));
-      /* de gloed dooft rustig uit tegen het einde van de sectie */
-      tl.to('.fan__aura', { opacity: 0, duration: 0.14 * vh }, p(E) - 0.16 * vh);
-      tl.to({}, { duration: 0 }, p(E));
-      /* bezoekers komen af op de kaart zolang de sectie in beeld staat, niet in de hero */
-      trafficAt = (y) => 0.75 * clamp((E - 0.08 * vh - y) / (0.14 * vh)) * clamp((y - (J0 + jt(1.0))) / (0.12 * vh)); soloFrom = J0 + jt(0.9);
-      root.classList.add('is-built');
-    };
-
-    const kill = () => {
-      if (!tl) return;
-      root.classList.remove('is-built');
-      tl.scrollTrigger && tl.scrollTrigger.kill(); tl.kill(); tl = null;
-      typo.style.paddingBottom = '';
-      deck.dataset.run = '1';
-      lead.dataset.live = '0';
-      G.set(['.fan__aura', ...cards, ...cards.map(lit), ...cards.map(inner), '#diBlock', fan, hA, lapF, devBase, devCap, phn, ...bz, '.hero__fade', '#hero .h1', '#fxA', '#fxB'], { clearProps: 'all' });
-    };
-    make();
-    /* Webdesign komt gewoon met een fade binnen; de laptop speelt zodra hij in beeld staat */
+    place();
     deck.dataset.run = '1';
     const deckST = G.fromTo(deck, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', scrollTrigger: { trigger: deck, start: 'top 84%' } });
     let rt = 0;
-    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { kill(); make(); ST.refresh(); }, 260); };
+    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { place(); ST.refresh(); }, 260); };
     window.addEventListener('resize', onResize);
-    /* pas herbouwen als de intro klaar is, anders springt de waaier zichtbaar terug */
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => introDone.then(() => { if (tl) { kill(); make(); ST.refresh(); } }));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => introDone.then(() => { if (root.classList.contains('is-live')) { place(); ST.refresh(); } }));
 
     return () => {
       window.removeEventListener('resize', onResize);
-      kill();
-      root.classList.remove('is-live', 'is-flow');
-      trafficAt = () => 0; G.ticker.remove(draw); cv.remove(); window.removeEventListener('resize', size);
+      clearTimeout(rt);
+      root.classList.remove('is-live', 'is-built');
+      G.set(cards, { clearProps: 'all' });
       if (deckST) { deckST.scrollTrigger && deckST.scrollTrigger.kill(); deckST.kill(); G.set(deck, { clearProps: 'all' }); }
-      hero.style.pointerEvents = '';
     };
-  };
-
-  /* gsm, tablet en lage schermen: geen reis. De copy licht op, het zoekscherm bouwt zich op en Credo klimt naar boven. */
-  const buildSolo = () => {
-    const light = (words, trig) => G.fromTo(words, { opacity: 0.18 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: trig, start: 'top 86%', end: 'bottom 52%', scrub: 0.6 } });
-    light(wA, hA);
-    /* het scherm in de ontzorgsectie komt binnen met Digital Impression op de achterkant en draait dan om naar de sites */
-    root.classList.add('is-solo');
-    const ms = $('#diBlock');
-    let st = null;
-    if (ms) {
-      const t2 = G.timeline({ scrollTrigger: { trigger: ms, start: 'top 94%', end: 'center 58%', scrub: 0.8 } });
-      t2.fromTo(ms, { opacity: 0, scale: 0.95, y: 40 }, { opacity: 1, scale: 1, y: 0, ease: 'none' }, 0);
-      st = t2;
-    }
-    return () => { root.classList.remove('is-solo'); if (st) { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); G.set(ms, { clearProps: 'all' }); } G.set([...wA], { clearProps: 'all' }); };
   };
 
 
@@ -357,7 +182,6 @@
     const rx = G.quickTo(fan, 'rotationX', { duration: 1.2, ease: 'power3.out' }), ry = G.quickTo(fan, 'rotationY', { duration: 1.2, ease: 'power3.out' });
     G.set(fan, { transformPerspective: 1400 });
     window.addEventListener('pointermove', (e) => {
-      if (root.classList.contains('is-flow') || root.classList.contains('is-s1')) { rx(0); ry(0); return; }
       const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
       rx(-ny * 7); ry(nx * 9);
     }, { passive: true });
@@ -417,7 +241,6 @@
     const mm = G.matchMedia();
     const later = (fn) => (ctx) => { let undo = null, alive = true; introDone.then(() => { if (!alive) return; ctx.add(() => { undo = fn(); }); ST.refresh(); }); return () => { alive = false; if (typeof undo === 'function') undo(); }; };
     mm.add(LIVE_Q, later(buildLive));
-    mm.add('(max-width: 900px) and ' + MOTION + ', (max-height: 559px) and ' + MOTION, later(buildSolo));
   } else root.classList.add('ready');
 
   /* ---------- prijzen: tellen op bij het eerste zicht ---------- */

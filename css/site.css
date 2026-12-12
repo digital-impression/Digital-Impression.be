@@ -1921,7 +1921,6 @@ html:not(.js) .pp__p + .pp__p { margin-top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .fan { animation: none !important; } }
 /* zolang de scrollanimatie nog niet klaarstaat, blijft de ontzorgsectie onzichtbaar: nooit twee lagen over elkaar */
-html.is-live:not(.is-built) .feel { opacity: 0 !important; visibility: hidden; }
 
 /* blauwe versie: de gouden gloed iets zachter, zodat hij even rustig oogt als de lavendel in c */
 .fan__aura i { opacity: .58; }
@@ -1976,8 +1975,6 @@ html.ready .ldr { opacity: 0; visibility: hidden; pointer-events: none; }
 /* ============ ontzorgsectie: open blok, geen kaartje ============ */
 .is-live .feel__space { display: flex; align-items: center; justify-content: center; }
 .dib { width: min(760px, 100%); }
-.is-live .dib { opacity: 0; pointer-events: none; }
-.is-s1 .dib { pointer-events: auto; }
 .dib__links { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
 .dib__opt { position: relative; display: grid; gap: 7px; justify-items: start; text-align: left; padding: clamp(24px, 3vh, 34px) clamp(24px, 2.4vw, 34px);
   border-radius: 22px; background: linear-gradient(165deg, rgba(243, 238, 227, .055), rgba(243, 238, 227, .015));
@@ -2041,3 +2038,35 @@ html.ready .ldr { opacity: 0; visibility: hidden; pointer-events: none; }
 .gsl__row--once b { color: rgba(244, 241, 234, .6); }
 
 .gsl__row:nth-last-child(2) { border-bottom: 0; }
+
+/* Ronde 12: hero en ontzorgsectie zijn één scherm. Geen scrollreis meer: kop, sites, aanvraag en de twee diensten staan samen. */
+.is-live .journey { height: auto; }
+.is-live .stage { position: relative; top: auto; height: auto; overflow: visible; z-index: auto; }
+.is-live .hero { position: relative; inset: auto; z-index: 3; min-height: 100svh; }
+.hero__sub { margin: clamp(12px, 1.8vh, 20px) 0 0; font: 400 clamp(1.05rem, 1.35vw, 1.3rem)/1.4 var(--sans); color: var(--c82); }
+.hero .dib { width: min(680px, 100%); margin-top: clamp(22px, 3.4vh, 38px); }
+.hero .dib__links { gap: 14px; }
+.hero .dib__opt { gap: 4px; padding: 16px 76px 17px 22px; border-radius: 18px; }
+.hero .dib__t { font-size: clamp(1.45rem, 1.9vw, 1.8rem); }
+.hero .dib__d { font-size: 13.5px; }
+.hero .dib__go { right: 18px; width: 40px; height: 40px; }
+.hero .dib__go .ar { width: 17px; height: 17px; }
+.is-live #webdesign { margin-top: 0; }
+.has-intro.ready .hero__fade { transition: none; }
+@media (min-width: 901px) and (min-height: 560px) {
+  .journey { --cw: clamp(190px, min(21vw, 33vh), 340px); --space-h: calc(var(--ch) + clamp(84px, 11vh, 120px)); }
+  .hero { padding-top: calc(var(--nav-h) + 14px); padding-bottom: 30px; }
+  .hero .status { margin-bottom: 14px; }
+  .hero__cta { margin-top: clamp(22px, 3.2vh, 30px); }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+  .hero .status { display: none; }
+  .journey { --cw: clamp(180px, min(20vw, 30vh), 300px); }
+}
+@media (max-width: 900px) {
+  .hero__sub { font-size: 1.02rem; margin-top: 12px; }
+  .hero .dib { margin-top: 26px; }
+  .hero .dib__links { gap: 10px; }
+  .hero .dib__t { font-size: 1.45rem; }
+}
+@media (min-width: 601px) and (max-width: 900px) { .hero .dib__links { grid-template-columns: 1fr 1fr; } .hero .dib { width: min(640px, 100%); } }
