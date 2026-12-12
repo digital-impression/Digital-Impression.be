@@ -55,65 +55,31 @@
     setInterval(() => { pillImgs[pi].classList.remove('is-on'); pi = (pi + 1) % pillImgs.length; pillImgs[pi].classList.add('is-on'); }, 2200);
   }
 
-  /* ---------- de waaier in de hero ---------- */
-  const fan = $('#fan');
-  const cards = $$('.card', fan);
-  const lead = $('.card--lead', fan);
-  const isSmall = () => window.innerWidth <= 760;
-  const A = (c) => {
-    const cw = c.offsetWidth || 260, sm = isSmall(), k = +c.dataset.pos;
-    if (k === 0) return { x: 0, y: 0, rotation: 0, scale: 1.06 };
-    return { x: k * cw * (sm ? 0.42 : 0.62), y: k * k * (sm ? 6 : 12), rotation: k * 6, scale: 1 };
-  };
-  const order = (c) => Math.abs(+c.dataset.pos);
-
+  /* ---------- hero: de onderdelen komen rustig na elkaar binnen ---------- */
   let introDone = Promise.resolve();
-  const scanLead = () => { lead.classList.remove('is-scan'); void lead.offsetWidth; lead.classList.add('is-scan'); };
   const startIntro = () => {
     if (!hasG || reduce || window.scrollY > 40) { root.classList.add('ready'); return; }
     introDone = new Promise((res) => {
       let begun = false;
       const begin = () => {
-      if (begun) return; begun = true;
-      root.classList.add('has-intro');
-      const rest = cards.filter((c) => c !== lead);
-      root.classList.add('ready');
-      /* buiten desktop eindigt de intro exact op de stand uit de CSS, zodat er na afloop niets verspringt */
-      const css = liveNow() ? null : new Map(cards.map((c) => {
-        const m = /matrix\(([^)]+)\)/.exec(getComputedStyle(c).transform || '');
-        if (!m) return [c, { x: 0, y: 0, rotation: 0, scale: 1 }];
-        const [a, b, , , e, f] = m[1].split(',').map(Number);
-        return [c, { x: e, y: f, rotation: Math.atan2(b, a) * 180 / Math.PI, scale: Math.hypot(a, b) }];
-      }));
-      const T = (c) => (css ? css.get(c) : A(c));
-      const intro_status = $('.status.hero__fade', hero), intro_rest_f = [$('.hero__sub', hero), $('.fan__note', hero), $('.hero__cta', hero), $('.dib', hero)].filter(Boolean);
-      G.set(cards, { x: 0, y: 18, rotation: 0, scale: 0.96 });
-      G.set(rest, { opacity: 0 });
-      if (intro_status) G.set(intro_status, { opacity: 0, y: 10 });
-      if (intro_rest_f.length) G.set(intro_rest_f, { opacity: 0, y: 12 });
-      root.classList.add('ready');
-      const tl = G.timeline({ delay: 0.2, onComplete: () => {
-        G.set(cards, { clearProps: liveNow() ? 'opacity' : 'transform,translate,rotate,opacity' });
-        G.set([intro_status, ...intro_rest_f].filter(Boolean), { clearProps: 'all' });
-        res();
-      } });
-      /* scrolt iemand al tijdens de intro, dan springt de intro meteen naar het einde zodat de scrollanimatie klaarstaat */
-      const skip = (e) => {
-        if (e && e.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'End', 'Home', ' '].includes(e.key)) return;
-        if (tl.progress() < 1) tl.progress(1);
-        ['wheel', 'touchstart', 'keydown', 'scroll'].forEach((t) => window.removeEventListener(t, skip));
+        if (begun) return; begun = true;
+        const hero = $('#hero');
+        const status = $('.status.hero__fade', hero), rest = [$('.hero__sub', hero), $('.duo', hero), $('.hero__cta', hero)].filter(Boolean);
+        if (status) G.set(status, { opacity: 0, y: 10 });
+        G.set(rest, { opacity: 0, y: 16 });
+        root.classList.add('has-intro', 'ready');
+        const tl = G.timeline({ delay: 0.2, onComplete: () => { G.set([status, ...rest].filter(Boolean), { clearProps: 'all' }); res(); } });
+        /* scrolt iemand al tijdens de intro, dan springt de intro meteen naar het einde */
+        const skip = (e) => {
+          if (e && e.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'End', 'Home', ' '].includes(e.key)) return;
+          if (tl.progress() < 1) tl.progress(1);
+          ['wheel', 'touchstart', 'keydown', 'scroll'].forEach((t) => window.removeEventListener(t, skip));
+        };
+        ['wheel', 'touchstart', 'keydown', 'scroll'].forEach((t) => window.addEventListener(t, skip, { passive: true }));
+        if (status) tl.to(status, { opacity: 1, y: 0, duration: 0.7, ease: 'sine.out' }, 0.1);
+        tl.to(rest, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', stagger: 0.16 }, 0.7);
       };
-      ['wheel', 'touchstart', 'keydown', 'scroll'].forEach((t) => window.addEventListener(t, skip, { passive: true }));
-      if (intro_status) tl.to(intro_status, { opacity: 1, y: 0, duration: 0.7, ease: 'sine.out' }, 0.1);
-      { const t = T(lead); tl.to(lead, { x: t.x, y: t.y, rotation: t.rotation, scale: css ? t.scale : 1.06, duration: 0.85, ease: 'power3.out' }, 0.5); }
-      rest.sort((a, b) => order(a) - order(b)).forEach((c, i) => {
-        const t = T(c);
-        tl.to(c, { opacity: 1, duration: 0.3, ease: 'none' }, 1.05 + i * 0.08);
-        tl.to(c, { x: t.x, y: t.y, rotation: t.rotation, scale: t.scale, duration: 1.3, ease: 'expo.out' }, 1.05 + i * 0.08);
-      });
-      if (intro_rest_f.length) tl.to(intro_rest_f, { opacity: 1, y: 0, duration: 0.8, ease: 'sine.out', stagger: 0.12 }, 1.55);
-      };
-      /* de intro begint pas zodra de loader weg is: alles staat dan al klaar, dus geen haperingen */
+      /* de intro begint pas zodra de loader weg is */
       if (root.classList.contains('is-loaded')) begin();
       else { const iv = setInterval(() => { if (root.classList.contains('is-loaded')) { clearInterval(iv); begin(); } }, 50); setTimeout(() => { clearInterval(iv); begin(); }, 4200); }
     });
@@ -147,45 +113,17 @@
     });
   });
 
-  /* ---------- hero: één scherm, geen scrollreis meer ---------- */
+  /* ---------- desktop: de laptop bij Webdesign komt met een fade binnen ---------- */
   const deck = $('#deck');
-  const card = (n) => cards.find((c) => ($('img', c).getAttribute('src') || '').includes(n));
-  const cCredo = card('credo'), cCar = card('carwash'), cFadim = card('fadim');
-
-  /* desktop: de waaier staat open en blijft zo staan; de laptop bij Webdesign komt met een fade binnen */
   const buildLive = () => {
     root.classList.add('is-live', 'is-built');
-    const place = () => {
-      cards.forEach((c) => G.set(c, A(c)));
-      G.set(cCredo, { zIndex: 20 }); G.set(cCar, { zIndex: 18 }); G.set(cFadim, { zIndex: 17 });
-    };
-    place();
     deck.dataset.run = '1';
     const deckST = G.fromTo(deck, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', scrollTrigger: { trigger: deck, start: 'top 84%' } });
-    let rt = 0;
-    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { place(); ST.refresh(); }, 260); };
-    window.addEventListener('resize', onResize);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => introDone.then(() => { if (root.classList.contains('is-live')) { place(); ST.refresh(); } }));
-
     return () => {
-      window.removeEventListener('resize', onResize);
-      clearTimeout(rt);
       root.classList.remove('is-live', 'is-built');
-      G.set(cards, { clearProps: 'all' });
       if (deckST) { deckST.scrollTrigger && deckST.scrollTrigger.kill(); deckST.kill(); G.set(deck, { clearProps: 'all' }); }
     };
   };
-
-
-  /* de waaier kantelt zacht mee met de muis (alleen desktop, niet bij minder beweging) */
-  if (hasG && !reduce && window.matchMedia('(hover: hover) and (min-width: 901px)').matches) {
-    const rx = G.quickTo(fan, 'rotationX', { duration: 1.2, ease: 'power3.out' }), ry = G.quickTo(fan, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-    G.set(fan, { transformPerspective: 1400 });
-    window.addEventListener('pointermove', (e) => {
-      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-      rx(-ny * 7); ry(nx * 9);
-    }, { passive: true });
-  }
 
   /* Laptop en gsm wisselen om de beurt van case (Webdesign) en van advertentie (Google Ads) */
   const CASES = [
