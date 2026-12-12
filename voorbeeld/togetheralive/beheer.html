@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Beheer | Together Alive vzw</title><meta name="claude:search" content="Voorbeeld van een beheerpagina voor een vzw voor dierenwelzijn: evenementen toevoegen, de status van honden aanpassen en een mededeling op de website zetten.">
+<link rel="preload" href="fonts/youngserif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=1221"><link rel="icon" href="img/logo-groen.png">
+<style>
+body{background:var(--zand);min-height:100vh}
+.bh{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.bh-zij{background:#1f1510;color:var(--creme);padding:28px 22px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}
+.bh-zij img{height:58px;width:auto;align-self:flex-start}
+.bh-zij nav{display:grid;gap:6px}
+.bh-zij nav button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;background:none;color:#d9cdbd;font:600 1rem var(--tekst);padding:13px 16px;border-radius:14px;cursor:pointer;transition:background .2s,color .2s}
+.bh-zij nav button:hover{background:rgba(251,244,231,.08);color:var(--creme)}
+.bh-zij nav button[aria-current=true]{background:var(--zon);color:var(--inkt)}
+.bh-zij nav button b{font-weight:700;font-size:.8rem;background:rgba(0,0,0,.18);border-radius:999px;padding:2px 9px}
+.bh-zij .onder{margin-top:auto;display:grid;gap:10px;font-size:.9rem;color:#b9aa98}
+.bh-zij .onder a{color:var(--creme)}
+.bh-hoofd{padding:clamp(22px,4vw,52px);max-width:1040px;width:100%}
+.bh-kop{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.bh-kop h1{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.05;margin:0 0 6px}
+.bh-kop p{margin:0;color:var(--zacht);max-width:56ch}
+.bh-let{background:var(--wit);border-left:5px solid var(--zon);border-radius:16px;padding:14px 18px;font-size:.95rem;color:#5d5046;margin-bottom:26px}
+.bh-lijst{display:grid;gap:12px}
+.bh-rij{background:var(--wit);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;box-shadow:0 22px 44px -36px rgba(42,31,24,.6)}
+.bh-rij .datum{display:grid;justify-items:center;gap:2px;background:var(--terra);color:var(--creme);border-radius:14px;min-width:74px;padding:8px 10px;text-align:center;font-size:.78rem;font-weight:700;line-height:1.2}
+.bh-rij .datum b{display:block;font-family:var(--kop);font-weight:400;font-size:1.8rem;line-height:1;color:var(--zon)}
+.bh-rij img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.bh-rij h3{font-size:1.2rem;margin:0 0 2px}
+.bh-rij p{margin:0;color:var(--zacht);font-size:.92rem}
+.bh-acties{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.bh-knop{border:1.5px solid rgba(42,31,24,.22);background:none;border-radius:999px;font:700 .88rem var(--tekst);color:var(--inkt);padding:9px 16px;cursor:pointer;min-height:42px;transition:background .2s,color .2s,border-color .2s}
+.bh-knop:hover{background:var(--inkt);color:var(--creme);border-color:var(--inkt)}
+.bh-knop.weg:hover{background:var(--terra);border-color:var(--terra)}
+.bh-leeg{background:var(--wit);border-radius:20px;padding:34px;text-align:center;color:var(--zacht)}
+.bh-form{background:var(--wit);border-radius:24px;padding:clamp(18px,3vw,30px);display:grid;gap:16px;box-shadow:0 30px 60px -44px rgba(42,31,24,.6)}
+.bh-form h2{font-size:1.5rem;margin:0}
+.bh-form .rij{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bh-form label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+.bh-form input,.bh-form textarea,.bh-form select{font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(42,31,24,.2);background:var(--creme);color:var(--inkt);width:100%}
+.bh-form textarea{min-height:110px;resize:vertical}
+.bh-form input:focus,.bh-form textarea:focus,.bh-form select:focus{outline:2px solid var(--terra);outline-offset:2px}
+.bh-form .hulp{font-weight:400;color:var(--zacht);font-size:.86rem}
+.bh-status{display:flex;gap:6px;flex-wrap:wrap}
+.bh-status button{border:1.5px solid rgba(42,31,24,.2);background:none;border-radius:999px;font:700 .84rem var(--tekst);padding:8px 14px;cursor:pointer;min-height:40px;color:var(--inkt)}
+.bh-status button[aria-pressed=true]{background:var(--inkt);border-color:var(--inkt);color:var(--creme)}
+.bh-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);background:#1f1510;color:var(--creme);border-radius:999px;padding:12px 22px;font-weight:600;transition:transform .4s var(--ease);z-index:50;box-shadow:0 20px 40px -20px #000}
+.bh-toast.aan{transform:translate(-50%,0)}
+.schakel{display:flex;align-items:center;gap:12px;font-weight:700}
+.schakel input{width:48px;height:28px;appearance:none;-webkit-appearance:none;background:rgba(42,31,24,.25);border-radius:999px;position:relative;cursor:pointer;transition:background .2s;border:0;padding:0}
+.schakel input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.schakel input:checked{background:var(--terra)}.schakel input:checked::after{transform:translateX(20px)}
+.bh-voorbeeld{border-radius:14px;overflow:hidden}
+[hidden]{display:none!important}
+@media (max-width:860px){
+  .bh{grid-template-columns:minmax(0,1fr)}
+  .bh-zij{position:static;height:auto;padding:16px;gap:14px}
+  .bh-zij img{height:44px}
+  .bh-zij nav{grid-template-columns:repeat(3,1fr)}
+  .bh-zij nav button{justify-content:center;padding:11px 6px;font-size:.88rem}.bh-zij nav button b{display:none}
+  .bh-zij .onder{display:none}
+  .bh-rij{grid-template-columns:auto minmax(0,1fr)}.bh-acties{grid-column:1/-1;justify-content:flex-start}
+  .bh-form .rij{grid-template-columns:1fr}
+}
+</style></head><body>
+<div class="bh">
+<aside class="bh-zij"><img src="img/logo-licht.png" alt="Together Alive" width="600" height="396">
+<nav aria-label="Beheer"><button type="button" data-tab="evenementen" aria-current="true">Evenementen <b id="tel-ev">0</b></button><button type="button" data-tab="honden">Honden <b id="tel-ho">0</b></button><button type="button" data-tab="melding">Mededeling</button></nav>
+<div class="onder"><a href="index.html">Bekijk de website</a><button type="button" class="bh-knop" id="herstel" style="color:var(--creme);border-color:rgba(251,244,231,.3)">Alles terugzetten</button><span>Voorbeeld van het beheer. Wijzigingen blijven in deze browser bewaard.</span></div></aside>
+<main class="bh-hoofd">
+<p class="bh-let">Dit is een werkend voorbeeld van het beheer. Wat je hier aanpast, zie je meteen op de website, maar voorlopig alleen in deze browser. In de definitieve versie log je in en ziet elke bezoeker je wijzigingen.</p>
+
+<section data-paneel="evenementen">
+<div class="bh-kop"><div><h1>Evenementen</h1><p>Het eerstvolgende evenement staat groot op de pagina Evenementen en op de startpagina. De andere komen eronder.</p></div><button type="button" class="knop knop-groen" id="nieuw-ev">Evenement toevoegen</button></div>
+<div class="bh-lijst" id="lijst-ev"></div>
+<form class="bh-form" id="form-ev" hidden><h2 id="form-ev-titel">Nieuw evenement</h2>
+<label>Titel<input name="titel" required maxlength="80"></label>
+<div class="rij"><label>Datum<input name="datum" type="date" required></label><label>Uur<input name="uur" placeholder="14 tot 17 uur" maxlength="40"></label></div>
+<label>Waar<input name="plaats" placeholder="Ramsel" maxlength="140"></label>
+<div class="rij"><label>Groep<input name="groep" placeholder="Maximaal 8 deelnemers" maxlength="80"></label><label>Bijdrage<input name="bijdrage" placeholder="Richtbedrag € 25 per persoon" maxlength="80"></label></div>
+<label>Korte uitleg<textarea name="tekst" maxlength="600"></textarea></label>
+<div class="bh-acties" style="justify-content:flex-start"><button class="knop knop-zon" type="submit">Bewaren</button><button class="bh-knop" type="button" data-annuleer>Annuleren</button></div></form>
+</section>
+
+<section data-paneel="honden" hidden>
+<div class="bh-kop"><div><h1>Honden</h1><p>Zet een hond even on hold of meld dat hij een thuis vond. Op de pagina Adopteren verschijnt dan een label en verdwijnt de knop om kennis te maken.</p></div></div>
+<div class="bh-lijst" id="lijst-ho"></div>
+</section>
+
+<section data-paneel="melding" hidden>
+<div class="bh-kop"><div><h1>Mededeling</h1><p>Een korte boodschap in een balk bovenaan elke pagina, bijvoorbeeld voor een actie of een oproep.</p></div></div>
+<form class="bh-form" id="form-me">
+<label class="schakel"><input type="checkbox" name="aan"> Toon de mededeling op de website</label>
+<label>Tekst<input name="tekst" maxlength="120" placeholder="Bestel je kerstcupcakes voor de dieren"><span class="hulp">Hoogstens 120 tekens.</span></label>
+<div class="rij"><label>Tekst van de link<input name="linktekst" maxlength="30" placeholder="Bestel hier"></label><label>Link naar<select name="link"><option value="">Geen link</option><option value="evenementen.html">Evenementen</option><option value="adopteren.html">Adopteren</option><option value="land-van-pan.html">Het land van Pan</option><option value="steunen.html">Steunen</option><option value="winkel.html">Winkel</option><option value="contact.html">Contact</option></select></label></div>
+<div class="bh-voorbeeld" id="vb-me" hidden><div class="meldbalk"></div></div>
+<div class="bh-acties" style="justify-content:flex-start"><button class="knop knop-zon" type="submit">Bewaren</button><a class="bh-knop" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Bekijk op de website</a></div></form>
+</section>
+</main></div>
+<div class="bh-toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var S='ta-beheer',d=document,$=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
+var HONDEN=[{id:'donna',naam:'Donna',foto:'d-donna'},{id:'chess',naam:'Chess',foto:'d-chess3'},{id:'rex',naam:'Rex',foto:'d-rex3'},{id:'jules',naam:'Jules',foto:'d-jules3'},{id:'maxine',naam:'Maxine',foto:'d-maxine'}];
+var START={evenementenBewerkt:false,evenementen:[{titel:'Dus… je wil een hond adopteren?',datum:'2027-05-09',uur:'14 tot 17 uur',plaats:'Schermvrije ruimte ‘Chalait’ bij Kattenhotel Chatoo, Westmeerbeeksesteenweg 60, 2230 Ramsel',groep:'Maximaal 8 deelnemers, enkel volwassenen',bijdrage:'Vrije bijdrage, met een richtbedrag van € 25 per persoon',tekst:''}],honden:{},melding:{aan:false,tekst:'',link:'',linktekst:''}};
+HONDEN.forEach(function(h){START.honden[h.id]={status:'adoptie'}});
+var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+function laad(){try{var x=JSON.parse(localStorage.getItem(S)||'null');if(x&&x.evenementen&&x.honden)return x}catch(e){}return JSON.parse(JSON.stringify(START))}
+var D=laad(),bewerk=-1;
+function bewaar(msg){try{localStorage.setItem(S,JSON.stringify(D))}catch(e){msg='Bewaren lukte niet in deze browser'}toast(msg||'Bewaard')}
+var tt;function toast(m){var t=$('.bh-toast');t.textContent=m;t.classList.add('aan');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('aan')},2200)}
+function esc(t){var e=d.createElement('i');e.textContent=t||'';return e.innerHTML}
+function tekenEv(){var l=$('#lijst-ev');D.evenementen.sort(function(a,b){return a.datum<b.datum?-1:1});$('#tel-ev').textContent=D.evenementen.length;
+  if(!D.evenementen.length){l.innerHTML='<div class="bh-leeg">Er staan nog geen evenementen. Voeg er een toe met de knop hierboven.</div>';return}
+  l.innerHTML=D.evenementen.map(function(e,i){var dt=new Date(e.datum+'T12:00');return '<article class="bh-rij"><div class="datum"><b>'+dt.getDate()+'</b>'+MND[dt.getMonth()]+' '+dt.getFullYear()+'</div><div><h3>'+esc(e.titel)+'</h3><p>'+esc([e.uur,e.plaats].filter(Boolean).join(' · '))+'</p></div><div class="bh-acties"><button class="bh-knop" type="button" data-bewerk="'+i+'">Aanpassen</button><button class="bh-knop weg" type="button" data-weg="'+i+'">Verwijderen</button></div></article>'}).join('')}
+function openEv(i){bewerk=i;var f=$('#form-ev');f.reset();$('#form-ev-titel').textContent=i<0?'Nieuw evenement':'Evenement aanpassen';if(i>=0){var e=D.evenementen[i];['titel','datum','uur','plaats','groep','bijdrage','tekst'].forEach(function(k){f.elements[k].value=e[k]||''})}f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'center'});f.elements.titel.focus({preventScroll:true})}
+$('#nieuw-ev').addEventListener('click',function(){openEv(-1)});
+$('#lijst-ev').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;if(b.dataset.bewerk)openEv(+b.dataset.bewerk);if(b.dataset.weg){var i=+b.dataset.weg;if(b.dataset.zeker){D.evenementen.splice(i,1);D.evenementenBewerkt=true;bewaar('Evenement verwijderd');tekenEv()}else{b.dataset.zeker=1;b.textContent='Zeker verwijderen?'}}});
+$('#form-ev').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,e={};['titel','datum','uur','plaats','groep','bijdrage','tekst'].forEach(function(k){e[k]=f.elements[k].value.trim()});if(bewerk<0)D.evenementen.push(e);else D.evenementen[bewerk]=e;D.evenementenBewerkt=true;f.hidden=true;bewaar('Evenement bewaard');tekenEv()});
+$('[data-annuleer]').addEventListener('click',function(){$('#form-ev').hidden=true});
+var ST=[['adoptie','Ter adoptie'],['hold','Even on hold'],['thuis','Thuis gevonden']];
+function tekenHo(){$('#tel-ho').textContent=HONDEN.filter(function(h){return (D.honden[h.id]||{}).status==='adoptie'}).length;
+  $('#lijst-ho').innerHTML=HONDEN.map(function(h){var s=(D.honden[h.id]||{status:'adoptie'}).status;return '<article class="bh-rij"><img src="img/'+h.foto+'.webp" alt=""><div><h3>'+h.naam+'</h3><p>'+ST.filter(function(x){return x[0]===s})[0][1]+'</p></div><div class="bh-status" role="group" aria-label="Status van '+h.naam+'">'+ST.map(function(x){return '<button type="button" data-hond="'+h.id+'" data-s="'+x[0]+'" aria-pressed="'+(x[0]===s)+'">'+x[1]+'</button>'}).join('')+'</div></article>'}).join('')}
+$('#lijst-ho').addEventListener('click',function(ev){var b=ev.target.closest('button[data-hond]');if(!b)return;D.honden[b.dataset.hond]={status:b.dataset.s};bewaar('Status aangepast');tekenHo()});
+var fm=$('#form-me');
+function vulMe(){var m=D.melding||{};fm.elements.aan.checked=!!m.aan;fm.elements.tekst.value=m.tekst||'';fm.elements.linktekst.value=m.linktekst||'';fm.elements.link.value=m.link||'';voorbeeld()}
+function voorbeeld(){var t=fm.elements.tekst.value.trim(),v=$('#vb-me');v.hidden=!t;$('.meldbalk',v).innerHTML=esc(t)+(fm.elements.link.value?' <a href="#" onclick="return false">'+esc(fm.elements.linktekst.value.trim()||'Lees meer')+'</a>':'')}
+fm.addEventListener('input',voorbeeld);
+fm.addEventListener('submit',function(ev){ev.preventDefault();D.melding={aan:fm.elements.aan.checked,tekst:fm.elements.tekst.value.trim(),link:fm.elements.link.value,linktekst:fm.elements.linktekst.value.trim()};try{sessionStorage.removeItem('ta-meld-weg')}catch(e){}bewaar(D.melding.aan&&D.melding.tekst?'Mededeling staat op de website':'Mededeling bewaard, staat uit')});
+$$('[data-tab]').forEach(function(b){b.addEventListener('click',function(){$$('[data-tab]').forEach(function(x){x.setAttribute('aria-current',x===b)});$$('[data-paneel]').forEach(function(p){p.hidden=p.dataset.paneel!==b.dataset.tab});window.scrollTo(0,0)})});
+$('#herstel').addEventListener('click',function(){if(!this.dataset.zeker){this.dataset.zeker=1;this.textContent='Zeker? Klik nog eens';return}try{localStorage.removeItem(S)}catch(e){}D=laad();delete this.dataset.zeker;this.textContent='Alles terugzetten';tekenEv();tekenHo();vulMe();toast('Alles staat terug zoals bij de start')});
+tekenEv();tekenHo();vulMe();
+})();
+</script></body></html>

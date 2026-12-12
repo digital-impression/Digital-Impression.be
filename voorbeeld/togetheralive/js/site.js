@@ -17,16 +17,35 @@
     $$('.toon').forEach(function(el){io.observe(el)});
   } else $$('.toon').forEach(function(el){el.classList.add('in')});
 
+
+  // inhoud uit het beheer (prototype: bewaard in deze browser)
+  try{var B=JSON.parse(localStorage.getItem('ta-beheer')||'null');if(B){
+    var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],DG=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+    var esc=function(t){var e=d.createElement('i');e.textContent=t||'';return e.innerHTML};
+    if(B.melding&&B.melding.aan&&B.melding.tekst&&sessionStorage.getItem('ta-meld-weg')!==B.melding.tekst){var mb=d.createElement('div');mb.className='meldbalk';mb.innerHTML=esc(B.melding.tekst)+(B.melding.link?' <a href="'+esc(B.melding.link)+'">'+esc(B.melding.linktekst||'Lees meer')+'</a>':'')+'<button type="button" aria-label="Sluit de mededeling">×</button>';d.body.insertBefore(mb,d.body.firstChild);d.body.classList.add('heeft-melding');d.body.style.setProperty('--mh',mb.offsetHeight+'px');mb.querySelector('button').addEventListener('click',function(){try{sessionStorage.setItem('ta-meld-weg',B.melding.tekst)}catch(e){}mb.remove();d.body.classList.remove('heeft-melding')})}
+    var evs=(B.evenementen||[]).filter(function(e){return e.titel&&e.datum}).sort(function(a,b){return a.datum<b.datum?-1:1});
+    var kaart=function(e){var dt=new Date(e.datum+'T12:00');return '<a class="afspraak" href="evenementen.html#agenda"><b>'+dt.getDate()+'<small>'+MND[dt.getMonth()]+' '+dt.getFullYear()+'</small></b><span><strong>'+esc(e.titel)+'</strong>'+esc([e.plaats,e.uur,e.groep,e.bijdrage].filter(Boolean).join('. '))+'</span></a>'};
+    if(evs.length){var e0=evs[0],d0=new Date(e0.datum+'T12:00'),ag=$('#agenda .agenda');
+      if(ag){$('.agenda-datum b',ag).textContent=d0.getDate();$('.agenda-datum span',ag).textContent=MND[d0.getMonth()]+' '+d0.getFullYear();$('.agenda-datum small',ag).textContent=DG[d0.getDay()]+(e0.uur?', '+e0.uur:'');$('.agenda-tekst h2',ag).textContent=e0.titel;if(e0.tekst)$('.agenda-tekst .lead',ag).textContent=e0.tekst;
+        var fl=$('.feiten',ag);if(fl&&B.evenementenBewerkt){fl.innerHTML=[['Waar',e0.plaats],['Groep',e0.groep],['Bijdrage',e0.bijdrage]].filter(function(x){return x[1]}).map(function(x){return '<li><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></li>'}).join('')}
+        if(evs.length>1){var ex=d.createElement('div');ex.className='extra-evs';ex.innerHTML='<h3>Ook op de agenda</h3>'+evs.slice(1).map(kaart).join('');ag.parentNode.appendChild(ex)}}
+      var hk=$('#evenementen .afspraak');if(hk){hk.outerHTML=kaart(e0)}}
+    if(B.honden){var n=0,tot=0;Object.keys(B.honden).forEach(function(id){var h=B.honden[id],sl=d.getElementById(id);tot++;if(h.status==='adoptie')n++;if(sl&&sl.classList.contains('profiel')&&h.status!=='adoptie'){var lb=d.createElement('span');lb.className='status-label'+(h.status==='thuis'?' thuis':'');lb.textContent=h.status==='thuis'?'Heeft een thuis gevonden':'Even on hold';var h3=$('h3',sl);h3.parentNode.insertBefore(lb,h3.nextSibling);var kb=$('[data-kies]',sl);if(kb)kb.hidden=true}});
+      var fb=$('.band3 .feit3 b');if(fb&&/honden?$/.test(fb.textContent)&&tot)fb.textContent=n+(n===1?' hond':' honden')}
+  }}catch(e){}
   // sliders: één dier of één boodschap per keer, schuift vanzelf door
   var rustig=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('.dia').forEach(function(dia){
-    var spoor=$('.dia-spoor',dia),slides=$$('.dia-slide',dia),punten=$('.dia-punten',dia),nu=0,timer=null,duur=+dia.dataset.auto||7000,zicht=false;
+    var spoor=$('.dia-spoor',dia),slides=$$('.dia-slide',dia),punten=$('.dia-punten',dia),nu=0,timer=null,duur=+dia.dataset.auto||7000,zicht=false,gestopt=false;
     dia.style.setProperty('--duur',duur/1000+'s');
     slides.forEach(function(s,i){var b=d.createElement('button');b.type='button';b.setAttribute('aria-label','Ga naar '+(i+1)+' van '+slides.length);b.addEventListener('click',function(){ga(i,true)});punten.appendChild(b)});
     var teller=null;if(dia.id==='dia-dieren'){teller=d.createElement('div');teller.className='dia-teller';dia.appendChild(teller)}
     function toon(i){nu=i;if(teller)teller.innerHTML='<b>'+(i<9?'0':'')+(i+1)+'</b> / '+(slides.length<10?'0':'')+slides.length;slides.forEach(function(s,x){s.classList.toggle('actief',x===i)});$$('button',punten).forEach(function(b,x){b.removeAttribute('aria-current');if(x===i){void b.offsetWidth;b.setAttribute('aria-current','true')}});$$('.dia-duimen button',dia).forEach(function(b,x){b.setAttribute('aria-current',x===i);if(x===i&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}
-    function ga(i,metHand){i=(i+slides.length)%slides.length;spoor.scrollTo({left:slides[i].offsetLeft-spoor.offsetLeft,behavior:rustig?'auto':'smooth'});toon(i);if(metHand)herstart()}
-    function herstart(){clearInterval(timer);if(rustig||!zicht||dia.classList.contains('pauze'))return;timer=setInterval(function(){ga(nu+1)},duur)}
+    function ga(i,metHand){i=(i+slides.length)%slides.length;spoor.scrollTo({left:slides[i].offsetLeft-spoor.offsetLeft,behavior:rustig?'auto':'smooth'});toon(i);if(metHand){gestopt=true;clearInterval(timer);dia.classList.add('gestopt')}}
+    function herstart(){clearInterval(timer);if(gestopt||rustig||!zicht||dia.classList.contains('pauze'))return;timer=setInterval(function(){ga(nu+1)},duur)}
+    var tx=null,ty=0;spoor.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+    spoor.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)ga(nu+(dx<0?1:-1),true)},{passive:true});
+    window.addEventListener('resize',function(){spoor.scrollTo({left:slides[nu].offsetLeft-spoor.offsetLeft})});
     $$('.dia-duimen button',dia).forEach(function(b,x){b.addEventListener('click',function(){ga(x,true)})});
     $('.dia-vorige',dia).addEventListener('click',function(){ga(nu-1,true)});
     $('.dia-volgende',dia).addEventListener('click',function(){ga(nu+1,true)});
@@ -36,6 +55,8 @@
     ['mouseleave','focusout','touchend'].forEach(function(ev){dia.addEventListener(ev,function(){dia.classList.remove('pauze');herstart()},{passive:true})});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){zicht=es[0].isIntersecting;if(zicht){toon(nu);herstart()}else clearInterval(timer)},{threshold:.35}).observe(dia)}else{zicht=true;herstart()}
     toon(0);
+    var laad=function(){$$('img[loading=lazy]',dia).forEach(function(i){i.loading='eager'})};
+    if('IntersectionObserver' in window){var lo=new IntersectionObserver(function(es){if(es[0].isIntersecting){laad();lo.disconnect()}},{rootMargin:'900px 0px'});lo.observe(dia)}else laad();
   });
   // foto's in de panelen wisselen vanzelf
   $$('.fotowissel').forEach(function(w,k){
@@ -46,7 +67,7 @@
   });
   // toneel: één boodschap per keer, met wissel in plaats van schuiven
   $$('.toneel').forEach(function(t){
-    var sc=$$('.scene',t),n=sc.length,nu=-1,timer=null,duur=+t.dataset.auto||6000,zicht=false,knoppen=$$('[data-ga]',t),tel=$('.tel b',t);
+    var sc=$$('.scene',t),n=sc.length,nu=-1,timer=null,gestopt=false,duur=+t.dataset.auto||6000,zicht=false,knoppen=$$('[data-ga]',t),tel=$('.tel b',t);
     if(!n)return;t.style.setProperty('--duur',duur+'ms');
     function toon(i){i=(i+n)%n;if(i===nu)return;var oud=nu;nu=i;
       sc.forEach(function(s,x){s.classList.toggle('actief',x===nu);s.classList.toggle('weg',x===oud);s.dataset.pos=(x-nu+n)%n;if(x===nu)s.removeAttribute('inert');else s.setAttribute('inert','')});
@@ -54,14 +75,14 @@
       knoppen.forEach(function(b){b.setAttribute('aria-current',+b.dataset.ga===nu)});
       if(tel)tel.textContent=(nu<9?'0':'')+(nu+1);
       t.classList.remove('loopt');void t.offsetWidth;t.classList.add('loopt')}
-    function herstart(){clearInterval(timer);if(rustig||!zicht||t.classList.contains('pauze'))return;timer=setInterval(function(){toon(nu+1)},duur)}
-    function ga(i){toon(i);herstart()}
+    function herstart(){clearInterval(timer);if(gestopt||rustig||!zicht||t.classList.contains('pauze'))return;timer=setInterval(function(){toon(nu+1)},duur)}
+    function ga(i){gestopt=true;t.classList.add('gestopt');clearInterval(timer);toon(i)}
     knoppen.forEach(function(b){b.addEventListener('click',function(){ga(+b.dataset.ga)})});
     $$('.vorige',t).forEach(function(b){b.addEventListener('click',function(){ga(nu-1)})});
     $$('.volgende',t).forEach(function(b){b.addEventListener('click',function(){ga(nu+1)})});
     t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')ga(nu+1);if(e.key==='ArrowLeft')ga(nu-1)});
-    var x0=null;t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-    t.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)ga(nu+(dx<0?1:-1))},{passive:true});
+    var x0=null,y0=0;t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+    t.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)ga(nu+(dx<0?1:-1))},{passive:true});
     ['mouseenter','focusin'].forEach(function(ev){t.addEventListener(ev,function(){t.classList.add('pauze');clearInterval(timer)})});
     ['mouseleave','focusout'].forEach(function(ev){t.addEventListener(ev,function(){t.classList.remove('pauze');herstart()})});
     toon(0);
@@ -72,6 +93,8 @@
   if(band&&!rustig){var bw=function(){var r=band.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;band.style.transform='scale(1.12) translateY('+(p*-36).toFixed(1)+'px)'};window.addEventListener('scroll',bw,{passive:true});bw()}
 
   // balk onderaan op gsm
+  var kop=$('.kop'),ly=0,tik=false;
+  if(kop){var kf=function(){tik=false;var y=window.scrollY;kop.classList.toggle('vast',y>40);if(!d.body.classList.contains('menu-open'))kop.classList.toggle('weg',y>ly+4&&y>320?true:(y<ly-4||y<=320?false:kop.classList.contains('weg')));ly=y};window.addEventListener('scroll',function(){if(!tik){tik=true;requestAnimationFrame(kf)}},{passive:true});kf()}
   var balk=$('.belbalk');
   if(balk){var f=function(){balk.classList.toggle('toon-balk',window.scrollY>500)};window.addEventListener('scroll',f,{passive:true});f()}
 
