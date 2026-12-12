@@ -64,7 +64,7 @@
       const begin = () => {
         if (begun) return; begun = true;
         const hero = $('#hero');
-        const status = $('.status.hero__fade', hero), rest = [$('.hero__sub', hero), $('.hero__cta', hero), $('.duo', hero)].filter(Boolean);
+        const status = $('.status.hero__fade', hero), rest = [$('.hero__sub', hero), $('.duo', hero), $('.hero__cta', hero)].filter(Boolean);
         if (status) G.set(status, { opacity: 0, y: 10 });
         G.set(rest, { opacity: 0, y: 16 });
         root.classList.add('has-intro', 'ready');
