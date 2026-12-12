@@ -31,7 +31,7 @@
         if(evs.length>1){var ex=d.createElement('div');ex.className='extra-evs';ex.innerHTML='<h3>Ook op de agenda</h3>'+evs.slice(1).map(kaart).join('');ag.parentNode.appendChild(ex)}}
       var hk=$('#evenementen .afspraak');if(hk){hk.outerHTML=kaart(e0)}}
     if(B.honden){var n=0,tot=0;Object.keys(B.honden).forEach(function(id){var h=B.honden[id],sl=d.getElementById(id);tot++;if(h.status==='adoptie')n++;if(sl&&sl.classList.contains('profiel')&&h.status!=='adoptie'){var lb=d.createElement('span');lb.className='status-label'+(h.status==='thuis'?' thuis':'');lb.textContent=h.status==='thuis'?'Heeft een thuis gevonden':'Even on hold';var h3=$('h3',sl);h3.parentNode.insertBefore(lb,h3.nextSibling);var kb=$('[data-kies]',sl);if(kb)kb.hidden=true}});
-      var fb=$('.band3 .feit3 b');if(fb&&/honden?$/.test(fb.textContent)&&tot)fb.textContent=n+(n===1?' hond':' honden')}
+      var hh=$('#honden .kopblok h2');if(hh&&tot&&n!==tot){var W=['Geen','Eén','Twee','Drie','Vier','Vijf','Zes','Zeven','Acht','Negen','Tien'];hh.innerHTML=(W[n]||n)+(n===1?' hond zoekt':' honden zoeken')+' nog een <em>thuis</em>'}}
   }}catch(e){}
   // sliders: één dier of één boodschap per keer, schuift vanzelf door
   var rustig=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
