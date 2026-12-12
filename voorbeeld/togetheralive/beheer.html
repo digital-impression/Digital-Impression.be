@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Beheer | Together Alive vzw</title><meta name="claude:search" content="Voorbeeld van een beheerpagina voor een vzw voor dierenwelzijn: evenementen toevoegen, de status van honden aanpassen en een mededeling op de website zetten.">
 <link rel="preload" href="fonts/youngserif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1221"><link rel="icon" href="img/logo-groen.png">
+<link rel="stylesheet" href="css/site.css?v=1224"><link rel="icon" href="img/logo-groen.png">
 <style>
 body{background:var(--zand);min-height:100vh}
 .bh{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
@@ -49,6 +49,11 @@ body{background:var(--zand);min-height:100vh}
 .schakel input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
 .schakel input:checked{background:var(--terra)}.schakel input:checked::after{transform:translateX(20px)}
 .bh-voorbeeld{border-radius:14px;overflow:hidden}
+.bh-fotovb img{width:120px;height:150px;object-fit:cover;border-radius:60px 60px 14px 14px;border:5px solid var(--zand)}
+.bh-rij .nieuw{font:700 .72rem var(--tekst);background:var(--zon2);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.bh-rij .letter{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--zand);font:400 1.6rem var(--kop);color:var(--taupe)}
+.bh-rij.hond{grid-template-columns:auto minmax(0,1fr) auto}
+.bh-rij .onderrij{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;border-top:1px solid rgba(42,31,24,.1);padding-top:12px}
 [hidden]{display:none!important}
 @media (max-width:860px){
   .bh{grid-template-columns:minmax(0,1fr)}
@@ -81,8 +86,16 @@ body{background:var(--zand);min-height:100vh}
 </section>
 
 <section data-paneel="honden" hidden>
-<div class="bh-kop"><div><h1>Honden</h1><p>Zet een hond even on hold of meld dat hij een thuis vond. Op de pagina Adopteren verschijnt dan een label en verdwijnt de knop om kennis te maken.</p></div></div>
+<div class="bh-kop"><div><h1>Honden</h1><p>Voeg een hond toe die een thuis zoekt, zet een hond even on hold of meld dat hij een thuis vond. Je ziet het meteen op de pagina Adopteren.</p></div><button type="button" class="knop knop-groen" id="nieuw-ho">Hond toevoegen</button></div>
 <div class="bh-lijst" id="lijst-ho"></div>
+<form class="bh-form" id="form-ho" hidden style="margin-top:14px"><h2 id="form-ho-titel">Nieuwe hond</h2>
+<div class="rij"><label>Naam<input name="naam" required maxlength="30"></label><label>Geboren en afkomst<input name="sub" placeholder="Geboren in 2021 in Spanje" maxlength="60"></label></div>
+<label>Foto<input name="foto" type="file" accept="image/*"><span class="hulp">Een staande foto werkt het best. We verkleinen ze automatisch.</span></label>
+<div class="bh-fotovb" id="vb-ho" hidden><img alt=""></div>
+<label>Wie is deze hond?<textarea name="tekst" required maxlength="500" placeholder="Vertel in een paar zinnen over het karakter van de hond."></textarea></label>
+<label>Een match is<textarea name="match" maxlength="300" placeholder="Eén punt per regel, bijvoorbeeld:&#10;Een huis met omheinde tuin&#10;Rustige wandelingen"></textarea><span class="hulp">Hoogstens drie punten, één per regel.</span></label>
+<label>Hondencoach<input name="coach" maxlength="40" placeholder="Naam van de coach"></label>
+<div class="bh-acties" style="justify-content:flex-start"><button class="knop knop-zon" type="submit">Bewaren</button><button class="bh-knop" type="button" data-annuleer-ho>Annuleren</button></div></form>
 </section>
 
 <section data-paneel="melding" hidden>
@@ -103,9 +116,9 @@ var HONDEN=[{id:'donna',naam:'Donna',foto:'d-donna'},{id:'chess',naam:'Chess',fo
 var START={evenementenBewerkt:false,evenementen:[{titel:'Dus… je wil een hond adopteren?',datum:'2027-05-09',uur:'14 tot 17 uur',plaats:'Schermvrije ruimte ‘Chalait’ bij Kattenhotel Chatoo, Westmeerbeeksesteenweg 60, 2230 Ramsel',groep:'Maximaal 8 deelnemers, enkel volwassenen',bijdrage:'Vrije bijdrage, met een richtbedrag van € 25 per persoon',tekst:''}],honden:{},melding:{aan:false,tekst:'',link:'',linktekst:''}};
 HONDEN.forEach(function(h){START.honden[h.id]={status:'adoptie'}});
 var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
-function laad(){try{var x=JSON.parse(localStorage.getItem(S)||'null');if(x&&x.evenementen&&x.honden)return x}catch(e){}return JSON.parse(JSON.stringify(START))}
+function laad(){try{var x=JSON.parse(localStorage.getItem(S)||'null');if(x&&x.evenementen&&x.honden){x.nieuweHonden=x.nieuweHonden||[];return x}}catch(e){}var y=JSON.parse(JSON.stringify(START));y.nieuweHonden=[];return y}
 var D=laad(),bewerk=-1;
-function bewaar(msg){try{localStorage.setItem(S,JSON.stringify(D))}catch(e){msg='Bewaren lukte niet in deze browser'}toast(msg||'Bewaard')}
+function bewaar(msg){var ok=true;try{localStorage.setItem(S,JSON.stringify(D))}catch(e){ok=false;msg='Bewaren lukte niet: de foto is te groot of de opslag is vol'}toast(msg||'Bewaard');return ok}
 var tt;function toast(m){var t=$('.bh-toast');t.textContent=m;t.classList.add('aan');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('aan')},2200)}
 function esc(t){var e=d.createElement('i');e.textContent=t||'';return e.innerHTML}
 function tekenEv(){var l=$('#lijst-ev');D.evenementen.sort(function(a,b){return a.datum<b.datum?-1:1});$('#tel-ev').textContent=D.evenementen.length;
@@ -117,9 +130,25 @@ $('#lijst-ev').addEventListener('click',function(ev){var b=ev.target.closest('bu
 $('#form-ev').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,e={};['titel','datum','uur','plaats','groep','bijdrage','tekst'].forEach(function(k){e[k]=f.elements[k].value.trim()});if(bewerk<0)D.evenementen.push(e);else D.evenementen[bewerk]=e;D.evenementenBewerkt=true;f.hidden=true;bewaar('Evenement bewaard');tekenEv()});
 $('[data-annuleer]').addEventListener('click',function(){$('#form-ev').hidden=true});
 var ST=[['adoptie','Ter adoptie'],['hold','Even on hold'],['thuis','Thuis gevonden']];
-function tekenHo(){$('#tel-ho').textContent=HONDEN.filter(function(h){return (D.honden[h.id]||{}).status==='adoptie'}).length;
-  $('#lijst-ho').innerHTML=HONDEN.map(function(h){var s=(D.honden[h.id]||{status:'adoptie'}).status;return '<article class="bh-rij"><img src="img/'+h.foto+'.webp" alt=""><div><h3>'+h.naam+'</h3><p>'+ST.filter(function(x){return x[0]===s})[0][1]+'</p></div><div class="bh-status" role="group" aria-label="Status van '+h.naam+'">'+ST.map(function(x){return '<button type="button" data-hond="'+h.id+'" data-s="'+x[0]+'" aria-pressed="'+(x[0]===s)+'">'+x[1]+'</button>'}).join('')+'</div></article>'}).join('')}
-$('#lijst-ho').addEventListener('click',function(ev){var b=ev.target.closest('button[data-hond]');if(!b)return;D.honden[b.dataset.hond]={status:b.dataset.s};bewaar('Status aangepast');tekenHo()});
+function knoppenStatus(id,s,naam){return '<div class="bh-status" role="group" aria-label="Status van '+esc(naam)+'">'+ST.map(function(x){return '<button type="button" data-hond="'+id+'" data-s="'+x[0]+'" aria-pressed="'+(x[0]===s)+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function tekenHo(){var act=HONDEN.filter(function(h){return (D.honden[h.id]||{status:'adoptie'}).status==='adoptie'}).length+D.nieuweHonden.filter(function(h){return h.status==='adoptie'}).length;$('#tel-ho').textContent=act;
+  var nieuw=D.nieuweHonden.map(function(h,i){return '<article class="bh-rij hond">'+(h.foto?'<img src="'+h.foto+'" alt="">':'<span class="letter">'+esc(h.naam.charAt(0))+'</span>')+'<div><h3>'+esc(h.naam)+'<span class="nieuw">Toegevoegd</span></h3><p>'+esc(h.sub||'')+'</p></div>'+knoppenStatus(h.id,h.status,h.naam)+'<div class="onderrij"><button class="bh-knop" type="button" data-bewerk-ho="'+i+'">Aanpassen</button><button class="bh-knop weg" type="button" data-weg-ho="'+i+'">Verwijderen</button></div></article>'}).join('');
+  $('#lijst-ho').innerHTML=nieuw+HONDEN.map(function(h){var s=(D.honden[h.id]||{status:'adoptie'}).status;return '<article class="bh-rij hond"><img src="img/'+h.foto+'.webp" alt=""><div><h3>'+h.naam+'</h3><p>'+ST.filter(function(x){return x[0]===s})[0][1]+'</p></div>'+knoppenStatus(h.id,s,h.naam)+'</article>'}).join('')}
+var bewerkHo=-1,fotoHo='';
+function openHo(i){bewerkHo=i;var f=$('#form-ho');f.reset();fotoHo='';$('#form-ho-titel').textContent=i<0?'Nieuwe hond':'Hond aanpassen';var v=$('#vb-ho');v.hidden=true;
+  if(i>=0){var h=D.nieuweHonden[i];f.elements.naam.value=h.naam;f.elements.sub.value=h.sub||'';f.elements.tekst.value=h.tekst||'';f.elements.match.value=(h.match||[]).join('\n');f.elements.coach.value=h.coach||'';fotoHo=h.foto||'';if(fotoHo){v.hidden=false;$('img',v).src=fotoHo}}
+  f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'});f.elements.naam.focus({preventScroll:true})}
+$('#nieuw-ho').addEventListener('click',function(){openHo(-1)});
+$('[data-annuleer-ho]').addEventListener('click',function(){$('#form-ho').hidden=true});
+$('#form-ho').elements.foto.addEventListener('change',function(){var fl=this.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=d.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoHo=c.toDataURL('image/jpeg',.8);var v=$('#vb-ho');v.hidden=false;$('img',v).src=fotoHo};im.onerror=function(){toast('Deze foto kon niet gelezen worden')};im.src=r.result};r.readAsDataURL(fl)});
+$('#form-ho').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,oud=bewerkHo>=0?D.nieuweHonden[bewerkHo]:null;
+  var h={id:oud?oud.id:'nieuw-'+Date.now().toString(36),naam:f.elements.naam.value.trim(),sub:f.elements.sub.value.trim(),tekst:f.elements.tekst.value.trim(),match:f.elements.match.value.split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,3),coach:f.elements.coach.value.trim(),foto:fotoHo,status:oud?oud.status:'adoptie'};
+  var vorige=JSON.stringify(D.nieuweHonden);if(oud)D.nieuweHonden[bewerkHo]=h;else D.nieuweHonden.unshift(h);
+  if(bewaar(oud?'Hond aangepast':h.naam+' staat nu op de pagina Adopteren')){f.hidden=true}else{D.nieuweHonden=JSON.parse(vorige)}tekenHo()});
+$('#lijst-ho').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.hond){var nh=D.nieuweHonden.filter(function(x){return x.id===b.dataset.hond})[0];if(nh)nh.status=b.dataset.s;else D.honden[b.dataset.hond]={status:b.dataset.s};bewaar('Status aangepast');tekenHo()}
+  if(b.dataset.bewerkHo)openHo(+b.dataset.bewerkHo);
+  if(b.dataset.wegHo){if(b.dataset.zeker){D.nieuweHonden.splice(+b.dataset.wegHo,1);bewaar('Hond verwijderd');tekenHo()}else{b.dataset.zeker=1;b.textContent='Zeker verwijderen?'}}});
 var fm=$('#form-me');
 function vulMe(){var m=D.melding||{};fm.elements.aan.checked=!!m.aan;fm.elements.tekst.value=m.tekst||'';fm.elements.linktekst.value=m.linktekst||'';fm.elements.link.value=m.link||'';voorbeeld()}
 function voorbeeld(){var t=fm.elements.tekst.value.trim(),v=$('#vb-me');v.hidden=!t;$('.meldbalk',v).innerHTML=esc(t)+(fm.elements.link.value?' <a href="#" onclick="return false">'+esc(fm.elements.linktekst.value.trim()||'Lees meer')+'</a>':'')}
